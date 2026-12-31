@@ -1,8 +1,8 @@
 # Reports on how games run
 
 Tengu can send reports to a community-maintained database of how games run: <https://compat.feowlo.workers.dev>
-(a copy for when it is down: <https://feowlo.github.io/game-reports>). There are two kinds of report. Both are without a name, and
-**neither is ever sent before you say so**.
+(mirror: <https://feowlo.github.io/game-reports>). There are two kinds: crash reports, and reports you write yourself. Neither has your name in it, and
+**nothing is sent unless you say so**.
 
 ## Turning it off
 

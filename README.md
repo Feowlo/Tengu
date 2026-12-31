@@ -29,7 +29,7 @@ It is free software (GPL-3.0-or-later). This is an early version, so releases ar
 - Your own servers on the home network as a source for the library
 - Achievements, mods, updates and add-on content
 - A game and its updates as one smaller file, compressed mods, and a check for damaged files
-- [Achievement packs](https://market.feowlo.workers.dev) made by players ([copy](https://feowlo.github.io/trophy-packs))
+- [Achievement packs](https://market.feowlo.workers.dev) made by players ([mirror](https://feowlo.github.io/trophy-packs))
 - Experimental local multiplayer through rooms: [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md)
 - Updates from the menu, and crash reports saved on the console
 - A community-maintained database of how games run, and optional crash reports: [how it works and how to turn it off](#reports-on-how-games-run)
@@ -71,13 +71,13 @@ In a game, Touchpad + R1 shows the performance overlay and Touchpad + L1 goes ba
 
 ## What to expect
 
-On our launch-model PS5 (the first, large one), the games we tried ran at or very close to full speed.
+On our launch-model PS5 (the first, big one), the games we tried ran at or very close to full speed.
 
-You'll see short pauses, mostly when something new appears for the first time, like a new area. In our tests they stayed under one second during play, usually a lot less. Starting and loading can take longer. How it goes for you depends on your console, its system software and your settings. For a certain game, look in the [community-maintained database](https://compat.feowlo.workers.dev).
+There are short pauses, mostly the first time something new appears, such as a new area. In our tests they stayed under one second during play, and most were much shorter. Starting and loading take longer. Your results depend on your console, its system software and your settings. For a certain game, check the [community-maintained database](https://compat.feowlo.workers.dev).
 
 ## Issues and reports
 
-Have an idea, or a problem with the app itself? Open an issue. That covers the menu, settings, sound, controllers, saves, downloads or crashes.
+Please open an issue for ideas and for problems with the app itself: the menu, settings, sound, controllers, saves, downloads or crashes.
 
 > [!IMPORTANT]
 > **We do not read reports about specific games and may delete them.** Please do not name games or post their title IDs, pictures or videos here. There's a [community-maintained database](#reports-on-how-games-run) for how games run.
@@ -88,11 +88,11 @@ Tell us the app version, the PS5 model and system software version, what the con
 
 ### Reports on how games run
 
-Want to know if a certain game works? Look in the [community-maintained database](https://compat.feowlo.workers.dev) ([copy](https://feowlo.github.io/game-reports)). We don't check what's in it. To add a report of your own, open the game's settings and choose **How it runs**.
+To see if a certain game works, check the [community-maintained database](https://compat.feowlo.workers.dev) ([mirror](https://feowlo.github.io/game-reports)). We don't check what people write there. You can send your own report from the game's settings, under **How it runs**.
 
-After a game crashes, Tengu asks once if it may send crash reports by itself. Say yes, and each report has the game and its version, Tengu's version, the mods you had on, what went wrong if Tengu can tell (say, it ran out of memory) and how long you'd been playing. It never has your name, saves, files or pictures in it. Nothing is sent before you agree, or while you play.
+Tengu can also send crash reports. It asks you once, after a game has crashed, and sends nothing unless you say yes. A crash report has the game and its version, your Tengu version, the mods you had on, what went wrong if Tengu can tell (such as running out of memory) and how long you played. It never includes your name, saves, files or pictures, and nothing is sent while you play.
 
-To turn it off, go to **Settings > Diagnostics > Send crash reports**. Reports that haven't gone out yet are deleted. [docs/REPORTS.md](docs/REPORTS.md) lists everything that is and isn't sent.
+You can turn it off in **Settings > Diagnostics > Send crash reports**. Reports that are still waiting are then deleted. [docs/REPORTS.md](docs/REPORTS.md) lists everything that is sent.
 
 Please report security problems privately: [SECURITY.md](SECURITY.md).
 
