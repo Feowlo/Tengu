@@ -1,0 +1,135 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: EglantinePS5 <noreply@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] [stream] look declarations up in the stream, without a key vector
+
+Declarations kept every declaration a second time as a std::vector<u32> key in an
+unordered_map node, and built such a vector for every lookup, found or not. A module
+with thousands of constants and types made and freed that many pairs of heap blocks.
+The table now refers to the words already in the stream (open addressing, by offset),
+so a lookup allocates nothing. The declarations found equal are the same ones as
+before: same opcode, same words, result id left out.
+---
+ src/stream.h | 1 file changed
+
+diff --git a/src/stream.h b/src/stream.h
+--- a/src/stream.h
++++ b/src/stream.h
+@@ -239,36 +239,97 @@
+     }
+ 
+     Id operator<<(EndOp) {
+-        const auto begin = stream.words.data();
+-        std::vector<u32> declarations(begin + stream.op_index, begin + stream.insert_index);
++        // A declaration is looked up by its words with the result id left out, in the stream
++        // itself: the key used to be a copy of them in a vector of its own, inside a map node,
++        // made for every lookup (found or not) and freed one by one with the module.
++        const u32* const words = stream.words.data();
++        const size_t begin = stream.op_index;
++        const size_t length = stream.insert_index - stream.op_index;
++        const u32 hash = Hash(words + begin, length, id_index);
++        if (!table.empty()) {
++            const size_t mask = table.size() - 1;
++            for (size_t slot = hash & mask;; slot = (slot + 1) & mask) {
++                const Entry& entry = table[slot];
++                if (entry.length == 0) {
++                    break;
++                }
++                if (entry.hash == hash && entry.length == length && entry.id_index == id_index &&
++                    Same(words + entry.begin, words + begin, length, id_index)) {
++                    // If the declaration already exists, undo the operation
++                    const u32 id = words[entry.begin + entry.id_index];
++                    stream.insert_index = stream.op_index;
++                    --*stream.bound;
++                    return Id{id};
++                }
++            }
++        }
++        if ((count + 1) * 2 > table.size()) {
++            Grow();
++        }
++        Insert(Entry{static_cast<u32>(begin), static_cast<u32>(length), hash,
++                     static_cast<u32>(id_index)});
++        ++count;
++        return stream << EndOp{};
++    }
++
++private:
++    /// A declaration in the stream: its first word, its words, and where its result id is
++    struct Entry {
++        u32 begin = 0;
++        u32 length = 0; // 0: free
++        u32 hash = 0;
++        u32 id_index = 0;
++    };
++
++    /// The first word of a declaration in the stream has its word count; one being made has not
++    static u32 Opcode(u32 first_word) noexcept {
++        return first_word & 0xffff;
++    }
+ 
+-        // Normalize result id for lookups
+-        const u32 id = std::exchange(declarations[id_index], 0);
++    static u32 Hash(const u32* words, size_t length, size_t id_at) noexcept {
++        u32 hash = 0x811c9dc5u ^ static_cast<u32>(length);
++        for (size_t i = 0; i < length; ++i) {
++            const u32 word = i == 0 ? Opcode(words[0]) : i == id_at ? 0u : words[i];
++            hash = (hash ^ word) * 0x01000193u;
++            hash ^= hash >> 15;
++        }
++        return hash;
++    }
+ 
+-        const auto [entry, inserted] = existing_declarations.emplace(declarations, id);
+-        if (inserted) {
+-            return stream << EndOp{};
++    static bool Same(const u32* lhs, const u32* rhs, size_t length, size_t id_at) noexcept {
++        if (Opcode(lhs[0]) != Opcode(rhs[0])) {
++            return false;
+         }
+-        // If the declaration already exists, undo the operation
+-        stream.insert_index = stream.op_index;
+-        --*stream.bound;
++        for (size_t i = 1; i < length; ++i) {
++            if (i != id_at && lhs[i] != rhs[i]) {
++                return false;
++            }
++        }
++        return true;
++    }
+ 
+-        return Id{entry->second};
++    void Insert(const Entry& entry) noexcept {
++        const size_t mask = table.size() - 1;
++        size_t slot = entry.hash & mask;
++        while (table[slot].length != 0) {
++            slot = (slot + 1) & mask;
++        }
++        table[slot] = entry;
+     }
+ 
+-private:
+-    struct HashVector {
+-        size_t operator()(const std::vector<u32>& vector) const noexcept {
+-            size_t hash = std::hash<size_t>{}(vector.size());
+-            for (const u32 value : vector) {
+-                hash ^= std::hash<u32>{}(value);
++    void Grow() {
++        std::vector<Entry> old(table.empty() ? 256 : table.size() * 2);
++        old.swap(table);
++        for (const Entry& entry : old) {
++            if (entry.length != 0) {
++                Insert(entry);
+             }
+-            return hash;
+         }
+-    };
++    }
+ 
+     Stream stream;
+-    std::unordered_map<std::vector<u32>, u32, HashVector> existing_declarations;
++    std::vector<Entry> table; // open addressing, a power of two long, at most half full
++    size_t count = 0;
+     size_t id_index = 0;
+ };
+ 

@@ -1,0 +1,130 @@
+name: "Bug report"
+description: "Something in Tengu does not work as it should"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you post**
+
+        - Only problems of the app itself are read: the menu, settings, sound, controllers, saves, downloads, crashes that have nothing to do with one title. For a wrong or missing translation, use the "Translation" form.
+        - **Reports about specific games are not read and may be deleted.** That also goes for game names, title IDs, pictures or videos of a game.
+        - Do not post or ask for games, keys, firmware, saves or shader caches, or links to them.
+        - Attach only the report that Tengu makes for sharing (below), not the log folder: the logs name your games, users and network address.
+        - Do not post Sony SDK files or decrypted system files.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Where is the problem?"
+      options:
+        - "Menu and screens"
+        - "First setup"
+        - "Settings"
+        - "Picture or sound while a game runs"
+        - "Speed, freezes or crashes"
+        - "Controllers"
+        - "Saves and save sync"
+        - "Achievements"
+        - "Mods and downloads"
+        - "Multiplayer"
+        - "Updates and installing"
+        - "Guides and texts on GitHub"
+        - "Something else"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "App version"
+      description: "The release you installed, for example 01.000.050"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "PS5 system software version"
+      description: "For example 12.70"
+      placeholder: "12.70"
+    validations:
+      required: true
+  - type: dropdown
+    id: enabler
+    attributes:
+      label: "Homebrew enabler"
+      options:
+        - "etaHEN"
+        - "kstuff-lite"
+        - "onionHEN"
+        - "Other (name it below)"
+        - "Not sure"
+    validations:
+      required: true
+  - type: input
+    id: enabler_version
+    attributes:
+      label: "Homebrew enabler version"
+      description: "For example etaHEN 2.5b. Name it here if you chose Other."
+    validations:
+      required: true
+  - type: input
+    id: shadowmount
+    attributes:
+      label: "ShadowMountPlus version"
+      description: "Leave empty if you do not use it"
+    validations:
+      required: false
+  - type: dropdown
+    id: install
+    attributes:
+      label: "How did you install it?"
+      options:
+        - "The release from this page, copied (USB or FTP)"
+        - "Updated from the menu"
+        - "Built from source"
+        - "From somewhere else"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened?"
+      description: "What you saw, and what you expected instead"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      placeholder: "1. Open ... 2. Select ... 3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Screenshot or video"
+      description: "Only of the app itself, not of a game. Your user name may be in the picture."
+    validations:
+      required: false
+  - type: textarea
+    id: files
+    attributes:
+      label: "Report"
+      description: |
+        It shows what the app did, and the last crash if there was one.
+        1. Turn on **Settings > Diagnostics > Logs** and make the problem happen again.
+        2. Choose **Settings > Diagnostics > Make a report to share**.
+        3. Copy `/data/Tengu/logs/report-to-share.txt` from the console, read it, and drag it here. Names of games, title IDs, users and network addresses are taken out, but something a game wrote itself may still be in it.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Checks"
+      options:
+        - label: "This is not about a specific game, and I name none."
+          required: true
+        - label: "I searched the open and closed issues for this problem."
+          required: true
+        - label: "I am on the latest release."
+          required: true

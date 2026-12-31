@@ -1,0 +1,7110 @@
+# EglantinePS5 launcher - ja-JP
+# English text is the key (msgid); msgstr is the translation. Keep {0} {1} {app} as they are,
+# ({app} is the name of the app, headless/app_name.h),
+# keep UPPERCASE labels uppercase, and keep names (EglantinePS5, Eden, PS5, Vulkan, OpenGL,
+# AMD FSR, DLC, NSP, XCI, prod.keys, Ryujinx) unchanged.
+
+#: pe/ui/save_sync.cpp
+msgid "%Y-%m-%d %H:%M"
+msgstr "%Y/%m/%d %H:%M"
+
+#: pe/ui/library.cpp
+msgid "(+{0} more)"
+msgstr "（ほか{0}件）"
+
+#: pe/ui/mods_browser.cpp
+msgid "+{0} more"
+msgstr "ほか{0}件"
+
+#: settings_store.h
+msgid "0.5x (faster, softer)"
+msgstr "0.5x（速い、やわらかい）"
+
+#: settings_store.h
+msgid "0.75x (faster)"
+msgstr "0.75x（速い）"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 achievement"
+msgstr "実績 1個"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 game"
+msgstr "ゲーム 1本"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 game you do not have"
+msgstr "持っていないゲーム 1本"
+
+#: pe/ui/mods_browser.cpp
+msgid "1 like"
+msgstr "いいね 1件"
+
+#: settings_store.h
+msgid "1.25x (a little sharper)"
+msgstr "1.25x（少しくっきり）"
+
+#: settings_store.h
+msgid "1.5x (sharper)"
+msgstr "1.5x（くっきり）"
+
+#: settings_store.h
+msgid "1x (native)"
+msgstr "1x（標準）"
+
+#: settings_store.h
+msgid "2x (sharpest)"
+msgstr "2x（最もくっきり）"
+
+#: settings_store.h
+msgid "3x (slower)"
+msgstr "3x（遅い）"
+
+#: settings_store.h
+msgid "4x (slowest)"
+msgstr "4x（最も遅い）"
+
+#: pe/ui/settings_model.cpp
+msgid "5.1 in every game that has it."
+msgstr "対応するすべてのゲームで5.1ch。"
+
+#: pe/ui/settings_model.cpp
+msgid "5.1 when the PS5 sends 5.1."
+msgstr "PS5が5.1chを出力するときは5.1ch。"
+
+#: pe/ui/settings_model.cpp
+msgid "A display that cannot show 120 Hz stays at 60 Hz."
+msgstr "120 Hzに対応していないディスプレイでは60 Hzのままです。"
+
+#: pe/ui/report_page.cpp
+msgid "A few words"
+msgstr "ひとこと"
+
+#: space_saver.cpp
+msgid "A file of this game holds more than the game and its updates. That would be lost."
+msgstr "このゲームのファイルに、ゲームとアップデート以外のものが入っています。それは失われてしまいます。"
+
+#: pe/ui/tokens.hpp
+msgid "A file of yours."
+msgstr "自分のファイル。"
+
+#: eden_services.cpp
+msgid "A firmware file cannot be read. Dump your firmware again and copy it over."
+msgstr "ファームウェアのNCAを読み込めません。ファームウェアを入れ直してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "A fixed seed loads the game the same way each time. Typed on the keyboard."
+msgstr "シードを固定すると、毎回同じようにゲームを読み込みます。キーボードで入力します。"
+
+#: pe/ui/setup.cpp
+msgid "A game can have a size of its own in Game settings > Console memory."
+msgstr "「ゲーム設定 > 本体メモリ」で、ゲームごとに容量を指定できます。"
+
+#: pe/ui/setup.cpp
+msgid "A game can have its own in Game settings > Video, where a preset is recommended for it."
+msgstr "「ゲーム設定 > ビデオ」でゲームごとに指定できます。おすすめのプリセットもそこに表示されます。"
+
+#: eden_home_tiles.cpp
+msgid "A game on a network share cannot start from the PS5 home screen."
+msgstr "NFS共有にあるゲームは、PS5のホーム画面から起動できません。"
+
+#: pe/ui/settings_model.cpp
+msgid "A game that runs at 60 FPS by itself gets no extra frames at 60 Hz. More than 60 Hz needs a refresh rate of 120 Hz."
+msgstr "もともと60 FPSで動くゲームには、60 Hzではフレームを追加しません。60 Hzを超えるには、リフレッシュレート120 Hzが必要です。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A game you do not have"
+msgstr "持っていないゲーム"
+
+#: pe/ui/settings_model.cpp
+msgid "A game's last two cores get a CPU core each. Next app start."
+msgstr "ゲームの最後の2コアに、CPUコアを1つずつ割り当てます。次回のアプリ起動から。"
+
+#: pe/ui/tokens.hpp
+msgid "A gentler version."
+msgstr "やわらかめのバージョン。"
+
+#: pe/ui/job.cpp
+msgid "A job on your games or mods was stopped early. Nothing is lost."
+msgstr "ゲームまたはMODの作業が途中で止まりました。何も失われていません。"
+
+#: pe/ui/motion.cpp
+msgid "A longer glide that slows softly into place (Material)."
+msgstr "少し長くすべって、ゆっくり止まります（Material）。"
+
+#: eden_move.cpp
+msgid "A name has a character that a USB drive can't store. That one is where it was."
+msgstr "USBドライブに保存できない文字を含む名前があります。そのファイルは元の場所にあります。"
+
+#: pe/ui/settings_model.cpp
+msgid "A note at the top right of the game when you earn one."
+msgstr "実績を獲得すると、ゲームの右上にお知らせが出ます。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A pack is a list of achievements, each with a rule that checks the game's save. It is published without your name."
+msgstr "パックは実績の一覧です。実績ごとに、ゲームのセーブデータを確認するルールがあります。公開時に名前は出ません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A pack is published without a name. What you write in it yourself can still give you away: leave out names, nicknames and places."
+msgstr "パックは名前なしで公開されます。ただし自分で書いた内容から身元がわかることもあるので、名前、ニックネーム、地名は書かないでください。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A page for a computer or a phone, where a pack can also be put together, changed and deleted."
+msgstr "パソコンやスマートフォン向けのページです。パックの作成、変更、削除もできます。"
+
+#: mod_browser.cpp
+msgid "A part is missing: {0}. Nothing was installed."
+msgstr "一部が足りません：{0}。何もインストールされていません。"
+
+#: pe/ui/motion.cpp
+msgid "A quick 167 ms glide with a glowing double border (Xbox)."
+msgstr "二重の縁が光る、167ミリ秒のすばやい移動（Xbox）。"
+
+#: pe/ui/report_page.cpp
+msgid "A report has no name. What you write in it yourself can still give you away: leave out names, nicknames and places."
+msgstr "報告に名前は付きません。それでも、書いた内容からあなただとわかることがあります。名前、ニックネーム、場所は書かないでください。"
+
+#: pe/ui/motion.cpp
+msgid "A short, crisp move without a bounce."
+msgstr "はずまない、短くきびきびした動き。"
+
+#: pe/ui/launcher.cpp
+msgid "A stable version is available"
+msgstr "安定版があります"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "A tile for every game"
+msgstr "すべてのゲームにアイコン"
+
+#: pe/ui/setup.cpp
+msgid "A tile on the PS5 home screen for each of your games, to start it straight from there. New games get one too."
+msgstr "各ゲームのアイコンをPS5のホーム画面に置き、そこから直接起動できます。新しいゲームにも追加されます。"
+
+#: pe/ui/versions.cpp
+msgid "A version of {0}"
+msgstr "{0}の別バージョン"
+
+#: pe/ui/launcher.cpp
+msgid "About"
+msgstr "このアプリについて"
+
+#: pe/ui/job.cpp
+msgid "about {0} h {1} min"
+msgstr "約{0}時間{1}分"
+
+#. About how much less room mods will take once compressed.
+#: pe/ui/job.cpp, pe/ui/space.cpp, space_saver.cpp
+msgid "About {0} less"
+msgstr "約{0}減"
+
+#: pe/ui/job.cpp
+msgid "about {0} min"
+msgstr "約{0}分"
+
+#. Time left while downloading; {0} is a number of minutes. Keep it short.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "About {0} min left"
+msgstr "残り約{0}分"
+
+#. Time left while downloading; {0} is a number of seconds. Keep it short.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "About {0} s left"
+msgstr "残り約{0}秒"
+
+#. Settings > Accessibility row: the theme's highlight colour. The colours' names (Rose, Ocean...) stay as they are.
+#: pe/ui/settings_model.cpp
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#. Label: which folders the app can read.
+#: pe/ui/browse.cpp
+msgid "ACCESS"
+msgstr "アクセス"
+
+#: pe/ui/settings_model.cpp
+msgid "Accurate"
+msgstr "正確"
+
+#: pe/ui/browse.cpp
+msgid "Achievement lists, by Imp3r1us and ad3333m"
+msgstr "実績リスト：Imp3r1us、ad3333m"
+
+#: pe/ui/achievements.cpp, pe/ui/home.cpp, pe/ui/launcher.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Achievements"
+msgstr "実績"
+
+#: pe/ui/achievements.cpp
+msgid "Achievements are turned off. Turn them on in Settings."
+msgstr "実績はオフになっています。設定でオンにしてください。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Achievements made by players"
+msgstr "プレイヤーが作った実績"
+
+#: pe/ui/achievements.cpp
+msgid "Achievements show here once you have played a game that has a list."
+msgstr "実績リストがあるゲームをプレイすると、ここに実績が表示されます。"
+
+#: pe/ui/versions.cpp
+msgid "Add"
+msgstr "追加"
+
+#: pe/ui/settings_model.cpp
+msgid "Add one, change a name or character, hide or delete one."
+msgstr "追加、名前やキャラクターの変更、非表示や削除ができます。"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp
+msgid "Add to PS5 home screen"
+msgstr "PS5のホーム画面に追加"
+
+#: pe/ui/library.cpp
+msgid "Add to this game"
+msgstr "このゲームに追加"
+
+#: pe/ui/user_page_look.cpp
+msgid "Add user"
+msgstr "ユーザーを追加"
+
+#: pe/ui/library.cpp
+msgid "Add-ons"
+msgstr "追加コンテンツ"
+
+#: pe/ui/remote.cpp
+msgid "Added to the downloads. Settings, Downloads shows the queue."
+msgstr "ダウンロードに追加しました。待機列は設定の「ダウンロード」で確認できます。"
+
+#: pe/ui/versions.cpp
+msgid "Added {0} version."
+msgstr "{0}個のバージョンを追加しました。"
+
+#: pe/ui/versions.cpp
+msgid "Added {0} versions."
+msgstr "{0}個のバージョンを追加しました。"
+
+#: eden_home_tiles.cpp
+msgid "Added. The game will appear on the PS5 home screen shortly."
+msgstr "追加しました。まもなくゲームがPS5のホーム画面に表示されます。"
+
+#: pe/ui/user_page.cpp
+msgid "Added. The game's own list of users has them now; some games only after they start again."
+msgstr "追加しました。ゲーム内のユーザー一覧にも反映されています。ゲームによっては再起動後に反映されます。"
+
+#: pe/ui/versions.cpp
+msgid "Added. The version will appear on the PS5 home screen shortly."
+msgstr "追加しました。まもなくこのバージョンがPS5のホーム画面に表示されます。"
+
+#: pe/ui/setup.cpp
+msgid "Adds calculated frames between a game's own, so movement looks smoother. The game's speed stays the same, and buttons do not react faster."
+msgstr "ゲーム本来のフレームの間に計算で作ったフレームを追加し、動きをなめらかに見せます。ゲームの速さは変わらず、ボタンの反応も速くなりません。"
+
+#: pe/ui/settings_model.cpp
+msgid "Adds generated frames between a game's own, up to the target rate. Vulkan only."
+msgstr "ゲーム本来のフレームの間に生成フレームを追加し、目標のレートまで引き上げます。Vulkanのみ。"
+
+#: pe/ui/settings_model.cpp
+msgid "Advanced"
+msgstr "詳細設定"
+
+#: pe/ui/launcher.cpp, pe/ui/settings_page.cpp
+msgid "Advanced options"
+msgstr "詳細オプション"
+
+#: host/fake_services.hpp, space_saver.cpp
+msgid "After that, the game can only be played with its newest update."
+msgstr "その後は、最新のアップデートでのみ遊べます。"
+
+#: space_saver.cpp
+msgid "After that, these games can only be played with their newest update."
+msgstr "その後、これらのゲームは最新のアップデートでのみ遊べます。"
+
+msgid "After {0} h"
+msgstr "{0}時間後"
+
+msgid "After {0} min"
+msgstr "{0}分後"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/mods_browser.cpp
+msgid "All"
+msgstr "すべて"
+
+#: pe/ui/versions.cpp
+msgid "All DLC"
+msgstr "すべてのDLC"
+
+#: pe/ui/space.cpp
+msgid "All mods"
+msgstr "すべてのMOD"
+
+#: pe/ui/mods_browser.cpp
+msgid "all of these"
+msgstr "すべてに一致"
+
+#: pe/ui/settings_model.cpp
+msgid "All three"
+msgstr "3つすべて"
+
+#: pe/ui/settings_model.cpp
+msgid "Always stereo."
+msgstr "常にステレオ。"
+
+#: settings_store.h
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+#: settings_store.h
+msgid "AMD FSR 3"
+msgstr "AMD FSR 3"
+
+#: pe/ui/settings_model.cpp
+msgid "AMD FSR 3.1"
+msgstr "AMD FSR 3.1"
+
+#: pe/ui/space.cpp
+msgid "An update that comes out later cannot be added to the one file yet."
+msgstr "後から出るアップデートは、まだ1つにしたファイルに追加できません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "and {0} more"
+msgstr "ほか{0}件"
+
+#: eden_services.cpp
+msgid "Another background is shown ({0}). It stays."
+msgstr "別の背景（{0}）が表示されています。このまま残ります。"
+
+#: eden_services.cpp
+msgid "Another card is shown ({0}). It stays."
+msgstr "別のカード（{0}）が表示されています。このまま残ります。"
+
+#: phone_file.cpp
+msgid "Another device uses this page. Start the download on the TV again for a new code."
+msgstr "このページは別の端末で使われています。テレビでダウンロードをやり直して、新しいコードを表示してください。"
+
+#: eden_services.cpp
+msgid "Another language"
+msgstr "別の言語"
+
+#: pe/ui/pairing.cpp
+msgid "Another pairing is still running."
+msgstr "すでにペアリングを実行中です。"
+
+#: pe/ui/user_page.cpp
+msgid "Another user has that name. This one is now {0}."
+msgstr "同じ名前のユーザーがいます。このユーザーの名前は{0}になりました。"
+
+#: pe/ui/settings_model.cpp
+msgid "Anti-aliasing"
+msgstr "アンチエイリアス"
+
+#: pe/ui/mods_browser.cpp
+msgid "any of these"
+msgstr "いずれかに一致"
+
+#: pe/ui/mods_browser.cpp
+msgid "Any of these categories"
+msgstr "次のいずれかのカテゴリー"
+
+#: pe/ui/setup.cpp
+msgid "Any other folder: Settings > Game files."
+msgstr "そのほかのフォルダー：設定 > ゲームファイル。"
+
+#: pe/ui/settings_model.cpp
+msgid "App background"
+msgstr "アプリの背景"
+
+#: pe/ui/settings_model.cpp
+msgid "Appearance"
+msgstr "外観"
+
+#: pe/ui/achievements.cpp
+msgid "Apr"
+msgstr "4月"
+
+#: pe/ui/browse.cpp, pe/ui/settings_model.cpp
+msgid "Art"
+msgstr "アート"
+
+#: pe/ui/settings_model.cpp
+msgid "Art for your games on Home from iiDB / SteamGridDB (your key), once. Your own: covers/<title ID>-card.jpg"
+msgstr "ゲームの画像をiiDB / SteamGridDBから一度だけ取得（自分のキー）。自分の画像：covers/<title ID>-card.jpg"
+
+#: pe/ui/settings_model.cpp
+msgid "Art for your games on Home from iiDB / SteamGridDB, once. Your own: covers/<title ID>-card.jpg"
+msgstr "ホームのゲームのアートをiiDB / SteamGridDBから一度だけ取得します。自分の画像：covers/<title ID>-card.jpg"
+
+#: eden_services.cpp
+msgid "Art from {0} on SteamGridDB."
+msgstr "SteamGridDBの{0}のアートです。"
+
+#: pe/ui/browse.cpp
+msgid "Art of your games on Home, by its community"
+msgstr "ホームに並ぶゲームのアート：SteamGridDBのコミュニティ"
+
+#: pe/ui/versions.cpp
+msgid "As installed. Triangle changes it, Square adds another."
+msgstr "インストール時のまま。サンカクで変更、シカクで別のものを追加。"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "As one file with its updates"
+msgstr "アップデートと1つのファイルにした場合"
+
+#: pe/ui/settings_model.cpp
+msgid "As set up"
+msgstr "設定したとおり"
+
+#. In place of a saving: compressing would not make these mods smaller.
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "As small as it gets"
+msgstr "これ以上小さくなりません"
+
+#. The button mapping has not been changed.
+#: pe/ui/settings_model.cpp
+msgid "As usual"
+msgstr "いつもどおり"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask which picture to use"
+msgstr "使う画像をたずねる"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask who's playing when a game starts from the PS5 home screen"
+msgstr "PS5のホーム画面からゲームを起動するとき、誰がプレイするか確認する"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask who's playing when the app starts"
+msgstr "アプリの起動時に、誰がプレイするか確認する"
+
+#: pe/ui/pairing.cpp
+msgid "Asking the server for a code..."
+msgstr "サーバーにコードを要求しています..."
+
+#: pe/ui/settings_model.cpp
+msgid "Asks before the game opens its save data, whoever plays."
+msgstr "誰がプレイしても、ゲームがセーブデータを開く前に確認します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Asset storage"
+msgstr "アセットストレージ"
+
+#. A switch. A shader is a small graphics program; keep the word the language's players use for it.
+#: pe/ui/settings_model.cpp
+msgid "Asynchronous shaders"
+msgstr "非同期シェーダー"
+
+#: pe/ui/user_page.cpp
+msgid "At least one user must stay visible."
+msgstr "少なくとも1人のユーザーは表示しておく必要があります。"
+
+msgid "At once"
+msgstr "すぐに"
+
+#: eden_services.cpp
+msgid "Atmosphere layout"
+msgstr "Atmosphereの構成"
+
+#: pe/ui/settings_model.cpp
+msgid "Audio"
+msgstr "オーディオ"
+
+#: pe/ui/achievements.cpp
+msgid "Aug"
+msgstr "8月"
+
+#: eden_services.cpp
+msgid "Australia"
+msgstr "オーストラリア"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/video_presets.cpp
+msgid "Auto"
+msgstr "自動"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto ({0}, for this game's mods)"
+msgstr "自動（{0}、このゲームのMOD用）"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto ({0}, needed last time)"
+msgstr "自動（{0}、前回必要だった容量）"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto adds memory when the game runs out."
+msgstr "「自動」は、ゲームのメモリが足りなくなると増やします。"
+
+#: pe/ui/settings_model.cpp
+msgid "Automatic"
+msgstr "自動"
+
+#: eden_services.cpp
+msgid "Automatic again."
+msgstr "自動に戻りました。"
+
+#. Button hint: go back one screen.
+#: host/components_preview.cpp, pe/ui/achievement_aside.cpp, pe/ui/achievements.cpp, pe/ui/art.cpp, pe/ui/browse.cpp, pe/ui/check.cpp, pe/ui/game_options.cpp, pe/ui/job.cpp, pe/ui/launcher.cpp, pe/ui/library.cpp, pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/packs_draw.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/update.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Back"
+msgstr "戻る"
+
+#: pe/ui/settings_model.cpp
+msgid "Background"
+msgstr "背景"
+
+#: pe/ui/settings_model.cpp
+msgid "Background art, the video preset, sounds and more."
+msgstr "背景アート、ビデオプリセット、サウンドなど。"
+
+#: pe/ui/save_sync.cpp
+msgid "Backing up save data"
+msgstr "セーブデータをバックアップ中"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/settings_model.cpp
+msgid "Balanced"
+msgstr "バランス"
+
+#: pe/ui/packs_draw.cpp
+msgid "Based on"
+msgstr "もとになったもの"
+
+#: pe/ui/settings_model.cpp
+msgid "Before this menu opens. For everyone."
+msgstr "このメニューが開く前。全員に適用されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Behind the menus. It is also set for the PS5 home screen, which may show it later."
+msgstr "メニューの後ろに表示します。PS5のホーム画面にも設定されますが、反映は後になることがあります。"
+
+#: pe/ui/update.cpp
+msgid "Beta"
+msgstr "ベータ版"
+
+#. An upscaling filter.
+#: settings_store.h
+msgid "Bicubic"
+msgstr "バイキュービック"
+
+#. An upscaling filter.
+#: settings_store.h
+msgid "Bilinear"
+msgstr "バイリニア"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Blades"
+msgstr "扇の羽根"
+
+#: eden_services.cpp
+msgid "Both change the game file {0}. With both on, only {1}'s is used."
+msgstr "どちらもゲームファイル{0}を変更します。両方オンの場合は{1}のものだけが使われます。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Both change the same part of the game's code."
+msgstr "どちらもゲームのコードの同じ部分を変更します。"
+
+#: eden_services.cpp
+msgid "Both replace the program file {0}. With both on, only {1}'s is used."
+msgstr "どちらもプログラムファイル{0}を置き換えます。両方オンの場合は{1}のものだけが使われます。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Both write to the same place in the game's memory."
+msgstr "どちらもゲームのメモリの同じ場所に書き込みます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Bottom left"
+msgstr "左下"
+
+#: pe/ui/settings_model.cpp
+msgid "Bottom right"
+msgstr "右下"
+
+#: pe/ui/tokens.hpp
+msgid "Bright and bouncy."
+msgstr "明るく、はずむような感じ。"
+
+#. Button hint: move through the list.
+#: pe/ui/browse.cpp, pe/ui/multiplayer.cpp
+msgid "Browse"
+msgstr "移動"
+
+#: pe/ui/multiplayer.cpp
+msgid "Browse the public directory and choose a room."
+msgstr "公開リストからルームを選びます。"
+
+#: eden_services.cpp
+msgid "Built for a version of the game that is not installed"
+msgstr "インストールされていないバージョンのゲーム向けに作られています"
+
+#: eden_services.cpp
+msgid "Built for {0} of the game, you have {1}"
+msgstr "ゲームの{0}向けに作られています。お使いのバージョンは{1}です"
+
+#: pe/ui/settings_model.cpp
+msgid "Built in."
+msgstr "内蔵です。"
+
+#: pe/ui/settings_model.cpp
+msgid "Built in. The default."
+msgstr "内蔵です。標準の設定です。"
+
+#: pe/ui/browse.cpp
+msgid "Built on"
+msgstr "ベース"
+
+#: pe/ui/browse.cpp
+msgid "BUILT ON"
+msgstr "ベース"
+
+#. Which controller button presses each of the game's buttons.
+#: pe/ui/game_options.cpp, pe/ui/settings_model.cpp
+msgid "Button mapping"
+msgstr "ボタン割り当て"
+
+#: pe/ui/report_page.cpp
+msgid "By itself, now and after later crashes."
+msgstr "今回と、今後のクラッシュのあとに自動で送ります。"
+
+#: pe/ui/mods_browser.cpp
+msgid "By name"
+msgstr "名前順"
+
+#: pe/ui/mods_browser.cpp, pe/ui/settings_model.cpp
+msgid "by {0}"
+msgstr "作者：{0}"
+
+#: pe/ui/tokens.hpp
+msgid "Calm and steady."
+msgstr "落ち着いて安定した感じ。"
+
+#: pe/ui/tokens.hpp
+msgid "Calm Hi-Tech Smile"
+msgstr "Calm Hi-Tech Smile"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Can you still earn this one?"
+msgstr "この実績はまだ獲得できますか？"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Can't be earned any more"
+msgstr "もう獲得できない"
+
+#: pe/ui/library.cpp
+msgid "Can't be on together with {0}"
+msgstr "{0}と同時にはオンにできません"
+
+#: pe/ui/achievements.cpp
+msgid "Can't earn it"
+msgstr "獲得できない"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Can't you earn this one any more?"
+msgstr "この実績はもう獲得できませんか？"
+
+#: host/components_preview.cpp, mod_browser.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: pe/ui/library.cpp, pe/ui/remote.cpp
+msgid "Cancel download"
+msgstr "ダウンロードをキャンセル"
+
+#: pe/ui/job.cpp
+msgid "Cancel this?"
+msgstr "キャンセルしますか?"
+
+#: mod_browser.cpp
+msgid "Cancelled. Nothing was installed."
+msgstr "キャンセルしました。何もインストールされていません。"
+
+#: pe/ui/update.cpp
+msgid "Cancelling"
+msgstr "キャンセル中"
+
+#: eden_services.cpp
+msgid "Cannot read firmware/ in {0}. Copy the unpacked firmware files (.nca) there."
+msgstr "{0} の firmware/ を読み込めません。展開したファームウェアのNCAを入れてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Card"
+msgstr "カード"
+
+#: host/components_preview.cpp, pe/ui/settings_page.cpp
+msgid "Categories"
+msgstr "カテゴリー"
+
+#: host/components_preview.cpp, pe/ui/mods_browser.cpp
+msgid "Category"
+msgstr "カテゴリー"
+
+#. Button hint: change the highlighted setting.
+#: pe/ui/game_options.cpp, pe/ui/mods_browser.cpp, pe/ui/report_page.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Change"
+msgstr "変更"
+
+#: pe/ui/save_sync.cpp
+msgid "Change nothing"
+msgstr "何も変更しない"
+
+#. The button mapping has been changed.
+#: pe/ui/settings_model.cpp
+msgid "Changed"
+msgstr "変更あり"
+
+#: pe/ui/settings_model.cpp
+msgid "Changed for this game. Only Auto adds memory when a game runs out."
+msgstr "このゲーム用に変更されています。ゲームのメモリが足りなくなったときに増やすのは「自動」だけです。"
+
+#: pe/ui/settings_model.cpp
+msgid "Changed for this game. Your setting: {0}"
+msgstr "このゲーム用に変更されています。あなたの設定：{0}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Changed rules: {0}"
+msgstr "変更されたルール：{0}"
+
+#: pe/ui/user_page_look.cpp
+msgid "Character"
+msgstr "キャラクター"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Character on Home"
+msgstr "ホームのキャラクター"
+
+#. What a mod is made of: cheat codes.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/mods_header.cpp
+msgid "Cheats"
+msgstr "チート"
+
+#: pe/ui/check.cpp
+msgid "Check files automatically"
+msgstr "ファイルを自動でチェック"
+
+#: pe/ui/update.cpp
+msgid "Check for updates now"
+msgstr "今すぐアップデートを確認"
+
+#: pe/ui/check.cpp
+msgid "Check now"
+msgstr "今すぐチェック"
+
+#: pe/ui/pairing.cpp
+msgid "Check that it shows this same code, then approve."
+msgstr "表示されたコードがこのコードと同じことを確認し、承認してください。"
+
+#: pe/ui/library.cpp
+msgid "Checking for clashes..."
+msgstr "競合を確認しています..."
+
+#: pe/ui/remote.cpp
+msgid "Checking the game files {0}"
+msgstr "ゲームファイルを確認中 {0}"
+
+#: pe/ui/remote.cpp
+msgid "Checking {0}"
+msgstr "確認中 {0}"
+
+#: pe/ui/update.cpp
+msgid "Checking..."
+msgstr "確認しています..."
+
+#: eden_services.cpp
+msgid "China"
+msgstr "中国"
+
+#: settings_store.h
+msgid "Chinese (Simplified)"
+msgstr "中国語（簡体字）"
+
+#: settings_store.h
+msgid "Chinese (Traditional)"
+msgstr "中国語（繁体字）"
+
+#. Button hint: choose the highlighted language.
+#: pe/ui/achievement_aside.cpp, pe/ui/achievements.cpp, pe/ui/art.cpp, pe/ui/art_question.cpp, pe/ui/browse.cpp, pe/ui/check.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Choose"
+msgstr "選択"
+
+#: pe/ui/user_page_look.cpp
+msgid "Choose a character"
+msgstr "キャラクターを選ぶ"
+
+#: pe/ui/art.cpp
+msgid "Choose a JPEG or PNG picture, up to 20 MB: a wide picture with the game's name."
+msgstr "20 MBまでのJPEGかPNG画像を選んでください。ゲーム名が入った横長の画像が向いています。"
+
+#: pe/ui/art.cpp
+msgid "Choose a JPEG or PNG picture, up to 20 MB: wide art without text works best."
+msgstr "20 MBまでのJPEGかPNG画像を選んでください。文字のない横長のアートが向いています。"
+
+#: pe/ui/versions.cpp
+msgid "Choose a version"
+msgstr "バージョンを選ぶ"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose Home music or Menu music first."
+msgstr "先にホームの音楽かメニューの音楽を選んでください。"
+
+#: pe/ui/home.cpp
+msgid "Choose its art in Game settings > Art"
+msgstr "アートは「ゲーム設定 > アート」で選べます"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Choose one"
+msgstr "1つ選んでください"
+
+#: pe/ui/launcher.cpp
+msgid "Choose Stable in Settings > Updates."
+msgstr "「設定 > アップデート」で「安定版」を選んでください。"
+
+#: phone_file.cpp
+msgid "Choose the downloaded file"
+msgstr "ダウンロードしたファイルを選ぶ"
+
+#: pe/ui/browse.cpp
+msgid "Choose the folder that holds your keys, firmware and games"
+msgstr "キー、ファームウェア、ゲームが入ったフォルダーを選んでください"
+
+#: pe/ui/browse.cpp
+msgid "Choose the language games use"
+msgstr "ゲームで使う言語を選んでください"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose the SteamGridDB game first."
+msgstr "先にSteamGridDBのゲームを選んでください。"
+
+#: pe/ui/settings_page.cpp
+msgid "Choose what goes back to its default."
+msgstr "初期値に戻すものを選んでください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose, add, edit or remove the ways to start this game."
+msgstr "このゲームの起動方法を選択、追加、編集、削除します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Chosen by you ({0}). It stays until you reset."
+msgstr "あなたが選びました（{0}）。リセットするまで残ります。"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp
+msgid "Circle"
+msgstr "マル"
+
+#: pe/ui/theme.cpp, pe/ui/tokens.hpp
+msgid "Classic"
+msgstr "クラシック"
+
+#: pe/ui/browse.cpp
+msgid "Classic interface sounds"
+msgstr "クラシックな操作音"
+
+#: pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/setup.cpp, pe/ui/update.cpp
+msgid "Close"
+msgstr "閉じる"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Closest to done"
+msgstr "達成が近い順"
+
+#: mod_fetcher.cpp
+msgid "Closing the browser..."
+msgstr "ブラウザーを閉じています..."
+
+#: phone_file.cpp
+msgid "Come back here and send it to the PS5"
+msgstr "ここに戻って、PS5に送ってください"
+
+#: pe/ui/setup.cpp
+msgid "Coming from another emulator?"
+msgstr "ほかのエミュレーターから移行しますか？"
+
+#: pe/ui/settings_model.cpp
+msgid "Compact shader memory"
+msgstr "シェーダーメモリを節約"
+
+#. A switch: the program code a game used in earlier sessions is prepared (compiled) while the game starts. Keep it short.
+#: pe/ui/settings_model.cpp
+msgid "Compile ahead"
+msgstr "事前コンパイル"
+
+#: pe/ui/space.cpp
+msgid "Compress"
+msgstr "圧縮"
+
+#: pe/ui/space.cpp
+msgid "Compress all mods"
+msgstr "すべてのMODを圧縮"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Compress mods"
+msgstr "MODを圧縮"
+
+#: pe/ui/settings_model.cpp
+msgid "Compress new mods"
+msgstr "新しいMODを圧縮"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Confirmed"
+msgstr "確認済み"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connect using a room address, port and password."
+msgstr "ルームのアドレス、ポート、パスワードで接続します。"
+
+#: pe/ui/home.cpp, pe/ui/multiplayer.cpp, pe/ui/settings_model.cpp
+msgid "Connected"
+msgstr "接続済み"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connecting..."
+msgstr "接続しています..."
+
+#: pe/ui/multiplayer.cpp
+msgid "Connection failed"
+msgstr "接続に失敗しました"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connection problem"
+msgstr "接続の問題"
+
+#: pe/ui/space.cpp
+msgid "Console"
+msgstr "本体"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Console memory"
+msgstr "本体メモリ"
+
+#: pe/ui/settings_model.cpp
+msgid "Console mode"
+msgstr "本体モード"
+
+#: pe/ui/job.cpp
+msgid "Continue"
+msgstr "続ける"
+
+#: pe/ui/settings_model.cpp
+msgid "Controller type"
+msgstr "コントローラーの種類"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Controls"
+msgstr "操作"
+
+#: pe/ui/settings_model.cpp
+msgid "Converts textures once and keeps them: faster loads."
+msgstr "テクスチャを一度だけ変換して保存し、読み込みを速くします。"
+
+#: pe/ui/library.cpp
+msgid "Copy a cheat file to {0}. The file needs exactly this name."
+msgstr "チートファイルを{0}にコピーしてください。ファイル名はこのとおりにする必要があります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy a save in"
+msgstr "セーブデータを取り込む"
+
+#: pe/ui/versions.cpp
+msgid "Copy DLC files to {0}/updates."
+msgstr "DLCファイルを{0}/updatesにコピーしてください。"
+
+#: pe/ui/versions.cpp
+msgid "Copy each mod's folder to {0}/mods (as mods/<title ID>/<mod>/ or as packed for Atmosphere). Mods without a game are added in Game settings, Mods and cheats."
+msgstr "各MODのフォルダーを{0}/modsにコピーしてください（mods/<title ID>/<mod>/ の形か、Atmosphere用のパッケージのまま）。ゲームのないMODは「ゲーム設定 > MODとチート」で追加します。"
+
+#: pe/ui/versions.cpp
+msgid "Copy each mod's folder to {0}/mods."
+msgstr "各MODのフォルダーを{0}/modsにコピーしてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy in or out"
+msgstr "取り込みと書き出し"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy the save out"
+msgstr "セーブデータを書き出す"
+
+#: pe/ui/browse.cpp
+msgid "Copy the unpacked firmware files (.nca) into the firmware folder shown above, then restart the app."
+msgstr "展開したファームウェアのファイル（.nca）を、上に表示されているfirmwareフォルダーにコピーしてから、アプリを再起動してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy this game's save out, or another one in."
+msgstr "このゲームのセーブデータを書き出すか、別のものを取り込みます。"
+
+#: pe/ui/versions.cpp
+msgid "Copy update and DLC files (.nsp or .xci) to {0}/updates. They are found when the Library is read again."
+msgstr "アップデートとDLCのファイル（.nspまたは.xci）を{0}/updatesにコピーしてください。次にライブラリを読み込むときに見つかります。"
+
+#: pe/ui/setup.cpp
+msgid "Copy your keys and firmware"
+msgstr "キーとファームウェアをコピー"
+
+#: pe/ui/setup.cpp
+msgid "Copy your saves"
+msgstr "セーブデータをコピー"
+
+#: pe/ui/remote.cpp
+msgid "Could not cancel the download."
+msgstr "ダウンロードをキャンセルできませんでした。"
+
+#: pe/ui/pairing.cpp
+msgid "Could not change save-sync.json."
+msgstr "save-sync.jsonを変更できませんでした。"
+
+#: pe/ui/update.cpp
+msgid "Could not check"
+msgstr "確認できませんでした"
+
+#: pe/ui/multiplayer.cpp
+msgid "Could not connect, or could not save the settings."
+msgstr "接続を開始できないか、設定を保存できませんでした。"
+
+#: pe/ui/library.cpp
+msgid "Could not create the folder. Check that the game files folder can be written to."
+msgstr "フォルダーを作成できませんでした。ゲームファイルのフォルダーに書き込めるか確認してください。"
+
+#: pe/ui/library.cpp
+msgid "Could not delete the game."
+msgstr "ゲームを削除できませんでした。"
+
+#: eden_one_file.cpp, eden_services.cpp
+msgid "Could not delete {0}."
+msgstr "{0}を削除できませんでした。"
+
+#: pe/ui/library.cpp
+msgid "Could not remove it. Please try again."
+msgstr "削除できませんでした。もう一度お試しください。"
+
+#: pe/ui/launcher.cpp, pe/ui/report_page.cpp
+msgid "Could not save settings. Please try again."
+msgstr "設定を保存できませんでした。もう一度お試しください。"
+
+#: pe/ui/browse.cpp
+msgid "Could not save the folder. Please try again."
+msgstr "フォルダーを保存できませんでした。もう一度お試しください。"
+
+#: mod_browser.cpp
+msgid "Could not save the mod. Check that the game files folder can be written to."
+msgstr "MODを保存できませんでした。ゲームファイルのフォルダーに書き込めるか確認してください。"
+
+#: eden_home_tiles.cpp, eden_services.cpp, pe/ui/browse.cpp, pe/ui/game_options.cpp, pe/ui/library.cpp, pe/ui/profiles.cpp, pe/ui/settings_model.cpp, pe/ui/user_page.cpp, pe/ui/versions.cpp
+msgid "Could not save. Please try again."
+msgstr "保存できませんでした。もう一度お試しください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Covers folder"
+msgstr "coversフォルダー"
+
+#: pe/ui/settings_model.cpp
+msgid "CPU"
+msgstr "CPU"
+
+#: pe/ui/report_page.cpp
+msgid "Crashes"
+msgstr "クラッシュする"
+
+#. The DualSense button labelled CREATE: keep the label if the language's players do.
+#: pe/ui/game_options.cpp
+msgid "Create"
+msgstr "CREATE"
+
+#. Button hint: make the folder a game's mods go in.
+#: pe/ui/library.cpp
+msgid "Create the folder"
+msgstr "フォルダーを作成"
+
+#. {0} is a folder.
+#: pe/ui/library.cpp
+msgid "Created {0}. Copy each mod's folder into it."
+msgstr "{0} を作成しました。各MODのフォルダーを入れてください。"
+
+#: pe/ui/launcher.cpp
+msgid "Credits"
+msgstr "クレジット"
+
+#: pe/ui/tokens.hpp
+msgid "Crisp clicks and bright chimes."
+msgstr "歯切れのよいクリックとチャイム。"
+
+#. A DualSense button (the X-shaped one). Name the shape, not the letter.
+#: pe/ui/game_options.cpp
+msgid "Cross"
+msgstr "バツ"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Current"
+msgstr "現在"
+
+#: pe/ui/settings_model.cpp, pe/ui/video_presets.cpp
+msgid "Custom"
+msgstr "カスタム"
+
+#: pe/ui/browse.cpp
+msgid "Cylinder Two and Cylinder Four, edited"
+msgstr "Cylinder TwoとCylinder Four（編集版）"
+
+#: pe/ui/tokens.hpp
+msgid "Cylinders"
+msgstr "シリンダー"
+
+#: pe/ui/look_row.cpp
+msgid "Darker colors"
+msgstr "濃い色"
+
+#: pe/ui/achievements.cpp
+msgid "Dec"
+msgstr "12月"
+
+#: pe/ui/settings_model.cpp
+msgid "Dedicated game cores"
+msgstr "ゲーム専用コア"
+
+#: pe/ui/setup.cpp
+msgid "Default"
+msgstr "標準"
+
+#: pe/ui/browse.cpp
+msgid "Default folder"
+msgstr "標準のフォルダー"
+
+#: pe/ui/browse.cpp
+msgid "Default folder saved. Reopen {app} to use it."
+msgstr "標準のフォルダーを保存しました。{app}を開き直すと使われます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Delete"
+msgstr "削除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete #{0} from the marketplace?"
+msgstr "#{0}をマーケットプレイスから削除しますか？"
+
+#: pe/ui/settings_model.cpp
+msgid "Delete from this console"
+msgstr "この本体から削除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete it"
+msgstr "削除する"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete it from the marketplace"
+msgstr "マーケットプレイスから削除する"
+
+#: pe/ui/space.cpp
+msgid "Delete the old files"
+msgstr "古いファイルを削除"
+
+#: pe/ui/space.cpp
+msgid "Delete the old files of this game first."
+msgstr "先にこのゲームの古いファイルを削除してください。"
+
+#: pe/ui/space.cpp
+msgid "Delete the one file instead"
+msgstr "代わりに1つにしたファイルを削除"
+
+#: pe/ui/user_page_look.cpp
+msgid "Delete user"
+msgstr "ユーザーを削除"
+
+#: eden_one_file.cpp, eden_services.cpp
+msgid "Deleted 1 file ({0}). Save data and settings are kept."
+msgstr "1個のファイルを削除しました（{0}）。セーブデータと設定は残ります。"
+
+#: pe/ui/packs.cpp
+msgid "Deleted from the marketplace. Players who have it keep it."
+msgstr "マーケットプレイスから削除しました。入手済みのプレイヤーの手元には残ります。"
+
+#: eden_one_file.cpp, eden_services.cpp, host/fake_services.cpp
+msgid "Deleted {1} files ({0}). Save data and settings are kept."
+msgstr "{1}個のファイルを削除しました（{0}）。セーブデータと設定は残ります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Deleting…"
+msgstr "削除しています…"
+
+#: pe/ui/settings_model.cpp
+msgid "Detailed logging"
+msgstr "詳細ログ"
+
+#: pe/ui/settings_model.cpp
+msgid "Diagnostics"
+msgstr "診断"
+
+#: pe/ui/mods_browser.cpp
+msgid "Direct file"
+msgstr "直接のファイル"
+
+#: pe/ui/settings_model.cpp
+msgid "Direct renderer"
+msgstr "ダイレクトレンダラー"
+
+#: pe/ui/versions.cpp
+msgid "DLC"
+msgstr "DLC"
+
+#: pe/ui/check.cpp
+msgid "Do not tell me again"
+msgstr "今後は知らせない"
+
+#: pe/ui/job.cpp
+msgid "Do this when you have time."
+msgstr "時間があるときに行ってください。"
+
+#: pe/ui/setup.cpp
+msgid "Do you want square pictures or a wide banner for the game you are on?"
+msgstr "選択中のゲームは、正方形の画像と横長のバナーのどちらで表示しますか？"
+
+#. Console mode: the console as if connected to a TV. Keep it short (about 9 letters).
+#: pe/ui/home.cpp, pe/ui/settings_model.cpp
+msgid "Docked"
+msgstr "TVモード"
+
+#: pe/ui/settings_model.cpp
+msgid "Docked draws for a TV, handheld for the Switch's own small screen."
+msgstr "TVモードはテレビ向け、携帯モードはSwitch本体の小さな画面向けに描画します。"
+
+#: pe/ui/report_page.cpp
+msgid "Does not start"
+msgstr "起動しない"
+
+#: pe/ui/settings_model.cpp
+msgid "Doesn't clear memory a game never uses. Next app start."
+msgstr "ゲームが使わないメモリは消去しません。次回のアプリ起動から。"
+
+#: pe/ui/job.cpp
+msgid "Don't ask again"
+msgstr "今後は確認しない"
+
+#: host/fake_services.hpp, mod_browser.cpp
+msgid "Don't download"
+msgstr "ダウンロードしない"
+
+#: pe/ui/mods_browser.cpp
+msgid "Don't install"
+msgstr "インストールしない"
+
+#: pe/ui/space.cpp
+msgid "Don't move this one"
+msgstr "これは移動しない"
+
+#: eden_move.cpp, host/fake_services.hpp
+msgid "Don't unplug the drive until this is finished."
+msgstr "完了するまでドライブを抜かないでください。"
+
+#: pe/ui/job.cpp
+msgid "Don't use the PS5 for anything else until it is finished."
+msgstr "終わるまで、PS5をほかのことに使わないでください。"
+
+#: pe/ui/art.cpp, pe/ui/pairing.cpp, pe/ui/setup.cpp
+msgid "Done"
+msgstr "完了"
+
+#: space_saver.cpp
+msgid "Done. {0} more is free now."
+msgstr "完了しました。空き容量が{0}増えました。"
+
+#: host/fake_services.hpp, mod_browser.cpp, pe/ui/library.cpp, pe/ui/remote.cpp
+msgid "Download"
+msgstr "ダウンロード"
+
+#: pe/ui/library.cpp
+msgid "Download and play"
+msgstr "ダウンロードしてプレイ"
+
+#: pe/ui/remote.cpp
+msgid "Download cancelled."
+msgstr "ダウンロードをキャンセルしました。"
+
+#: pe/ui/remote.cpp
+msgid "Download failed"
+msgstr "ダウンロード失敗"
+
+#: pe/ui/remote.cpp
+msgid "Download from"
+msgstr "ダウンロード元を選択"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Download game art"
+msgstr "ゲームアートをダウンロード"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Download here"
+msgstr "ここでダウンロード"
+
+#: pe/ui/remote.cpp
+msgid "Download in the background"
+msgstr "バックグラウンドでダウンロード"
+
+#: phone_file.cpp
+msgid "Download it from {0}"
+msgstr "{0}からダウンロード"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Download it with your phone"
+msgstr "スマートフォンでダウンロード"
+
+#. {0} is a size such as 36.4 MB.
+#: pe/ui/update.cpp
+msgid "Download size: {0}"
+msgstr "ダウンロードサイズ：{0}"
+
+#: pe/ui/library.cpp
+msgid "Download the game to change its settings."
+msgstr "設定を変更するには、ゲームをダウンロードしてください。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Downloaded"
+msgstr "ダウンロード済み"
+
+#: pe/ui/settings_model.cpp
+msgid "Downloaded game"
+msgstr "ダウンロードしたゲーム"
+
+#: pe/ui/update.cpp
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+#: pe/ui/remote.cpp
+msgid "Downloading {0}"
+msgstr "ダウンロード中 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "Downloading... {0} of {1}"
+msgstr "ダウンロード中... {0} / {1}"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "Downloads"
+msgstr "ダウンロード"
+
+#: pe/ui/remote.cpp
+msgid "Downloads need an FTP server running on the console, on port {0}."
+msgstr "ダウンロードには、本体のポート{0}でFTPサーバーが動作している必要があります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Draws on the console's GPU directly: much faster. Next app start."
+msgstr "本体のGPUで直接描画し、大幅に速くなります。次回のアプリ起動から。"
+
+#: pe/ui/settings_model.cpp
+msgid "Draws the menu's small text larger."
+msgstr "メニューの小さな文字を大きく表示します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Dual Joy-Cons"
+msgstr "Joy-Con 2本持ち"
+
+#: pe/ui/settings_model.cpp
+msgid "During a game: Touchpad + L1 ends it, Touchpad + R1 shows the FPS overlay."
+msgstr "ゲーム中：タッチパッド＋L1で終了、タッチパッド＋R1でFPS表示。"
+
+#: settings_store.h
+msgid "Dutch"
+msgstr "オランダ語"
+
+#: pe/ui/versions.cpp
+msgid "Each DLC on or off for this version."
+msgstr "このバージョンで各DLCをオン/オフします。"
+
+#: pe/ui/versions.cpp
+msgid "Each mod already has a version with this update."
+msgstr "どのMODにも、このアップデートを使うバージョンがすでにあります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each mod on or off for this game."
+msgstr "このゲームの各MODをオン/オフします。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each plays as you choose it."
+msgstr "選ぶと、それぞれの音が鳴ります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each server's address and exported folder, typed on the keyboard."
+msgstr "各サーバーのアドレスとエクスポートフォルダー。キーボードで入力します。"
+
+#: pe/ui/pairing.cpp
+msgid "Each user can keep save data on a server, in their own account there. Press Cross to pair a user. No typing: you sign in on your phone."
+msgstr "各ユーザーは、サーバー上の自分のアカウントにセーブデータを保管できます。バツを押してユーザーをペアリングしてください。入力は不要で、サインインはスマートフォンで行います。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each user's save data on a server, synced before and after a game."
+msgstr "ユーザーごとのセーブデータをサーバーに置き、ゲームの前後で同期します。"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp
+msgid "Earned"
+msgstr "獲得済み"
+
+#: pe/ui/settings_model.cpp
+msgid "Earned by playing. Each game's list is in Achievements."
+msgstr "プレイして獲得します。各ゲームのリストは「実績」にあります。"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Earned first"
+msgstr "獲得済みを先に"
+
+#. A button hint: opens the keyboard to type a number. One short word, and not the word used for Change.
+#: pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Edit"
+msgstr "編集"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Emo"
+msgstr "エモ"
+
+#: pe/ui/motion.cpp
+msgid "Emphasized"
+msgstr "強調"
+
+#: pe/ui/setup.cpp
+msgid "Emulator"
+msgstr "エミュレーター"
+
+#: eden_services.cpp
+msgid "Encrypted game: needs keys and firmware"
+msgstr "暗号化されたゲーム：キーとファームウェアが必要です"
+
+#: settings_store.h
+msgid "English (UK)"
+msgstr "英語（イギリス）"
+
+#: host/fake_services.cpp, settings_store.h
+msgid "English (US)"
+msgstr "英語（アメリカ）"
+
+#. Shown when what was typed for the RNG seed is not such a number.
+#: pe/ui/game_options.cpp
+msgid "Enter a number between 0 and 4294967295."
+msgstr "0〜4294967295の数値を入力してください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Enter a UDP port between 1 and 65535."
+msgstr "1〜65535のUDPポートを入力してください。"
+
+#: pe/ui/remote.cpp
+msgid "Estimating the time"
+msgstr "残り時間を計算中"
+
+#: eden_services.cpp
+msgid "Europe"
+msgstr "ヨーロッパ"
+
+#: pe/ui/settings_model.cpp
+msgid "Every game"
+msgstr "すべてのゲーム"
+
+#: pe/ui/setup.cpp
+msgid "Every game is on Auto: it gets the memory it needs, and more when it or its mods need it. There is nothing to set."
+msgstr "どのゲームも「自動」です。必要なメモリを割り当て、ゲームやMODがもっと必要とするときは増やします。設定するものはありません。"
+
+#: pe/ui/settings_model.cpp
+msgid "Every shortcut. Some games break."
+msgstr "すべての省略処理を使います。動かなくなるゲームもあります。"
+
+#: pe/ui/browse.cpp
+msgid "Everyone else is listed in THIRD_PARTY_NOTICES.md, beside the source code."
+msgstr "そのほかの方々は、ソースコードと同じ場所のTHIRD_PARTY_NOTICES.mdに記載しています。"
+
+#: pe/ui/space.cpp
+msgid "Everything of this game"
+msgstr "このゲームのすべて"
+
+#: pe/ui/space.cpp
+msgid "Everything of this game is there already."
+msgstr "このゲームのデータはすべて移動先にあります。"
+
+#. {0} is a folder.
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Exported to {0}."
+msgstr "{0} に書き出しました。"
+
+#: pe/ui/settings_model.cpp
+msgid "Extra debug messages in a game's logs."
+msgstr "ゲームのログに詳しいデバッグメッセージを記録します。"
+
+#: mod_browser.cpp
+msgid "Failed GameBanana's checks"
+msgstr "GameBananaのチェックに不合格"
+
+#: mod_browser.cpp
+msgid "Failed Nexus Mods' checks"
+msgstr "Nexus Modsのチェックに不合格"
+
+#: pe/ui/settings_model.cpp
+msgid "Faithful"
+msgstr "忠実"
+
+#: pe/ui/settings_model.cpp
+msgid "Faithful: as the game intends. Stronger: boosts weak vibration."
+msgstr "忠実：ゲームの意図どおり。より強く：弱い振動を強めます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Fan"
+msgstr "扇子"
+
+#: pe/ui/tokens.hpp
+msgid "Fantasy landscape"
+msgstr "幻想の風景"
+
+#. A switch: the emulated processor's floating-point math is less exact and faster. CPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Faster CPU emulation"
+msgstr "高速CPUエミュレーション"
+
+#. A switch: memory transfers to the emulated graphics processor are less exact and faster. DMA is a name (unchanged).
+#: pe/ui/settings_model.cpp
+msgid "Faster DMA"
+msgstr "高速DMA"
+
+#: pe/ui/settings_model.cpp
+msgid "Faster GPU and CPU emulation."
+msgstr "GPUとCPUのエミュレーションを速くします。"
+
+#. A switch: the emulated graphics processor is less exact and faster. GPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Faster GPU emulation"
+msgstr "高速GPUエミュレーション"
+
+#: pe/ui/settings_model.cpp
+msgid "Faster or more exact, for every game."
+msgstr "すべてのゲームで、速さか正確さを優先します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Fastest"
+msgstr "最速"
+
+#: pe/ui/mods_browser.cpp
+msgid "Featured"
+msgstr "おすすめ"
+
+#: pe/ui/achievements.cpp
+msgid "Feb"
+msgstr "2月"
+
+#: pe/ui/settings_model.cpp
+msgid "Fewer memory checks: textures can be stale."
+msgstr "メモリの確認を減らします。テクスチャが古いままになることがあります。"
+
+#: pe/ui/library.cpp
+msgid "File"
+msgstr "ファイル"
+
+#: pe/ui/mods_browser.cpp
+msgid "File page"
+msgstr "ファイルのページ"
+
+#. What a mod is made of: files that replace the game's own.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/mods_browser.cpp
+msgid "Files"
+msgstr "ファイル"
+
+#: pe/ui/mods_browser.cpp
+msgid "Files and sources"
+msgstr "ファイルと入手元"
+
+#: file_checker.cpp
+msgid "Files of this mod are cut off or damaged: {0}"
+msgstr "このMODのファイルが途中で切れているか、壊れています: {0}"
+
+#: pe/ui/achievements.cpp
+msgid "Filter"
+msgstr "絞り込み"
+
+#: pe/ui/mods_browser.cpp
+msgid "Filters"
+msgstr "フィルター"
+
+#: pe/ui/library.cpp, pe/ui/setup.cpp
+msgid "Find mods"
+msgstr "MODを探す"
+
+#: pe/ui/job.cpp
+msgid "Finish the stopped job"
+msgstr "止まった作業を完了する"
+
+#: pe/ui/browse.cpp
+msgid "FIRMWARE"
+msgstr "ファームウェア"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Firmware ready"
+msgstr "ファームウェア準備完了"
+
+#: pe/ui/report_page.cpp
+msgid "First choose how it runs."
+msgstr "先に動作の様子を選んでください。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Fits your version"
+msgstr "お使いのバージョンに対応"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "Fits {0}"
+msgstr "{0}に対応"
+
+#: pe/ui/check.cpp
+msgid "Fix it"
+msgstr "修正する"
+
+#: pe/ui/check.cpp
+msgid "Fix what can be fixed"
+msgstr "直せるものを修正"
+
+#: file_checker.cpp
+msgid "Fixed: {0}"
+msgstr "修正済み: {0}"
+
+#: pe/ui/motion.cpp
+msgid "Fluent"
+msgstr "Fluent"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Focus glint"
+msgstr "フォーカスのきらめき"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Focus motion"
+msgstr "フォーカスの動き"
+
+#: pe/ui/browse.cpp
+msgid "FOLDERS"
+msgstr "フォルダー"
+
+#: pe/ui/settings_model.cpp
+msgid "Follow what you earn while you play."
+msgstr "プレイしながら、獲得状況を確認できます。"
+
+#. A kind of setting that this game takes from the launcher's Settings menu.
+#: pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Follows Settings"
+msgstr "設定に従う"
+
+#: pe/ui/game_options.cpp
+msgid "For every controller. A game can have its own."
+msgstr "すべてのコントローラーに適用。ゲームごとにも設定できます。"
+
+#: pe/ui/setup.cpp
+msgid "For many games, earned as you play."
+msgstr "多くのゲームに対応し、遊びながら獲得できます。"
+
+#: pe/ui/versions.cpp
+msgid "For mods that cannot run together."
+msgstr "同時に使えないMOD向け。"
+
+#: pe/ui/setup.cpp
+msgid "For one game alone: R2 on it in Home or the Library."
+msgstr "1本のゲームだけ：ホームかライブラリでゲームを選んでR2。"
+
+#: pe/ui/mods_browser.cpp
+msgid "For this version"
+msgstr "このバージョン向け"
+
+#: pe/ui/settings_model.cpp
+msgid "For your TV. Sharper."
+msgstr "テレビ向け。よりくっきり。"
+
+#: eden_services.cpp
+msgid "For {0}"
+msgstr "{0}向け"
+
+#: pe/ui/mods_browser.cpp
+msgid "for {0}"
+msgstr "{0}向け"
+
+#: pe/ui/mods_browser.cpp
+msgid "for {0}, not yours"
+msgstr "{0}向け（対象外）"
+
+#: pe/ui/library.cpp
+msgid "Format and size"
+msgstr "形式とサイズ"
+
+#: pe/ui/achievements.cpp
+msgid "Found {0}"
+msgstr "{0}が見つかりました"
+
+#: pe/ui/setup.cpp
+msgid "Four things that are easy to miss."
+msgstr "見落としやすい4つのこと。"
+
+#: pe/ui/settings_model.cpp
+msgid "FPS"
+msgstr "FPS"
+
+#: pe/ui/settings_model.cpp
+msgid "FPS overlay"
+msgstr "FPS表示"
+
+#: pe/ui/settings_model.cpp
+msgid "Frame generation"
+msgstr "フレーム生成"
+
+#: pe/ui/settings_model.cpp
+msgid "Frame generation type"
+msgstr "フレーム生成の種類"
+
+#: pe/ui/art.cpp
+msgid "Free from steamgriddb.com. It is kept on this console only."
+msgstr "steamgriddb.comで無料で取得できます。この本体にだけ保存されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Free memory"
+msgstr "空きメモリ"
+
+#: pe/ui/job.cpp
+msgid "Free space needed meanwhile: {0}"
+msgstr "作業中に必要な空き容量: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "Freezes"
+msgstr "固まる"
+
+#: settings_store.h
+msgid "French"
+msgstr "フランス語"
+
+#: settings_store.h
+msgid "French (Canada)"
+msgstr "フランス語（カナダ）"
+
+#: pe/ui/packs_draw.cpp
+msgid "From a file on this console"
+msgstr "この本体のファイルから"
+
+#: pe/ui/settings_model.cpp
+msgid "From the next game you start."
+msgstr "次に起動するゲームから適用されます。"
+
+#: pe/ui/setup.cpp
+msgid "From the next game."
+msgstr "次のゲームから適用されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "From the next start: {0}"
+msgstr "次回の起動から：{0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "From your phone... {0} of {1}"
+msgstr "スマートフォンから受信中... {0} / {1}"
+
+#: pe/ui/remote.cpp
+msgid "From {0}"
+msgstr "{0}から"
+
+#: pe/ui/settings_model.cpp
+msgid "FSR sharpness"
+msgstr "FSRのシャープさ"
+
+#: pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp
+msgid "Full description"
+msgstr "説明の全文"
+
+#. The app can read every folder of the console.
+#: pe/ui/browse.cpp
+msgid "Full filesystem"
+msgstr "すべてのフォルダー"
+
+#: pe/ui/packs_draw.cpp
+msgid "Game"
+msgstr "ゲーム"
+
+#: pe/ui/setup.cpp
+msgid "Game art"
+msgstr "ゲームアート"
+
+#: pe/ui/versions.cpp
+msgid "Game file"
+msgstr "ゲームファイル"
+
+#: eden_services.cpp
+msgid "Game file {0} not found"
+msgstr "ゲームファイル{0}が見つかりません"
+
+#: pe/ui/browse.cpp, pe/ui/settings_model.cpp
+msgid "Game files"
+msgstr "ゲームファイル"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Game files folder"
+msgstr "ゲームファイルのフォルダー"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Game language"
+msgstr "ゲームの言語"
+
+#: pe/ui/preview_character.cpp
+msgid "Game name"
+msgstr "ゲーム名"
+
+#: pe/ui/look_row.cpp
+msgid "Game name on Home"
+msgstr "ホームのゲーム名"
+
+#: pe/ui/look_row.cpp
+msgid "Game pictures on Home"
+msgstr "ホームのゲーム画像"
+
+#: eden_one_file.cpp, host/components_preview.cpp, pe/ui/home.cpp, pe/ui/library.cpp, space_saver.cpp
+msgid "Game settings"
+msgstr "ゲーム設定"
+
+#: pe/ui/settings_model.cpp
+msgid "Game sound, and the sounds of this menu."
+msgstr "ゲームの音と、このメニューの音。"
+
+#: eden_services.cpp
+msgid "Game version unknown: some cheats may be for other versions"
+msgstr "ゲームのバージョンが不明です。一部のチートは別のバージョン向けの可能性があります"
+
+#: pe/ui/space.cpp
+msgid "Game versions that use it: {0}"
+msgstr "これを使うゲームバージョン：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Game volume"
+msgstr "ゲーム音量"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "game {0}"
+msgstr "ゲーム {0}"
+
+#: pe/ui/versions.cpp
+msgid "Game's mods"
+msgstr "ゲームのMOD"
+
+#: pe/ui/versions.cpp
+msgid "Game's mods ({0})"
+msgstr "ゲームのMOD（{0}）"
+
+#: pe/ui/versions.cpp
+msgid "Game's Mods settings"
+msgstr "ゲームのMOD設定"
+
+#: pe/ui/versions.cpp
+msgid "Game's Mods settings: {0} used, {1} left out"
+msgstr "ゲームのMOD設定：{0}個使用、{1}個除外"
+
+#: mod_browser.cpp
+msgid "GameBanana did not answer. Try again later."
+msgstr "GameBananaから応答がありません。後でもう一度お試しください。"
+
+#: host/fake_services.hpp, mod_browser.cpp
+msgid "GameBanana has not scanned this file. It is checked here before it is installed."
+msgstr "このファイルはGameBananaでスキャンされていません。インストール前にここで確認します。"
+
+#: pe/ui/settings_model.cpp
+msgid "GameBanana's content ratings. Off: not listed."
+msgstr "GameBananaのコンテンツレーティング。オフ：一覧に表示しません。"
+
+#: pe/ui/browse.cpp
+msgid "GAMES"
+msgstr "ゲーム"
+
+#: pe/ui/packs_draw.cpp
+msgid "Games"
+msgstr "ゲーム"
+
+#: pe/ui/settings_model.cpp
+msgid "Games make no sound. The menu's sounds stay."
+msgstr "ゲームの音を出しません。メニューの音は鳴ります。"
+
+#: eden_services.cpp
+msgid "Games moved: {0}."
+msgstr "移動したゲーム：{0}。"
+
+#: eden_services.cpp
+msgid "Games moved: {0}. Left where they were: {1} (same name here, or another drive)."
+msgstr "移動したゲーム：{0}。元の場所に残したゲーム：{1}（ここに同じ名前があるか、別のドライブにあります）。"
+
+#: pe/ui/settings_model.cpp
+msgid "Games on a PC or a NAS, played over the network."
+msgstr "パソコンやNASにあるゲームを、ネットワーク経由でプレイします。"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "Games on your network, downloaded when you play them."
+msgstr "ネットワーク上のゲームを、プレイするときにダウンロードします。"
+
+#: pe/ui/browse.cpp
+msgid "Games use this language when they offer it, and their own default otherwise. It applies when a game starts."
+msgstr "対応しているゲームはこの言語を使い、そうでないゲームはそのゲームの標準の言語を使います。ゲームの起動時に適用されます。"
+
+#: pe/ui/setup.cpp
+msgid "Games with saves: {0}. They stay in {1} too."
+msgstr "セーブデータのあるゲーム：{0}。セーブデータは{1}にも残ります。"
+
+#: pe/ui/setup.cpp
+msgid "Games: {0}. With saves: {1}."
+msgstr "ゲーム：{0}。セーブデータあり：{1}。"
+
+#: settings_store.h
+msgid "German"
+msgstr "ドイツ語"
+
+#: pe/ui/mods_browser.cpp
+msgid "Get it with your phone"
+msgstr "スマートフォンで取得"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Get packs"
+msgstr "パックを入手"
+
+#: pe/ui/browse.cpp
+msgid "GETTING STARTED"
+msgstr "はじめに"
+
+#: pe/ui/prepare_page.cpp
+msgid "Getting this game ready so it runs smoothly"
+msgstr "ゲームがなめらかに動くように準備しています"
+
+#: pe/ui/settings_model.cpp
+msgid "Give back freed memory"
+msgstr "解放されたメモリを返す"
+
+#: pe/ui/packs.cpp
+msgid "Give it a name first."
+msgstr "先に名前を付けてください。"
+
+#: eden_services.cpp
+msgid "Given to this game"
+msgstr "このゲームに割り当て"
+
+#: pe/ui/settings_model.cpp
+msgid "Gives back shader compiler memory after loading. Next app start."
+msgstr "読み込み後、シェーダーコンパイラーのメモリを返します。次回のアプリ起動から。"
+
+#: pe/ui/motion.cpp
+msgid "Glide"
+msgstr "グライド"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Go back to the first page and send the file to the PS5."
+msgstr "最初のページに戻って、ファイルをPS5に送ってください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Go offline"
+msgstr "オフラインにする"
+
+#: pe/ui/packs_draw.cpp
+msgid "Gone: {0}"
+msgstr "見つかりません：{0}"
+
+#: pe/ui/setup.cpp
+msgid "Good to know"
+msgstr "知っておくと便利"
+
+#: pe/ui/settings_model.cpp
+msgid "GPU"
+msgstr "GPU"
+
+#: pe/ui/achievements.cpp
+msgid "Group versions"
+msgstr "バージョンをまとめる"
+
+#. Console mode: the console as if held in the hands. Keep it short (about 9 letters).
+#: pe/ui/home.cpp, pe/ui/settings_model.cpp
+msgid "Handheld"
+msgstr "携帯モード"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Happy Dance"
+msgstr "Happy Dance"
+
+#: pe/ui/mods_browser.cpp
+msgid "Has a file"
+msgstr "ファイルあり"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Help confirm achievements"
+msgstr "実績の確認に協力する"
+
+#: pe/ui/tokens.hpp
+msgid "Hi-Tech Smile"
+msgstr "Hi-Tech Smile"
+
+#: pe/ui/browse.cpp
+msgid "Hi-Tech Smile, edited"
+msgstr "Hi-Tech Smile（編集版）"
+
+#: pe/ui/packs_draw.cpp, pe/ui/user_page_look.cpp
+msgid "Hidden"
+msgstr "非表示"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Hidden achievement"
+msgstr "隠し実績"
+
+#: pe/ui/user_page.cpp
+msgid "Hidden. Everything is kept; \"Show hidden users\" at the end of the row brings it back."
+msgstr "非表示にしました。データはすべて残っています。列の端の「非表示のユーザーを表示」で元に戻せます。"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Hide"
+msgstr "非表示"
+
+#: pe/ui/achievements.cpp
+msgid "Hide earned"
+msgstr "獲得済みを隠す"
+
+#: pe/ui/user_page_look.cpp
+msgid "Hide on \"Who's playing?\""
+msgstr "「誰がプレイしますか？」に表示しない"
+
+#: pe/ui/mods_browser.cpp
+msgid "Hide other links"
+msgstr "ほかのリンクを隠す"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "High"
+msgstr "高"
+
+#. A switch: solid dark panels, brighter text.
+#: pe/ui/settings_model.cpp
+msgid "High contrast"
+msgstr "ハイコントラスト"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Highest rank first"
+msgstr "ランクが高い順"
+
+#: host/components_preview.cpp
+msgid "Highlight"
+msgstr "ハイライト"
+
+#: pe/ui/launcher.cpp
+msgid "Home"
+msgstr "ホーム"
+
+#: pe/ui/settings_model.cpp
+msgid "Home asks when several pictures fit a game equally well."
+msgstr "同じくらい合う画像がいくつかあるとき、ホームでたずねます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Home music"
+msgstr "ホームの音楽"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Hoodie"
+msgstr "パーカー"
+
+#: pe/ui/report_page.cpp
+msgid "How does it run?"
+msgstr "どのくらい動きますか？"
+
+#: pe/ui/settings_model.cpp
+msgid "How games are drawn and scaled to your TV."
+msgstr "ゲームの描画方法と、テレビへの拡大方法。"
+
+#: pe/ui/settings_model.cpp
+msgid "How it runs"
+msgstr "動作の様子"
+
+#: pe/ui/settings_model.cpp
+msgid "How much AMD FSR sharpens the picture."
+msgstr "AMD FSRで映像をどれだけシャープにするか。"
+
+#: pe/ui/settings_model.cpp
+msgid "How much room this game takes."
+msgstr "このゲームが使っている容量です。"
+
+#: pe/ui/setup.cpp
+msgid "How sharp games are drawn, for every game. Low draws them as the game's own console does and suits every game; the others are sharper and ask more of the console."
+msgstr "すべてのゲームの描画の細かさ。「低」はゲーム本来の本体と同じ描画で、どのゲームにも向きます。ほかはよりくっきりしますが、本体への負荷が高くなります。"
+
+#: pe/ui/settings_model.cpp
+msgid "How sharp games are drawn: higher is sharper and slower."
+msgstr "ゲームの描画の細かさ。高いほどくっきりしますが遅くなります。"
+
+#: pe/ui/settings_model.cpp
+msgid "How strong, compared with what the game asks for."
+msgstr "ゲームが要求する値と比べた強さ。"
+
+#: pe/ui/settings_model.cpp
+msgid "How the highlight moves from item to item."
+msgstr "ハイライトが項目間を移動するときの動き。"
+
+#: pe/ui/setup.cpp
+msgid "How the highlight moves from item to item. The row below shows the one you are on."
+msgstr "ハイライトが項目間を移動するときの動き。下の列で今の動きを確認できます。"
+
+#: pe/ui/settings_model.cpp
+msgid "How the picture is scaled to the output."
+msgstr "映像を出力に合わせて拡大する方法。"
+
+#: pe/ui/settings_model.cpp
+msgid "How this menu feels in your hands. Games have their own setting."
+msgstr "このメニューの手ざわり。ゲームには別の設定があります。"
+
+#: pe/ui/settings_model.cpp
+msgid "How this menu looks, moves and reads."
+msgstr "このメニューの見た目、動き、読みやすさ。"
+
+#: pe/ui/setup.cpp
+msgid "How: choose a game in the Library, then press the button on the right."
+msgstr "方法：ライブラリでゲームを選んで、右のボタンを押します。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "I can't earn it any more"
+msgstr "もう獲得できない"
+
+#: pe/ui/packs_draw.cpp
+msgid "I confirm this. Publish it"
+msgstr "確認しました。公開する"
+
+#: pe/ui/packs_draw.cpp
+msgid "I have written it down"
+msgstr "書き留めました"
+
+#: pe/ui/packs_draw.cpp
+msgid "I made this pack myself, or I may share it. It has no texts or pictures copied from a game or from someone else without permission, and nothing illegal. I am responsible for it."
+msgstr "このパックは自分で作ったものか、共有が許されているものです。ゲームや他人から無断でコピーした文章や画像、違法なものは含まれていません。このパックの責任は私にあります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "I understand and agree"
+msgstr "理解して同意します"
+
+#: pe/ui/look_style.cpp
+msgid "Ice blue"
+msgstr "アイスブルー"
+
+#: pe/ui/setup.cpp
+msgid "If a game runs slower than it should or you see picture errors, try turning it off for that game: Game settings > Video."
+msgstr "ゲームが本来より遅くなったり、画面の乱れが見えたりするときは、「ゲーム設定 > ビデオ」でそのゲームだけオフにしてみてください。"
+
+#: mod_browser.cpp
+msgid "If the link opens a web page:"
+msgstr "リンク先がウェブページの場合："
+
+#: eden_services.cpp
+msgid "Import failed. The current save is unchanged."
+msgstr "インポートに失敗しました。現在のセーブデータは変わっていません。"
+
+#: eden_services.cpp
+msgid "Imported."
+msgstr "インポートしました。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Imported. The save it replaced was backed up."
+msgstr "インポートしました。置き換えたセーブデータはバックアップされています。"
+
+#: pe/ui/settings_model.cpp
+msgid "In place of a game's own upscaler, where supported."
+msgstr "対応している場合、ゲーム独自のアップスケーラーの代わりに使います。"
+
+#: mod_fetcher.cpp
+msgid "In the PS5's browser, press the site's download button. This app comes back by itself."
+msgstr "PS5のブラウザーで、サイトのダウンロードボタンを押してください。このアプリは自動で戻ります。"
+
+#. Tag on the language or folder that is in use now.
+#: pe/ui/browse.cpp
+msgid "IN USE"
+msgstr "使用中"
+
+#: pe/ui/art_question.cpp, pe/ui/setup.cpp
+msgid "In use now"
+msgstr "使用中"
+
+#: pe/ui/multiplayer.cpp
+msgid "Incompatible"
+msgstr "非対応"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Install"
+msgstr "インストール"
+
+#: pe/ui/mods_browser.cpp
+msgid "Install again"
+msgstr "もう一度インストール"
+
+#: pe/ui/mods_browser.cpp
+msgid "Install anyway"
+msgstr "このままインストール"
+
+#: pe/ui/mods_browser.cpp, pe/ui/mods_header.cpp, pe/ui/packs_draw.cpp
+msgid "Installed"
+msgstr "インストール済み"
+
+#: pe/ui/packs_draw.cpp
+msgid "installed once"
+msgstr "インストール1回"
+
+#: pe/ui/packs_draw.cpp
+msgid "installed {0} times"
+msgstr "インストール{0}回"
+
+#: mod_browser.cpp
+msgid "Installed, but off. Turn it on in the game's settings, or in one of its versions."
+msgstr "インストール済みですが、オフです。ゲームの設定か、いずれかのバージョンでオンにしてください。"
+
+#: mod_browser.cpp
+msgid "Installed."
+msgstr "インストールしました。"
+
+#: pe/ui/packs.cpp
+msgid "Installed. Its achievements are in the game's list."
+msgstr "インストールしました。実績はゲームのリストにあります。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Installing... {0} of {1}"
+msgstr "インストール中... {0} / {1}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Installing…"
+msgstr "インストールしています…"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Interface sounds"
+msgstr "操作音"
+
+#: pe/ui/settings_model.cpp
+msgid "Into the save-export folder of the game files folder."
+msgstr "ゲームファイルのフォルダー内のsave-exportフォルダーに保存します。"
+
+#: pe/ui/settings_model.cpp
+msgid "It can be downloaded again from its source."
+msgstr "入手元からもう一度ダウンロードできます。"
+
+#: pe/ui/report_page.cpp
+msgid "It can be played, and nothing gets in the way."
+msgstr "遊べて、気になるところはありません。"
+
+#: pe/ui/report_page.cpp
+msgid "It can be played, but something is wrong."
+msgstr "遊べますが、おかしいところがあります。"
+
+#: pe/ui/restart.cpp
+msgid "It closes and opens again by itself."
+msgstr "自動で閉じて、もう一度開きます。"
+
+#: space_saver.cpp
+msgid "It could not be made smaller. Nothing was changed."
+msgstr "小さくできませんでした。何も変更していません。"
+
+#: space_saver.cpp
+msgid "It could not be measured."
+msgstr "測定できませんでした。"
+
+#: pe/ui/packs.cpp
+msgid "It could not be saved on the console."
+msgstr "本体に保存できませんでした。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "It counts again when you move it back to the list."
+msgstr "リストに戻すと、また数に含まれます。"
+
+#: pe/ui/save_sync.cpp
+msgid "It goes to the server."
+msgstr "サーバーに送信されます。"
+
+#: pe/ui/mods_browser.cpp
+msgid "It has a file to download"
+msgstr "ダウンロードするファイルがある"
+
+#: pe/ui/packs_draw.cpp
+msgid "It has something its publisher is not allowed to share"
+msgstr "公開者が共有してはいけないものが含まれている"
+
+#: pe/ui/settings_model.cpp
+msgid "It is automatic now."
+msgstr "自動になりました。"
+
+#: pe/ui/space.cpp
+msgid "It is deleted."
+msgstr "そのファイルは削除されます。"
+
+#: mod_browser.cpp
+msgid "It is for {0}."
+msgstr "{0}向けです。"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "It is gone for good then. Save data stays."
+msgstr "完全に削除されます。セーブデータは残ります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "It is not in the marketplace any more. It keeps working here."
+msgstr "マーケットプレイスにはもうありません。この本体では引き続き使えます。"
+
+#: pe/ui/packs_draw.cpp
+msgid "It is offensive"
+msgstr "不快な内容がある"
+
+#: eden_services.cpp, pe/ui/settings_model.cpp
+msgid "It isn't matched with a game on SteamGridDB yet."
+msgstr "まだSteamGridDBのゲームと対応付けられていません。"
+
+#: pe/ui/achievements.cpp
+msgid "It may spoil part of the game."
+msgstr "ゲームの一部がネタバレになるかもしれません。"
+
+#: pe/ui/save_sync.cpp
+msgid "It replaces this console's."
+msgstr "この本体のデータを置き換えます。"
+
+#: pe/ui/report_page.cpp
+msgid "It says which game and version, how long you played, your mods and changed settings, and what went wrong. Anyone can read it at {0}."
+msgstr "ゲームとバージョン、プレイ時間、MODと変更した設定、起きた問題を伝えます。{0} で誰でも読めます。"
+
+#: eden_move.cpp
+msgid "It was copied, but the old one could not be deleted. Both are there now."
+msgstr "コピーしましたが、古いほうを削除できませんでした。今は両方にあります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "It was reported, and is hidden in the marketplace until it has been looked at."
+msgstr "通報されたため、確認されるまでマーケットプレイスでは非表示です。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "It won't count any more. You can move it back at any time."
+msgstr "数に含まれなくなります。いつでも元に戻せます。"
+
+#: pe/ui/report_data.hpp
+msgid "It's anonymous and doesn't slow down your games."
+msgstr "匿名で、ゲームが遅くなることもありません。"
+
+#: settings_store.h
+msgid "Italian"
+msgstr "イタリア語"
+
+#: pe/ui/packs_draw.cpp
+msgid "Its achievements are wrong"
+msgstr "実績が間違っている"
+
+#: pe/ui/mods_browser.cpp
+msgid "Its author marks this mod as obsolete."
+msgstr "作者がこのMODを非推奨にしています。"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Its description is shown once you earn it."
+msgstr "説明は獲得すると表示されます。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Its name copies another pack's"
+msgstr "名前がほかのパックのまねになっている"
+
+#: pe/ui/settings_model.cpp
+msgid "Its pictures on Home: SteamGridDB's best, or your own."
+msgstr "ホームに表示する画像：SteamGridDBのおすすめ、または自分の画像。"
+
+#: pe/ui/versions.cpp
+msgid "Its save data stays on the console."
+msgstr "セーブデータは本体に残ります。"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Jacket"
+msgstr "ジャケット"
+
+#: pe/ui/achievements.cpp
+msgid "Jan"
+msgstr "1月"
+
+#: eden_services.cpp
+msgid "Japan"
+msgstr "日本"
+
+#: settings_store.h
+msgid "Japanese"
+msgstr "日本語"
+
+#: pe/ui/settings_model.cpp
+msgid "Join a public room or a private one, then choose Local Wireless in the game."
+msgstr "公開ルームかプライベートルームに参加してから、ゲーム内でローカル通信を選んでください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Join a room before launching a game, then choose Local Wireless in the game."
+msgstr "ゲームを起動する前にルームに参加し、ゲーム内でローカル通信を選んでください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Join room"
+msgstr "ルームに参加"
+
+#: pe/ui/achievements.cpp
+msgid "Jul"
+msgstr "7月"
+
+#: pe/ui/motion.cpp
+msgid "Jumps at once, bounces, then gently pulses."
+msgstr "すぐに移動してはずみ、そのあと静かに脈打ちます。"
+
+#: pe/ui/achievements.cpp
+msgid "Jun"
+msgstr "6月"
+
+#: pe/ui/space.cpp
+msgid "Keep both"
+msgstr "両方残す"
+
+#: pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Keep it"
+msgstr "残す"
+
+#: pe/ui/achievements.cpp
+msgid "Keep it hidden"
+msgstr "非表示のままにする"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Keep it in the list"
+msgstr "リストに残す"
+
+#. keys, firmware and roms are folder names (unchanged). TRIANGLE is the controller's triangle button, in capitals.
+#: pe/ui/browse.cpp
+msgid "Keep keys, firmware and roms folders together. TRIANGLE uses the folder shown."
+msgstr "keys、firmware、roms の各フォルダーは同じ場所に置いてください。△ボタンで表示中のフォルダーを使います。"
+
+#: pe/ui/user_page_look.cpp
+msgid "Keep playing"
+msgstr "このままプレイを続ける"
+
+#: pe/ui/art_question.cpp
+msgid "Keep the one in use"
+msgstr "今の画像のままにする"
+
+#: pe/ui/settings_model.cpp
+msgid "Keep this background"
+msgstr "この背景のままにする"
+
+#: pe/ui/settings_model.cpp
+msgid "Keep this card"
+msgstr "このカードのままにする"
+
+#: pe/ui/save_sync.cpp
+msgid "Keep this console's"
+msgstr "この本体のデータを残す"
+
+#: pe/ui/settings_model.cpp
+msgid "Keeps textures and models in storage, written once. Next app start."
+msgstr "テクスチャとモデルをストレージに一度だけ書き込んで保持します。次回のアプリ起動から。"
+
+#: pe/ui/settings_model.cpp
+msgid "Keeps the last line before a crash; games stutter. Next app start."
+msgstr "クラッシュ直前の行まで残します。ゲームはカクつきます。次回のアプリ起動から。"
+
+#: pe/ui/versions.cpp
+msgid "Keeps this version from starting: {0}"
+msgstr "このバージョンは起動できません：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "Kept for later"
+msgstr "あとで送ります"
+
+#: eden_services.cpp, pe/ui/settings_model.cpp
+msgid "Kept. The app won't replace it."
+msgstr "そのまま残します。アプリが置き換えることはありません。"
+
+#. Label: the encryption keys file (prod.keys).
+#: pe/ui/browse.cpp
+msgid "KEYS"
+msgstr "キー"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Keys and firmware were not found. Unencrypted games start without them; for .nsp and .xci games, choose the folder with your keys in Settings, Game files."
+msgstr "キーとファームウェアが見つかりません。暗号化されていないゲームはそのまま起動します。.nspと.xciのゲームには、「設定 > ゲームファイル」でキーの入ったフォルダーを選んでください。"
+
+#: pe/ui/home.cpp
+msgid "Keys or firmware missing"
+msgstr "キーまたはファームウェアがありません"
+
+#: pe/ui/settings_model.cpp
+msgid "Keys, firmware and games are read from here."
+msgstr "キー、ファームウェア、ゲームはここから読み込みます。"
+
+#: pe/ui/setup.cpp
+msgid "Keys, firmware, games, updates and mods are read from here."
+msgstr "キー、ファームウェア、ゲーム、アップデート、MODはここから読み込みます。"
+
+#: eden_services.cpp
+msgid "Korea"
+msgstr "韓国"
+
+#: settings_store.h
+msgid "Korean"
+msgstr "韓国語"
+
+#: pe/ui/browse.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp
+msgid "Language"
+msgstr "言語"
+
+#: pe/ui/browse.cpp
+msgid "LANGUAGES"
+msgstr "言語"
+
+#: pe/ui/settings_model.cpp
+msgid "Large"
+msgstr "大"
+
+#: pe/ui/look_row.cpp
+msgid "Large and wide, where a game has such a picture."
+msgstr "大きな横長の画像です（ゲームに画像がある場合）。"
+
+#. A switch: the menu's small text is drawn larger.
+#: pe/ui/settings_model.cpp
+msgid "Larger text"
+msgstr "文字を大きく"
+
+#: pe/ui/update.cpp
+msgid "Last checked: {0}"
+msgstr "最終確認：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Last game in the row"
+msgstr "列の最後のゲーム"
+
+#. Caption under the title of the game played last.
+#: eden_services.cpp
+msgid "Last game opened"
+msgstr "最後に開いたゲーム"
+
+#: pe/ui/versions.cpp
+msgid "Last played"
+msgstr "最後にプレイ"
+
+#: pe/ui/check.cpp, pe/ui/restart.cpp
+msgid "Later"
+msgstr "あとで"
+
+#: pe/ui/settings_model.cpp
+msgid "Launcher"
+msgstr "ランチャー"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave / cancel"
+msgstr "退出 / キャンセル"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Leave it here"
+msgstr "ここに残す"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave room"
+msgstr "ルームから退出"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave the room before changing connection details."
+msgstr "接続情報を変更する前にルームから退出してください。"
+
+#: pe/ui/profiles.cpp
+msgid "Leaving the room. Choose the user again once you have left."
+msgstr "ルームから退出しています。退出したら、もう一度ユーザーを選んでください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leaving..."
+msgstr "退出しています..."
+
+#: pe/ui/achievement_saves.cpp
+msgid "Left hides them"
+msgstr "左で隠します"
+
+#: pe/ui/settings_model.cpp
+msgid "Left Joy-Con"
+msgstr "Joy-Con (L)"
+
+#: pe/ui/versions.cpp
+msgid "Left out: {0}"
+msgstr "除外：{0}"
+
+#. Pressing the left stick down like a button.
+#: pe/ui/game_options.cpp
+msgid "Left stick press"
+msgstr "左スティック押し込み"
+
+#: pe/ui/settings_model.cpp
+msgid "Less exact math: a few games misbehave."
+msgstr "計算の精度を下げます。一部のゲームで不具合が出ます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Less exact memory transfers: wrong graphics in a few games."
+msgstr "メモリ転送の精度を下げます。一部のゲームで表示が崩れます。"
+
+#: pe/ui/job.cpp
+msgid "less than a minute left"
+msgstr "残り1分未満"
+
+#: pe/ui/look_row.cpp
+msgid "Letters"
+msgstr "文字"
+
+#: pe/ui/launcher.cpp, pe/ui/settings_model.cpp
+msgid "Library"
+msgstr "ライブラリ"
+
+#: pe/ui/settings_model.cpp
+msgid "Library & network"
+msgstr "ライブラリとネットワーク"
+
+#: pe/ui/packs_draw.cpp
+msgid "Licence"
+msgstr "ライセンス"
+
+#: pe/ui/motion.cpp
+msgid "Lift"
+msgstr "浮き上がり"
+
+#: pe/ui/settings_model.cpp
+msgid "Light"
+msgstr "ライト"
+
+#: pe/ui/tokens.hpp
+msgid "Light and airy."
+msgstr "軽やかで風通しのよい感じ。"
+
+#: pe/ui/settings_model.cpp
+msgid "Lighter. Some games run faster."
+msgstr "軽くなります。一部のゲームは速く動きます。"
+
+#. The app can read only its own folder; {0} is a number.
+#: pe/ui/browse.cpp
+msgid "Limited (code {0}): app folder only"
+msgstr "制限あり（コード {0}）：アプリのフォルダーのみ"
+
+#: pe/ui/mods_browser.cpp
+msgid "Link only"
+msgstr "リンクのみ"
+
+#: pe/ui/achievement_saves.cpp
+msgid "List order"
+msgstr "リスト順"
+
+#: pe/ui/tokens.hpp
+msgid "Lively and electronic."
+msgstr "軽快でエレクトロニック。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Loading public rooms..."
+msgstr "公開ルームを読み込んでいます..."
+
+#: pe/ui/mods_browser.cpp
+msgid "Loading..."
+msgstr "読み込み中..."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Logs"
+msgstr "ログ"
+
+#: pe/ui/packs_draw.cpp
+msgid "Look again"
+msgstr "もう一度確認"
+
+#: pe/ui/packs_draw.cpp
+msgid "Look at it"
+msgstr "見てみる"
+
+#: pe/ui/job.cpp
+msgid "Looking at how much there is to do."
+msgstr "作業の量を調べています。"
+
+#: mod_fetcher.cpp
+msgid "Looking at the page..."
+msgstr "ページを確認しています..."
+
+#: pe/ui/settings_model.cpp
+msgid "Looking for its art..."
+msgstr "アートを探しています..."
+
+#: pe/ui/mods_browser.cpp
+msgid "Looking..."
+msgstr "探しています..."
+
+#: pe/ui/check.cpp
+msgid "Looks for damaged games and mods while this menu is open."
+msgstr "このメニューを開いている間、壊れたゲームやMODを探します。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Low"
+msgstr "低"
+
+#: pe/ui/tokens.hpp
+msgid "Low-tide island"
+msgstr "引き潮の島"
+
+#: pe/ui/settings_model.cpp
+msgid "Lowest GPU accuracy: graphics can be wrong."
+msgstr "GPUの精度が最低です。表示が崩れることがあります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Made by a player, not by us. Not checked."
+msgstr "プレイヤーが作成したもので、当方の作ではありません。未確認です。"
+
+#: host/fake_services.cpp
+msgid "Made for a version that is not installed"
+msgstr "インストールされていないバージョン向け"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Made for {0}"
+msgstr "{0}向け"
+
+#: pe/ui/look_style.cpp
+msgid "Magenta"
+msgstr "マゼンタ"
+
+#: pe/ui/report_row.cpp
+msgid "Make a report to share"
+msgstr "共有用レポートを作成"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Make all of these games smaller"
+msgstr "これらのゲームをすべて小さくする"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Make this game smaller"
+msgstr "このゲームを小さくする"
+
+#: pe/ui/space.cpp
+msgid "Makes one file of them. Every update in it can still be chosen."
+msgstr "1つのファイルにまとめます。どのアップデートも引き続き選べます。"
+
+#: pe/ui/achievements.cpp
+msgid "Mar"
+msgstr "3月"
+
+#: pe/ui/achievements.cpp
+msgid "May"
+msgstr "5月"
+
+#: pe/ui/library.cpp
+msgid "May clash with {0}"
+msgstr "{0}と競合する可能性があります"
+
+#: pe/ui/space.cpp
+msgid "Measure"
+msgstr "測定"
+
+#: pe/ui/space.cpp
+msgid "Measures how much room that would save. Nothing is changed."
+msgstr "節約できる容量を測ります。何も変更しません。"
+
+#: pe/ui/settings_model.cpp
+msgid "Medium"
+msgstr "中"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mega file"
+msgstr "Megaのファイル"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mega folder"
+msgstr "Megaのフォルダー"
+
+#: mod_fetcher.cpp
+msgid "Mega's download limit is reached. Try again later."
+msgstr "Megaのダウンロード上限に達しました。後でもう一度お試しください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Memory a game frees goes back to the console. Next app start."
+msgstr "ゲームが解放したメモリを本体に返します。次回のアプリ起動から。"
+
+#: pe/ui/browse.cpp
+msgid "Memory, frame generation and the graphics driver on the PS5, by mihawk"
+msgstr "PS5のメモリ、フレーム生成、グラフィックスドライバー：mihawk"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu music"
+msgstr "メニューの音楽"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu sounds"
+msgstr "メニュー音"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu vibration"
+msgstr "メニューの振動"
+
+#: pe/ui/look_style.cpp
+msgid "Mint green"
+msgstr "ミントグリーン"
+
+#: eden_services.cpp, host/fake_services.cpp, host/fake_services.hpp
+msgid "Missing or empty keys/prod.keys in {0}."
+msgstr "{0} に keys/prod.keys がないか、空です。"
+
+#: pe/ui/library.cpp
+msgid "Mod page"
+msgstr "MODのページ"
+
+#: eden_services.cpp
+msgid "Mod {0} not found"
+msgstr "MOD {0}が見つかりません"
+
+#. Label on the About screen: the folder that holds games' mods (see 'Mods').
+#: pe/ui/browse.cpp
+msgid "MODS"
+msgstr "MOD"
+
+#. Changes to a game that the player added: patches, replaced files, cheats. Keep the word 'mod' if the language uses it.
+#: pe/ui/library_look.cpp, pe/ui/mods_header.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/versions.cpp
+msgid "Mods"
+msgstr "MOD"
+
+#: pe/ui/browse.cpp, pe/ui/library_look.cpp
+msgid "Mods and cheats"
+msgstr "MODとチート"
+
+#: pe/ui/versions.cpp
+msgid "Mods and DLC that do not fit an update are turned off with it."
+msgstr "アップデートに合わないMODとDLCは、一緒にオフになります。"
+
+#: pe/ui/setup.cpp
+msgid "Mods can be downloaded for each game, or copied into its folder. This is about the list they are downloaded from."
+msgstr "MODはゲームごとにダウンロードするか、そのフォルダーにコピーできます。ここはダウンロードに使う一覧の設定です。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mods from GameBanana and Nexus Mods"
+msgstr "GameBananaとNexus ModsのMOD"
+
+#: pe/ui/space.cpp
+msgid "Mods that need it: {0}"
+msgstr "これが必要なMOD：{0}"
+
+#: pe/ui/setup.cpp
+msgid "Mods with content ratings."
+msgstr "レーティング指定のあるMOD。"
+
+#: pe/ui/settings_model.cpp
+msgid "Mods you download here take less room."
+msgstr "ここでダウンロードしたMODの容量を減らします。"
+
+#: pe/ui/browse.cpp
+msgid "Mods, by their authors"
+msgstr "MOD：各作者"
+
+#: host/components_preview.cpp, pe/ui/versions.cpp
+msgid "More"
+msgstr "その他"
+
+#: pe/ui/settings_model.cpp
+msgid "More memory for heavy mods. No effect on Switch 2 games."
+msgstr "重いMOD用にメモリを増やします。Switch 2のゲームには効果がありません。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most downloaded"
+msgstr "ダウンロードが多い順"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most liked"
+msgstr "いいねが多い順"
+
+#: pe/ui/packs_draw.cpp
+msgid "Most of its rules are also in #{0}."
+msgstr "ルールの大部分は#{0}にもあります。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most viewed"
+msgstr "閲覧が多い順"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Move"
+msgstr "移動"
+
+#: pe/ui/achievements.cpp
+msgid "Move back"
+msgstr "元に戻す"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Move it back to the list"
+msgstr "リストに戻す"
+
+#: eden_move.cpp, host/fake_services.hpp, pe/ui/space.cpp
+msgid "Move the game"
+msgstr "ゲームを移動"
+
+#: pe/ui/setup.cpp
+msgid "Move your games here"
+msgstr "ゲームをここに移動"
+
+#: pe/ui/setup.cpp
+msgid "Moved, not copied: {0} will not find them any more."
+msgstr "コピーではなく移動しました。{0}からは見つけられなくなります。"
+
+#: eden_move.cpp
+msgid "Moved."
+msgstr "移動しました。"
+
+#: pe/ui/home.cpp, pe/ui/multiplayer.cpp, pe/ui/settings_model.cpp
+msgid "Multiplayer"
+msgstr "マルチプレイ"
+
+#: pe/ui/browse.cpp
+msgid "Music"
+msgstr "音楽"
+
+#: pe/ui/tokens.hpp
+msgid "Music from the PS5's first setup."
+msgstr "PS5の初期設定の音楽。"
+
+#: pe/ui/settings_model.cpp
+msgid "Music volume"
+msgstr "音楽の音量"
+
+#: pe/ui/settings_model.cpp
+msgid "Mute"
+msgstr "ミュート"
+
+#: pe/ui/packs_draw.cpp
+msgid "My packs"
+msgstr "自分のパック"
+
+#: pe/ui/packs_draw.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Name"
+msgstr "名前"
+
+#: pe/ui/mods_browser.cpp
+msgid "Name (A to Z)"
+msgstr "名前順（A→Z）"
+
+#. Button hint: move the highlight.
+#: host/components_preview.cpp, pe/ui/home.cpp, pe/ui/update.cpp
+msgid "Navigate"
+msgstr "移動"
+
+#. An upscaling filter (nearest neighbour). Keep it short.
+#: settings_store.h
+msgid "Nearest"
+msgstr "ニアレスト"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Needed for downloads. Paste it from your phone: no typing."
+msgstr "ダウンロードに必要です。スマートフォンから貼り付けできるので、入力は不要です。"
+
+#: pe/ui/pairing.cpp, pe/ui/settings_model.cpp
+msgid "Needs attention"
+msgstr "要確認"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Download game art (Settings > Appearance)."
+msgstr "「ゲームアートをダウンロード」が必要です（設定 > 外観）。"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Download game art and a SteamGridDB key (Settings > Appearance)."
+msgstr "「ゲームアートをダウンロード」とSteamGridDBキー（設定 > 外観）が必要です。"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Lossless.dll from Lossless Scaling in the lossless folder."
+msgstr "losslessフォルダーに、Lossless ScalingのLossless.dllが必要です。"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs ShadowMountPlus."
+msgstr "ShadowMountPlusが必要です。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Needs update {0} or newer"
+msgstr "アップデート{0}以降が必要です"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs your choice"
+msgstr "選択が必要です"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs your own Lossless.dll."
+msgstr "お持ちのLossless.dllが必要です。"
+
+#: pe/ui/theme.cpp
+msgid "Neutral glass, clean and still."
+msgstr "ニュートラルなガラス調。すっきりと静か。"
+
+#: pe/ui/packs_draw.cpp
+msgid "new"
+msgstr "新着"
+
+#: pe/ui/packs_draw.cpp, pe/ui/setup.cpp
+msgid "New"
+msgstr "新着"
+
+#: pe/ui/setup.cpp
+msgid "New looks, levels and characters for your games."
+msgstr "ゲームに新しい見た目、ステージ、キャラクターを追加できます。"
+
+#: pe/ui/setup.cpp
+msgid "New options"
+msgstr "新しいオプション"
+
+#: pe/ui/update.cpp
+msgid "New version can't be installed"
+msgstr "新しいバージョンはインストールできません"
+
+#: pe/ui/settings_model.cpp
+msgid "New versions of {app}, for everyone on this console."
+msgstr "この本体を使う全員向けの、{app}の新しいバージョンです。"
+
+#: pe/ui/packs_draw.cpp
+msgid "New: {0}"
+msgstr "新着：{0}"
+
+#: pe/ui/library.cpp
+msgid "Newer version available"
+msgstr "新しいバージョンがあります"
+
+#: pe/ui/mods_browser.cpp
+msgid "Newest"
+msgstr "新しい順"
+
+#: pe/ui/setup.cpp
+msgid "Next"
+msgstr "次へ"
+
+#. {0} is the folder used the next time the app starts.
+#: pe/ui/browse.cpp
+msgid "Next launch: {0}"
+msgstr "次回の起動：{0}"
+
+#: mod_browser.cpp
+msgid "Nexus Mods did not answer. Try again later."
+msgstr "Nexus Modsから応答がありません。後でもう一度お試しください。"
+
+#: eden_services.cpp
+msgid "NFS share connected."
+msgstr "NFS共有に接続しました。"
+
+#: eden_services.cpp
+msgid "NFS share not connected:"
+msgstr "NFS共有に接続できません："
+
+#: eden_services.cpp
+msgid "NFS share not connected: the connection was refused or could not be made."
+msgstr "NFS共有に接続できません：接続が拒否されたか、接続できませんでした。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the folder is not on the server."
+msgstr "NFS共有に接続できません：サーバーにそのフォルダーがありません。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server closed the connection."
+msgstr "NFS共有に接続できません：サーバーが接続を閉じました。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server denies access to this console."
+msgstr "NFS共有に接続できません：サーバーがこの本体のアクセスを拒否しています。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server did not answer."
+msgstr "NFS共有に接続できません：サーバーから応答がありません。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server does not share that folder. It shares:"
+msgstr "NFS共有に接続できません：サーバーはそのフォルダーを共有していません。共有しているフォルダー："
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server refused to open the folder."
+msgstr "NFS共有に接続できません：サーバーがフォルダーを開くのを拒否しました。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server's name could not be found."
+msgstr "NFS共有に接続できません：サーバー名が見つかりません。"
+
+#: eden_services.cpp
+msgid "NFS share not saved:"
+msgstr "NFS共有を保存できませんでした："
+
+#: pe/ui/settings_model.cpp
+msgid "NFS shares"
+msgstr "NFS共有"
+
+#: eden_services.cpp
+msgid "NFS shares removed."
+msgstr "NFS共有を削除しました。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Nickname"
+msgstr "ニックネーム"
+
+#: pe/ui/multiplayer.cpp
+msgid "Nickname: {0}"
+msgstr "ニックネーム: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "No"
+msgstr "いいえ"
+
+#: pe/ui/mods_browser.cpp
+msgid "No categories"
+msgstr "カテゴリーなし"
+
+#: pe/ui/library.cpp
+msgid "No cheats for this game yet."
+msgstr "このゲームのチートはまだありません。"
+
+#: eden_services.cpp
+msgid "No cheats for this version of the game"
+msgstr "このバージョンのゲームのチートはありません"
+
+#: pe/ui/library.cpp
+msgid "No cheats match."
+msgstr "一致するチートはありません。"
+
+#: pe/ui/library.cpp
+msgid "No clash found"
+msgstr "競合は見つかりません"
+
+#: pe/ui/versions.cpp
+msgid "No DLC"
+msgstr "DLCなし"
+
+#: pe/ui/versions.cpp
+msgid "No DLC installed"
+msgstr "DLCはインストールされていません"
+
+#: pe/ui/remote.cpp
+msgid "No download source is set up. Save a file named {0} that lists your sources, as this one does with a RomM server, then open this menu again. Downloads need an FTP server running on the console, on port {1}."
+msgstr "ダウンロード元が設定されていません。この例（RomMサーバー）のようにダウンロード元を記載した{0}という名前のファイルを保存し、このメニューを開き直してください。ダウンロードには、本体のポート{1}でFTPサーバーが動作している必要があります。"
+
+#: mod_fetcher.cpp
+msgid "No download was seen on the page in time."
+msgstr "時間内にページでダウンロードが確認できませんでした。"
+
+#: mod_fetcher.cpp
+msgid "No download was seen on the page."
+msgstr "ページでダウンロードが確認できませんでした。"
+
+#: pe/ui/remote.cpp
+msgid "No downloads. In the Library, Square puts a game from a source in the queue."
+msgstr "ダウンロードはありません。ライブラリでシカクを押すと、ダウンロード元のゲームを待機列に追加します。"
+
+#: pe/ui/mods_browser.cpp
+msgid "No file to install"
+msgstr "インストールするファイルがありません"
+
+#: mod_browser.cpp
+msgid "No file was found there."
+msgstr "ファイルが見つかりませんでした。"
+
+#: pe/ui/browse.cpp
+msgid "No firmware folder"
+msgstr "firmware フォルダーなし"
+
+#: eden_services.cpp
+msgid "No firmware NCAs found in {0}."
+msgstr "{0} にファームウェアのNCAが見つかりません。"
+
+#: pe/ui/browse.cpp
+msgid "No folders here."
+msgstr "ここにフォルダーはありません。"
+
+#: pe/ui/job.cpp
+msgid "No game can be started meanwhile. If it is interrupted, nothing is lost."
+msgstr "その間、ゲームは起動できません。中断しても何も失われません。"
+
+#: pe/ui/library.cpp
+msgid "No game selected"
+msgstr "ゲームが選ばれていません"
+
+#: pe/ui/achievements.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "No games found."
+msgstr "ゲームが見つかりません。"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "No internet connection. Try again later."
+msgstr "インターネットに接続されていません。後でもう一度お試しください。"
+
+#: pe/ui/settings_model.cpp
+msgid "No list"
+msgstr "リストなし"
+
+#: pe/ui/space.cpp
+msgid "No mod of this game replaces game files."
+msgstr "このゲームのMODに、ゲームのファイルを置き換えるものはありません。"
+
+#. Shown on the Mods row of a game that has none.
+#: pe/ui/versions.cpp
+msgid "No mods"
+msgstr "MODなし"
+
+#: pe/ui/library.cpp
+msgid "No mods for this game yet."
+msgstr "このゲームのMODはまだありません。"
+
+#: pe/ui/versions.cpp
+msgid "No mods found"
+msgstr "MODが見つかりません"
+
+#: pe/ui/mods_browser.cpp
+msgid "No mods found for this game."
+msgstr "このゲームのMODは見つかりません。"
+
+#: pe/ui/mods_browser.cpp
+msgid "No mods match."
+msgstr "一致するMODはありません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "No pack has this name or code."
+msgstr "この名前やコードのパックはありません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "No packs are installed. Look under Popular or New, or search for a code such as #K7Q2."
+msgstr "パックはインストールされていません。「人気」や「新着」を見るか、#K7Q2のようなコードで検索してください。"
+
+#: pe/ui/check.cpp
+msgid "No problems found"
+msgstr "問題は見つかりませんでした"
+
+#: pe/ui/multiplayer.cpp
+msgid "No public rooms are available."
+msgstr "利用できる公開ルームはありません。"
+
+#: pe/ui/browse.cpp
+msgid "No roms folder"
+msgstr "roms フォルダーなし"
+
+#: pe/ui/pairing.cpp
+msgid "No server to pair with: add a RomM server to sources.json, or set save-sync.json up over FTP."
+msgstr "ペアリングできるサーバーがありません。sources.jsonにRomMサーバーを追加するか、FTPでsave-sync.jsonを設定してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "No sliding or drifting, here and on the loading screen."
+msgstr "ここでも読み込み画面でも、スライドや流れる動きはありません。"
+
+#: pe/ui/update.cpp
+msgid "No stable version yet"
+msgstr "安定版はまだありません"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/home.cpp
+msgid "No storage access"
+msgstr "ストレージにアクセスできません"
+
+#: eden_achievements.cpp, eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "No update"
+msgstr "アップデートなし"
+
+#: pe/ui/update.cpp
+msgid "No version yet"
+msgstr "バージョンはまだありません"
+
+#: pe/ui/user_page_look.cpp
+msgid "Nobody"
+msgstr "誰もいない"
+
+#: pe/ui/pairing.cpp
+msgid "Nobody approved the code in time."
+msgstr "時間内にコードが承認されませんでした。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody can install it any more. Players who have it keep it. This cannot be undone."
+msgstr "今後は誰もインストールできなくなります。入手済みのプレイヤーの手元には残ります。元に戻すことはできません。"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Nobody has earned these yet, so it is not certain that they work."
+msgstr "まだ誰も獲得していないので、正しく動くかはわかりません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody has published a pack for this game yet."
+msgstr "このゲームのパックはまだ公開されていません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody has published a pack yet. The first one could be yours: see My packs."
+msgstr "パックはまだ公開されていません。最初の1つを作ってみませんか。「自分のパック」をご覧ください。"
+
+#. No add-ons (updates or DLC).
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/report_page.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "None"
+msgstr "なし"
+
+#: pe/ui/settings_model.cpp
+msgid "None fits on SteamGridDB: Home shows the cover."
+msgstr "SteamGridDBに合うものがないため、ホームにはカバーを表示します。"
+
+#: pe/ui/versions.cpp
+msgid "None installed"
+msgstr "インストールなし"
+
+#: pe/ui/versions.cpp
+msgid "None installed. Copy update files to {0}/updates."
+msgstr "インストールされていません。アップデートファイルを{0}/updatesにコピーしてください。"
+
+#: mod_browser.cpp
+msgid "None of the files says it is for {0}, so the newest is selected."
+msgstr "{0}向けと示すファイルがないため、最新のものを選んでいます。"
+
+#: pe/ui/mods_browser.cpp
+msgid "None so far. Show more keeps looking."
+msgstr "今のところありません。「もっと表示」でさらに探します。"
+
+#: pe/ui/packs_draw.cpp
+msgid "None yet"
+msgstr "まだありません"
+
+#: pe/ui/settings_model.cpp
+msgid "Normal"
+msgstr "普通"
+
+#: pe/ui/settings_model.cpp
+msgid "Not available"
+msgstr "利用できません"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available on this game version"
+msgstr "このゲームバージョンでは利用できません"
+
+#: pe/ui/update.cpp
+msgid "Not available yet"
+msgstr "まだ利用できません"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available yet: this game's save cannot be read"
+msgstr "まだ利用できません：このゲームのセーブデータを読み取れません"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available: {app} cannot check this one"
+msgstr "利用できません：{app}ではこれを確認できません"
+
+#: eden_home_tiles.cpp
+msgid "Not available: {app} cannot reach its files."
+msgstr "利用できません：{app}はそのファイルにアクセスできません。"
+
+#: pe/ui/update.cpp
+msgid "Not checked yet."
+msgstr "まだ確認していません。"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp
+msgid "Not confirmed yet"
+msgstr "未確認"
+
+#: pe/ui/achievements.cpp
+msgid "Not confirmed yet: {0}"
+msgstr "未確認：{0}"
+
+#: pe/ui/remote.cpp
+msgid "Not connected yet"
+msgstr "未接続"
+
+#: pe/ui/start_memory.cpp
+msgid "Not enough free memory"
+msgstr "空きメモリが足りません"
+
+#: phone_file.cpp
+msgid "Not enough free space, or the drive could not be written to."
+msgstr "空き容量が足りないか、ドライブに書き込めませんでした。"
+
+#: mod_fetcher.cpp
+msgid "Not enough free space."
+msgstr "空き容量が足りません。"
+
+#: eden_move.cpp, space_saver.cpp
+msgid "Not enough free space. Nothing was changed."
+msgstr "空き容量が足りません。何も変更していません。"
+
+#: mod_browser.cpp
+msgid "Not enough free space. Nothing was installed."
+msgstr "空き容量が足りません。何もインストールされていません。"
+
+#: pe/ui/settings_model.cpp
+msgid "Not in a room"
+msgstr "ルームに参加していません"
+
+#: pe/ui/user_page_look.cpp
+msgid "Not in my games"
+msgstr "自分のゲームにない"
+
+#: eden_services.cpp
+msgid "Not in the chosen version's mods"
+msgstr "選択中のバージョンのMODに含まれていません"
+
+#: pe/ui/settings_model.cpp
+msgid "Not in this build"
+msgstr "このビルドにはありません"
+
+#: pe/ui/report_page.cpp
+msgid "Not known"
+msgstr "不明"
+
+#: pe/ui/job.cpp, pe/ui/packs_draw.cpp
+msgid "Not now"
+msgstr "今はしない"
+
+#: pe/ui/library.cpp
+msgid "Not on the console yet. Download it to play."
+msgstr "まだ本体にありません。プレイするにはダウンロードしてください。"
+
+#: pe/ui/pairing.cpp
+msgid "Not paired"
+msgstr "ペアリングされていません"
+
+#: pe/ui/pairing.cpp
+msgid "Not paired: its save data stays on the console"
+msgstr "未ペアリング：セーブデータは本体に残ります"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Not part of this version. Nothing is sent."
+msgstr "このバージョンには含まれません。何も送信されません。"
+
+#: pe/ui/home.cpp
+msgid "Not played yet"
+msgstr "未プレイ"
+
+#: pe/ui/remote.cpp
+msgid "Not reachable"
+msgstr "接続できません"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Not set"
+msgstr "未設定"
+
+#: pe/ui/settings_model.cpp
+msgid "Not set up"
+msgstr "未設定"
+
+#: pe/ui/library.cpp
+msgid "Not this game's"
+msgstr "このゲームのものではない"
+
+#: pe/ui/report_page.cpp
+msgid "Nothing comes up, or it closes at once."
+msgstr "何も表示されないか、すぐに終了します。"
+
+#: pe/ui/achievements.cpp
+msgid "Nothing earned yet."
+msgstr "まだ何も獲得していません。"
+
+#: pe/ui/space.cpp
+msgid "Nothing is changed."
+msgstr "何も変更されません。"
+
+#: pe/ui/report_page.cpp
+msgid "Nothing is sent, and you are not asked again."
+msgstr "何も送られず、もう聞かれません。"
+
+#: pe/ui/achievements.cpp
+msgid "Nothing left to earn."
+msgstr "すべて獲得しました。"
+
+#: pe/ui/settings_page.cpp
+msgid "Nothing to set here."
+msgstr "ここで設定する項目はありません。"
+
+#: pe/ui/achievement_figure.cpp
+msgid "Nothing won here yet."
+msgstr "ここではまだ何も獲得していません。"
+
+#: pe/ui/achievements.cpp
+msgid "Nov"
+msgstr "11月"
+
+#: pe/ui/achievements.cpp
+msgid "Oct"
+msgstr "10月"
+
+#. A setting that is switched off.
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/video_presets.cpp
+msgid "Off"
+msgstr "オフ"
+
+#: pe/ui/setup.cpp
+msgid "Off by default."
+msgstr "初期設定はオフ。"
+
+#: pe/ui/setup.cpp
+msgid "Off for the best performance: no log files are written. Turn them on to report a problem, and off again afterwards."
+msgstr "オフが最も高速で、ログファイルは書き込まれません。不具合を報告するときだけオンにして、終わったらオフに戻してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off is faster; some effects break."
+msgstr "オフにすると速くなりますが、一部の効果が崩れます。"
+
+#: eden_home_tiles.cpp
+msgid "Off. Close {app} to remove the games from the PS5 home screen."
+msgstr "オフ。{app}を終了すると、ゲームがPS5のホーム画面から削除されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off: no log files, for the best performance. On to report a problem."
+msgstr "オフ：ログファイルを書かず、最高のパフォーマンスになります。不具合を報告するときはオンにしてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off: the row of games on Home has the whole width."
+msgstr "オフ：ホームのゲームの列を横幅いっぱいに表示します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off: the row on Home ends before the character. The games stay in the Library."
+msgstr "オフ：ホームの列はキャラクターの手前までです。ゲームはライブラリに残ります。"
+
+#: pe/ui/versions.cpp
+msgid "Off: this version has a list of its own."
+msgstr "オフ：このバージョンには独自のリストがあります。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Offline"
+msgstr "オフライン"
+
+#: pe/ui/packs_draw.cpp, pe/ui/report_page.cpp
+msgid "OK"
+msgstr "OK"
+
+#: pe/ui/space.cpp
+msgid "Old files that updates replaced are still inside. They can go."
+msgstr "アップデートで置き換えられた古いファイルが中に残っています。取り除けます。"
+
+#: pe/ui/tokens.hpp
+msgid "Old keys and switches."
+msgstr "昔ながらのキーとスイッチ。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Older"
+msgstr "古い順"
+
+#. A setting that is switched on.
+#: pe/ui/mods_browser.cpp, pe/ui/settings_model.cpp
+msgid "On"
+msgstr "オン"
+
+#: pe/ui/setup.cpp
+msgid "On by default."
+msgstr "初期設定はオン。"
+
+#: pe/ui/settings_model.cpp
+msgid "On every page but Home."
+msgstr "ホーム以外のすべてのページ。"
+
+#: pe/ui/packs_draw.cpp
+msgid "On the marketplace's web page"
+msgstr "マーケットプレイスのウェブページで"
+
+#: pe/ui/mod_page_source.cpp
+msgid "On your phone, open the mod's page with the button. Sign in if it asks, and download the file."
+msgstr "スマートフォンで、ボタンからMODのページを開いてください。求められたらサインインして、ファイルをダウンロードします。"
+
+#: eden_home_tiles.cpp
+msgid "On. The games will appear on the PS5 home screen shortly."
+msgstr "オン。まもなくゲームがPS5のホーム画面に表示されます。"
+
+#: pe/ui/library.cpp
+msgid "On. {0}: it is used when you start that version."
+msgstr "オン。{0}：そのバージョンを起動すると使われます。"
+
+#: pe/ui/settings_model.cpp
+msgid "One"
+msgstr "1つ"
+
+#: pe/ui/settings_model.cpp
+msgid "One game alone: R2 on it in Home or the Library."
+msgstr "1本のゲームだけ：ホームかライブラリでゲームを選んでR2。"
+
+#: pe/ui/setup.cpp
+msgid "One game, started in different ways: other updates, other mods."
+msgstr "1つのゲームを、アップデートやMODを変えて、いろいろな方法で起動できます。"
+
+#: eden_services.cpp
+msgid "One replaces the program that the other's cheats were made for."
+msgstr "一方が、もう一方のチートの対象プログラムを置き換えます。"
+
+#: pe/ui/versions.cpp
+msgid "One version per mod"
+msgstr "MODごとに1バージョン"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "One's cheat changes code that the other one changes too."
+msgstr "一方のチートが変更するコードを、もう一方も変更します。"
+
+#: pe/ui/report_page.cpp
+msgid "Online rooms"
+msgstr "オンラインルーム"
+
+#: pe/ui/settings_model.cpp
+msgid "Online rooms for Local Wireless play."
+msgstr "ローカル通信プレイ用のオンラインルーム。"
+
+msgid "only in the copy"
+msgstr "コピーのみ"
+
+#: pe/ui/packs_draw.cpp
+msgid "Only its words have changed."
+msgstr "文章だけが変わりました。"
+
+#: pe/ui/space.cpp
+msgid "Only mods"
+msgstr "MODのみ"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Only noticed while you play here. If you started this game elsewhere and brought the save along, it may never unlock."
+msgstr "ここでプレイしている間だけ判定します。別の場所で始めたゲームのセーブデータを持ち込んだ場合、解除されないことがあります。"
+
+#: pe/ui/remote.cpp
+msgid "Only the first time takes long. After that, the game starts at once."
+msgstr "時間がかかるのは最初だけです。その後はすぐにゲームが始まります。"
+
+#: pe/ui/space.cpp
+msgid "Only the game"
+msgstr "ゲームのみ"
+
+#: pe/ui/settings_page.cpp
+msgid "Only the settings on this page go back to their defaults."
+msgstr "このページの設定だけが初期値に戻ります。"
+
+#: pe/ui/space.cpp
+msgid "Only updates and DLC"
+msgstr "アップデートとDLCのみ"
+
+#: pe/ui/versions.cpp
+msgid "Only versions with the same update can share save data."
+msgstr "セーブデータを共有できるのは、同じアップデートのバージョンだけです。"
+
+#: pe/ui/setup.cpp
+msgid "Only what is missing here. They stay in {0} too."
+msgstr "ここにないものだけです。{0}にも残ります。"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Only {app} can play the one file. For another emulator, keep the old files."
+msgstr "1つにしたファイルは{app}でしか遊べません。ほかのエミュレーターでも使う場合は、元のファイルを残してください。"
+
+#. Button hint: open the highlighted folder.
+#: host/components_preview.cpp, pe/ui/achievements.cpp, pe/ui/browse.cpp, pe/ui/home.cpp, pe/ui/launcher.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Open"
+msgstr "開く"
+
+#. Short tag on a folder row.
+#: pe/ui/browse.cpp
+msgid "OPEN"
+msgstr "開く"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Open in the PS5's browser"
+msgstr "PS5のブラウザーで開く"
+
+#: pe/ui/update.cpp
+msgid "Open it again to use version {0}."
+msgstr "もう一度開くとバージョン{0}を使用できます。"
+
+#: pe/ui/home.cpp
+msgid "Open library"
+msgstr "ライブラリを開く"
+
+#: pe/ui/art.cpp
+msgid "Open on this console"
+msgstr "この本体で開く"
+
+#: pe/ui/home.cpp
+msgid "Open settings"
+msgstr "設定を開く"
+
+#: pe/ui/art.cpp
+msgid "Open the link on the page, copy your key, paste it in the page and press Save."
+msgstr "ページのリンクを開いてキーをコピーし、ページに貼り付けて「保存」を押してください。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Open this page on a computer, or scan the code with a phone. There you can put a pack together, publish it, and change or delete one with its edit code. Installing a pack works only here."
+msgstr "このページをパソコンで開くか、スマートフォンでコードを読み取ってください。そこでパックの作成と公開ができ、編集コードで変更や削除もできます。パックのインストールはこの本体でのみできます。"
+
+#: phone_file.cpp
+msgid "Open {0}"
+msgstr "{0}を開く"
+
+#: pe/ui/art.cpp
+msgid "Opened in the console's browser. Come back here when the key is saved."
+msgstr "本体のブラウザーで開きました。キーを保存したらここに戻ってください。"
+
+#: pe/ui/art.cpp
+msgid "Opens the page again."
+msgstr "ページをもう一度開きます。"
+
+#: pe/ui/report_page.cpp
+msgid "Optional"
+msgstr "任意"
+
+#. The DualSense button labelled OPTIONS: keep the label if the language's players do.
+#: pe/ui/game_options.cpp, pe/ui/setup.cpp
+msgid "Options"
+msgstr "OPTIONS"
+
+#: pe/ui/art.cpp
+msgid "Or put it in the covers folder:"
+msgstr "またはcoversフォルダーに入れてください："
+
+#: pe/ui/art.cpp
+msgid "or {0}.png. It comes before everything else."
+msgstr "または{0}.png。ほかのどれよりも優先されます。"
+
+#: pe/ui/look_style.cpp
+msgid "Orange"
+msgstr "オレンジ"
+
+#: pe/ui/mods_browser.cpp
+msgid "Order"
+msgstr "並び順"
+
+#: space_saver.cpp
+msgid "Other emulators can't read compressed mods. Unpack them here before you copy them."
+msgstr "圧縮したMODはほかのエミュレーターでは読み込めません。コピーする前にここで展開してください。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Other link"
+msgstr "ほかのリンク"
+
+#: pe/ui/mods_browser.cpp
+msgid "Other links ({0})"
+msgstr "ほかのリンク（{0}）"
+
+#: pe/ui/browse.cpp
+msgid "Other side"
+msgstr "反対側"
+
+#. Setting: the size of the picture sent to the TV (1080p, 1440p or 2160p). Not the same as 'Resolution', which scales the game's own picture (1x, 2x...).
+#: pe/ui/settings_model.cpp
+msgid "Output resolution"
+msgstr "出力解像度"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay"
+msgstr "オーバーレイ"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay corner"
+msgstr "表示の位置"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay size"
+msgstr "表示のサイズ"
+
+#: pe/ui/versions.cpp
+msgid "Own save data"
+msgstr "専用のセーブデータ"
+
+#: pe/ui/packs_draw.cpp
+msgid "Packs are made by players"
+msgstr "パックはプレイヤーが作っています"
+
+#: pe/ui/packs_draw.cpp
+msgid "Packs here are made and published by players, not by us. We do not check them before they appear, do not endorse them and are not responsible for them. You use and publish them at your own risk. Whoever publishes a pack is responsible for it and confirms that they may share it. This project is not connected with or approved by any console maker or game publisher. Packs that are reported can be hidden or removed."
+msgstr "ここのパックは当方ではなく、プレイヤーが作成して公開したものです。表示前の確認はしておらず、推奨も責任も負いません。利用と公開は自己責任です。パックの公開者はその内容に責任を持ち、共有できることを確認しています。このプロジェクトは、どの本体メーカーやゲーム会社とも関係がなく、承認も受けていません。通報されたパックは非表示や削除になることがあります。"
+
+#. Button hint: jump a page of the list (L1 / R1).
+#: pe/ui/achievements.cpp, pe/ui/browse.cpp, pe/ui/multiplayer.cpp, pe/ui/packs_draw.cpp, pe/ui/update.cpp
+msgid "Page"
+msgstr "ページ"
+
+#: pe/ui/launcher.cpp
+msgid "Pages"
+msgstr "ページ"
+
+#: pe/ui/setup.cpp
+msgid "Paintings by David Revoy. Settings > Appearance changes it at any time."
+msgstr "絵画：David Revoy。「設定 > 外観」でいつでも変更できます。"
+
+#: pe/ui/pairing.cpp
+msgid "Pair"
+msgstr "ペアリング"
+
+#: pe/ui/settings_model.cpp
+msgid "Pair a user with their server by a QR code."
+msgstr "QRコードでユーザーとサーバーをペアリングします。"
+
+#: pe/ui/pairing.cpp
+msgid "Pair again"
+msgstr "再ペアリング"
+
+#: pe/ui/pairing.cpp
+msgid "Pair {0}"
+msgstr "{0}をペアリング"
+
+#: pe/ui/pairing.cpp
+msgid "Pair {0} with"
+msgstr "{0}のペアリング先"
+
+#: pe/ui/pairing.cpp
+msgid "Paired"
+msgstr "ペアリング完了"
+
+#: pe/ui/pairing.cpp
+msgid "Paired. The user's save data syncs from now on."
+msgstr "ペアリングしました。今後、このユーザーのセーブデータは同期されます。"
+
+#: pe/ui/browse.cpp
+msgid "Parent folder"
+msgstr "上のフォルダー"
+
+#: phone_file.cpp
+msgid "Part of the file got lost on the way."
+msgstr "途中でファイルの一部が失われました。"
+
+#: pe/ui/versions.cpp
+msgid "Part of {0} cannot be opened: its ticket does not work with your keys. Dump the file again with its tickets."
+msgstr "{0}の一部を開けません：チケットがお使いのキーに対応していません。チケットを含めてファイルをもう一度ダンプしてください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Password"
+msgstr "パスワード"
+
+#. What a mod is made of: a change to the game's program (not a game update).
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Patch"
+msgstr "パッチ"
+
+#: pe/ui/mods_browser.cpp
+msgid "Pause ({0} of {1})"
+msgstr "一時停止（{0} / {1}）"
+
+#: pe/ui/library.cpp
+msgid "Paused download: {0} of {1} MB from {2}. To continue, open the mod's page."
+msgstr "ダウンロードを一時停止しました：{2}から{0} / {1} MB。続けるには、MODのページを開いてください。"
+
+#: mod_browser.cpp
+msgid "Paused. Choose the same source again within 3 days to go on."
+msgstr "一時停止しました。3日以内に同じ入手元をもう一度選ぶと、続きから再開します。"
+
+#. A settings category: options that make games run faster, at some cost in accuracy.
+#: pe/ui/settings_model.cpp
+msgid "Performance"
+msgstr "パフォーマンス"
+
+#: pe/ui/settings_model.cpp
+msgid "Performance preset"
+msgstr "パフォーマンスプリセット"
+
+#: pe/ui/setup.cpp
+msgid "Pick any of the app's pieces to play in turn, or one of the others alone. Each plays when you stop on it."
+msgstr "アプリの曲をいくつか選んで順に流すか、ほかの曲を1つだけ流します。選択を合わせると曲が流れます。"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Picture"
+msgstr "画像"
+
+#: pe/ui/art_question.cpp
+msgid "Picture {0}"
+msgstr "画像 {0}"
+
+#: pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp
+msgid "Pictures"
+msgstr "画像"
+
+#: pe/ui/settings_model.cpp
+msgid "Ping"
+msgstr "Ping"
+
+#: pe/ui/look_style.cpp
+msgid "Pink"
+msgstr "ピンク"
+
+#: host/components_preview.cpp, pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Play"
+msgstr "プレイ"
+
+#: pe/ui/save_sync.cpp
+msgid "Play anyway"
+msgstr "このままプレイ"
+
+#: pe/ui/library.cpp
+msgid "Play time"
+msgstr "プレイ時間"
+
+#: pe/ui/library.cpp
+msgid "Play when downloaded"
+msgstr "ダウンロード後にプレイ"
+
+#: pe/ui/save_sync.cpp
+msgid "Play with this console's; you are asked again next time."
+msgstr "この本体のデータでプレイします。次回もう一度確認します。"
+
+#: pe/ui/report_page.cpp
+msgid "Playable, with problems"
+msgstr "遊べるが問題あり"
+
+#: pe/ui/home.cpp
+msgid "Played 1 hour ago"
+msgstr "1時間前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played 1 minute ago"
+msgstr "1分前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played 1 month ago"
+msgstr "1か月前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played 1 year ago"
+msgstr "1年前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played just now"
+msgstr "たった今プレイ"
+
+#: pe/ui/home.cpp
+msgid "Played yesterday"
+msgstr "昨日プレイ"
+
+#: pe/ui/home.cpp
+msgid "Played {0} days ago"
+msgstr "{0}日前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played {0} hours ago"
+msgstr "{0}時間前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played {0} minutes ago"
+msgstr "{0}分前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played {0} months ago"
+msgstr "{0}か月前にプレイ"
+
+#: pe/ui/home.cpp
+msgid "Played {0} years ago"
+msgstr "{0}年前にプレイ"
+
+#: pe/ui/user_page_look.cpp
+msgid "Player {0}"
+msgstr "プレイヤー{0}"
+
+#: pe/ui/tokens.hpp
+msgid "Playful, with a beat."
+msgstr "遊び心があり、ビートの効いた感じ。"
+
+#: pe/ui/pairing.cpp
+msgid "playing"
+msgstr "プレイ中"
+
+#: pe/ui/profiles.cpp
+msgid "Playing as {0}"
+msgstr "{0}でプレイ"
+
+#: pe/ui/user_page_look.cpp
+msgid "Playing now"
+msgstr "プレイ中"
+
+#: phone_file.cpp
+msgid "Please try again."
+msgstr "もう一度お試しください。"
+
+#: mod_browser.cpp, pe/ui/mods_browser.cpp
+msgid "Please wait and try again."
+msgstr "少し待ってから、もう一度お試しください。"
+
+#: pe/ui/space.cpp
+msgid "Plug in a USB drive that is formatted as exFAT."
+msgstr "exFATでフォーマットしたUSBドライブを接続してください。"
+
+#: settings_store.h
+msgid "Polish"
+msgstr "ポーランド語"
+
+#: pe/ui/settings_model.cpp
+msgid "Pop-up"
+msgstr "ポップアップ"
+
+#: pe/ui/settings_model.cpp
+msgid "Pop-up sound"
+msgstr "ポップアップ音"
+
+#: pe/ui/packs_draw.cpp
+msgid "Popular"
+msgstr "人気"
+
+#: settings_store.h
+msgid "Portuguese"
+msgstr "ポルトガル語"
+
+#: settings_store.h
+msgid "Portuguese (Brazil)"
+msgstr "ポルトガル語（ブラジル）"
+
+#: pe/ui/settings_model.cpp
+msgid "Power"
+msgstr "消費電力"
+
+#. Update dialog headline while the download starts.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "Preparing"
+msgstr "準備中"
+
+#: pe/ui/setup.cpp
+msgid "Press again"
+msgstr "もう一度押してください"
+
+#: pe/ui/library.cpp
+msgid "Press again to delete the game, updates and DLC. Your saves stay."
+msgstr "もう一度押すと、ゲームを削除します。セーブデータは残ります。"
+
+#: pe/ui/versions.cpp
+msgid "Press again to remove {0}. Its save data stays on the console."
+msgstr "もう一度押すと{0}を削除します。セーブデータは本体に残ります。"
+
+#. Asked before a save is imported over the one in use.
+#: pe/ui/settings_model.cpp
+msgid "Press again to replace this game's save. The current one is backed up."
+msgstr "もう一度押すとセーブデータを置き換えます。今のデータはバックアップします。"
+
+#: pe/ui/user_page.cpp
+msgid "Press again to take {0} off the list. The save data stays on the console."
+msgstr "もう一度押すと{0}をリストから外します。セーブデータは本体に残ります。"
+
+#: pe/ui/settings.cpp
+msgid "Press again to turn this off. Games added individually remain on the PS5 home screen."
+msgstr "もう一度押すとオフになります。個別に追加したゲームはPS5のホーム画面に残ります。"
+
+#: mod_fetcher.cpp
+msgid "Press the PS button to come back to this app."
+msgstr "このアプリに戻るにはPSボタンを押してください。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Private room"
+msgstr "プライベートルーム"
+
+#: pe/ui/settings_model.cpp
+msgid "Pro Controller"
+msgstr "Proコントローラー"
+
+#: pe/ui/check.cpp
+msgid "Problems found: {0}"
+msgstr "見つかった問題: {0}"
+
+#: pe/ui/browse.cpp
+msgid "prod.keys found"
+msgstr "prod.keys あり"
+
+#: eden_services.cpp
+msgid "prod.keys lacks a key that every game needs. Dump your keys again."
+msgstr "prod.keysからNCAヘッダーキーを取得できませんでした。正しいキーに置き換えてください。"
+
+#: pe/ui/browse.cpp
+msgid "prod.keys missing"
+msgstr "prod.keys なし"
+
+#: pe/ui/settings_model.cpp
+msgid "PS5 home screen"
+msgstr "PS5のホーム画面"
+
+#: pe/ui/setup.cpp
+msgid "PS5 home screen tiles"
+msgstr "PS5のホーム画面のアイコン"
+
+#: pe/ui/tokens.hpp
+msgid "PS5 Settings"
+msgstr "PS5の設定"
+
+#: pe/ui/tokens.hpp
+msgid "PS5 setup"
+msgstr "PS5のセットアップ"
+
+#: pe/ui/multiplayer.cpp
+msgid "Public rooms"
+msgstr "公開ルーム"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a new version"
+msgstr "新しいバージョンを公開"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a new version of #{0}?"
+msgstr "#{0}の新しいバージョンを公開しますか？"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a pack"
+msgstr "パックを公開"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish from a computer"
+msgstr "パソコンから公開"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish this pack?"
+msgstr "このパックを公開しますか？"
+
+#: pe/ui/packs_draw.cpp
+msgid "Published as #{0}"
+msgstr "#{0}として公開しました"
+
+#: pe/ui/packs_draw.cpp
+msgid "Published by this project."
+msgstr "このプロジェクトが公開しています。"
+
+#: pe/ui/packs.cpp
+msgid "Publishing is closed at the moment. Your file stays where it is: try again later."
+msgstr "現在、公開は受け付けていません。ファイルはそのまま残ります。後でもう一度お試しください。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publishing…"
+msgstr "公開しています…"
+
+#: pe/ui/motion.cpp
+msgid "Pulse"
+msgstr "パルス"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Punk"
+msgstr "パンク"
+
+#: pe/ui/settings_model.cpp
+msgid "Put a save in the save-import folder of the game files folder first."
+msgstr "先にゲームファイルのフォルダー内のsave-importフォルダーにセーブデータを入れてください。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Put packs into this folder of the console, as .json files. A list in the app's own format works too."
+msgstr "パックは.jsonファイルとして本体のこのフォルダーに入れてください。アプリ独自の形式のリストも使えます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Quality"
+msgstr "品質"
+
+#: pe/ui/remote.cpp
+msgid "Queued"
+msgstr "待機中"
+
+#: pe/ui/remote.cpp
+msgid "Queued, from {0}"
+msgstr "待機中、{0}から"
+
+#: pe/ui/tokens.hpp
+msgid "Quiet wooden ticks, airy swells."
+msgstr "静かな木の音と、やわらかな響き。"
+
+#. The usual value of RNG seed: no fixed seed, a new random one at every start of the game.
+#: pe/ui/settings_model.cpp
+msgid "Random"
+msgstr "ランダム"
+
+#. A switch, on by default: what a game reads back from the graphics processor is kept exact. Keep the term the language's emulator players use, or translate it plainly.
+#: pe/ui/settings_model.cpp
+msgid "Reactive flushing"
+msgstr "リアクティブフラッシュ"
+
+#: pe/ui/remote.cpp
+msgid "Read the lists again"
+msgstr "リストを再読み込み"
+
+#: pe/ui/mods_browser.cpp
+msgid "Reading the categories..."
+msgstr "カテゴリーを読み込んでいます..."
+
+#: pe/ui/remote.cpp
+msgid "Reading the game lists..."
+msgstr "ゲームリストを読み込んでいます..."
+
+#: pe/ui/remote.cpp
+msgid "Reading the game's files from the server"
+msgstr "サーバーからゲームのファイルを読み込んでいます"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Reading your games…"
+msgstr "ゲームを読み込んでいます…"
+
+#: pe/ui/remote.cpp
+msgid "Reading..."
+msgstr "読み込み中..."
+
+#: pe/ui/achievements.cpp, pe/ui/job.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "Reading…"
+msgstr "読み込み中…"
+
+#: pe/ui/settings_model.cpp
+msgid "Ready"
+msgstr "準備完了"
+
+#: pe/ui/art.cpp
+msgid "Receiving the picture  ·  {0}"
+msgstr "画像を受信中  ·  {0}"
+
+#: eden_services.cpp
+msgid "Recognised by its files"
+msgstr "ファイルで判定"
+
+#: pe/ui/setup.cpp
+msgid "Recommended"
+msgstr "おすすめ"
+
+#. A switch: no drifting, sliding or zooming on screen.
+#: pe/ui/settings_model.cpp
+msgid "Reduce motion"
+msgstr "動きを減らす"
+
+#: pe/ui/multiplayer.cpp
+msgid "Refresh"
+msgstr "更新"
+
+#. Setting: how many times a second the TV picture is refreshed while a game runs (60 or 120 Hz).
+#: pe/ui/settings_model.cpp
+msgid "Refresh rate"
+msgstr "リフレッシュレート"
+
+#: pe/ui/browse.cpp
+msgid "REGION"
+msgstr "地域"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Region: {0}"
+msgstr "地域：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Regular"
+msgstr "標準"
+
+#: pe/ui/library.cpp, pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Remove"
+msgstr "外す"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Remove an update"
+msgstr "アップデートを削除"
+
+#: pe/ui/mods_browser.cpp
+msgid "Remove filter"
+msgstr "フィルターを解除"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp
+msgid "Remove from PS5 home screen"
+msgstr "PS5のホーム画面から削除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Remove it"
+msgstr "削除する"
+
+#: pe/ui/versions.cpp
+msgid "Remove this version"
+msgstr "このバージョンを削除"
+
+#: pe/ui/versions.cpp
+msgid "Remove this version?"
+msgstr "このバージョンを削除しますか？"
+
+#: pe/ui/versions.cpp
+msgid "Remove {0}"
+msgstr "{0}を削除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Remove {0}?"
+msgstr "{0}を削除しますか？"
+
+#: pe/ui/library.cpp
+msgid "Remove {0}? Press Square again."
+msgstr "{0}を削除しますか？もう一度シカクを押してください。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Removed"
+msgstr "削除しました"
+
+#: pe/ui/user_page.cpp
+msgid "Removed from the list. The save data stays on the console."
+msgstr "リストから削除しました。セーブデータは本体に残ります。"
+
+#: eden_home_tiles.cpp
+msgid "Removed. Close {app} to remove the game from the PS5 home screen."
+msgstr "削除しました。{app}を終了すると、ゲームがPS5のホーム画面から削除されます。"
+
+#: pe/ui/versions.cpp
+msgid "Removed. Close {app} to remove the version from the PS5 home screen."
+msgstr "削除しました。{app}を終了すると、バージョンがPS5のホーム画面から削除されます。"
+
+#: pe/ui/versions.cpp
+msgid "Removed. Its save data stays on the console."
+msgstr "削除しました。セーブデータは本体に残ります。"
+
+#: pe/ui/packs.cpp
+msgid "Removed. What you earned with it is kept."
+msgstr "削除しました。獲得したものは残ります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Removes the game, its updates and DLC. Save data stays."
+msgstr "ゲーム、アップデート、DLCを削除します。セーブデータは残ります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Removes this game's own settings. Its mode, mods and versions stay."
+msgstr "このゲーム専用の設定を削除します。モード、MOD、バージョンは残ります。"
+
+#: pe/ui/settings_model.cpp
+msgid "Removes your uploads and choices. Pictures in the covers folder stay."
+msgstr "アップロードした画像と選択は削除されます。coversフォルダーの画像は残ります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Removing…"
+msgstr "削除しています…"
+
+#: pe/ui/versions.cpp
+msgid "Rename"
+msgstr "名前変更"
+
+#: pe/ui/settings_model.cpp
+msgid "Render size"
+msgstr "描画サイズ"
+
+#: pe/ui/settings_model.cpp
+msgid "Renderer"
+msgstr "レンダラー"
+
+#: pe/ui/mods_browser.cpp
+msgid "Reopen the page"
+msgstr "ページをもう一度開く"
+
+#: pe/ui/space.cpp
+msgid "Replace the one there"
+msgstr "移動先のファイルを置き換える"
+
+#: pe/ui/settings_model.cpp
+msgid "Replaces the save in use; it is backed up first."
+msgstr "使用中のセーブデータを置き換えます。先にバックアップします。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Report"
+msgstr "通報"
+
+#: pe/ui/report_page.cpp
+msgid "Report how it runs"
+msgstr "動作を報告"
+
+#: pe/ui/packs.cpp
+msgid "Reported. Enough reports hide a pack until it is looked at."
+msgstr "通報しました。通報が一定数集まると、確認されるまでパックは非表示になります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Reporting…"
+msgstr "通報しています…"
+
+#: pe/ui/report_page.cpp
+msgid "Reports about this game are not taken in."
+msgstr "このゲームの報告は受け付けていません。"
+
+#: host/components_preview.cpp, pe/ui/game_options.cpp, pe/ui/settings_page.cpp
+msgid "Reset"
+msgstr "リセット"
+
+#: pe/ui/settings_page.cpp
+msgid "Reset all"
+msgstr "すべてリセット"
+
+#: pe/ui/settings_model.cpp, pe/ui/settings_page.cpp
+msgid "Reset all settings"
+msgstr "すべての設定をリセット"
+
+#: pe/ui/settings_model.cpp
+msgid "Reset to automatic"
+msgstr "自動に戻す"
+
+#: pe/ui/settings_page.cpp
+msgid "Reset {0}"
+msgstr "{0}をリセット"
+
+#: pe/ui/settings_model.cpp
+msgid "Resolution"
+msgstr "解像度"
+
+#: pe/ui/user_page_look.cpp
+msgid "Restart"
+msgstr "再起動"
+
+#: pe/ui/restart.cpp
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#: pe/ui/user_page_look.cpp
+msgid "Restart the game as {0}?"
+msgstr "ゲームを{0}として再起動しますか？"
+
+#: pe/ui/restart.cpp
+msgid "Restart {app}?"
+msgstr "{app}を再起動しますか？"
+
+#: pe/ui/tokens.hpp
+msgid "Retro"
+msgstr "レトロ"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a cassette player"
+msgstr "レトロな音：カセットプレーヤー"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a game console's mechanics"
+msgstr "レトロな音：ゲーム機のメカ音"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a reel-to-reel tape machine"
+msgstr "レトロな音：オープンリールのテープデッキ"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a rotary selector"
+msgstr "レトロな音：ロータリースイッチ"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: tape deck buttons"
+msgstr "レトロな音：テープデッキのボタン"
+
+#: pe/ui/achievements.cpp
+msgid "Reveal"
+msgstr "表示する"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Rhythm Garden"
+msgstr "Rhythm Garden"
+
+#: pe/ui/settings_model.cpp
+msgid "Right Joy-Con"
+msgstr "Joy-Con (R)"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Right shows them"
+msgstr "右で表示します"
+
+#: pe/ui/game_options.cpp
+msgid "Right stick press"
+msgstr "右スティック押し込み"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Ring"
+msgstr "リング"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Ring and light"
+msgstr "リングと光"
+
+#: pe/ui/settings_page.cpp
+msgid "Riskier settings, hidden: {0}"
+msgstr "リスクの高い設定{0}件（非表示）"
+
+#: pe/ui/settings_page.cpp
+msgid "Riskier settings: {0}. Faster, but some games can break"
+msgstr "リスクの高い設定{0}件：速くなりますが、動かなくなるゲームがあります"
+
+#. A game setting. RNG is a random number generator and the seed is the number it starts from. A game with a seed is loaded at the same place in memory at every start, which some mods need. Keep it short; RNG and seed may stay in English where players say them so.
+#: pe/ui/settings_model.cpp
+msgid "RNG seed"
+msgstr "乱数シード"
+
+#: eden_services.cpp, pe/ui/launcher.cpp
+msgid "ROM missing from the game files folder"
+msgstr "ゲームファイルのフォルダーにROMがありません"
+
+#: pe/ui/multiplayer.cpp
+msgid "Room address"
+msgstr "ルームのアドレス"
+
+#: pe/ui/multiplayer.cpp
+msgid "Room {0} of {1}"
+msgstr "ルーム {0} / {1}"
+
+#: pe/ui/settings_model.cpp
+msgid "Rooms"
+msgstr "ルーム"
+
+#: pe/ui/settings_model.cpp
+msgid "Run the setup guide"
+msgstr "セットアップガイドを実行"
+
+#: settings_store.h
+msgid "Russian"
+msgstr "ロシア語"
+
+#: pe/ui/user_page_look.cpp
+msgid "Same as the user"
+msgstr "ユーザー設定どおり"
+
+#: pe/ui/mods_browser.cpp
+msgid "same file as above"
+msgstr "上と同じファイル"
+
+#. A row of a game's settings: the game's saved progress, which can be copied in or out.
+#: pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Save data"
+msgstr "セーブデータ"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data backed up"
+msgstr "セーブデータをバックアップしました"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data changed on both sides"
+msgstr "セーブデータが両方で変更されています"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data from the server"
+msgstr "サーバーのセーブデータを取得しました"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data left as it was"
+msgstr "セーブデータは変更していません"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data not backed up"
+msgstr "セーブデータはバックアップされていません"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data not synced"
+msgstr "セーブデータは同期されていません"
+
+#: pe/ui/versions.cpp
+msgid "Save data of a removed version"
+msgstr "削除したバージョンのセーブデータ"
+
+#: pe/ui/start_memory.cpp
+msgid "Save often."
+msgstr "こまめにセーブしてください。"
+
+#: pe/ui/pairing.cpp, pe/ui/settings_model.cpp
+msgid "Save sync"
+msgstr "セーブデータの同期"
+
+#: pe/ui/pairing.cpp
+msgid "save-sync.json cannot be read ({0}). Nothing syncs until it is corrected over FTP."
+msgstr "save-sync.jsonを読み込めません（{0}）。FTPで修正するまで同期されません。"
+
+#: pe/ui/pairing.cpp
+msgid "save-sync.json cannot be read: correct it over FTP first."
+msgstr "save-sync.jsonを読み込めません。先にFTPで修正してください。"
+
+#: pe/ui/game_options.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Saved for this game. Applies on next launch."
+msgstr "このゲーム用に保存しました。次回の起動から適用されます。"
+
+#: pe/ui/save_sync.cpp
+msgid "Saved {0}. It goes to the server."
+msgstr "保存日時：{0}。サーバーに送信されます。"
+
+#: pe/ui/save_sync.cpp
+msgid "Saved {0}. It replaces this console's."
+msgstr "保存日時：{0}。この本体のデータを置き換えます。"
+
+#. Shown after choosing 120 Hz.
+#: pe/ui/settings_model.cpp
+msgid "Saved. A display that cannot show 120 Hz stays at 60 Hz."
+msgstr "保存しました。120 Hzに対応していないディスプレイでは60 Hzのままです。"
+
+#: pe/ui/browse.cpp, pe/ui/launcher.cpp
+msgid "Saved. Applies when a game starts."
+msgstr "保存しました。ゲームの起動時に適用されます。"
+
+#: pe/ui/browse.cpp
+msgid "Saved. Reopen {app} to use this folder."
+msgstr "保存しました。{app}を開き直すと、このフォルダーが使われます。"
+
+#: pe/ui/versions.cpp
+msgid "Saved. {0} is now marked as working with {1}."
+msgstr "保存しました。{0}は{1}で動作すると記録されました。"
+
+#: pe/ui/report_row.cpp
+msgid "Saved: {0}. Read it before you share it."
+msgstr "保存しました：{0}。共有する前に内容を確認してください。"
+
+#: pe/ui/report_page.cpp
+msgid "Saving"
+msgstr "セーブ"
+
+#: pe/ui/mods_browser.cpp
+msgid "Says it is made for your version"
+msgstr "お使いのバージョン向けと記載されています"
+
+#: phone_file.cpp
+msgid "Scan the code on the TV. Typing the address is not enough."
+msgstr "テレビのコードを読み取ってください。アドレスを入力するだけではできません。"
+
+#: pe/ui/pairing.cpp
+msgid "Scan the code with your phone, or open the address below."
+msgstr "スマートフォンでコードを読み取るか、下のアドレスを開いてください。"
+
+#: pe/ui/art.cpp
+msgid "Scan the code with your phone, or open the address on a PC on the same network."
+msgstr "スマートフォンでコードを読み取るか、同じネットワークのパソコンでアドレスを開いてください。"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Scan the code."
+msgstr "コードを読み取ってください。"
+
+#. Button hint: move through a long text (Up/Down).
+#: pe/ui/mod_page_side.cpp, pe/ui/update.cpp
+msgid "Scroll"
+msgstr "スクロール"
+
+#: pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Search"
+msgstr "検索"
+
+#: pe/ui/packs_draw.cpp
+msgid "Search: {0}"
+msgstr "検索：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "See achievements"
+msgstr "実績を見る"
+
+#. Button hint: choose the highlighted item (not the Select button).
+#: host/components_preview.cpp, pe/ui/art_question.cpp, pe/ui/check.cpp, pe/ui/game_options.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/update.cpp
+msgid "Select"
+msgstr "決定"
+
+#. Heading: the language highlighted in the list.
+#: pe/ui/browse.cpp
+msgid "SELECTED"
+msgstr "選択中"
+
+#: pe/ui/report_page.cpp
+msgid "Send crash reports"
+msgstr "クラッシュレポートを送る"
+
+#: pe/ui/report_page.cpp
+msgid "Send crash reports?"
+msgstr "クラッシュレポートを送りますか？"
+
+#: phone_file.cpp
+msgid "Send the file as it was downloaded: a .zip, .7z or .rar file."
+msgstr "ダウンロードしたままのファイル（.zip、.7z、.rar）を送ってください。"
+
+#: pe/ui/report_page.cpp
+msgid "Send the report"
+msgstr "報告を送る"
+
+#: phone_file.cpp
+msgid "Sending. Keep this page open."
+msgstr "送信しています。このページは開いたままにしてください。"
+
+#: pe/ui/report_page.cpp
+msgid "Sending…"
+msgstr "送信中…"
+
+#: pe/ui/settings_model.cpp
+msgid "Sends which unconfirmed ones you earn, to be counted. No name, account or save."
+msgstr "獲得した未確認の実績を、集計のために送信します。名前、アカウント、セーブデータは送りません。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Sensitive"
+msgstr "センシティブ"
+
+#: phone_file.cpp
+msgid "Sent. Now look at the TV to finish installing. You can close this page."
+msgstr "送信しました。テレビを見てインストールを完了してください。このページは閉じてかまいません。"
+
+#: pe/ui/achievements.cpp
+msgid "Sep"
+msgstr "9月"
+
+#: pe/ui/save_sync.cpp
+msgid "Server too old for save sync"
+msgstr "サーバーが古く、同期に対応していません"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Set"
+msgstr "設定"
+
+#: pe/ui/setup.cpp
+msgid "Set up {app}"
+msgstr "{app}のセットアップ"
+
+#: pe/ui/settings_model.cpp
+msgid "Sets resolution, filter, anti-aliasing and texture filtering at once."
+msgstr "解像度、フィルター、アンチエイリアス、テクスチャフィルタリングをまとめて設定します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Sets the riskier options below at once."
+msgstr "下のリスクの高いオプションをまとめて設定します。"
+
+#: pe/ui/launcher.cpp
+msgid "Settings"
+msgstr "設定"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Appearance changes it at any time."
+msgstr "「設定 > 外観」でいつでも変更できます。"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Mods changes this later."
+msgstr "「設定 > MOD」で後から変更できます。"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Setup guide shows these steps again."
+msgstr "「設定 > セットアップガイド」で、この手順をもう一度表示できます。"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Settings changed: {0}"
+msgstr "変更した設定：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Settings go back to defaults. Language, API key, users and games stay."
+msgstr "設定は初期値に戻ります。言語、APIキー、ユーザー、ゲームは残ります。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Setup guide"
+msgstr "セットアップガイド"
+
+#: pe/ui/settings_model.cpp
+msgid "Setup status and logs for reporting a problem."
+msgstr "セットアップの状態と、不具合報告用のログ。"
+
+#: pe/ui/settings_model.cpp
+msgid "Several games there have a name like this one. Choose the right one."
+msgstr "似た名前のゲームがいくつかあります。正しいものを選んでください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Several pictures would fit equally well. Keep this one, or try another."
+msgstr "同じくらい合う画像がいくつかあります。これにするか、別のものを試してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Several pictures would have fitted. This keeps the one you see."
+msgstr "合う画像がいくつかありました。表示されているものを使い続けます。"
+
+#: pe/ui/pairing.cpp
+msgid "Several servers can keep the save data. Which one should this user's go to?"
+msgstr "セーブデータを保存できるサーバーが複数あります。このユーザーのデータはどれに保存しますか？"
+
+#: pe/ui/remote.cpp
+msgid "Several sources have this game. Which one should it come from?"
+msgstr "このゲームは複数のダウンロード元にあります。どこからダウンロードしますか？"
+
+#: pe/ui/versions.cpp
+msgid "Shared with {0}"
+msgstr "{0}と共有"
+
+#: pe/ui/settings_model.cpp
+msgid "Shares"
+msgstr "共有"
+
+#: pe/ui/settings_model.cpp
+msgid "Sharper textures at an angle."
+msgstr "斜めから見たテクスチャがくっきりします。"
+
+#: pe/ui/preview.cpp
+msgid "Sharpness"
+msgstr "シャープさ"
+
+#: pe/ui/settings_model.cpp
+msgid "She stands at the right of Home and moves a little."
+msgstr "彼女はホームの右側に立ち、少し動きます。"
+
+#: pe/ui/report_page.cpp
+msgid "Short stops"
+msgstr "一瞬止まる"
+
+#: pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Show"
+msgstr "表示"
+
+#: pe/ui/library.cpp
+msgid "Show all cheats"
+msgstr "すべてのチートを表示"
+
+#: pe/ui/achievements.cpp
+msgid "Show earned"
+msgstr "獲得済みを表示"
+
+#: pe/ui/user_page_look.cpp
+msgid "Show hidden users"
+msgstr "非表示のユーザーを表示"
+
+#: pe/ui/achievements.cpp
+msgid "Show it"
+msgstr "表示する"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show mods"
+msgstr "MODを表示"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Show mods marked as sensitive"
+msgstr "センシティブ指定のMODを表示"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show mods that match"
+msgstr "一致するMODを表示"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show more"
+msgstr "もっと表示"
+
+#: pe/ui/achievements.cpp
+msgid "Show this hidden achievement?"
+msgstr "この隠し実績を表示しますか？"
+
+#: pe/ui/achievements.cpp
+msgid "Show versions apart"
+msgstr "バージョンを分けて表示"
+
+#: pe/ui/settings_model.cpp
+msgid "Show {0}"
+msgstr "{0}を表示"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Show: {0}"
+msgstr "表示：{0}"
+
+#: pe/ui/multiplayer.cpp
+msgid "Showing the previous list."
+msgstr "前回のリストを表示しています。"
+
+#: phone_file.cpp
+msgid "Sign in there if it asks. A free account is enough."
+msgstr "求められたらサイトにサインインしてください。無料アカウントで十分です。"
+
+#: pe/ui/pairing.cpp
+msgid "Sign in to {0} as the person this user's save data belongs to."
+msgstr "このユーザーのセーブデータを持つ人として、{0}にサインインしてください。"
+
+#: pe/ui/library_look.cpp
+msgid "Size"
+msgstr "サイズ"
+
+#. Button and hint: not now (the dialog shows again the next time the app opens).
+#: pe/ui/update.cpp
+msgid "Skip"
+msgstr "スキップ"
+
+#. A switch: fewer checks when a game changes memory the graphics processor uses. CPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Skip CPU invalidation"
+msgstr "CPU無効化をスキップ"
+
+#: pe/ui/settings_model.cpp
+msgid "Skip GPU zero writes"
+msgstr "GPUのゼロ書き込みを省略"
+
+#: pe/ui/settings_model.cpp
+msgid "Smooths jagged edges."
+msgstr "ギザギザをなめらかにします。"
+
+#: pe/ui/motion.cpp
+msgid "Snap"
+msgstr "スナップ"
+
+#: pe/ui/tokens.hpp
+msgid "Soft"
+msgstr "ソフト"
+
+#: pe/ui/settings_model.cpp
+msgid "Solid panels, brighter text and an outlined highlight."
+msgstr "不透明なパネル、明るい文字、枠付きのハイライト。"
+
+#: eden_move.cpp
+msgid "Some could not be moved. They are where they were."
+msgstr "移動できなかったものがあります。元の場所にあります。"
+
+#: file_checker.cpp, pe/ui/job.cpp, space_saver.cpp
+msgid "Some files could not be changed. They are as they were."
+msgstr "変更できなかったファイルがあります。元のままです。"
+
+#: pe/ui/user_page.cpp
+msgid "Some games show it only after their next start."
+msgstr "一部のゲームでは、次に起動した後で表示されます。"
+
+#: pe/ui/restart.cpp
+msgid "Some of your changes need it."
+msgstr "一部の変更を反映するには再起動が必要です。"
+
+#: pe/ui/pairing.cpp
+msgid "Someone declined it on the server."
+msgstr "サーバー側で拒否されました。"
+
+#: pe/ui/report_page.cpp
+msgid "Something comes up, but it cannot be played."
+msgstr "何か表示されますが、遊べません。"
+
+#: pe/ui/report_page.cpp
+msgid "Something else"
+msgstr "その他"
+
+#: pe/ui/achievements.cpp
+msgid "Sort"
+msgstr "並べ替え"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Sort: {0}"
+msgstr "並べ替え：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "Sound"
+msgstr "音"
+
+#: pe/ui/settings_model.cpp
+msgid "Sound output"
+msgstr "音声出力"
+
+#: pe/ui/browse.cpp
+msgid "Sounds"
+msgstr "サウンド"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Source"
+msgstr "入手元"
+
+#: pe/ui/setup.cpp
+msgid "Source: SteamGridDB, with your own API key; no other site is used. Pictures you put in the covers folder always come first."
+msgstr "入手元：SteamGridDB。自分のAPIキーを使い、ほかのサイトは使いません。coversフォルダーに入れた画像が常に優先されます。"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Sources"
+msgstr "ダウンロード元"
+
+#: pe/ui/settings_model.cpp
+msgid "Sources and queue"
+msgstr "ダウンロード元と待機列"
+
+#: settings_store.h
+msgid "Spanish"
+msgstr "スペイン語"
+
+#: settings_store.h
+msgid "Spanish (Latin America)"
+msgstr "スペイン語（ラテンアメリカ）"
+
+#: pe/ui/preview.cpp, pe/ui/settings_model.cpp
+msgid "Speed"
+msgstr "速度"
+
+#: pe/ui/motion.cpp
+msgid "Springs to the next item with a small bounce, as on PS5."
+msgstr "PS5のように、少しはずんで次の項目に移ります。"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp, pe/ui/setup.cpp
+msgid "Square"
+msgstr "シカク"
+
+#: pe/ui/pairing.cpp
+msgid "Square again unpairs {0}. Its save data stays on the console and on the server."
+msgstr "もう一度シカクで{0}のペアリングを解除。セーブデータは両方に残ります。"
+
+#: pe/ui/look_row.cpp
+msgid "Square pictures"
+msgstr "正方形の画像"
+
+#: pe/ui/look_row.cpp
+msgid "Square, as the other games."
+msgstr "ほかのゲームと同じ正方形です。"
+
+#: pe/ui/update.cpp
+msgid "Stable"
+msgstr "安定版"
+
+#: host/components_preview.cpp, pe/ui/job.cpp, pe/ui/versions.cpp
+msgid "Start"
+msgstr "開始"
+
+#: pe/ui/setup.cpp
+msgid "Start a game straight from the PS5 home screen."
+msgstr "PS5のホーム画面から直接ゲームを起動できます。"
+
+#. The app creates its user the first time a game runs.
+#: eden_services.cpp
+msgid "Start any game once before importing a save."
+msgstr "セーブデータをインポートする前に、何かゲームを一度起動してください。"
+
+#: pe/ui/start_memory.cpp
+msgid "Start anyway"
+msgstr "このまま開始"
+
+#: pe/ui/settings_model.cpp
+msgid "Starts this game from the PS5 home screen."
+msgstr "このゲームをPS5のホーム画面から起動します。"
+
+#: pe/ui/versions.cpp
+msgid "Starts this version from the PS5 home screen."
+msgstr "このバージョンをPS5のホーム画面から起動します。"
+
+#: pe/ui/report_page.cpp
+msgid "Starts, not playable"
+msgstr "起動するが遊べない"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB"
+msgstr "SteamGridDB"
+
+#: pe/ui/art.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "SteamGridDB API key"
+msgstr "SteamGridDB APIキー"
+
+#: eden_services.cpp
+msgid "SteamGridDB did not answer. Try again later."
+msgstr "SteamGridDBから応答がありません。後でもう一度お試しください。"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB game"
+msgstr "SteamGridDBのゲーム"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB has no game of this name. Use your own picture."
+msgstr "SteamGridDBにこの名前のゲームはありません。自分の画像を使ってください。"
+
+#: eden_services.cpp
+msgid "SteamGridDB has no other background that fits."
+msgstr "SteamGridDBに、ほかに合う背景はありません。"
+
+#: eden_services.cpp
+msgid "SteamGridDB has no other card that fits."
+msgstr "SteamGridDBに、ほかに合うカードはありません。"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB has none that fits, so the card is shown blurred."
+msgstr "SteamGridDBに合うものがないため、カードはぼかして表示しています。"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB, chosen"
+msgstr "SteamGridDB（選択済み）"
+
+#: pe/ui/settings_model.cpp
+msgid "Stereo"
+msgstr "ステレオ"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Still to earn"
+msgstr "未獲得"
+
+#: pe/ui/settings_model.cpp
+msgid "Still working on the last change."
+msgstr "前の変更をまだ処理しています。"
+
+#: pe/ui/space.cpp
+msgid "Stop"
+msgstr "中止"
+
+#: pe/ui/space.cpp
+msgid "Stop this?"
+msgstr "中止しますか？"
+
+#: eden_move.cpp, host/fake_services.hpp, space_saver.cpp
+msgid "Stopped. Nothing was changed."
+msgstr "中止しました。何も変更していません。"
+
+#: eden_move.cpp, host/fake_services.hpp, space_saver.cpp
+msgid "Stopped. What was done stays."
+msgstr "中止しました。終わった分はそのまま残ります。"
+
+#: pe/ui/job.cpp
+msgid "Stopping…"
+msgstr "停止しています…"
+
+#: eden_one_file.cpp, pe/ui/settings_model.cpp, space_saver.cpp
+msgid "Storage"
+msgstr "ストレージ"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Streetwear"
+msgstr "ストリートウェア"
+
+#: pe/ui/settings_model.cpp
+msgid "Strong"
+msgstr "強"
+
+#: pe/ui/settings_model.cpp
+msgid "Stronger"
+msgstr "より強く"
+
+#: pe/ui/browse.cpp
+msgid "Supply your own files"
+msgstr "ファイルはご自身で用意してください"
+
+#: pe/ui/settings_model.cpp
+msgid "Surround"
+msgstr "サラウンド"
+
+#: pe/ui/library.cpp
+msgid "Switch off {0} and turn this on"
+msgstr "{0}をオフにして、これをオンにする"
+
+#: pe/ui/launcher.cpp
+msgid "Switch user"
+msgstr "ユーザーを切り替え"
+
+#: pe/ui/setup.cpp
+msgid "Switch: 4 GB, up to 8 GB when needed. Switch 2: 12 GB."
+msgstr "Switch：4 GB、必要に応じて最大8 GB。Switch 2：12 GB。"
+
+#: pe/ui/save_sync.cpp
+msgid "Sync the save data once more."
+msgstr "セーブデータをもう一度同期します。"
+
+#: pe/ui/save_sync.cpp
+msgid "Syncing save data"
+msgstr "セーブデータを同期中"
+
+#: pe/ui/settings_page.cpp
+msgid "Tabs"
+msgstr "タブ"
+
+#: eden_services.cpp
+msgid "Taiwan"
+msgstr "台湾"
+
+#: pe/ui/save_sync.cpp
+msgid "Take the server's"
+msgstr "サーバーのデータを使う"
+
+#: pe/ui/setup.cpp
+msgid "Take your saves and games with you, or start from scratch: then just choose Next."
+msgstr "セーブデータとゲームを引き継げます。最初から始める場合は「次へ」を選ぶだけです。"
+
+#: pe/ui/job.cpp, pe/ui/space.cpp
+msgid "Takes {0} more."
+msgstr "{0}増えます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Target rate"
+msgstr "目標レート"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Tell other players how well this game runs."
+msgstr "このゲームがどのくらい動くか、ほかのプレイヤーに伝えます。"
+
+#: pe/ui/report_page.cpp
+msgid "Tell others"
+msgstr "みんなに伝える"
+
+#: pe/ui/settings_model.cpp
+msgid "Temperature"
+msgstr "温度"
+
+#: pe/ui/settings_model.cpp
+msgid "Texture cache"
+msgstr "テクスチャキャッシュ"
+
+#: pe/ui/settings_model.cpp
+msgid "Texture filtering"
+msgstr "テクスチャフィルタリング"
+
+#: settings_store.h
+msgid "Thai"
+msgstr "タイ語"
+
+#: pe/ui/report_page.cpp
+msgid "Thank you!"
+msgstr "ありがとうございます！"
+
+#. Heading of the acknowledgements.
+#: pe/ui/browse.cpp
+msgid "THANKS"
+msgstr "謝辞"
+
+#: pe/ui/browse.cpp
+msgid "Thanks to the whole PS5 homebrew community and to every developer whose drivers, tools and libraries make {app} possible."
+msgstr "PS5ホームブリューコミュニティのみなさんと、{app}を支えるドライバー、ツール、ライブラリの開発者のみなさんに感謝します。"
+
+#: pe/ui/user_page.cpp
+msgid "That can't be a name, so the old one stays."
+msgstr "その名前は使えないため、前の名前のままです。"
+
+#: phone_file.cpp
+msgid "That didn't work. Scan the code on the TV again."
+msgstr "うまくいきませんでした。テレビのコードをもう一度読み取ってください。"
+
+#: pe/ui/packs.cpp, pe/ui/report_page.cpp
+msgid "That didn't work. Try again."
+msgstr "うまくいきませんでした。もう一度お試しください。"
+
+#: eden_services.cpp
+msgid "That doesn't look like an API key, which has 32 letters and digits. Copy the whole key again."
+msgstr "APIキーではないようです。キーは32文字の英数字です。全体をもう一度コピーしてください。"
+
+#: eden_services.cpp
+msgid "That game is no longer offered."
+msgstr "そのゲームはもう提供されていません。"
+
+#: pe/ui/settings.cpp
+msgid "That isn't an API key. A key has only letters and digits."
+msgstr "これはAPIキーではありません。キーに使えるのは英字と数字だけです。"
+
+#: pe/ui/save_sync.cpp
+msgid "The app reminds you at the next sync."
+msgstr "次回の同期時にもう一度お知らせします。"
+
+#: pe/ui/save_sync.cpp
+msgid "The app tries again the next time the menu opens."
+msgstr "次にメニューを開いたときに再試行します。"
+
+#: pe/ui/browse.cpp
+msgid "The app's backgrounds, cropped and blurred"
+msgstr "アプリの背景を切り抜いてぼかしたもの"
+
+#: mod_browser.cpp
+msgid "The archive has unsafe file names or links. Nothing was installed."
+msgstr "アーカイブに安全でないファイル名やリンクがあります。何もインストールされていません。"
+
+#: mod_browser.cpp
+msgid "The archive is packed in a way that can't be unpacked here. Nothing was installed."
+msgstr "このアーカイブはここでは展開できない形式で圧縮されています。何もインストールされていません。"
+
+#: mod_browser.cpp
+msgid "The archive is protected with a password. Nothing was installed."
+msgstr "アーカイブはパスワードで保護されています。何もインストールされていません。"
+
+#: mod_browser.cpp
+msgid "The archive is too big to unpack. Nothing was installed."
+msgstr "アーカイブが大きすぎて展開できません。何もインストールされていません。"
+
+#: pe/ui/browse.cpp
+msgid "The base of the direct renderer, by hugorosario and seedds"
+msgstr "ダイレクトレンダラーのもと：hugorosario、seedds"
+
+#: pe/ui/settings_model.cpp
+msgid "The best of {0} on SteamGridDB for {1}."
+msgstr "{1}向けの、SteamGridDBの{0}のおすすめ。"
+
+#: mod_fetcher.cpp
+msgid "The browser's helper did not start. The console's ELF loader is needed for web pages."
+msgstr "ブラウザーの補助プログラムが起動しませんでした。ウェブページには本体のELFローダーが必要です。"
+
+#: pe/ui/look_row.cpp
+msgid "The character's color."
+msgstr "キャラクターの色。"
+
+#: pe/ui/user_page_look.cpp
+msgid "The character's name in games"
+msgstr "ゲーム内のキャラクターの名前"
+
+#: pe/ui/settings_model.cpp
+msgid "The color of the highlight in this theme."
+msgstr "このテーマのハイライトの色。"
+
+#: pe/ui/look_row.cpp
+msgid "The color on the side of its letters."
+msgstr "文字の側面の色。"
+
+#: pe/ui/look_row.cpp, pe/ui/setup.cpp
+msgid "The colors of the menus. Each character has a theme."
+msgstr "メニューの色です。キャラクターごとにテーマがあります。"
+
+#: phone_file.cpp
+msgid "The connection broke off. Trying again."
+msgstr "接続が切れました。再試行しています。"
+
+#: pe/ui/art.cpp
+msgid "The console's browser did not open. Scan the code instead."
+msgstr "本体のブラウザーが開きませんでした。代わりにコードを読み取ってください。"
+
+#: pe/ui/tokens.hpp
+msgid "The console's Settings music."
+msgstr "本体の設定画面の音楽。"
+
+#. Why a game did not start.
+#: eden_services.cpp
+msgid "The controller could not be set up. Start the game again."
+msgstr "コントローラーを設定できませんでした。もう一度ゲームを起動してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "The controller the game asks for. Some games need another."
+msgstr "ゲームに伝えるコントローラーの種類。別の種類が必要なゲームもあります。"
+
+#: mod_browser.cpp
+msgid "The download could not be unpacked. Nothing was installed."
+msgstr "ダウンロードしたファイルを展開できませんでした。何もインストールされていません。"
+
+#: mod_browser.cpp, mod_fetcher.cpp
+msgid "The download did not finish. Nothing was installed."
+msgstr "ダウンロードが完了しませんでした。何もインストールされていません。"
+
+#: pe/ui/remote.cpp
+msgid "The download stopped"
+msgstr "ダウンロードが停止しました"
+
+#: mod_browser.cpp, mod_fetcher.cpp
+msgid "The downloaded file is damaged. Nothing was installed."
+msgstr "ダウンロードしたファイルが壊れています。何もインストールされていません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "The edit code could not be saved on this console. Write it down: without it, the pack can never be changed."
+msgstr "編集コードをこの本体に保存できませんでした。書き留めてください。コードがないとパックは二度と変更できません。"
+
+#: pe/ui/browse.cpp
+msgid "The emulator at its core, itself based on yuzu"
+msgstr "中核となるエミュレーター（yuzuがベース）"
+
+#: mod_fetcher.cpp, pe/ui/report_row.cpp
+msgid "The file could not be written."
+msgstr "ファイルを書き込めませんでした。"
+
+#: mod_fetcher.cpp
+msgid "The file is not there any more."
+msgstr "そのファイルはもうありません。"
+
+#: pe/ui/mods_browser.cpp
+msgid "The file's order"
+msgstr "ファイルの順"
+
+#: host/fake_services.hpp, space_saver.cpp
+msgid "The files it is made of stay until you delete them."
+msgstr "元のファイルは、削除するまで残ります。"
+
+#: eden_services.cpp
+msgid "The firmware could not be checked (code {0}). Your prod.keys may be older than your firmware."
+msgstr "ファームウェアのNCAを検証できませんでした（コード {0}）。ファームウェアとprod.keysが対応しているか確認してください。"
+
+#: eden_services.cpp
+msgid "The firmware is incomplete: its version cannot be read. Copy the whole firmware dump."
+msgstr "ファームウェアのSystemVersionデータがないか、読み込めません。完全なファームウェアを入れてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "The folder with your keys, firmware and games."
+msgstr "キー、ファームウェア、ゲームが入ったフォルダー。"
+
+#: pe/ui/setup.cpp
+msgid "The frame round the selected game. It shows with the Lift focus motion."
+msgstr "選択中のゲームを囲む枠。フォーカスの動きが「浮き上がり」のときに表示されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "The frame round the selected game. Only with the Lift focus motion."
+msgstr "選択中のゲームを囲む枠。フォーカスの動きが「浮き上がり」のときだけ表示されます。"
+
+#: pe/ui/user_page_look.cpp
+msgid "The game closes and opens with that user's save data. What it has not saved is lost."
+msgstr "ゲームを終了して、そのユーザーのセーブデータで開き直します。セーブしていない内容は失われます。"
+
+#. {0} is the reason: one of the translated reasons, or a sentence in English.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "The game could not start. {0}"
+msgstr "ゲームを起動できませんでした。{0}"
+
+#: eden_services.cpp
+msgid "The game couldn't start because {app} crashed while running the game's code with its mods. Try it with its mods switched off. A crash report was saved."
+msgstr "MODを使ってゲームのコードを実行中に{app}がクラッシュしたため、ゲームを起動できませんでした。MODをオフにしてお試しください。クラッシュレポートを保存しました。"
+
+#: eden_services.cpp
+msgid "The game couldn't start because {app} crashed while running the game's code. A crash report was saved."
+msgstr "ゲームのコードを実行中に{app}がクラッシュしたため、ゲームを起動できませんでした。クラッシュレポートを保存しました。"
+
+#: pe/ui/space.cpp
+msgid "The game has not been started from the one file yet."
+msgstr "1つにしたファイルからゲームを起動したことがまだありません。"
+
+#: eden_one_file.cpp, space_saver.cpp
+msgid "The game is one file now. Start it once, then delete its old files in {0} > {1}."
+msgstr "ゲームは1つのファイルになりました。一度起動してから、{0} > {1}で古いファイルを削除してください。"
+
+#: pe/ui/space.cpp
+msgid "The game is one file now. The files it was made of are still there."
+msgstr "ゲームは1つのファイルになりました。元のファイルはまだ残っています。"
+
+#: pe/ui/remote.cpp
+msgid "The game list of {0} could not be read."
+msgstr "{0}のゲームリストを読み込めませんでした。"
+
+#: pe/ui/remote.cpp
+msgid "The game lists are read: {0} game."
+msgstr "ゲームリストを読み込みました：{0}本。"
+
+#: pe/ui/remote.cpp
+msgid "The game lists are read: {0} games."
+msgstr "ゲームリストを読み込みました：{0}本。"
+
+#: file_checker.cpp
+msgid "The game may crash on them."
+msgstr "そのコースでゲームが強制終了することがあります。"
+
+#: file_checker.cpp
+msgid "The game may crash with this mod. Copy the mod to the console again."
+msgstr "このMODを使うとゲームが強制終了することがあります。MODをもう一度本体にコピーしてください。"
+
+#: file_checker.cpp
+msgid "The game may not start, or it may crash. Copy the file to the console again."
+msgstr "ゲームが起動しないか、強制終了することがあります。ファイルをもう一度本体にコピーしてください。"
+
+#: pe/ui/save_sync.cpp
+msgid "The game starts once its save data is up to date."
+msgstr "セーブデータの同期が済むとゲームが始まります。"
+
+#: pe/ui/remote.cpp
+msgid "The game starts when the download is done."
+msgstr "ダウンロードが完了するとゲームが始まります。"
+
+#. Why a game stopped.
+#: eden_services.cpp
+msgid "The game stopped unexpectedly. Start it again from the library."
+msgstr "ゲームが予期せず停止しました。ライブラリからもう一度起動してください。"
+
+#: pe/ui/save_sync.cpp, pe/ui/start_memory.cpp
+msgid "The game won't start."
+msgstr "ゲームは起動しません。"
+
+#. Why a game did not start (the file is gone).
+#: eden_services.cpp
+msgid "The game's file is no longer there."
+msgstr "ゲームのファイルがなくなっています。"
+
+#. Why a game stopped. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "The game's graphics stopped. Try the other renderer in Settings, Video, then start the game again."
+msgstr "ゲームの描画が停止しました。「設定 > ビデオ」で別のレンダラーに切り替えて、ゲームをもう一度起動してください。"
+
+#: pe/ui/versions.cpp
+msgid "The game's Mods settings, or a list of its own."
+msgstr "ゲームのMOD設定か、独自のリスト。"
+
+#: pe/ui/report_data.hpp
+msgid "The game, its version, your mods and changed settings, and what went wrong. Anyone can read them."
+msgstr "ゲームとそのバージョン、MODと変更した設定、起きた問題。誰でも読めます。"
+
+#. Why a game did not start. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "The graphics could not start. Try the other renderer in Settings, Video."
+msgstr "グラフィックスを開始できませんでした。「設定 > ビデオ」で別のレンダラーをお試しください。"
+
+#: pe/ui/motion.cpp
+msgid "The item you move to rises in place with a shadow (Apple TV)."
+msgstr "移動先の項目が、影を付けてその場で浮き上がります（Apple TV）。"
+
+#: pe/ui/settings.cpp
+msgid "The key could not be saved."
+msgstr "キーを保存できませんでした。"
+
+#: pe/ui/settings.cpp
+msgid "The key was removed."
+msgstr "キーを削除しました。"
+
+#: pe/ui/art.cpp
+msgid "The key's page could not open"
+msgstr "キーのページを開けませんでした"
+
+#: pe/ui/game_options.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/packs.cpp, pe/ui/report_page.cpp, pe/ui/settings.cpp, pe/ui/user_page.cpp, pe/ui/versions.cpp
+msgid "The keyboard could not be opened."
+msgstr "キーボードを開けませんでした。"
+
+#: pe/ui/settings_model.cpp
+msgid "The language games use when they offer it."
+msgstr "対応しているゲームで使う言語。"
+
+#: pe/ui/setup.cpp
+msgid "The language games use when they offer it. A game can have its own in its settings."
+msgstr "対応しているゲームで使う言語。ゲームごとの設定でも指定できます。"
+
+#: pe/ui/remote.cpp
+msgid "The last download is still stopping. Its files are kept. Try again in a moment."
+msgstr "前のダウンロードがまだ停止処理中です。ファイルは残ります。少し待ってからもう一度お試しください。"
+
+#: pe/ui/report_row.cpp
+msgid "The last logs in one file, without game names, users and addresses."
+msgstr "最新のログを1つのファイルに。ゲーム名、ユーザー、アドレスは含みません。"
+
+#: pe/ui/space.cpp
+msgid "The last update stays."
+msgstr "最後のアップデートは残ります。"
+
+#: pe/ui/look_row.cpp
+msgid "The letters' own color, darker."
+msgstr "文字と同じ色を暗くしたもの。"
+
+#: mod_browser.cpp
+msgid "The list of mods could not be read."
+msgstr "MODの一覧を読み取れませんでした。"
+
+#: pe/ui/settings_model.cpp
+msgid "The list, with what you have earned."
+msgstr "獲得状況つきのリスト。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace cannot be reached. Is the console online? The packs you have keep working."
+msgstr "マーケットプレイスに接続できません。本体はオンラインですか？お持ちのパックは引き続き使えます。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace does not accept the edit code of this pack."
+msgstr "マーケットプレイスがこのパックの編集コードを受け付けません。"
+
+msgid "The marketplace does not answer, and its copy does not have this pack. Try again later."
+msgstr "マーケットプレイスが応答せず、コピーにもこのパックがありません。後でもう一度お試しください。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace has had more visitors today than it can serve. It opens again tomorrow. The packs you have keep working."
+msgstr "今日はマーケットプレイスへのアクセスが上限を超えました。明日また利用できます。お持ちのパックは引き続き使えます。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace is closed at the moment. The packs you have keep working."
+msgstr "マーケットプレイスは現在利用できません。お持ちのパックは引き続き使えます。"
+
+msgid "The marketplace is missing this pack at the moment. It comes from the marketplace's copy on GitHub."
+msgstr "このパックは今マーケットプレイスにありません。GitHubにあるコピーから表示しています。"
+
+#: pe/ui/settings_model.cpp
+msgid "The menus have the theme's own background. The picture shows with high contrast and on the PS5 home screen."
+msgstr "メニューにはテーマの背景が表示されます。画像はハイコントラストのときとPS5のホーム画面に表示されます。"
+
+#: pe/ui/user_page.cpp
+msgid "The name was too long and was shortened."
+msgstr "名前が長すぎるため、短くしました。"
+
+#: pe/ui/settings_model.cpp
+msgid "The next best on SteamGridDB. It stays until you reset."
+msgstr "SteamGridDBの次の候補です。リセットするまで残ります。"
+
+#: pe/ui/settings_model.cpp
+msgid "The options most people want, one step at a time."
+msgstr "多くの人が使う設定を、順番に1つずつ進めます。"
+
+#: pe/ui/packs.cpp
+msgid "The pack was changed in the meantime. Try again."
+msgstr "その間にパックが変更されました。もう一度お試しください。"
+
+#: phone_file.cpp
+msgid "The page for your phone closed. Please try again."
+msgstr "スマートフォン用のページが閉じました。もう一度お試しください。"
+
+#: mod_browser.cpp
+msgid "The page for your phone could not be opened. Please try again."
+msgstr "スマートフォン用のページを開けませんでした。もう一度お試しください。"
+
+#: pe/ui/setup.cpp
+msgid "The picture behind the menus. It is also set for the PS5 home screen, which may show it later."
+msgstr "メニューの後ろの画像。PS5のホーム画面にも設定されますが、反映は後になることがあります。"
+
+#: eden_services.cpp
+msgid "The picture could not be saved on the console."
+msgstr "画像を本体に保存できませんでした。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "The plain white ring."
+msgstr "シンプルな白いリング。"
+
+#: phone_file.cpp
+msgid "The PS5 could not save the file."
+msgstr "PS5はファイルを保存できませんでした。"
+
+#: phone_file.cpp
+msgid "The PS5 does not answer. Start the download on the TV again."
+msgstr "PS5から応答がありません。テレビでダウンロードをやり直してください。"
+
+#: pe/ui/browse.cpp
+msgid "The PS5 port EglantinePS5 is based on, by BlackBearReloaded"
+msgstr "EglantinePS5のもとになったPS5移植版：BlackBearReloaded"
+
+#: pe/ui/browse.cpp
+msgid "The PS5 port this app grew from, by heydemoura"
+msgstr "このアプリのもとになったPS5移植版：heydemoura"
+
+#: mod_fetcher.cpp
+msgid "The PS5's browser did not open. Scan the code with a phone instead."
+msgstr "PS5のブラウザーが開きませんでした。代わりにスマートフォンでコードを読み取ってください。"
+
+#: browser_download.cpp, host/fake_services.hpp
+msgid "The PS5's browser opens the page. Do what the page asks for, such as a wait or a check that you are human, then press its download button. The browser may say that it cannot save the file. That is fine: {app} takes over and comes back by itself. To come back yourself, press the PS button and choose {app}. While this runs, {app} looks in the browser for the file's address, and for nothing else."
+msgstr "PS5のブラウザーでページが開きます。待ち時間や人間であることの確認など、ページの指示に従ってから、ダウンロードボタンを押してください。ブラウザーに「ファイルを保存できない」と表示されることがありますが、問題ありません。{app}が引き継いで、自動で戻ります。自分で戻るには、PSボタンを押して{app}を選んでください。この間、{app}はブラウザー内でファイルのアドレスだけを探し、ほかは何も見ません。"
+
+#. Shown at the end of release notes that were cut short; GitHub is a site's name and stays as it is.
+#: pe/ui/update.cpp
+msgid "The rest is on the release's page on GitHub."
+msgstr "続きはGitHubのアプリページにあります。"
+
+#: pe/ui/art.cpp
+msgid "The same page in the PS5's browser."
+msgstr "同じページをPS5のブラウザーで開きます。"
+
+#: eden_services.cpp
+msgid "The save could not be copied out. Check that the game files folder can be written to."
+msgstr "セーブデータを書き出せませんでした。ゲームファイルのフォルダーに書き込めるか確認してください。"
+
+#: pe/ui/save_sync.cpp
+msgid "The server runs RomM {0}; the save sync needs RomM {1} or newer. Update the server: until then no save data is synced with it."
+msgstr "サーバーはRomM {0}です。セーブデータの同期にはRomM {1}以降が必要です。サーバーをアップデートしてください。それまでセーブデータは同期されません。"
+
+#: pe/ui/report_page.cpp
+msgid "The site cannot take it now. Your report is sent by itself later."
+msgstr "サイトは今受け付けられません。報告はあとで自動的に送られます。"
+
+#: pe/ui/settings_model.cpp
+msgid "The size of the picture sent to your TV, menu included."
+msgstr "テレビに送る映像のサイズ（メニューを含む）。"
+
+#: pe/ui/setup.cpp
+msgid "The sounds this menu makes as you move and choose. Each set plays as you choose it."
+msgstr "移動や選択のときにこのメニューが鳴らす音。選ぶと、そのセットの音が鳴ります。"
+
+#: pe/ui/remote.cpp
+msgid "The source no longer has this game."
+msgstr "ダウンロード元にこのゲームはもうありません。"
+
+#: pe/ui/browse.cpp
+msgid "The Switch 2 core and the direct renderer"
+msgstr "Switch 2コアとダイレクトレンダラー"
+
+#: pe/ui/browse.cpp
+msgid "The Switch 2 fork of Eden, by Djihads80"
+msgstr "EdenのSwitch 2フォーク：Djihads80"
+
+#: pe/ui/packs.cpp
+msgid "The text you agree to when you publish has changed. Please read it again."
+msgstr "公開時に同意する文章が変わりました。もう一度お読みください。"
+
+#: pe/ui/versions.cpp
+msgid "The update and {1} DLC in {0} cannot be opened: their tickets are missing. Dump the file again with its tickets."
+msgstr "{0}のアップデートと{1}個のDLCを開けません：チケットがありません。チケットを含めてファイルをもう一度ダンプしてください。"
+
+#: pe/ui/update.cpp
+msgid "The update could not finish"
+msgstr "アップデートを完了できませんでした"
+
+#: pe/ui/versions.cpp
+msgid "The update in {0} cannot be opened: its ticket is missing. Dump the file again with its tickets."
+msgstr "{0}のアップデートを開けません：チケットがありません。チケットを含めてファイルをもう一度ダンプしてください。"
+
+#: pe/ui/art.cpp
+msgid "The upload page could not open"
+msgstr "アップロードページを開けませんでした"
+
+#: eden_move.cpp
+msgid "The USB drive is not plugged in."
+msgstr "USBドライブが接続されていません。"
+
+#: pe/ui/pairing.cpp
+msgid "The user's save data syncs as {0} from now on."
+msgstr "今後、このユーザーのセーブデータは{0}として同期されます。"
+
+#: pe/ui/pairing.cpp
+msgid "The user's save data syncs with the server from now on."
+msgstr "今後、このユーザーのセーブデータはサーバーと同期されます。"
+
+#: pe/ui/user_page_look.cpp
+msgid "The users you switch on don't appear in the games {0} plays. Nothing of theirs is deleted."
+msgstr "オンにしたユーザーは、{0}がプレイするゲームに表示されなくなります。そのユーザーのデータは削除されません。"
+
+#: pe/ui/settings_model.cpp
+msgid "The volume of this menu's sounds."
+msgstr "このメニューの音の音量。"
+
+#: pe/ui/report_page.cpp
+msgid "The words cannot have a link or a special sign in them. Please change them."
+msgstr "リンクや特殊な記号は使えません。書き直してください。"
+
+#: pe/ui/setup.cpp
+msgid "Their volume is in Settings > Audio > Menu sounds."
+msgstr "音量は「設定 > オーディオ > メニュー音」で調整できます。"
+
+#. Settings > Accessibility row: the launcher's look (its colours). The themes' names (Slate) stay as they are.
+#: pe/ui/settings_model.cpp
+msgid "Theme"
+msgstr "テーマ"
+
+#: pe/ui/profiles.cpp
+msgid "There are eight users already. {0} plays as {1}, with that user's save data."
+msgstr "ユーザーはすでに8人います。{0}は{1}としてプレイし、そのユーザーのセーブデータを使います。"
+
+#: pe/ui/setup.cpp
+msgid "There are no games there."
+msgstr "そこにはゲームがありません。"
+
+#: pe/ui/report_row.cpp
+msgid "There are no logs yet. Turn on Logs and play first."
+msgstr "ログがまだありません。ログをオンにして、先にゲームをプレイしてください。"
+
+#: pe/ui/setup.cpp
+msgid "There are no saves there."
+msgstr "そこにはセーブデータがありません。"
+
+#: pe/ui/setup.cpp
+msgid "There are none there."
+msgstr "そこにはありません。"
+
+#: pe/ui/setup.cpp
+msgid "There are two on this console. Choose the one to use. The other one stays as it is."
+msgstr "この本体には2つあります。使うほうを選んでください。もう一方はそのまま残ります。"
+
+#: pe/ui/report_page.cpp
+msgid "There is a word in it that is not allowed there. Please change it."
+msgstr "使えない言葉が入っています。書き直してください。"
+
+#: pe/ui/space.cpp
+msgid "There is already one with this name: {0}"
+msgstr "同じ名前のファイルがすでにあります：{0}"
+
+#: mod_fetcher.cpp
+msgid "There is no .zip, .7z or .rar file at this address."
+msgstr "このアドレスに.zip、.7z、.rarファイルはありません。"
+
+#: phone_file.cpp
+msgid "There is not enough free space on the PS5."
+msgstr "PS5の空き容量が足りません。"
+
+#: pe/ui/job.cpp
+msgid "There is not enough free space. {0} more is needed. Nothing was changed."
+msgstr "空き容量が足りません。あと{0}必要です。何も変更されていません。"
+
+#: pe/ui/job.cpp
+msgid "There is not room for all of it. Only what fits will be done."
+msgstr "すべてを行う空きがありません。入る分だけ行います。"
+
+#: pe/ui/job.cpp, pe/ui/space.cpp, space_saver.cpp
+msgid "There is nothing left to make smaller."
+msgstr "これ以上小さくできるものはありません。"
+
+#: eden_move.cpp
+msgid "There is nothing left to move."
+msgstr "移動するものはもうありません。"
+
+#: pe/ui/profiles.cpp
+msgid "There is only one user to choose from."
+msgstr "選べるユーザーが1人しかいません。"
+
+#: eden_move.cpp, space_saver.cpp
+msgid "There was not enough free space for the rest. What was done stays."
+msgstr "残りの分の空き容量が足りませんでした。終わった分はそのまま残ります。"
+
+#. Why a game stopped. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "There was not enough graphics memory. Lower the resolution in Settings, Video, then start the game again."
+msgstr "グラフィックスメモリが足りませんでした。「設定 > ビデオ」で解像度を下げて、ゲームをもう一度起動してください。"
+
+#: pe/ui/space.cpp
+msgid "These are no longer needed: {0}"
+msgstr "これらはもう必要ありません：{0}"
+
+#: pe/ui/space.cpp
+msgid "They take less room and work as before. Each can still be removed alone."
+msgstr "容量が減り、動作は今までどおりです。1つずつ削除することもできます。"
+
+#: mod_fetcher.cpp
+msgid "This address cannot be used."
+msgstr "このアドレスは使えません。"
+
+#: pe/ui/setup.cpp
+msgid "This app's server looks your games up; the pictures load from iiDB / SteamGridDB, which sees this console's internet address. Your covers folder comes first."
+msgstr "このアプリのサーバーがゲームを検索します。画像はiiDB / SteamGridDBから読み込むため、iiDB / SteamGridDBにはこの本体のインターネットアドレスがわかります。coversフォルダーが優先されます。"
+
+#: pe/ui/packs.cpp
+msgid "This cannot be sent at the moment. Try again later."
+msgstr "現在は送信できません。後でもう一度お試しください。"
+
+#: pe/ui/check.cpp
+msgid "This cannot be undone."
+msgstr "元に戻すことはできません。"
+
+#: pe/ui/save_sync.cpp
+msgid "This console and the server have different save data. Which one should stay? The other is kept as a backup."
+msgstr "この本体とサーバーのセーブデータが違います。どちらを残しますか？もう一方はバックアップとして保管されます。"
+
+#: pe/ui/packs_draw.cpp
+msgid "This console keeps it too: here the pack can be changed under My packs."
+msgstr "この本体にも保存されます。ここでは「自分のパック」からパックを変更できます。"
+
+#: mod_browser.cpp
+msgid "This download is {0}. Writing that much takes a long time. Go on?"
+msgstr "このダウンロードは{0}です。これだけの量を書き込むには長い時間がかかります。続けますか？"
+
+#: mod_browser.cpp
+msgid "This download only contains a link. It is listed with the files now."
+msgstr "このダウンロードにはリンクしか入っていません。そのリンクをファイル一覧に追加しました。"
+
+#: pe/ui/mods_browser.cpp
+msgid "This file cannot be installed"
+msgstr "このファイルはインストールできません"
+
+#: file_checker.cpp
+msgid "This file is cut off or damaged."
+msgstr "このファイルは途中で切れているか、壊れています。"
+
+#: mod_fetcher.cpp
+msgid "This file is larger than allowed."
+msgstr "このファイルは許可されたサイズを超えています。"
+
+#: phone_file.cpp
+msgid "This file is too large."
+msgstr "このファイルは大きすぎます。"
+
+#: pe/ui/browse.cpp
+msgid "THIS FOLDER"
+msgstr "このフォルダー"
+
+#: pe/ui/browse.cpp
+msgid "This folder cannot be opened."
+msgstr "このフォルダーは開けません。"
+
+#. The game has a button mapping of its own.
+#: pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "This game"
+msgstr "このゲーム"
+
+#: pe/ui/settings_model.cpp
+msgid "This game has its own."
+msgstr "このゲームには専用の設定があります。"
+
+#: pe/ui/achievements.cpp
+msgid "This game has no achievements list."
+msgstr "このゲームには実績リストがありません。"
+
+#: eden_services.cpp
+msgid "This game has no save to export yet."
+msgstr "このゲームには、まだ書き出せるセーブデータがありません。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "This game is encrypted and needs keys and firmware: {0}"
+msgstr "このゲームは暗号化されていて、キーとファームウェアが必要です：{0}"
+
+#: eden_services.cpp
+msgid "This game is not in the library."
+msgstr "このゲームはライブラリにありません。"
+
+#: eden_services.cpp
+msgid "This game needed more memory. It now starts with {0} GB."
+msgstr "このゲームにはもっとメモリが必要でした。今後は{0} GBで起動します。"
+
+#: pe/ui/settings_model.cpp
+msgid "This game runs at 60 FPS by itself. Extra frames would need a refresh rate of 120 Hz."
+msgstr "このゲームはもともと60 FPSで動きます。フレームを追加するには、リフレッシュレート120 Hzが必要です。"
+
+#: pe/ui/achievements.cpp
+msgid "This game's list is fetched when the console is online. It is not here yet."
+msgstr "このゲームのリストは、本体がオンラインのときに取得します。まだ届いていません。"
+
+#: pe/ui/settings_model.cpp
+msgid "This game's own picture. The rest follows Settings."
+msgstr "このゲーム専用の画像。ほかは「設定」に従います。"
+
+#: pe/ui/settings_model.cpp
+msgid "This game's own speed options."
+msgstr "このゲーム専用の速度オプション。"
+
+#: pe/ui/library.cpp
+msgid "This game's settings cannot be saved (no title ID)."
+msgstr "このゲームの設定は保存できません（タイトルIDなし）。"
+
+#: mod_browser.cpp
+msgid "This is a program for a computer, not a console mod."
+msgstr "これはパソコン用のプログラムで、本体用のMODではありません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "This is its edit code. With it, and only with it, the pack can be changed or deleted from another console or a computer. It is shown once, and nobody can give it to you again: write it down."
+msgstr "これが編集コードです。このコードがある場合にだけ、別の本体やパソコンからパックを変更、削除できます。表示は一度だけで、再発行もできません。書き留めてください。"
+
+#: phone_file.cpp
+msgid "This is not the file chosen on the TV."
+msgstr "テレビで選んだファイルではありません。"
+
+#: phone_file.cpp
+msgid "This is not the file chosen on the TV. Choose {0} ({1})."
+msgstr "テレビで選んだファイルではありません。{0}（{1}）を選んでください。"
+
+#: mod_browser.cpp
+msgid "This is one part of an archive in several parts. Nothing was installed."
+msgstr "これは分割アーカイブの一部です。何もインストールされていません。"
+
+#: pe/ui/packs_draw.cpp
+msgid "This isn't a pack: {0}"
+msgstr "パックではありません：{0}"
+
+#: mod_browser.cpp
+msgid "This kind of file can't be installed"
+msgstr "この種類のファイルはインストールできません"
+
+#: pe/ui/look_row.cpp
+msgid "This light look, in dark colors."
+msgstr "このライトな見た目を、暗い色にしたもの。"
+
+#: mod_browser.cpp
+msgid "This mod is built for another version of the game. You only have {0} installed. Install it anyway?"
+msgstr "このMODは別のバージョンのゲーム向けです。インストールされているのは{0}だけです。このままインストールしますか？"
+
+#: mod_browser.cpp
+msgid "This mod is built for version {0} of the game, but you only have {1} installed. Install it anyway?"
+msgstr "このMODはゲームのバージョン{0}向けですが、インストールされているのは{1}だけです。このままインストールしますか？"
+
+#: mod_browser.cpp
+msgid "This mod is for another game. Nothing was installed."
+msgstr "このMODは別のゲーム向けです。何もインストールされていません。"
+
+#: mod_browser.cpp
+msgid "This mod's layout isn't recognised. Nothing was installed."
+msgstr "このMODの構成を認識できません。何もインストールされていません。"
+
+#: mod_browser.cpp
+msgid "This mod's page could not be read."
+msgstr "このMODのページを読み込めませんでした。"
+
+#: pe/ui/space.cpp
+msgid "This one becomes {0}"
+msgstr "このファイルは{0}になります"
+
+#: pe/ui/packs.cpp
+msgid "This pack is not in the marketplace any more."
+msgstr "このパックはマーケットプレイスにはもうありません。"
+
+#: pe/ui/packs.cpp
+msgid "This pack was reported. It is hidden until it has been looked at."
+msgstr "このパックは通報されました。確認されるまで非表示です。"
+
+#: mod_fetcher.cpp
+msgid "This page makes the file inside the browser, so it cannot be downloaded here."
+msgstr "このページはブラウザー内でファイルを作るため、ここではダウンロードできません。"
+
+#: mod_fetcher.cpp
+msgid "This page seems to make the file itself. Cancel, and try another source."
+msgstr "このページは自分でファイルを作るようです。キャンセルして、別の入手元をお試しください。"
+
+#: eden_services.cpp
+msgid "This picture can't be read. Send a JPEG or PNG."
+msgstr "この画像は読み取れません。JPEGかPNGを送ってください。"
+
+#: eden_services.cpp
+msgid "This picture is too small ({0}). It has to be at least 320x180; 1280 pixels wide looks best."
+msgstr "この画像は小さすぎます（{0}）。320x180以上が必要です。横幅1280ピクセルがおすすめです。"
+
+#: mod_fetcher.cpp
+msgid "This site gives the file only to its own browser. Use a phone or a PC."
+msgstr "このサイトは自分のブラウザーにしかファイルを渡しません。スマートフォンかパソコンを使ってください。"
+
+#: pe/ui/pairing.cpp
+msgid "This user or server no longer exists."
+msgstr "このユーザーまたはサーバーはもうありません。"
+
+#: eden_services.cpp
+msgid "This version uses another download of it"
+msgstr "このバージョンは別のダウンロードを使います"
+
+#: pe/ui/space.cpp
+msgid "This works only with games in the app's own games folder."
+msgstr "これは、アプリ専用のゲームフォルダーにあるゲームでのみ使えます。"
+
+#: pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Tile on the PS5 home screen"
+msgstr "PS5のホーム画面のアイコン"
+
+#: pe/ui/settings_model.cpp
+msgid "Tiles on the PS5 home screen that start a game."
+msgstr "ゲームを起動する、PS5のホーム画面のアイコン。"
+
+#: pe/ui/job.cpp
+msgid "Time: {0}"
+msgstr "時間: {0}"
+
+#: pe/ui/space.cpp
+msgid "To a USB drive or back, with its updates and mods."
+msgstr "アップデートやMODと一緒に、USBドライブへ、または本体へ戻します。"
+
+#: pe/ui/setup.cpp
+msgid "To count each person once, a scrambled form of your internet address is kept. You can turn both off in Settings."
+msgstr "1人を1回だけ数えるため、インターネットアドレスを暗号化した形で保存します。どちらも「設定」でオフにできます。"
+
+#. ryujinx/, save-import/ and roms/ are folder names (unchanged); {0} is the game's ID.
+#: eden_services.cpp
+msgid "To import, copy a Ryujinx folder to ryujinx/ or a save to save-import/{0}/, next to roms/."
+msgstr "インポートするには、Ryujinxのフォルダーを ryujinx/ に、またはセーブデータを save-import/{0}/ にコピーしてください（roms/ と同じ場所）。"
+
+#: mod_browser.cpp
+msgid "Too large"
+msgstr "大きすぎます"
+
+#: pe/ui/library.cpp
+msgid "Too many cheats on: none will run."
+msgstr "オンのチートが多すぎるため、どれも実行されません。"
+
+#: pe/ui/library.cpp
+msgid "Too many cheats on: together they are over 1024 code words, so none will run. Switch some off."
+msgstr "オンのチートが多すぎます。合計が1024コードワードを超えるため、どれも実行されません。いくつかオフにしてください。"
+
+#: pe/ui/packs.cpp
+msgid "Too many requests at once. Wait a minute, then try again."
+msgstr "一度に操作が多すぎました。1分待ってから、もう一度お試しください。"
+
+#: pe/ui/report_page.cpp
+msgid "Too slow"
+msgstr "遅すぎる"
+
+#: pe/ui/settings_model.cpp
+msgid "Top left"
+msgstr "左上"
+
+#: pe/ui/settings_model.cpp
+msgid "Top right"
+msgstr "右上"
+
+#. The DualSense controller's touch pad, pressed as a button. Use the name players know.
+#: pe/ui/game_options.cpp
+msgid "Touchpad"
+msgstr "タッチパッド"
+
+#: pe/ui/settings_model.cpp
+msgid "Touchpad + R1 shows or hides it during a game."
+msgstr "ゲーム中にタッチパッド＋R1で表示/非表示を切り替えます。"
+
+#: file_checker.cpp
+msgid "Tracks of this mod use objects that they do not load: {0}"
+msgstr "このMODのコースが、読み込んでいないオブジェクトを使っています: {0}"
+
+#: pe/ui/tokens.hpp
+msgid "Tree house"
+msgstr "ツリーハウス"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp
+msgid "Triangle"
+msgstr "サンカク"
+
+#: mod_browser.cpp, pe/ui/art.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/save_sync.cpp, pe/ui/update.cpp
+msgid "Try again"
+msgstr "再試行"
+
+#: pe/ui/settings_model.cpp
+msgid "Try another background"
+msgstr "別の背景を試す"
+
+#: pe/ui/settings_model.cpp
+msgid "Try another card"
+msgstr "別のカードを試す"
+
+#: pe/ui/remote.cpp
+msgid "Trying again."
+msgstr "再試行します。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art and add your SteamGridDB key, or use your own."
+msgstr "「ゲームアートをダウンロード」をオンにしてSteamGridDBキーを追加するか、自分の画像を使ってください。"
+
+#: eden_services.cpp
+msgid "Turn on Download game art and set your SteamGridDB key first."
+msgstr "先に「背景アートをダウンロード」をオンにして、SteamGridDBキーを設定してください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art first."
+msgstr "先に「ゲームアートをダウンロード」をオンにしてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art, or use your own picture."
+msgstr "「ゲームアートをダウンロード」をオンにするか、自分の画像を使ってください。"
+
+#. Button hint: switch the highlighted mod on or off.
+#: pe/ui/library.cpp, pe/ui/report_page.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Turn on or off"
+msgstr "オン/オフ"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on the FPS overlay first."
+msgstr "先にFPS表示をオンにしてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on vibration first."
+msgstr "先に振動をオンにしてください。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn the character on first."
+msgstr "先にキャラクターをオンにしてください。"
+
+#: pe/ui/setup.cpp
+msgid "Turning it off takes away the tiles it made."
+msgstr "オフにすると、作成したアイコンは削除されます。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Turning ring only."
+msgstr "回るリングのみ。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Turning ring, passing light."
+msgstr "回るリングと、通り過ぎる光。"
+
+#: pe/ui/space.cpp
+msgid "Turns all of this game's mods on or off. Each one's own switch stays as it is."
+msgstr "このゲームのすべてのMODをオン/オフします。各MODのスイッチはそのままです。"
+
+#: pe/ui/versions.cpp
+msgid "Turns off: {0}"
+msgstr "オフになるもの：{0}"
+
+#: pe/ui/art.cpp
+msgid "Type it"
+msgstr "入力する"
+
+#: pe/ui/versions.cpp
+msgid "Type it on the PS5's keyboard. Leave it empty to name it from its update and mods."
+msgstr "PS5のキーボードで入力します。空欄の場合はアップデートとMODから名前を付けます。"
+
+#: pe/ui/multiplayer.cpp
+msgid "UDP port"
+msgstr "UDPポート"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Ultra"
+msgstr "ウルトラ"
+
+#: pe/ui/home.cpp
+msgid "Under a minute in total"
+msgstr "合計1分未満"
+
+#: pe/ui/save_sync.cpp
+msgid "Understood"
+msgstr "了解"
+
+#: pe/ui/settings_page.cpp
+msgid "Undo your changes here"
+msgstr "ここでの変更を元に戻す"
+
+#: pe/ui/settings_page.cpp
+msgid "Undoes what you changed on this page since you opened it."
+msgstr "このページを開いてから変更した内容を元に戻します。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Unencrypted games (.nup files, extracted game folders) start without keys and firmware."
+msgstr "暗号化されていないゲーム（.nupファイル、展開済みのゲームフォルダー）は、キーとファームウェアなしで起動します。"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/settings_model.cpp
+msgid "Unencrypted games only"
+msgstr "暗号化されていないゲームのみ"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Unpack again"
+msgstr "元どおり展開"
+
+#: space_saver.cpp
+msgid "Unpacked again."
+msgstr "元どおり展開しました。"
+
+#. Update dialog headline while the downloaded release is extracted.
+#: pe/ui/update.cpp
+msgid "Unpacking"
+msgstr "展開中"
+
+#: pe/ui/pairing.cpp
+msgid "Unpair"
+msgstr "ペアリング解除"
+
+#: pe/ui/pairing.cpp
+msgid "Unpaired. Its save data is no longer synced."
+msgstr "ペアリングを解除しました。セーブデータは同期されなくなります。"
+
+#. Short tag on the 'Parent folder' row.
+#: pe/ui/browse.cpp
+msgid "UP"
+msgstr "上へ"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Up in the Sky"
+msgstr "Up in the Sky"
+
+#: pe/ui/update.cpp
+msgid "Up to date"
+msgstr "最新です"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Update"
+msgstr "アップデート"
+
+#. Notification title: a newer release of this app is listed (not a game update).
+#: pe/ui/launcher.cpp, pe/ui/update.cpp
+msgid "Update available"
+msgstr "アップデートがあります"
+
+#: pe/ui/update.cpp
+msgid "Update channel"
+msgstr "アップデートチャンネル"
+
+#. Button: download and install the newer release of this app now.
+#: pe/ui/update.cpp
+msgid "Update now"
+msgstr "今すぐアップデート"
+
+#: pe/ui/update.cpp
+msgid "Update ready"
+msgstr "アップデートの準備完了"
+
+#: pe/ui/packs_draw.cpp
+msgid "Update to version {0}?"
+msgstr "バージョン{0}にアップデートしますか？"
+
+#. A game update; {0} is its version, for example 1.2.0.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/versions.cpp
+msgid "Update {0}"
+msgstr "アップデート {0}"
+
+#: eden_services.cpp
+msgid "Update {0} is inside another game file"
+msgstr "アップデート{0}は別のゲームファイルの中にあります"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Update {0} not found"
+msgstr "アップデート{0}が見つかりません"
+
+#: pe/ui/mods_browser.cpp
+msgid "Updated"
+msgstr "更新日"
+
+#: pe/ui/settings_model.cpp
+msgid "Updates"
+msgstr "アップデート"
+
+#: pe/ui/browse.cpp
+msgid "UPDATES, DLC"
+msgstr "アップデート、DLC"
+
+#: pe/ui/settings_model.cpp
+msgid "Upscaling filter"
+msgstr "拡大フィルター"
+
+#: eden_services.cpp
+msgid "USA"
+msgstr "アメリカ"
+
+#: pe/ui/space.cpp
+msgid "USB drive"
+msgstr "USBドライブ"
+
+#: pe/ui/space.cpp
+msgid "USB drive {0}"
+msgstr "USBドライブ {0}"
+
+#: pe/ui/space.cpp
+msgid "Use mods"
+msgstr "MODを使う"
+
+#: pe/ui/settings_model.cpp
+msgid "Use Settings for everything"
+msgstr "すべて「設定」に従う"
+
+#: pe/ui/versions.cpp
+msgid "Use the game's Mods settings"
+msgstr "ゲームのMOD設定を使う"
+
+#: pe/ui/browse.cpp
+msgid "Use this folder"
+msgstr "このフォルダーを使う"
+
+#: pe/ui/settings_model.cpp
+msgid "Use your setting ({0})"
+msgstr "あなたの設定を使う（{0}）"
+
+#: pe/ui/setup.cpp
+msgid "Use {app}'s own folder, or one you already have. Nothing is moved or copied."
+msgstr "{app}のフォルダーを使うか、すでにあるフォルダーを使います。何も移動やコピーはしません。"
+
+#: pe/ui/save_sync.cpp
+msgid "User: {0}"
+msgstr "ユーザー：{0}"
+
+#: pe/ui/settings_model.cpp, pe/ui/user_page_look.cpp
+msgid "Users"
+msgstr "ユーザー"
+
+#: pe/ui/settings_model.cpp
+msgid "Users and servers"
+msgstr "ユーザーとサーバー"
+
+#: pe/ui/settings_model.cpp
+msgid "Uses the menu's sounds and their volume."
+msgstr "メニュー音とその音量を使います。"
+
+#: pe/ui/settings_model.cpp
+msgid "Uses your setting: {0}"
+msgstr "あなたの設定を使用：{0}"
+
+#: pe/ui/versions.cpp
+msgid "Usual save data"
+msgstr "いつものセーブデータ"
+
+#: pe/ui/settings_model.cpp
+msgid "Verified"
+msgstr "検証済み"
+
+#: pe/ui/achievements.cpp, pe/ui/library_look.cpp, pe/ui/versions.cpp
+msgid "Version"
+msgstr "バージョン"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Version not set"
+msgstr "バージョン未設定"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Version not set, so the game's versions don't use it"
+msgstr "バージョンが未設定のため、ゲームのどのバージョンでも使われません"
+
+#: pe/ui/report_page.cpp
+msgid "Version of the game"
+msgstr "ゲームのバージョン"
+
+#: eden_services.cpp
+msgid "Version unknown: the game's code could not be read"
+msgstr "バージョン不明：ゲームのコードを読み取れませんでした"
+
+#. {0} is the app's new version number, for example 1.000.060.
+#: pe/ui/packs_draw.cpp, pe/ui/update.cpp
+msgid "Version {0}"
+msgstr "バージョン{0}"
+
+#: pe/ui/update.cpp
+msgid "Version {0} available"
+msgstr "バージョン{0}があります"
+
+#. {0}: the newer release's number, for example 1.000.050; GitHub is a site's name and stays as it is.
+#: pe/ui/launcher.cpp
+msgid "Version {0} is on GitHub"
+msgstr "バージョン{0}が GitHub にあります"
+
+#. Update dialog: a newer release of this app; {0} is its number, for example 1.000.060.
+#: pe/ui/update.cpp
+msgid "Version {0} is ready to install."
+msgstr "バージョン{0}をインストールできます。"
+
+#: pe/ui/packs.cpp
+msgid "Version {0} of #{1} is in the marketplace."
+msgstr "#{1}のバージョン{0}がマーケットプレイスにあります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Version {0}. Version {1} is available."
+msgstr "バージョン{0}です。バージョン{1}があります。"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Versions"
+msgstr "バージョン"
+
+#: pe/ui/settings_model.cpp, pe/ui/report_page.cpp
+msgid "Vibration"
+msgstr "振動"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration feel"
+msgstr "振動の感触"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration off"
+msgstr "振動 オフ"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration on"
+msgstr "振動 オン"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration strength"
+msgstr "振動の強さ"
+
+#: pe/ui/settings_model.cpp
+msgid "Video"
+msgstr "ビデオ"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Video preset"
+msgstr "ビデオプリセット"
+
+#: pe/ui/tokens.hpp
+msgid "Village in the air"
+msgstr "空に浮かぶ村"
+
+#: pe/ui/look_style.cpp
+msgid "Violet"
+msgstr "バイオレット"
+
+#. Vulkan is a name (unchanged).
+#: pe/ui/settings_model.cpp
+msgid "Vulkan (recommended)"
+msgstr "Vulkan（推奨）"
+
+#: pe/ui/settings_model.cpp
+msgid "Vulkan is faster and recommended."
+msgstr "Vulkanのほうが速く、おすすめです。"
+
+#: pe/ui/settings_model.cpp
+msgid "Vulkan: draws effects once ready instead of pausing."
+msgstr "Vulkan：一時停止せず、準備ができた効果から描画します。"
+
+#: pe/ui/space.cpp
+msgid "Wait until the other job is finished."
+msgstr "ほかの作業が終わるまでお待ちください。"
+
+#: pe/ui/job.cpp
+msgid "Wait until this is finished, or cancel it."
+msgstr "終わるまで待つか、キャンセルしてください。"
+
+#: pe/ui/launcher.cpp
+msgid "Wait until you have joined the room, or leave it, before you start a game."
+msgstr "ゲームを始める前に、ルームに参加するか退出してください。"
+
+#: pe/ui/art.cpp
+msgid "Waiting for a picture..."
+msgstr "画像を待っています..."
+
+#: pe/ui/pairing.cpp
+msgid "Waiting for the approval  ·  the code works for {0} more"
+msgstr "承認を待っています  ·  コードの有効時間は残り{0}"
+
+#: pe/ui/art.cpp
+msgid "Waiting for your key..."
+msgstr "キーを待っています..."
+
+#: pe/ui/remote.cpp
+msgid "Waiting for {0}"
+msgstr "{0}を待機中"
+
+#: pe/ui/remote.cpp
+msgid "Waiting to download"
+msgstr "ダウンロード待機中"
+
+#: pe/ui/setup.cpp
+msgid "Want to help other players?"
+msgstr "ほかのプレイヤーを助けませんか？"
+
+#: pe/ui/settings_model.cpp
+msgid "Ways to start this game: an update, its DLC and mods."
+msgstr "このゲームの起動方法：アップデートとそのDLC、MOD。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Web page"
+msgstr "ウェブページ"
+
+#: pe/ui/settings_model.cpp
+msgid "What games expect. The default."
+msgstr "ゲームが想定している値。標準の設定です。"
+
+#: pe/ui/job.cpp
+msgid "What is finished stays. The rest is as it was."
+msgstr "終わった分は残ります。それ以外は元のままです。"
+
+#: pe/ui/space.cpp
+msgid "What is installed, and mods to download."
+msgstr "インストール済みのものと、ダウンロードできるMOD。"
+
+#: pe/ui/packs_draw.cpp
+msgid "What is wrong with #{0}?"
+msgstr "#{0}の何が問題ですか？"
+
+#: pe/ui/report_page.cpp
+msgid "What is wrong?"
+msgstr "何がおかしいですか？"
+
+#: pe/ui/versions.cpp
+msgid "What starts: its game file, update and save data."
+msgstr "起動するもの：ゲームファイル、アップデート、セーブデータ。"
+
+#: pe/ui/settings_model.cpp
+msgid "What the list of mods shows."
+msgstr "MODの一覧に表示するもの。"
+
+#: pe/ui/packs_draw.cpp
+msgid "What you earned stays."
+msgstr "獲得したものは残ります。"
+
+#: pe/ui/packs_draw.cpp
+msgid "What you earned with it is kept, and shows again when you install it again."
+msgstr "獲得したものは残り、もう一度インストールすると表示されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "What you have earned in this game."
+msgstr "このゲームで獲得したもの。"
+
+#. Button on the update dialog: opens the new release's notes (what changes in it). Keep it short.
+#: pe/ui/update.cpp
+msgid "What's new"
+msgstr "新機能"
+
+#. Title of the release notes view; {0} is the new version, for example 1.000.080.
+#: pe/ui/update.cpp
+msgid "What's new in version {0}"
+msgstr "バージョン{0}の新機能"
+
+#: pe/ui/settings_model.cpp
+msgid "When a game starts, prepares code it used before: less stutter."
+msgstr "ゲームの起動時に、以前使ったコードを準備します。カクつきが減ります。"
+
+msgid "When did it first happen?"
+msgstr "最初に起きたのはいつですか？"
+
+#: pe/ui/setup.cpp
+msgid "Where are your games?"
+msgstr "ゲームはどこにありますか？"
+
+#: pe/ui/browse.cpp
+msgid "Where games keep some values, for the achievements"
+msgstr "実績判定用：ゲームが値を保存する場所"
+
+#: pe/ui/art_question.cpp
+msgid "Which background do you like best?"
+msgstr "どの背景がいちばん好きですか？"
+
+#: pe/ui/settings_model.cpp
+msgid "Which DualSense button is which game button."
+msgstr "DualSenseのどのボタンがゲームのどのボタンになるか。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Which file is the new version of #{0}?"
+msgstr "#{0}の新しいバージョンはどのファイルですか？"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Which file?"
+msgstr "どのファイルですか？"
+
+#: pe/ui/setup.cpp
+msgid "Which folder is yours?"
+msgstr "あなたのフォルダーはどれですか？"
+
+#: pe/ui/settings_model.cpp
+msgid "Which game is {0}?"
+msgstr "{0}はどのゲームですか？"
+
+#: pe/ui/report_page.cpp
+msgid "Which mods were on?"
+msgstr "どのMODがオンでしたか？"
+
+#: pe/ui/mods_browser.cpp
+msgid "Which of GameBanana's games is this?"
+msgstr "GameBananaのゲームのうち、どれですか？"
+
+#: pe/ui/versions.cpp
+msgid "Which of the game's files starts."
+msgstr "ゲームのどのファイルを起動するか。"
+
+#: pe/ui/art_question.cpp
+msgid "Which picture do you like best?"
+msgstr "どの画像がいちばん好きですか？"
+
+#: pe/ui/report_page.cpp
+msgid "Which risky settings were changed?"
+msgstr "変更していたリスクのある設定は？"
+
+#: pe/ui/setup.cpp
+msgid "Which unconfirmed achievements you earn. After 7 players, one counts as confirmed."
+msgstr "獲得した未確認の実績。7人が獲得すると確認済みになります。"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "White coat"
+msgstr "白いコート"
+
+#: pe/ui/settings_model.cpp
+msgid "Who is playing. Each user has their own save data."
+msgstr "プレイする人。ユーザーごとに専用のセーブデータがあります。"
+
+#: pe/ui/user_page_look.cpp
+msgid "Who's playing?"
+msgstr "誰がプレイしますか？"
+
+#: pe/ui/setup.cpp
+msgid "Wide art of your games behind Home. It is downloaded by itself, once, for the games in your library only, and kept on this console."
+msgstr "ホームの後ろに表示するゲームの横長アート。ライブラリのゲームの分だけ、自動で一度ダウンロードし、この本体に保存します。"
+
+#: pe/ui/setup.cpp
+msgid "Wide art of your games behind Home. Off until you turn it on and add your own SteamGridDB API key: then art is downloaded once, for the games in your library only, and kept on this console."
+msgstr "ホームの後ろに表示するゲームの横長アート。オンにして自分のSteamGridDB APIキーを追加するまではオフです。追加すると、ライブラリのゲームの分だけ一度ダウンロードし、この本体に保存します。"
+
+#: pe/ui/look_row.cpp
+msgid "Wide banner"
+msgstr "横長のバナー"
+
+#: pe/ui/preview.cpp
+msgid "With background art"
+msgstr "背景アートあり"
+
+#: pe/ui/achievements.cpp
+msgid "with cheats"
+msgstr "チートあり"
+
+#: pe/ui/art.cpp
+msgid "With the PS5's keyboard."
+msgstr "PS5のキーボードで入力。"
+
+#: pe/ui/save_sync.cpp
+msgid "With this console's save data; it is not synced."
+msgstr "この本体のセーブデータを使用。同期されません。"
+
+#: pe/ui/save_sync.cpp
+msgid "With this console's save data; it is synced after the game."
+msgstr "この本体のセーブデータを使用。ゲーム終了後に同期されます。"
+
+#: pe/ui/versions.cpp
+msgid "With update {0}"
+msgstr "アップデート{0}あり"
+
+#: pe/ui/pairing.cpp
+msgid "with {0}"
+msgstr "{0}と"
+
+#: pe/ui/preview.cpp
+msgid "Without"
+msgstr "なし"
+
+#: pe/ui/library.cpp
+msgid "Without a game: Cross adds it to this one"
+msgstr "ゲームなし：バツでこのゲームに追加"
+
+#: pe/ui/user_page_look.cpp
+msgid "Without a user"
+msgstr "ユーザーなし"
+
+#: pe/ui/versions.cpp
+msgid "Without an update"
+msgstr "アップデートなし"
+
+#: pe/ui/settings_model.cpp
+msgid "Working..."
+msgstr "処理中..."
+
+#. {0} is a percentage. Keep it short.
+#: pe/ui/space.cpp
+msgid "Working: {0}"
+msgstr "作業中: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "Works well"
+msgstr "問題なく動く"
+
+#: pe/ui/library.cpp
+msgid "Works with"
+msgstr "対応"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Works with a version that is not installed"
+msgstr "インストールされていないバージョンに対応"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Works with any version"
+msgstr "どのバージョンにも対応"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Works with {0}"
+msgstr "{0}に対応"
+
+#: pe/ui/settings_model.cpp
+msgid "Worst frame"
+msgstr "最も遅いフレーム"
+
+#: pe/ui/settings_model.cpp
+msgid "Write logs at once"
+msgstr "ログをすぐに書き込む"
+
+#: pe/ui/settings_model.cpp
+msgid "Year not given"
+msgstr "年の記載なし"
+
+#: pe/ui/look_style.cpp
+msgid "Yellow and teal"
+msgstr "イエローとティール"
+
+#: pe/ui/report_page.cpp
+msgid "Yes, send them"
+msgstr "はい、送ります"
+
+#: pe/ui/setup.cpp
+msgid "You already have saves here. They are never replaced."
+msgstr "ここにはすでにセーブデータがあります。置き換えられることはありません。"
+
+#: pe/ui/setup.cpp
+msgid "You already have them here."
+msgstr "すでにここにあります。"
+
+#: pe/ui/save_sync.cpp
+msgid "You are asked again next time."
+msgstr "次回もう一度確認します。"
+
+#: pe/ui/library.cpp
+msgid "You can also copy each mod's folder to {0}, next to roms/."
+msgstr "各MODのフォルダーを、roms/の隣の{0}にコピーすることもできます。"
+
+#: pe/ui/mod_page_source.cpp
+msgid "You can also scan the code with a phone, download the file there, and copy the mod into this game's mods folder."
+msgstr "スマートフォンでコードを読み取ってファイルをダウンロードし、このゲームのmodsフォルダーにMODをコピーすることもできます。"
+
+#: pe/ui/report_page.cpp
+msgid "You can change it in Settings > Diagnostics."
+msgstr "「設定 > 診断」で変更できます。"
+
+#: pe/ui/art_question.cpp
+msgid "You can change it later in Game settings > Art."
+msgstr "あとから「ゲーム設定 > アート」で変更できます。"
+
+#: pe/ui/multiplayer.cpp
+msgid "You cannot join this room. It uses a different multiplayer version."
+msgstr "このルームには参加できません。マルチプレイのバージョンが異なります。"
+
+#: pe/ui/settings_model.cpp
+msgid "You don't need one. With your own key, the app asks SteamGridDB directly."
+msgstr "なくても大丈夫です。自分のキーがあれば、アプリはSteamGridDBに直接問い合わせます。"
+
+#: pe/ui/packs.cpp
+msgid "You have as many packs as there is room for. Remove one first."
+msgstr "パックの数が上限に達しています。先にどれかを削除してください。"
+
+#: pe/ui/achievement_saves.cpp
+msgid "You moved these here. They don't count."
+msgstr "あなたがここに移したものです。数に含まれません。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "You moved this one here. If it is earned after all, it counts again."
+msgstr "あなたがここに移したものです。後で獲得できた場合は、また数に含まれます。"
+
+#: pe/ui/packs.cpp
+msgid "You reached today's limit. Try again tomorrow."
+msgstr "今日の上限に達しました。明日もう一度お試しください。"
+
+#: pe/ui/report_page.cpp
+msgid "You sent many reports today. This one is sent by itself tomorrow."
+msgstr "今日はたくさん報告しました。これは明日自動的に送られます。"
+
+#: pe/ui/art.cpp
+msgid "Your background is on Home now. Reset to automatic takes it away."
+msgstr "背景がホームに表示されています。「自動に戻す」で取り消せます。"
+
+#: eden_services.cpp
+msgid "Your background is shown."
+msgstr "あなたの背景を表示しています。"
+
+#: pe/ui/art.cpp
+msgid "Your card is on Home now. Reset to automatic takes it away."
+msgstr "カードがホームに表示されています。「自動に戻す」で取り消せます。"
+
+#: eden_services.cpp
+msgid "Your card is shown."
+msgstr "あなたのカードを表示しています。"
+
+#: pe/ui/restart.cpp
+msgid "Your changes apply the next time you open it."
+msgstr "変更は次にアプリを開いたときに反映されます。"
+
+#: pe/ui/setup.cpp
+msgid "Your character can stand on Home and move a little. Without it, the row of games has the whole width."
+msgstr "あなたのキャラクターがホームに立ち、少し動きます。いないときは、ゲームの列が幅いっぱいに広がります。"
+
+#. Home screen line under 'Start a game'.
+#: pe/ui/home.cpp
+msgid "Your games are in the library."
+msgstr "ゲームはライブラリにあります。"
+
+#. Update dialog: installing the new app version keeps the player's files.
+#: pe/ui/update.cpp
+msgid "Your games, saves and settings are kept."
+msgstr "ゲーム、セーブデータ、設定はそのまま残ります。"
+
+#: pe/ui/art.cpp
+msgid "Your key is saved. Art for your games downloads by itself now."
+msgstr "キーを保存しました。ゲームのアートは自動でダウンロードされます。"
+
+#: pe/ui/art.cpp
+msgid "Your key is saved. Turn on Download game art to use it."
+msgstr "キーを保存しました。使うには「背景アートをダウンロード」をオンにしてください。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Your keys and firmware work."
+msgstr "キーとファームウェアは使えます。"
+
+#: eden_services.cpp
+msgid "Your keys or firmware could not be read. Check that both were copied whole."
+msgstr "セットアップを検証できませんでした。ファームウェアとキーのファイルが読み込めて正しいか確認してください。"
+
+#: pe/ui/setup.cpp
+msgid "Your name, account and saves are never sent."
+msgstr "名前、アカウント、セーブデータは決して送信しません。"
+
+#: pe/ui/mods_browser.cpp, pe/ui/tokens.hpp
+msgid "Your own"
+msgstr "自分のもの"
+
+#: pe/ui/art.cpp
+msgid "Your own background"
+msgstr "自分の背景"
+
+#: pe/ui/art.cpp
+msgid "Your own card"
+msgstr "自分のカード"
+
+#: pe/ui/settings_model.cpp
+msgid "Your own: music/home.ogg or home.at9 in {0}, 48 kHz."
+msgstr "自分の曲：{0}のmusic/home.oggまたはhome.at9、48 kHz。"
+
+#: phone_file.cpp
+msgid "Your phone could not read this file. Choose it again."
+msgstr "スマートフォンでこのファイルを読み取れませんでした。もう一度選んでください。"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Your phone has to be on the same network as the PS5. The file is encrypted on the way."
+msgstr "スマートフォンはPS5と同じネットワークに接続してください。ファイルは暗号化して送られます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Your picture in the covers folder comes first."
+msgstr "coversフォルダーの自分の画像が優先されます。"
+
+#: pe/ui/settings_model.cpp
+msgid "Your picture in the covers folder. It comes before everything else."
+msgstr "coversフォルダーの自分の画像。ほかのどれよりも優先されます。"
+
+#: pe/ui/report_page.cpp
+msgid "Your report goes to {0}, where everyone can read it."
+msgstr "報告は{0}に送られ、誰でも読めます。"
+
+#: pe/ui/report_page.cpp
+msgid "Your report shows at {0} in about ten minutes."
+msgstr "報告は約10分後に{0}に表示されます。"
+
+#: pe/ui/save_sync.cpp
+msgid "Your save data is being compared with the server's."
+msgstr "セーブデータをサーバーのものと照合しています。"
+
+#: pe/ui/settings_model.cpp
+msgid "Your upload"
+msgstr "アップロードした画像"
+
+#: pe/ui/settings_model.cpp
+msgid "Your upload. Reset to automatic takes it away."
+msgstr "アップロードした画像です。「自動に戻す」で取り消せます。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Your version"
+msgstr "お使いのバージョン"
+
+#: pe/ui/setup.cpp
+msgid "{0} (games: {1})"
+msgstr "{0}（ゲーム：{1}）"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1}"
+msgstr "{0} / {1}"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1} h"
+msgstr "{0} / {1}時間"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1} min"
+msgstr "{0} / {1}分"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} achievements"
+msgstr "実績{0}個"
+
+#: eden_services.cpp
+msgid "{0} and {1}"
+msgstr "{0}と{1}"
+
+#: pe/ui/library.cpp
+msgid "{0} and {1} more"
+msgstr "{0}ほか{1}件"
+
+#: pe/ui/library.cpp
+msgid "{0} can't be on together with {1}"
+msgstr "{0}は{1}と同時にはオンにできません"
+
+#. {0} is how many DLC (add-on content) a game has installed.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} DLC"
+msgstr "DLC {0}個"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} downloads"
+msgstr "ダウンロード{0}件"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} downloads queued. FTP server on port {1}."
+msgstr "{0}件のダウンロードが待機中です。FTPサーバーはポート{1}です。"
+
+#: pe/ui/remote.cpp
+msgid "{0} folders, {1} files"
+msgstr "フォルダー{0}個、ファイル{1}個"
+
+#: pe/ui/space.cpp
+msgid "{0} free"
+msgstr "空き {0}"
+
+#. Exactly one game. In a language with more than two plural forms, word it so that it reads well with any number (Games: {0}).
+#: pe/ui/browse.cpp, pe/ui/remote.cpp
+msgid "{0} game"
+msgstr "ゲーム {0}本"
+
+#. Exactly one game. See '{0} game'.
+#: eden_services.cpp
+msgid "{0} game installed"
+msgstr "{0}本のゲームをインストール済み"
+
+#: pe/ui/remote.cpp
+msgid "{0} game lists could not be read."
+msgstr "{0}件のゲームリストを読み込めませんでした。"
+
+#. Any number of games other than one (also 0). See '{0} game'.
+#: pe/ui/browse.cpp, pe/ui/packs_draw.cpp, pe/ui/remote.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "{0} games"
+msgstr "ゲーム {0}本"
+
+#. Any number of games other than one. See '{0} game'.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} games installed"
+msgstr "{0}本のゲームをインストール済み"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} games you do not have"
+msgstr "持っていないゲーム {0}本"
+
+#: pe/ui/settings_model.cpp, pe/ui/space_data.hpp
+msgid "{0} GB"
+msgstr "{0} GB"
+
+#: pe/ui/start_memory.cpp
+msgid "{0} GB of memory is free and this game needs about {1} GB: it could stutter or stop. Close other apps, then close {app} and open it again. If this comes back, restart the console."
+msgstr "空きメモリは{0} GBですが、このゲームには約{1} GB必要です。カクついたり停止したりすることがあります。ほかのアプリを閉じてから、{app}を終了して開き直してください。繰り返す場合は本体を再起動してください。"
+
+#: pe/ui/home.cpp
+msgid "{0} h in total"
+msgstr "合計{0}時間"
+
+#: pe/ui/home.cpp
+msgid "{0} h {1} min in total"
+msgstr "合計{0}時間{1}分"
+
+#. {0} is 60 or 120 (hertz).
+#: pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "{0} Hz"
+msgstr "{0} Hz"
+
+#: pe/ui/profiles.cpp
+msgid "{0} is a new user here, with save data of their own. The picture at the top left changes who plays."
+msgstr "{0}は新しいユーザーで、専用のセーブデータを持ちます。左上の画像からプレイする人を切り替えます。"
+
+#: pe/ui/library.cpp
+msgid "{0} is no longer this game's."
+msgstr "{0}はこのゲームのものではなくなりました。"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} is not in the server's game list."
+msgstr "{0}はサーバーのゲーム一覧にありません。"
+
+#: pe/ui/library.cpp
+msgid "{0} is now this game's. Applies on next launch."
+msgstr "{0}をこのゲームのものにしました。次回の起動から適用されます。"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} is still being downloaded. Wait until it is done, or cancel it on its page."
+msgstr "{0}はまだダウンロード中です。完了を待つか、そのページでキャンセルしてください。"
+
+#: pe/ui/job.cpp
+msgid "{0} left"
+msgstr "残り{0}"
+
+#. How much less room a game will take: 5.2 GB less.
+#: pe/ui/space.cpp
+msgid "{0} less"
+msgstr "{0}減"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} likes"
+msgstr "いいね{0}件"
+
+#: pe/ui/art.cpp, pe/ui/mods_browser.cpp, pe/ui/space_data.hpp
+msgid "{0} MB"
+msgstr "{0} MB"
+
+#: pe/ui/job.cpp
+msgid "{0} MB/s"
+msgstr "{0} MB/秒"
+
+#: pe/ui/home.cpp
+msgid "{0} min in total"
+msgstr "合計{0}分"
+
+#. Exactly one mod, in the list of what a game comes with (Update 1.2.0, 2 DLC, 1 mod). See '{0} game'.
+#: pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "{0} mod"
+msgstr "MOD {0}個"
+
+#: pe/ui/versions.cpp
+msgid "{0} mod is made for another update, so no version was added for it."
+msgstr "{0}個のMODは別のアップデート向けのため、バージョンは追加されませんでした。"
+
+#. Any number of mods other than one. See '{0} mod'.
+#: pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "{0} mods"
+msgstr "MOD {0}個"
+
+#: pe/ui/versions.cpp
+msgid "{0} mods are made for other updates, so no versions were added for them."
+msgstr "{0}個のMODは別のアップデート向けのため、バージョンは追加されませんでした。"
+
+#. Exactly one file. See '{0} game'.
+#: pe/ui/browse.cpp
+msgid "{0} NCA file"
+msgstr "NCAファイル {0}個"
+
+#. Any number of files other than one. See '{0} game'.
+#: pe/ui/browse.cpp
+msgid "{0} NCA files"
+msgstr "NCAファイル {0}個"
+
+#. {0} is a language name. Shown beside a game that lacks that language.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} not available"
+msgstr "{0}は利用不可"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} of its achievements are left out: a pack can only read the save."
+msgstr "{0}個の実績は含まれません。パックはセーブデータを読むことしかできません。"
+
+#: eden_services.cpp, pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp, pe/ui/art_question.cpp, pe/ui/browse.cpp, pe/ui/components.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Position in a list: 3 OF 12.
+#: pe/ui/widgets.cpp
+msgid "{0} OF {1}"
+msgstr "{0} / {1}"
+
+#: pe/ui/versions.cpp
+msgid "{0} of {1} DLC"
+msgstr "DLC {1}個中{0}個"
+
+#. In the same list, when some of the game's mods are switched off: 1 of 2 mods on. Keep it short.
+#: pe/ui/library.cpp
+msgid "{0} of {1} mods on"
+msgstr "MOD {1}個中{0}個オン"
+
+#. How many of a game's mods are switched on: 2 of 3 on.
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/versions.cpp
+msgid "{0} of {1} on"
+msgstr "{1}個中{0}個オン"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} of {1} users"
+msgstr "ユーザー{1}人中{0}人"
+
+#: pe/ui/space.cpp
+msgid "{0} on"
+msgstr "{0}個オン"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} on {1}"
+msgstr "{1}の{0}"
+
+#: pe/ui/multiplayer.cpp
+msgid "{0} public rooms"
+msgstr "公開ルーム {0}件"
+
+#. How much less room mods take since they were compressed (nothing to do with save data).
+#: pe/ui/space.cpp
+msgid "{0} saved"
+msgstr "{0}節約"
+
+#: pe/ui/achievement_saves.cpp
+msgid "{0} saves"
+msgstr "セーブデータ{0}件"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} shares"
+msgstr "共有{0}件"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "{0} sources"
+msgstr "{0}件のダウンロード元"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} steps"
+msgstr "{0}ステップ"
+
+#: pe/ui/user_page_look.cpp
+msgid "{0} users"
+msgstr "ユーザー{0}人"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp
+msgid "{0} versions"
+msgstr "バージョン{0}個"
+
+#: pe/ui/library.cpp
+msgid "{0} was removed."
+msgstr "{0}を削除しました。"
+
+#: pe/ui/achievements.cpp
+msgid "{0} {1} {2}"
+msgstr "{0} {1} {2}"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} · {1}"
+msgstr "{0} · {1}"
+
+#. A percentage (a volume): write it as the language does, for example with a space before the sign.
+#: pe/ui/check.cpp, pe/ui/job.cpp, pe/ui/remote.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp, pe/ui/update.cpp
+msgid "{0}%"
+msgstr "{0}%"
+
+#: eden_services.cpp
+msgid "{0}, {1}"
+msgstr "{0}、{1}"
+
+#: pe/ui/library.cpp
+msgid "{0}. The mod says so itself, so it can't be changed."
+msgstr "{0}。MOD自体にそう指定されているため、変更できません。"
+
+#. {0} is a folder; NSP and XCI are file types.
+#: pe/ui/browse.cpp
+msgid "{0}/ (NSP or XCI)"
+msgstr "{0}/（NSPまたはXCI）"
+
+#. {0} is the mods folder; inside it each game has a folder named after its ID (16 letters and digits).
+#: pe/ui/browse.cpp
+msgid "{0}/ (one folder per game ID)"
+msgstr "{0}/（タイトルIDごとに1フォルダー）"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "{0}: {1}"
+msgstr "{0}：{1}"
+
+#: pe/ui/library.cpp
+msgid "{0}: {1}. Triangle changes what it works with."
+msgstr "{0}：{1}。サンカクで対応先を変更できます。"
+
+#: pe/ui/versions.cpp
+msgid "{1} DLC in {0} cannot be opened: the tickets are missing. Dump the file again with its tickets."
+msgstr "{0}の{1}個のDLCを開けません：チケットがありません。チケットを含めてファイルをもう一度ダンプしてください。"
+
+#. Shown on the home screen after the app crashed and started again.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{app} closed unexpectedly. A crash report was saved with its logs."
+msgstr "{app}が予期せず終了しました。クラッシュレポートとログを保存しました。"
+
+#: eden_services.cpp
+msgid "{app} closed unexpectedly. A crash report was saved. Logs were off: turn them on in Settings > Diagnostics for more detail if it happens again."
+msgstr "{app}が予期せず終了しました。クラッシュレポートを保存しました。ログはオフでした。再発する場合に詳しく調べるには、「設定 > 診断」でログをオンにしてください。"
+
+#: pe/ui/update.cpp
+msgid "{app} closes now."
+msgstr "{app}を終了します。"
+
+#: pe/ui/update.cpp
+msgid "{app} closes to finish the update."
+msgstr "アップデートを完了するため{app}を終了します。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{app} could not get access to the console's storage, so it cannot read your settings, saves and games. Nothing was changed. Close {app} and open it again. (Code {0})"
+msgstr "{app} は本体のストレージにアクセスできなかったため、設定、セーブデータ、ゲームを読み込めません。何も変更されていません。{app} を終了して、もう一度開いてください。（コード {0}）"
+
+#: pe/ui/update.cpp
+msgid "{app} was not changed."
+msgstr "{app}は変更されていません。"

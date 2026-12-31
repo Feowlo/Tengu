@@ -1,0 +1,109 @@
+#!/usr/bin/python3 -IB
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Stands in for the compilers while tools/run-checks runs. A program whose preprocessed sources, options and objects
+are those of an earlier run is copied from there instead of built again; everything else goes to the compiler as it is.
+It also notes which of the tree's files were included ($EG_CHECKS_TRACE)."""
+import fcntl
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+BASE = os.environ['EG_CHECKS_BASE']
+TREE = BASE + '/work/tree/'
+SOURCES = ('.c', '.cc', '.cpp', '.cxx')
+name, args = os.path.basename(sys.argv[0]), sys.argv[1:]
+real = shutil.which(name, path=':'.join(p for p in os.environ['PATH'].split(':') if p != BASE + '/bin'))
+
+if '-o' not in args or any(a in ('-E', '-S', '-M', '-MM', '-MD', '-MMD', '-fsyntax-only') for a in args):
+    os.execv(real, [real, *args])
+output = args[args.index('-o') + 1]
+data = sys.stdin.buffer.read() if '-' in args else None
+given = {'input': data} if data is not None else {'stdin': subprocess.DEVNULL}
+
+
+def hide(text):
+    """Without the names of the checks' temporary folders, which differ each time."""
+    return re.sub(re.escape(BASE) + r'/tmp/(?:t-[\w-]+/)?[\w.-]+', 'TMP', text).encode('utf-8', 'surrogateescape')
+
+
+def turn():
+    """A few at a time ($EG_CHECKS_JOBS), however many a check starts at once (tools/launcher/preview.sh starts a hundred)."""
+    while True:
+        for n in range(int(os.environ.get('EG_CHECKS_JOBS', '2'))):
+            slot = open(f'{BASE}/turn-{n}', 'w')
+            try:
+                fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return slot
+            except OSError:
+                slot.close()
+        time.sleep(0.05)
+
+
+held = turn()  # until this ends
+version = os.stat(os.path.realpath(real))
+key = hashlib.sha256(f'{name} {version.st_size} {version.st_mtime_ns}'.encode())
+front, sources = [real], False
+i = 0
+while i < len(args):
+    a = args[i]
+    i += 1
+    if a == '-o':
+        i += 1
+    elif a in ('-include', '-imacros', '-x', '-isystem', '-I', '-idirafter'):
+        front += [a, args[i]]
+        i += 1
+        if a == '-x':
+            key.update(b'\0-x' + args[i - 1].encode())
+    elif a == '-' or a.endswith(SOURCES) and os.path.isfile(a):
+        front.append(a)
+        key.update(b'\0source')
+        sources = True
+    elif a == '-c' or a.startswith(('-l', '-L', '-Wl,', '-fuse-ld')):
+        key.update(b'\0' + hide(a))
+    elif not a.startswith('-') and os.path.isfile(a):  # an object or a library
+        with open(a, 'rb') as file:
+            key.update(b'\0' + hashlib.file_digest(file, 'sha256').digest())
+    else:
+        front.append(a)
+        if not a.startswith('-I'):  # what the folders hold is in the preprocessed text
+            # (A temporary folder in a -D ends up in the program: tools/check-page-helper.sh.)
+            key.update(b'\0' + (a.encode() if a.startswith('-D') else hide(a)))
+if sources:
+    text = subprocess.run([*front, '-E'], capture_output=True, **given)
+    if text.returncode:  # the compiler says it better
+        sys.exit(subprocess.run([real, *args], **given).returncode)
+    lines, files = [], set()
+    for line in text.stdout.decode('utf-8', 'surrogateescape').split('\n'):
+        mark = re.match(r'# \d+ "([^"]*)"', line)
+        if mark:
+            files.add(mark[1])
+        elif line and not line.isspace():
+            lines.append(line)
+    key.update(hide('\n'.join(lines)))
+    if os.environ.get('EG_CHECKS_TRACE'):
+        files = {os.path.normpath(os.path.join(os.getcwd(), f)).replace(BASE + '/cache/source/', TREE + 'Eglantine/', 1) for f in files}
+        with open(os.environ['EG_CHECKS_TRACE'], 'a') as trace:
+            trace.write(''.join(f[len(TREE):] + '\n' for f in sorted(files) if f.startswith(TREE)))
+kept = f'{BASE}/programs/{key.hexdigest()[:40]}'
+if os.path.exists(kept):
+    os.utime(kept)
+    shutil.copy2(kept, output)
+    if os.path.exists(kept + '.txt'):
+        os.utime(kept + '.txt')
+        with open(kept + '.txt', 'rb') as said:
+            sys.stderr.buffer.write(said.read())
+    sys.exit(0)
+run = subprocess.run([real, *args], stderr=subprocess.PIPE, **given)
+sys.stderr.buffer.write(run.stderr)
+if run.returncode == 0 and os.path.isfile(output):
+    if run.stderr:
+        with open(kept + '.txt', 'wb') as said:
+            said.write(run.stderr)
+    new = f'{kept}.{os.getpid()}'  # (two checks may build the same at once)
+    shutil.copy2(output, new)
+    os.replace(new, kept)
+sys.exit(run.returncode)

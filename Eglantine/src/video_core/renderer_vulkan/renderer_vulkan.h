@@ -1,0 +1,197 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
+
+#include <memory>
+#include <string>
+#include <thread>
+#include <variant>
+
+#include "common/dynamic_library.h"
+#include "video_core/host1x/gpu_device_memory_manager.h"
+#include "video_core/renderer_base.h"
+#ifdef HAS_LSFG
+#include "video_core/renderer_vulkan/present/frame_gen.h"
+#endif
+#include "video_core/renderer_vulkan/vk_blit_screen.h"
+#include "video_core/renderer_vulkan/vk_nvn_direct_astc.h"
+#include "video_core/renderer_vulkan/vk_nvn_direct_shaders.h"
+#include "video_core/renderer_vulkan/vk_present_manager.h"
+#include "video_core/renderer_vulkan/vk_rasterizer.h"
+#include "video_core/renderer_vulkan/vk_scheduler.h"
+#include "video_core/renderer_vulkan/vk_state_tracker.h"
+#include "video_core/renderer_vulkan/vk_swapchain.h"
+#include "video_core/renderer_vulkan/vk_turbo_mode.h"
+#include "video_core/vulkan_common/vulkan_device.h"
+#include "video_core/vulkan_common/vulkan_memory_allocator.h"
+#include "video_core/vulkan_common/vulkan_wrapper.h"
+#if defined(EGLANTINE_STREAMLINE) && !defined(HAS_LSFG)
+#include "video_core/vulkan_common/streamline.h"
+#endif
+
+namespace Core::Memory {
+class Memory;
+}
+
+namespace Tegra {
+class GPU;
+}
+
+namespace Vulkan {
+
+#ifdef LICHII_NVN_DIRECT
+struct NvnDirectMemory;
+#endif
+
+Device CreateDevice(const vk::Instance& instance, const vk::InstanceDispatch& dld,
+                    VkSurfaceKHR surface);
+
+class RendererVulkan final : public VideoCore::RendererBase {
+public:
+    explicit RendererVulkan(Core::Frontend::EmuWindow& emu_window,
+                            Tegra::MaxwellDeviceMemoryManager& device_memory_, Tegra::GPU& gpu_,
+                            std::unique_ptr<Core::Frontend::GraphicsContext> context_);
+    ~RendererVulkan() override;
+
+    void PresentLoading();
+    void StartClosingScreen() override;
+    void StopClosingScreen() override;
+    void Composite(std::span<const Tegra::FramebufferConfig> framebuffers) override;
+
+    bool PresentCaptureStart(u32 frames, u32 width, u32 height) override {
+        return present_manager.StartPresentCapture(frames, width, height);
+    }
+    bool PresentCaptureNext(PresentPicture& picture) override {
+        return present_manager.NextPresentCapture(picture);
+    }
+
+    std::vector<u8> GetAppletCaptureBuffer() override;
+
+    VideoCore::RasterizerInterface* ReadRasterizer() override {
+        return &rasterizer;
+    }
+
+    [[nodiscard]] std::string GetDeviceVendor() const override {
+        return device.GetDriverName();
+    }
+
+    [[nodiscard]] VideoCore::FrameGenStatus GetFrameGenStatus() const override {
+#ifdef HAS_LSFG
+        return frame_gen.CurrentStatus();
+#else
+#ifdef EGLANTINE_STREAMLINE
+        if (Streamline::FrameGenActive()) {
+            return {.state = VideoCore::FrameGenState::NvidiaFrameGen};
+        }
+#endif
+        return {.state = VideoCore::FrameGenState::UnsupportedBuild};
+#endif
+    }
+
+#ifdef EGLANTINE_STREAMLINE
+    [[nodiscard]] VideoCore::DlssStatus GetDlssStatus() const override;
+#endif
+
+    void RequestGpuBusySample() override {
+        scheduler.RequestGpuBusySample();
+    }
+
+    [[nodiscard]] std::optional<double> GetGpuBusyMs() const override {
+        return scheduler.GpuBusyMs();
+    }
+
+    // Enhanced platform-specific initialization
+    void InitializePlatformSpecific();
+
+private:
+    Common::DkbFrameTrace::RateLimit trace_cpu_rate;
+    std::chrono::steady_clock::time_point trace_last_frame{};
+    u64 trace_frame{};
+
+    void InterpolateFrames(Frame* prev_frame, Frame* curr_frame);
+    Frame* previous_frame = nullptr;  // Store the previous frame for interpolation
+    VkCommandBuffer BeginSingleTimeCommands();
+    void EndSingleTimeCommands(VkCommandBuffer command_buffer);
+    void Report() const;
+    /// The surface the swapchain is made for, once the device exists.
+    VkSurfaceKHR PresentationSurface();
+
+    /// The encoding and luminances this frame is presented with; picks the swapchain format
+    /// again when the HDR settings or the monitor's state changed.
+    HdrPresent UpdateHdrPresent();
+    /// SDR, with the luminances the game was told: screenshots and captures tone map HDR layers.
+    HdrPresent CaptureHdrPresent() const;
+
+    vk::Buffer& RenderToBuffer(std::span<const Tegra::FramebufferConfig> framebuffers,
+                               const Layout::FramebufferLayout& layout, VkFormat format,
+                               VkDeviceSize buffer_size);
+    void RenderScreenshot(std::span<const Tegra::FramebufferConfig> framebuffers);
+    void RenderAppletCaptureLayer(std::span<const Tegra::FramebufferConfig> framebuffers);
+
+    std::vector<Tegra::FramebufferConfig> applet_capture_layers;
+    std::vector<Tegra::FramebufferConfig> screenshot_layer_scratch;
+
+    Tegra::MaxwellDeviceMemoryManager& device_memory;
+    Tegra::GPU& gpu;
+
+    std::shared_ptr<Common::DynamicLibrary> library;
+    vk::InstanceDispatch dld;
+#ifdef EGLANTINE_STREAMLINE
+    bool streamline_started; ///< NVIDIA Streamline starts before the instance.
+#endif
+
+    // Keep original handles for compatibility with existing code
+    vk::Instance instance;
+
+    vk::DebugUtilsMessenger debug_messenger;
+    vk::DebugUtilsMessenger address_messenger;
+
+    vk::SurfaceKHR surface;
+
+    Device device;
+    MemoryAllocator memory_allocator;
+    StateTracker state_tracker;
+    Scheduler scheduler;
+    Swapchain swapchain;
+    PresentManager present_manager;
+    BlitScreen blit_swapchain;
+    BlitScreen blit_capture;
+    BlitScreen blit_applet;
+    RasterizerVulkan rasterizer;
+#ifdef HAS_LSFG
+    FrameGen frame_gen;
+#endif
+    std::optional<TurboMode> turbo_mode;
+#ifdef LICHII_NVN_DIRECT
+    std::optional<NvnDirectAstc> nvn_direct_astc; ///< The replay's ASTC decode (NVN2 direct mode).
+    std::optional<NvnDirectShaders> nvn_direct_shaders; ///< The replay's shader recompiler.
+    std::unique_ptr<NvnDirectMemory> nvn_direct_memory; ///< The replay's memory figures.
+    std::jthread vram_trace;
+#endif
+
+    Frame applet_frame;
+
+    u64 output_format_key{~u64{}};
+    u32 output_luminance_key{};
+    VkSurfaceFormatKHR output_format{};
+    f32 output_reference_white{};
+    f32 output_peak{};
+
+    // DrawToFrame recreates the image when the layout size or format changes.
+    Frame screenshot_frame{};
+    // The screenshots' readback buffer, made once and kept (RenderToBuffer).
+    vk::Buffer screenshot_buffer;
+    VkDeviceSize screenshot_buffer_size{};
+    u64 screenshot_readbacks{}, screenshot_readbacks_unwritten{};
+    /// A screenshot waits for its frame's present to read the swapchain image back.
+    bool scanout_shot_pending{};
+    void FinishScanoutShot();
+    /// (EglantinePS5) Presents the closing screen while the game is torn down (StartClosingScreen):
+    /// last, so it is stopped before anything it uses goes (the destructor stops it first anyway).
+    std::jthread closing_screen;
+};
+
+} // namespace Vulkan

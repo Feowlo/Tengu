@@ -1,0 +1,9 @@
+libarchive 3.8.12 (https://libarchive.org), from its official release, SHA-256 checked.
+Copyright (c) 2003-2026 Tim Kientzle and others. BSD licence: see COPYING (some files carry their
+own notices: BSD, public domain, CC0).
+
+Here: only what reading zip, 7z, rar and rar5 needs (the sources unchanged), and config.h, written
+for EglantinePS5. No UnRAR code: the rar readers are libarchive's own.
+
+test/: a few sample archives of libarchive's own tests (the same licence), uuencoded as they ship,
+for tools/check-mods.py.

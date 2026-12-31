@@ -1,0 +1,2211 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: MIT
+
+// EglantinePS5: the ASTC decoder with a thread per texel (EDEN_NX2_ASTC_DECODER, vk_nvn_direct_astc.cpp). The decode
+// functions are Hans-Kristian Arntzen's (Granite's astc.comp, as Mesa carries it in src/compiler/glsl/astc_decoder.glsl
+// for vk_texcompress_astc), unchanged apart from where their tables come from. astc_decoder.comp (yuzu's) runs a thread
+// per block that loops over the block's texels, with 24 KB of workgroup arrays for its integer sequences: few threads
+// (4096 for a 512 x 512 level of 8x8 blocks), the lanes of a wave in different blocks and modes. Here a workgroup is
+// 2 x 2 blocks with a thread per texel (local size = the block's size x 4, specialization constants 0 and 1): every
+// thread reads its block, decodes only what its own texel needs (its partition's endpoints, the up to four weights
+// around it) through small tables (textures/astc_luts.cpp: trit / quint decode, unquantization, the endpoint
+// quantizer by remaining bits, the partition of each texel by seed) and writes one texel; no shared memory, and the
+// threads of a block take the same path.
+// The block's address in the block-linear input and the output (RGBA8, the 16-bit result over 65535; an invalid block
+// transparent black; HDR endpoint modes as half floats clamped to 0..1) are astc_decoder.comp's, so bc_encoder.comp
+// reads the same texels from either.
+
+#version 460 core
+// (ASTC_TRANSCODE: this file is compiled a second time with -DASTC_TRANSCODE, for the BC7 transcoder at its end; what
+// the define brings in is all inside #ifdef / #else, so this shader's SPIR-V is what it was without it.
+// ASTC_SHARED, the same way: this decoder with a block's weights and endpoints read once a block, after the
+// transcoder. ASTC_BATCH, with or without ASTC_SHARED: the decoder's dispatch over several levels, astc_batch.glsl)
+#if defined(ASTC_TRANSCODE) || defined(ASTC_BATCH)
+#extension GL_GOOGLE_include_directive : enable
+#endif
+
+/* Copyright (c) 2020-2022 Hans-Kristian Arntzen
+ * Copyright (c) 2022 Intel Corporation
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining
+ * a copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+#ifdef ASTC_TRANSCODE
+// The transcoder (below, "ASTC_TRANSCODE"): a thread an ASTC block, whose size is in the push constants; a workgroup
+// is 8 x 8 blocks
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+#define ASTC_BLOCK_SIZE block_dims
+
+layout(push_constant) uniform PushConstants {
+    uvec2 block_dims;        // 4 or 8 a side
+    uint layer_stride;
+    uint block_size;
+    uint x_shift;
+    uint block_height;
+    uint block_height_mask;
+    uint native_tiling;
+    uvec2 texel_end;         // the texels converted: the level's, or the tile's of it
+    uint partition_base;     // where lut[] holds the partition table of this block size
+};
+#else
+#define ASTC_BLOCK_SIZE gl_WorkGroupSize.xy
+#ifdef ASTC_SHARED
+// (below, "ASTC_SHARED": one block or 2 x 2 blocks a workgroup, constant 2)
+layout(local_size_x_id = 0, local_size_y_id = 1, local_size_z_id = 2) in;
+#else
+layout(local_size_x_id = 0, local_size_y_id = 1, local_size_z = 4) in;
+#endif
+
+#ifdef ASTC_BATCH
+// (the level's values of these push constants come from its entry of the batch's table instead: batch_begin below)
+uvec2 texel_end;
+uint block_size;
+uint x_shift;
+uint block_height;
+uint block_height_mask;
+uint native_tiling;
+uint partition_base;
+#else
+layout(push_constant) uniform PushConstants {
+    uvec2 block_dims;        // (astc_decoder.comp's first 32 bytes; the block's size is the local size here)
+    uint layer_stride;
+    uint block_size;
+    uint x_shift;
+    uint block_height;
+    uint block_height_mask;
+    uint native_tiling;
+    uvec2 texel_end;         // the texels decoded: the level's, or the tile's of it
+    uint partition_base;     // where lut[] holds the partition table of this block size
+};
+#endif
+#endif
+
+layout(binding = 0, std430) readonly restrict buffer InputBufferU32 {
+    uvec4 astc_data[];
+};
+#ifndef ASTC_TRANSCODE
+layout(binding = 1) uniform writeonly restrict image2DArray dest_image;
+#endif
+// The tables (textures/astc_luts.cpp), one 32-bit word an entry except the partition tables (a byte a texel)
+layout(binding = 2, std430) readonly restrict buffer Luts {
+    uint lut[];
+};
+#ifdef ASTC_BATCH
+// EglantinePS5 (DM_VK_ASTC_BATCH): a workgroup of a level of the batch (astc_batch.glsl). Its entry (16 words,
+// vk_nvn_direct_astc_batch.h): the first workgroup, the workgroups a row, the push constants above (texel_end x and y,
+// block_size, x_shift, block_height, block_height_mask, native_tiling, partition_base), the level's ASTC blocks in
+// astc_data (the first and the end, in 16 bytes; the whole buffer is bound) and its slot (the layer of dest_image).
+#ifdef ASTC_TRANSCODE
+#error "ASTC_BATCH is the texel decoder's (with or without ASTC_SHARED)"
+#endif
+#include "astc_batch.glsl"
+uint batch_source;
+uint batch_source_end;
+bool batch_begin()
+{
+    if (!batch_find(16u))
+        return false;
+    texel_end = uvec2(batch_table[batch_entry + 2u], batch_table[batch_entry + 3u]);
+    block_size = batch_table[batch_entry + 4u];
+    x_shift = batch_table[batch_entry + 5u];
+    block_height = batch_table[batch_entry + 6u];
+    block_height_mask = batch_table[batch_entry + 7u];
+    native_tiling = batch_table[batch_entry + 8u];
+    partition_base = batch_table[batch_entry + 9u];
+    batch_source = batch_table[batch_entry + 10u];
+    batch_source_end = batch_table[batch_entry + 11u];
+    batch_layer = int(batch_table[batch_entry + 12u]);
+    return true;
+}
+// A block of the level: its index in the level's bytes, as the level's own dispatch read them from its binding (past
+// them, zeros, as a read past the binding's range gives with robust buffer access)
+uvec4 batch_payload(uint index)
+{
+    const uint at = batch_source + index;
+    return at < batch_source_end ? astc_data[at] : uvec4(0u);
+}
+#define ASTC_GROUP_ID batch_group
+#define ASTC_LAYER batch_layer
+#define ASTC_PAYLOAD(index) batch_payload(index)
+#else
+#define ASTC_GROUP_ID gl_WorkGroupID.xy
+#define ASTC_LAYER 0
+#define ASTC_PAYLOAD(index) astc_data[index]
+#endif
+#ifdef ASTC_SHARED
+// What the threads of a block read for each other (main() below), for each of the group's up to 4 blocks: the weights
+// unquantized, the endpoint values unquantized, each partition's two endpoints and its decode mode. sh_base: this
+// thread's block of the group
+shared uint sh_weights[4 * 64];
+shared uint sh_values[4 * 18];
+shared ivec4 sh_endpoints[4 * 4 * 2];
+shared int sh_modes[4 * 4];
+int sh_base;
+#endif
+const int LUT_ENDPOINT_QUANT = 0;       // [9 pairs][128 bits left]: bits | trits << 4 | quints << 5 | unquantize offset << 8
+const int LUT_ENDPOINT_UNQUANT = 1152;  // [2048]
+const int LUT_WEIGHT_QUANT = 3200;      // [16 weight modes]: bits | trits << 8 | quints << 16 | unquantize offset << 24
+const int LUT_WEIGHT_UNQUANT = 3216;    // [256]
+const int LUT_TRIT_QUINT = 3472;        // [256 trits][128 quints]
+
+ivec4 lut_unpack_endpoint_quant(uint v)
+{
+    return ivec4(int(v & 15u), int((v >> 4) & 1u), int((v >> 5) & 1u), int(v >> 8));
+}
+
+ivec4 lut_unpack_weight_quant(uint v)
+{
+    return ivec4(int(v & 255u), int((v >> 8) & 255u), int((v >> 16) & 255u), int(v >> 24));
+}
+
+const bool DECODE_8BIT = false;
+
+const int MODE_LDR = 0;
+const int MODE_HDR = 1;
+const int MODE_HDR_LDR_ALPHA = 2;
+
+const uvec4 error_color = uvec4(255, 0, 255, 255);
+
+/* bitextract.h */
+int extract_bits(uvec4 payload, int offset, int bits)
+{
+        int last_offset = offset + bits - 1;
+        int result;
+
+        if (bits <= 0)
+                result = 0;
+        else if ((last_offset >> 5) == (offset >> 5))
+                result = int(bitfieldExtract(payload[offset >> 5], offset & 31, bits));
+        else
+        {
+                int first_bits = 32 - (offset & 31);
+                int result_first = int(bitfieldExtract(payload[offset >> 5], offset & 31, first_bits));
+                int result_second = int(bitfieldExtract(payload[(offset >> 5) + 1], 0, bits - first_bits));
+                result = result_first | (result_second << first_bits);
+        }
+        return result;
+}
+
+/* bitextract.h */
+int extract_bits_sign(uvec4 payload, int offset, int bits)
+{
+        int last_offset = offset + bits - 1;
+        int result;
+
+        if (bits <= 0)
+                result = 0;
+        else if ((last_offset >> 5) == (offset >> 5))
+                result = bitfieldExtract(int(payload[offset >> 5]), offset & 31, bits);
+        else
+        {
+                int first_bits = 32 - (offset & 31);
+                int result_first = int(bitfieldExtract(payload[offset >> 5], offset & 31, first_bits));
+                int result_second = bitfieldExtract(int(payload[(offset >> 5) + 1]), 0, bits - first_bits);
+                result = result_first | (result_second << first_bits);
+        }
+        return result;
+}
+
+/* bitextract.h */
+int extract_bits_reverse(uvec4 payload, int offset, int bits)
+{
+        int last_offset = offset + bits - 1;
+        int result;
+
+        if (bits <= 0)
+                result = 0;
+        else if ((last_offset >> 5) == (offset >> 5))
+                result = int(bitfieldReverse(bitfieldExtract(payload[offset >> 5], offset & 31, bits)) >> (32 - bits));
+        else
+        {
+                int first_bits = 32 - (offset & 31);
+                uint result_first = bitfieldExtract(payload[offset >> 5], offset & 31, first_bits);
+                uint result_second = bitfieldExtract(payload[(offset >> 5) + 1], 0, bits - first_bits);
+                result = int(bitfieldReverse(result_first | (result_second << first_bits)) >> (32 - bits));
+        }
+        return result;
+}
+
+void swap(inout int a, inout int b)
+{
+    int tmp = a;
+    a = b;
+    b = tmp;
+}
+
+ivec4 interpolate_endpoint(ivec4 ep0, ivec4 ep1, ivec4 weight, int decode_mode)
+{
+    if (decode_mode == MODE_HDR)
+    {
+        ep0 <<= 4;
+        ep1 <<= 4;
+    }
+    else if (decode_mode == MODE_HDR_LDR_ALPHA)
+    {
+        ep0.rgb <<= 4;
+        ep1.rgb <<= 4;
+        ep0.a *= 0x101;
+        ep1.a *= 0x101;
+    }
+    else if (DECODE_8BIT)
+    {
+        // This isn't quite right in all cases.
+        // In normal ASTC with sRGB, the alpha channel is supposed to
+        // be decoded as FP16,
+        // even when color components are SRGB 8-bit (?!?!?!?!).
+        // This is correct if decode_unorm8 mode is used though,
+        // for sanity, we're going to assume unorm8 decoding mode
+        // is implied when using sRGB.
+        ep0 = (ep0 << 8) | ivec4(0x80);
+        ep1 = (ep1 << 8) | ivec4(0x80);
+    }
+    else
+    {
+        ep0 *= 0x101;
+        ep1 *= 0x101;
+    }
+
+    ivec4 color = (ep0 * (64 - weight) + ep1 * weight + 32) >> 6;
+    return color;
+}
+
+bvec4 bvec_or(bvec4 a, bvec4 b)
+{
+    return bvec4(ivec4(a) | ivec4(b));
+}
+
+uint round_down_quantize_fp16(int color)
+{
+    // ASTC has a very peculiar way of converting the decoded result to FP16.
+    // 0xffff -> 1.0, and for everything else we get roundDownQuantizeFP16(vec4(c) / vec4(0x10000)).
+    int msb = findMSB(color);
+    int shamt = msb;
+    int m = ((color << 10) >> shamt) & 0x3ff;
+    int e = msb - 1;
+    uint decoded = color == 0xffff ? 0x3c00u : uint(e < 1 ? (color << 8) : (m | (e << 10)));
+    return decoded;
+}
+
+uvec4 round_down_quantize_fp16(ivec4 color)
+{
+    // ASTC has a very peculiar way of converting the decoded result to FP16.
+    // 0xffff -> 1.0, and for everything else we get roundDownQuantizeFP16(vec4(c) / vec4(0x10000)).
+    ivec4 msb = findMSB(color);
+    ivec4 shamt = msb;
+    ivec4 m = ((color << 10) >> shamt) & 0x3ff;
+    ivec4 e = msb - 1;
+    uvec4 decoded = uvec4(m | (e << 10));
+    uvec4 denorm_decode = uvec4(color << 8);
+    decoded = mix(decoded, uvec4(denorm_decode), lessThan(e, ivec4(1)));
+    decoded = mix(decoded, uvec4(0x3c00), equal(color, ivec4(0xffff)));
+    return decoded;
+}
+
+uvec4 decode_fp16(ivec4 color, int decode_mode)
+{
+    if (decode_mode != MODE_LDR)
+    {
+        // Interpret the value as FP16, but with some extra fixups along the way to make the interpolation more
+        // logarithmic (apparently). From spec:
+        ivec4 e = color >> 11;
+        ivec4 m = color & 0x7ff;
+        ivec4 mt = 4 * m - 512;
+        mt = mix(mt, ivec4(3 * m), lessThan(m, ivec4(512)));
+        mt = mix(mt, ivec4(5 * m - 2048), greaterThanEqual(m, ivec4(1536)));
+
+        ivec4 decoded = (e << 10) + (mt >> 3);
+        // +Inf or NaN are decoded to 0x7bff (max finite value).
+        decoded = mix(decoded, ivec4(0x7bff), bvec_or(greaterThan(decoded & 0x7fff, ivec4(0x7c00)), equal(decoded, ivec4(0x7c00))));
+
+        if (decode_mode == MODE_HDR_LDR_ALPHA)
+            decoded.a = int(round_down_quantize_fp16(color.a));
+
+        return uvec4(decoded);
+    }
+    else
+    {
+        return round_down_quantize_fp16(color);
+    }
+}
+
+struct BlockMode
+{
+    ivec2 weight_grid_size;
+    int weight_mode_index;
+    int num_partitions;
+    int seed;
+    int cem;
+    int config_bits;
+    int primary_config_bits;
+    bool dual_plane;
+    bool void_extent;
+};
+
+bool decode_error = false;
+
+BlockMode decode_block_mode(uvec4 payload)
+{
+    BlockMode mode;
+    mode.void_extent = (payload.x & 0x1ffu) == 0x1fcu;
+    if (mode.void_extent)
+        return mode;
+
+    mode.dual_plane = (payload.x & (1u << 10u)) != 0u;
+
+    uint higher = (payload.x >> 2u) & 3u;
+    uint lower = payload.x & 3u;
+
+    if (lower != 0u)
+    {
+        mode.weight_mode_index = int((payload.x >> 4u) & 1u);
+        mode.weight_mode_index |= int((payload.x << 1u) & 6u);
+        mode.weight_mode_index |= int((payload.x >> 6u) & 8u);
+
+        if (higher < 2u)
+        {
+            mode.weight_grid_size.x = int(bitfieldExtract(payload.x, 7, 2) + 4u + 4u * higher);
+            mode.weight_grid_size.y = int(bitfieldExtract(payload.x, 5, 2) + 2u);
+        }
+        else if (higher == 2u)
+        {
+            mode.weight_grid_size.x = int(bitfieldExtract(payload.x, 5, 2) + 2u);
+            mode.weight_grid_size.y = int(bitfieldExtract(payload.x, 7, 2) + 8u);
+        }
+        else
+        {
+            if ((payload.x & (1u << 8u)) != 0u)
+            {
+                mode.weight_grid_size.x = int(bitfieldExtract(payload.x, 7, 1) + 2u);
+                mode.weight_grid_size.y = int(bitfieldExtract(payload.x, 5, 2) + 2u);
+            }
+            else
+            {
+                mode.weight_grid_size.x = int(bitfieldExtract(payload.x, 5, 2) + 2u);
+                mode.weight_grid_size.y = int(bitfieldExtract(payload.x, 7, 1) + 6u);
+            }
+        }
+    }
+    else
+    {
+        int p3 = int(bitfieldExtract(payload.x, 9, 1));
+        int hi = int(bitfieldExtract(payload.x, 7, 2));
+        int lo = int(bitfieldExtract(payload.x, 5, 2));
+        if (hi == 0)
+        {
+            mode.weight_grid_size.x = 12;
+            mode.weight_grid_size.y = lo + 2;
+        }
+        else if (hi == 1)
+        {
+            mode.weight_grid_size.x = lo + 2;
+            mode.weight_grid_size.y = 12;
+        }
+        else if (hi == 2)
+        {
+            mode.dual_plane = false;
+            p3 = 0;
+            mode.weight_grid_size.x = lo + 6;
+            mode.weight_grid_size.y = int(bitfieldExtract(payload.x, 9, 2) + 6u);
+        }
+        else
+        {
+            if (lo == 0)
+                mode.weight_grid_size = ivec2(6, 10);
+            else if (lo == 1)
+                mode.weight_grid_size = ivec2(10, 6);
+            else
+                decode_error = true;
+        }
+
+        int p0 = int(bitfieldExtract(payload.x, 4, 1));
+        int p1 = int(bitfieldExtract(payload.x, 2, 1));
+        int p2 = int(bitfieldExtract(payload.x, 3, 1));
+        mode.weight_mode_index = p0 + (p1 << 1) + (p2 << 2) + (p3 << 3);
+    }
+
+    // 11 bits for block mode.
+    // 2 bits for partition select
+    // If partitions > 1:
+    //   4 bits CEM selector
+    //   If dual_plane:
+    //     2 bits of CCS
+    // else:
+    //   10 for partition seed
+    //   2 bits for CEM main selector
+    //   If CEM[1:0] = 00:
+    //     4 bits for CEM extra selector if all same type.
+    //   else:
+    //     (1 + 2) * num_partitions if different types.
+    //     First 4 bits are encoded next to CEM[1:0], otherwise, packed before weights.
+    //   If dual_plane:
+    //     2 bits of CCS before extra CEM bits.
+    const int CONFIG_BITS_BLOCK = 11;
+    const int CONFIG_BITS_PARTITION_MODE = 2;
+    const int CONFIG_BITS_SEED = 10;
+    const int CONFIG_BITS_PRIMARY_MULTI_CEM = 2;
+    const int CONFIG_BITS_CEM = 4;
+    const int CONFIG_BITS_EXTRA_CEM_PER_PARTITION = 3;
+    const int CONFIG_BITS_CCS = 2;
+
+    mode.num_partitions = int(bitfieldExtract(payload.x, CONFIG_BITS_BLOCK, CONFIG_BITS_PARTITION_MODE)) + 1;
+
+    if (mode.num_partitions > 1)
+    {
+        mode.seed = int(bitfieldExtract(payload.x, CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE, CONFIG_BITS_SEED));
+        mode.cem = int(bitfieldExtract(payload.x, CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE + CONFIG_BITS_SEED,
+                                       CONFIG_BITS_PRIMARY_MULTI_CEM + CONFIG_BITS_CEM));
+    }
+    else
+        mode.cem = int(bitfieldExtract(payload.x, CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE, CONFIG_BITS_CEM));
+
+    int config_bits;
+    if (mode.num_partitions > 1)
+    {
+        bool single_cem = (mode.cem & 3) == 0;
+        if (single_cem)
+        {
+            config_bits = CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE +
+                          CONFIG_BITS_SEED + CONFIG_BITS_PRIMARY_MULTI_CEM + CONFIG_BITS_CEM;
+        }
+        else
+        {
+            config_bits = CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE +
+                          CONFIG_BITS_SEED + CONFIG_BITS_PRIMARY_MULTI_CEM +
+                          CONFIG_BITS_EXTRA_CEM_PER_PARTITION * mode.num_partitions;
+        }
+    }
+    else
+    {
+        config_bits = CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE + CONFIG_BITS_CEM;
+    }
+
+    // Other config bits are packed before the weights.
+    int primary_config_bits;
+    if (mode.num_partitions > 1)
+    {
+        primary_config_bits = CONFIG_BITS_BLOCK + CONFIG_BITS_PARTITION_MODE + CONFIG_BITS_SEED +
+                              CONFIG_BITS_PRIMARY_MULTI_CEM + CONFIG_BITS_CEM;
+    }
+    else
+        primary_config_bits = config_bits;
+
+    if (mode.dual_plane)
+        config_bits += CONFIG_BITS_CCS;
+
+    // This is not allowed.
+    if (any(greaterThan(mode.weight_grid_size, ivec2(ASTC_BLOCK_SIZE))))
+        decode_error = true;
+    if (mode.dual_plane && mode.num_partitions > 3)
+        decode_error = true;
+
+    mode.config_bits = config_bits;
+    mode.primary_config_bits = primary_config_bits;
+    return mode;
+}
+
+int idiv3_floor(int v)
+{
+    return (v * 0x5556) >> 16;
+}
+
+int idiv3_ceil(int v)
+{
+    return idiv3_floor(v + 2);
+}
+
+int idiv5_floor(int v)
+{
+    return (v * 0x3334) >> 16;
+}
+
+int idiv5_ceil(int v)
+{
+    return idiv5_floor(v + 4);
+}
+
+uvec4 build_bitmask(int bits)
+{
+    ivec4 num_bits = ivec4(bits, bits - 32, bits - 64, bits - 96);
+    uvec4 mask = uvec4(1) << clamp(num_bits, ivec4(0), ivec4(31));
+    mask--;
+    mask = mix(mask, uvec4(0xffffffffu), greaterThanEqual(uvec4(bits), uvec4(32, 64, 96, 128)));
+    return mask;
+}
+
+int decode_integer_sequence(uvec4 payload, int start_bit, int index, ivec3 quant)
+{
+    int ret;
+    if (quant.y != 0)
+    {
+        // Trit-decoding.
+        int block = idiv5_floor(index);
+        int offset = index - block * 5;
+        start_bit += block * (5 * quant.x + 8);
+
+        int t0_t1_offset = start_bit + (quant.x * 1 + 0);
+        int t2_t3_offset = start_bit + (quant.x * 2 + 2);
+        int t4_offset    = start_bit + (quant.x * 3 + 4);
+        int t5_t6_offset = start_bit + (quant.x * 4 + 5);
+        int t7_offset    = start_bit + (quant.x * 5 + 7);
+
+        int t = (extract_bits(payload, t0_t1_offset, 2) << 0) |
+                (extract_bits(payload, t2_t3_offset, 2) << 2) |
+                (extract_bits(payload, t4_offset, 1) << 4) |
+                (extract_bits(payload, t5_t6_offset, 2) << 5) |
+                (extract_bits(payload, t7_offset, 1) << 7);
+
+        t = int(lut[LUT_TRIT_QUINT + t]);
+        t = (t >> (3 * offset)) & 7;
+
+        int m_offset = offset * quant.x;
+        m_offset += idiv5_ceil(offset * 8);
+
+        if (quant.x != 0)
+        {
+            int m = extract_bits(payload, m_offset + start_bit, quant.x);
+            ret = (t << quant.x) | m;
+        }
+        else
+            ret = t;
+    }
+    else if (quant.z != 0)
+    {
+        // Quint-decoding
+        int block = idiv3_floor(index);
+        int offset = index - block * 3;
+        start_bit += block * (3 * quant.x + 7);
+
+        int q0_q1_q2_offset = start_bit + (quant.x * 1 + 0);
+        int q3_q4_offset    = start_bit + (quant.x * 2 + 3);
+        int q5_q6_offset    = start_bit + (quant.x * 3 + 5);
+
+        int q = (extract_bits(payload, q0_q1_q2_offset, 3) << 0) |
+                (extract_bits(payload, q3_q4_offset, 2) << 3) |
+                (extract_bits(payload, q5_q6_offset, 2) << 5);
+
+        q = int(lut[LUT_TRIT_QUINT + 256 + q]);
+        q = (q >> (3 * offset)) & 7;
+
+        int m_offset = offset * quant.x;
+        m_offset += idiv3_ceil(offset * 7);
+
+        if (quant.x != 0)
+        {
+            int m = extract_bits(payload, m_offset + start_bit, quant.x);
+            ret = (q << quant.x) | m;
+        }
+        else
+            ret = q;
+    }
+    else
+    {
+        int bit = index * quant.x;
+        ret = extract_bits(payload, start_bit + bit, quant.x);
+    }
+    return ret;
+}
+
+#ifdef ASTC_TRANSCODE
+// The 32 bits from offset on (none past the payload's end)
+uint tc_window(uvec4 payload, int offset)
+{
+    const int word = offset >> 5;
+    const int shift = offset & 31;
+    // (the word and the one after it, with no indexing by a variable)
+    const uvec2 pair = word <= 0 ? payload.xy : (word == 1 ? payload.yz : (word == 2 ? payload.zw : uvec2(payload.w, 0u)));
+    const uint high = shift != 0 ? pair.y << uint(32 - shift) : 0u;
+    return word > 3 ? 0u : ((pair.x >> uint(shift)) | high);
+}
+
+// The block's endpoint values as coded (at most 18), read once (tc_read_endpoints) for decode_endpoint: of a block of
+// the integer sequence, the bits of its values, six a value (five or three in a word), and its trits or quints as the
+// table gives them, three bits each; with bits alone, four values of eight bits in a word
+uint tc_endpoint_bits[6];
+uint tc_endpoint_digits[6];
+
+// The integer sequence of count endpoint values from start_bit on (decode_integer_sequence's values), a block of it at
+// a time: a block of trits is m0 t0t1 m1 t2t3 m2 | t4 m3 t5t6 m4 t7 (two windows: up to 38 bits), one of quints
+// m0 q0q1q2 m1 q3q4 m2 q5q6 (quant.x bits an m: at most 6 with trits, 5 with quints, 8 alone)
+void tc_read_endpoints(uvec4 payload, int start_bit, ivec3 quant, int count)
+{
+    const uint n = uint(quant.x);
+    const uint mask = (1u << n) - 1u;
+    const int per = quant.y != 0 ? 5 : (quant.z != 0 ? 3 : 4);
+    const int stride = quant.y != 0 ? 5 * quant.x + 8 : (quant.z != 0 ? 3 * quant.x + 7 : 4 * quant.x);
+    for (int b = 0; b * per < count; ++b)
+    {
+        const int at = start_bit + b * stride;
+        const uint x0 = tc_window(payload, at);
+        uint bits;
+        uint digits = 0u;
+        if (quant.y != 0)
+        {
+            const uint x1 = tc_window(payload, at + 3 * quant.x + 4);
+            const uint t = ((x0 >> n) & 3u) | (((x0 >> (2u * n + 2u)) & 3u) << 2) | ((x1 & 1u) << 4) |
+                           (((x1 >> (n + 1u)) & 3u) << 5) | (((x1 >> (2u * n + 3u)) & 1u) << 7);
+            digits = lut[LUT_TRIT_QUINT + t];
+            bits = (x0 & mask) | (((x0 >> (n + 2u)) & mask) << 6) | (((x0 >> (2u * n + 4u)) & mask) << 12) |
+                   (((x1 >> 1) & mask) << 18) | (((x1 >> (n + 3u)) & mask) << 24);
+        }
+        else if (quant.z != 0)
+        {
+            const uint q = ((x0 >> n) & 7u) | (((x0 >> (2u * n + 3u)) & 3u) << 3) | (((x0 >> (3u * n + 5u)) & 3u) << 5);
+            digits = lut[LUT_TRIT_QUINT + 256 + q];
+            bits = (x0 & mask) | (((x0 >> (n + 3u)) & mask) << 6) | (((x0 >> (2u * n + 5u)) & mask) << 12);
+        }
+        else
+        {
+            bits = (x0 & mask) | (((x0 >> n) & mask) << 8) | (((x0 >> (2u * n)) & mask) << 16) | (((x0 >> (3u * n)) & mask) << 24);
+        }
+        tc_endpoint_bits[b] = bits;
+        tc_endpoint_digits[b] = digits;
+    }
+}
+
+// Endpoint value index of the block, as decode_integer_sequence gives it
+int tc_endpoint_value(int index, ivec3 quant)
+{
+    if (quant.y == 0 && quant.z == 0)
+        return int((tc_endpoint_bits[index >> 2] >> uint(8 * (index & 3))) & 255u);
+    const int b = quant.z != 0 ? idiv3_floor(index) : idiv5_floor(index);
+    const int j = index - b * (quant.z != 0 ? 3 : 5);
+    return int((((tc_endpoint_digits[b] >> uint(3 * j)) & 7u) << uint(quant.x)) | ((tc_endpoint_bits[b] >> uint(6 * j)) & 63u));
+}
+#endif
+
+ivec2 normalize_coord(ivec2 pixel_coord)
+{
+    ivec2 D = ivec2((vec2((1024 + ivec2(ASTC_BLOCK_SIZE >> 1u))) + 0.5) / vec2(ASTC_BLOCK_SIZE - 1u));
+    ivec2 c = D * pixel_coord;
+    return c;
+}
+
+int decode_weight(uvec4 payload, int weight_index, ivec4 quant)
+{
+    int primary_weight = decode_integer_sequence(payload, 0, weight_index, quant.xyz);
+    primary_weight = int(lut[LUT_WEIGHT_UNQUANT + primary_weight + quant.w]);
+    return primary_weight;
+}
+
+int decode_weight_bilinear(uvec4 payload, ivec2 coord, int weight_resolution,
+                           int stride, int offset, ivec2 fractional, ivec4 quant)
+{
+    int index = coord.y * weight_resolution + coord.x;
+    int p00 = decode_weight(payload, stride * index + offset, quant);
+    int p10, p01, p11;
+
+    if (fractional.x != 0)
+        p10 = decode_weight(payload, stride * (index + 1) + offset, quant);
+    else
+        p10 = p00;
+
+    if (fractional.y != 0)
+    {
+        p01 = decode_weight(payload, stride * (index + weight_resolution) + offset, quant);
+        if (fractional.x != 0)
+            p11 = decode_weight(payload, stride * (index + weight_resolution + 1) + offset, quant);
+        else
+            p11 = p01;
+    }
+    else
+    {
+        p01 = p00;
+        p11 = p10;
+    }
+
+    int w11 = (fractional.x * fractional.y + 8) >> 4;
+    int w10 = fractional.x - w11;
+    int w01 = fractional.y - w11;
+    int w00 = 16 - fractional.x - fractional.y + w11;
+    return (p00 * w00 + p10 * w10 + p01 * w01 + p11 * w11 + 8) >> 4;
+}
+
+ivec4 decode_weights(uvec4 payload, BlockMode mode, ivec2 normalized_pixel, out int weight_cost_bits)
+{
+    ivec4 quant = lut_unpack_weight_quant(lut[LUT_WEIGHT_QUANT + mode.weight_mode_index]);
+    int num_weights = mode.weight_grid_size.x * mode.weight_grid_size.y;
+    num_weights <<= int(mode.dual_plane);
+    weight_cost_bits =
+        quant.x * num_weights +
+        idiv5_ceil(num_weights * 8 * quant.y) +
+        idiv3_ceil(num_weights * 7 * quant.z);
+
+    // Decoders must deal with error conditions and return the correct error color.
+    if (weight_cost_bits < 24 || weight_cost_bits > 96 || num_weights > 64)
+    {
+        decode_error = true;
+        return ivec4(0);
+    }
+
+    int ccs;
+    if (mode.dual_plane)
+    {
+        int extra_cem_bits = 0;
+        if ((mode.cem & 3) != 0)
+            extra_cem_bits = max(mode.num_partitions * 3 - 4, 0);
+        ccs = extract_bits(payload, 126 - weight_cost_bits - extra_cem_bits, 2);
+    }
+
+    payload = bitfieldReverse(payload);
+    payload = payload.wzyx;
+    payload &= build_bitmask(weight_cost_bits);
+
+    // Scale the normalized coordinate to weight grid.
+    ivec2 weight_pixel_fixed_point = (normalized_pixel * (mode.weight_grid_size - 1) + 32) >> 6;
+    ivec2 weight_pixel = weight_pixel_fixed_point >> 4;
+    ivec2 weight_pixel_fractional = weight_pixel_fixed_point & 0xf;
+
+    ivec4 ret;
+    int primary_weight = decode_weight_bilinear(payload, weight_pixel, mode.weight_grid_size.x,
+                                                1 << int(mode.dual_plane), 0,
+                                                weight_pixel_fractional, quant);
+    if (mode.dual_plane)
+    {
+        int secondary_weight = decode_weight_bilinear(payload, weight_pixel, mode.weight_grid_size.x,
+                                                      2, 1,
+                                                      weight_pixel_fractional, quant);
+        ret = mix(ivec4(primary_weight), ivec4(secondary_weight), equal(ivec4(ccs), ivec4(0, 1, 2, 3)));
+    }
+    else
+        ret = ivec4(primary_weight);
+
+    return ret;
+}
+
+void decode_endpoint_ldr_luma_direct(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1)
+{
+    ep0 = ivec4(ivec3(v0), 0xff);
+    ep1 = ivec4(ivec3(v1), 0xff);
+}
+
+void decode_endpoint_hdr_luma_direct(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1)
+{
+    int y0, y1;
+    if (v1 >= v0)
+    {
+        y0 = v0 << 4;
+        y1 = v1 << 4;
+    }
+    else
+    {
+        y0 = (v1 << 4) + 8;
+        y1 = (v0 << 4) - 8;
+    }
+
+    ep0 = ivec4(ivec3(y0), 0x780);
+    ep1 = ivec4(ivec3(y1), 0x780);
+}
+
+void decode_endpoint_hdr_luma_direct_small_range(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1)
+{
+    int y0, y1, d;
+
+    if ((v0 & 0x80) != 0)
+    {
+        y0 = ((v1 & 0xe0) << 4) | ((v0 & 0x7f) << 2);
+        d = (v1 & 0x1f) << 2;
+    }
+    else
+    {
+        y0 = ((v1 & 0xf0) << 4) | ((v0 & 0x7f) << 1);
+        d = (v1 & 0x0f)  << 1;
+    }
+
+    y1 = min(y0 + d, 0xfff);
+
+    ep0 = ivec4(ivec3(y0), 0x780);
+    ep1 = ivec4(ivec3(y1), 0x780);
+}
+
+void decode_endpoint_ldr_luma_base_offset(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1)
+{
+    int l0 = (v0 >> 2) | (v1 & 0xc0);
+    int l1 = l0 + (v1 & 0x3f);
+    l1 = min(l1, 0xff);
+    ep0 = ivec4(ivec3(l0), 0xff);
+    ep1 = ivec4(ivec3(l1), 0xff);
+}
+
+void decode_endpoint_ldr_luma_alpha_direct(out ivec4 ep0, out ivec4 ep1,
+    int v0, int v1, int v2, int v3)
+{
+    ep0 = ivec4(ivec3(v0), v2);
+    ep1 = ivec4(ivec3(v1), v3);
+}
+
+ivec4 blue_contract(int r, int g, int b, int a)
+{
+    ivec4 ret;
+    ret.r = (r + b) >> 1;
+    ret.g = (g + b) >> 1;
+    ret.b = b;
+    ret.a = a;
+    return ret;
+}
+
+void bit_transfer_signed(inout int a, inout int b)
+{
+    b >>= 1;
+    b |= a & 0x80;
+    a >>= 1;
+    a &= 0x3f;
+    a = bitfieldExtract(a, 0, 6);
+}
+
+void decode_endpoint_ldr_luma_alpha_base_offset(out ivec4 ep0, out ivec4 ep1,
+    int v0, int v1, int v2, int v3)
+{
+    bit_transfer_signed(v1, v0);
+    bit_transfer_signed(v3, v2);
+    int v0_v1 = clamp(v0 + v1, 0, 0xff);
+    int v2_v3 = clamp(v2 + v3, 0, 0xff);
+    v0 = clamp(v0, 0, 0xff);
+    v2 = clamp(v2, 0, 0xff);
+    ep0 = ivec4(ivec3(v0), v2);
+    ep1 = ivec4(ivec3(v0_v1), v2_v3);
+}
+
+void decode_endpoint_ldr_rgb_base_scale(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3)
+{
+    ep0 = ivec4((ivec3(v0, v1, v2) * v3) >> 8, 0xff);
+    ep1 = ivec4(v0, v1, v2, 0xff);
+}
+
+void decode_endpoint_ldr_rgb_base_scale_two_a(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3, int v4, int v5)
+{
+    ep0 = ivec4((ivec3(v0, v1, v2) * v3) >> 8, v4);
+    ep1 = ivec4(v0, v1, v2, v5);
+}
+
+void decode_endpoint_ldr_rgb_direct(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3, int v4, int v5)
+{
+    int s0 = v0 + v2 + v4;
+    int s1 = v1 + v3 + v5;
+    if (s1 >= s0)
+    {
+        ep0 = ivec4(v0, v2, v4, 0xff);
+        ep1 = ivec4(v1, v3, v5, 0xff);
+    }
+    else
+    {
+        ep0 = blue_contract(v1, v3, v5, 0xff);
+        ep1 = blue_contract(v0, v2, v4, 0xff);
+    }
+}
+
+void decode_endpoint_hdr_rgb_scale(out ivec4 ep0, out ivec4 ep1,
+    int v0, int v1, int v2, int v3)
+{
+    // Mind-numbing weird format, just copy from spec ...
+    int mode_value = ((v0 & 0xc0) >> 6) | ((v1 & 0x80) >> 5) | ((v2 & 0x80) >> 4);
+    int major_component;
+    int mode;
+
+    if ((mode_value & 0xc) != 0xc)
+    {
+        major_component = mode_value >> 2;
+        mode = mode_value & 3;
+    }
+    else if (mode_value != 0xf)
+    {
+        major_component = mode_value & 3;
+        mode = 4;
+    }
+    else
+    {
+        major_component = 0;
+        mode = 5;
+    }
+
+    int red = v0 & 0x3f;
+    int green = v1 & 0x1f;
+    int blue = v2 & 0x1f;
+    int scale = v3 & 0x1f;
+
+    int x0 = (v1 >> 6) & 1;
+    int x1 = (v1 >> 5) & 1;
+    int x2 = (v2 >> 6) & 1;
+    int x3 = (v2 >> 5) & 1;
+    int x4 = (v3 >> 7) & 1;
+    int x5 = (v3 >> 6) & 1;
+    int x6 = (v3 >> 5) & 1;
+
+    int ohm = 1 << mode;
+    if ((ohm & 0x30) != 0) green |= x0 << 6;
+    if ((ohm & 0x3a) != 0) green |= x1 << 5;
+    if ((ohm & 0x30) != 0) blue |= x2 << 6;
+    if ((ohm & 0x3a) != 0) blue |= x3 << 5;
+    if ((ohm & 0x3d) != 0) scale |= x6 << 5;
+    if ((ohm & 0x2d) != 0) scale |= x5 << 6;
+    if ((ohm & 0x04) != 0) scale |= x4 << 7;
+    if ((ohm & 0x3b) != 0) red |= x4 << 6;
+    if ((ohm & 0x04) != 0) red |= x3 << 6;
+    if ((ohm & 0x10) != 0) red |= x5 << 7;
+    if ((ohm & 0x0f) != 0) red |= x2 << 7;
+    if ((ohm & 0x05) != 0) red |= x1 << 8;
+    if ((ohm & 0x0a) != 0) red |= x0 << 8;
+    if ((ohm & 0x05) != 0) red |= x0 << 9;
+    if ((ohm & 0x02) != 0) red |= x6 << 9;
+    if ((ohm & 0x01) != 0) red |= x3 << 10;
+    if ((ohm & 0x02) != 0) red |= x5 << 10;
+
+    int shamt = max(mode, 1);
+    red <<= shamt;
+    green <<= shamt;
+    blue <<= shamt;
+    scale <<= shamt;
+
+    if (mode != 5)
+    {
+        green = red - green;
+        blue = red - blue;
+    }
+
+    if (major_component == 1)
+        swap(red, green);
+    else if (major_component == 2)
+        swap(red, blue);
+
+    ep1 = ivec4(clamp(ivec3(red, green, blue), ivec3(0), ivec3(0xfff)), 0x780);
+    ep0 = ivec4(clamp(ivec3(red, green, blue) - scale, ivec3(0), ivec3(0xfff)), 0x780);
+}
+
+void decode_endpoint_hdr_rgb_direct(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3, int v4, int v5)
+{
+    int major_component = ((v4 & 0x80) >> 7) | ((v5 & 0x80) >> 6);
+
+    if (major_component == 3)
+    {
+        ep0 = ivec4(v0 << 4, v2 << 4, (v4 & 0x7f) << 5, 0x780);
+        ep1 = ivec4(v1 << 4, v3 << 4, (v5 & 0x7f) << 5, 0x780);
+        return;
+    }
+
+    int mode = ((v1 & 0x80) >> 7) | ((v2 & 0x80) >> 6) | ((v3 & 0x80) >> 5);
+    int va = v0 | ((v1 & 0x40) << 2);
+    int vb0 = v2 & 0x3f;
+    int vb1 =  v3 & 0x3f;
+    int vc = v1 & 0x3f;
+    int vd0 = v4 & 0x7f;
+    int vd1 = v5 & 0x7f;
+
+    int d_bits = 7 - (mode & 1);
+    if ((mode & 5) == 4)
+        d_bits -= 2;
+
+    vd0 = bitfieldExtract(vd0, 0, d_bits);
+    vd1 = bitfieldExtract(vd1, 0, d_bits);
+
+    int x0 = (v2 >> 6) & 1;
+    int x1 = (v3 >> 6) & 1;
+    int x2 = (v4 >> 6) & 1;
+    int x3 = (v5 >> 6) & 1;
+    int x4 = (v4 >> 5) & 1;
+    int x5 = (v5 >> 5) & 1;
+
+    int ohm = 1 << mode;
+    if ((ohm & 0xa4) != 0) va |= x0 << 9;
+    if ((ohm & 0x08) != 0) va |= x2 << 9;
+    if ((ohm & 0x50) != 0) va |= x4 << 9;
+    if ((ohm & 0x50) != 0) va |= x5 << 10;
+    if ((ohm & 0xa0) != 0) va |= x1 << 10;
+    if ((ohm & 0xc0) != 0) va |= x2 << 11;
+
+    if ((ohm & 0x04) != 0) vc |= x1 << 6;
+    if ((ohm & 0xe8) != 0) vc |= x3 << 6;
+    if ((ohm & 0x20) != 0) vc |= x2 << 7;
+
+    if ((ohm & 0x5b) != 0) vb0 |= x0 << 6;
+    if ((ohm & 0x5b) != 0) vb1 |= x1 << 6;
+    if ((ohm & 0x12) != 0) vb0 |= x2 << 7;
+    if ((ohm & 0x12) != 0) vb1 |= x3 << 7;
+
+    int shamt = (mode >> 1) ^ 3;
+    va <<= shamt;
+    vb0 <<= shamt;
+    vb1 <<= shamt;
+    vc <<= shamt;
+    vd0 <<= shamt;
+    vd1 <<= shamt;
+
+    ep1 = ivec4(clamp(ivec3(va, va - vb0, va - vb1), ivec3(0), ivec3(0xfff)), 0x780);
+    ep0 = ivec4(clamp(ivec3(va - vc, va - vb0 - vc - vd0, va - vb1 - vc - vd1), ivec3(0), ivec3(0xfff)), 0x780);
+
+    if (major_component == 1)
+    {
+        swap(ep0.r, ep0.g);
+        swap(ep1.r, ep1.g);
+    }
+    else if (major_component == 2)
+    {
+        swap(ep0.r, ep0.b);
+        swap(ep1.r, ep1.b);
+    }
+}
+
+void decode_endpoint_ldr_rgb_base_offset(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3, int v4, int v5)
+{
+    bit_transfer_signed(v1, v0);
+    bit_transfer_signed(v3, v2);
+    bit_transfer_signed(v5, v4);
+    if (v1 + v3 + v5 >= 0)
+    {
+        ep0 = ivec4(v0, v2, v4, 0xff);
+        ep1 = ivec4(v0 + v1, v2 + v3, v4 + v5, 0xff);
+    }
+    else
+    {
+        ep0 = blue_contract(v0 + v1, v2 + v3, v4 + v5, 0xff);
+        ep1 = blue_contract(v0, v2, v4, 0xff);
+    }
+
+    ep0.rgb = clamp(ep0.rgb, ivec3(0), ivec3(0xff));
+    ep1.rgb = clamp(ep1.rgb, ivec3(0), ivec3(0xff));
+}
+
+void decode_endpoint_ldr_rgba_direct(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3,
+        int v4, int v5, int v6, int v7)
+{
+    int s0 = v0 + v2 + v4;
+    int s1 = v1 + v3 + v5;
+    if (s1 >= s0)
+    {
+        ep0 = ivec4(v0, v2, v4, v6);
+        ep1 = ivec4(v1, v3, v5, v7);
+    }
+    else
+    {
+        ep0 = blue_contract(v1, v3, v5, v7);
+        ep1 = blue_contract(v0, v2, v4, v6);
+    }
+}
+
+void decode_endpoint_ldr_rgba_base_offset(out ivec4 ep0, out ivec4 ep1,
+        int v0, int v1, int v2, int v3, int v4, int v5, int v6, int v7)
+{
+    bit_transfer_signed(v1, v0);
+    bit_transfer_signed(v3, v2);
+    bit_transfer_signed(v5, v4);
+    bit_transfer_signed(v7, v6);
+
+    if (v1 + v3 + v5 >= 0)
+    {
+        ep0 = ivec4(v0, v2, v4, v6);
+        ep1 = ivec4(v0 + v1, v2 + v3, v4 + v5, v6 + v7);
+    }
+    else
+    {
+        ep0 = blue_contract(v0 + v1, v2 + v3, v4 + v5, v6 + v7);
+        ep1 = blue_contract(v0, v2, v4, v6);
+    }
+
+    ep0 = clamp(ep0, ivec4(0), ivec4(0xff));
+    ep1 = clamp(ep1, ivec4(0), ivec4(0xff));
+}
+
+void decode_endpoint_hdr_alpha(out int ep0, out int ep1, int v6, int v7)
+{
+    int mode = ((v6 >> 7) & 1) | ((v7 >> 6) & 2);
+    v6 &= 0x7f;
+    v7 &= 0x7f;
+
+    if (mode == 3)
+    {
+        ep0 = v6 << 5;
+        ep1 = v7 << 5;
+    }
+    else
+    {
+        v6 |= (v7 << (mode + 1)) & 0x780;
+        v7 &= 0x3f >> mode;
+        v7 ^= 0x20 >> mode;
+        v7 -= 0x20 >> mode;
+        v6 <<= 4 - mode;
+        v7 <<= 4 - mode;
+        v7 += v6;
+        v7 = clamp(v7, 0, 0xfff);
+        ep0 = v6;
+        ep1 = v7;
+    }
+}
+
+void decode_endpoint(out ivec4 ep0, out ivec4 ep1, out int decode_mode,
+                     uvec4 payload, int bit_offset, ivec4 quant, int ep_mode,
+                     int base_endpoint_index, int num_endpoint_bits)
+{
+    num_endpoint_bits += bit_offset;
+    payload &= build_bitmask(num_endpoint_bits);
+
+    // Could of course use an array, but that doesn't lower nicely to indexed registers on all GPUs.
+    int v0, v1, v2, v3, v4, v5, v6, v7;
+    int num_values = 2 * ((ep_mode >> 2) + 1);
+
+#ifdef ASTC_TRANSCODE
+#define DECODE_EP(i) \
+    int(lut[LUT_ENDPOINT_UNQUANT + quant.w + tc_endpoint_value(i + base_endpoint_index, quant.xyz)])
+#elif defined(ASTC_SHARED)
+#define DECODE_EP(i) \
+    int(sh_values[sh_base * 18 + i + base_endpoint_index])
+#else
+#define DECODE_EP(i) \
+    int(lut[LUT_ENDPOINT_UNQUANT + quant.w + decode_integer_sequence(payload, bit_offset, i + base_endpoint_index, quant.xyz)])
+#endif
+
+    int hi_bits = ep_mode >> 2;
+    v0 = DECODE_EP(0);
+    v1 = DECODE_EP(1);
+
+    if (hi_bits >= 1)
+    {
+        v2 = DECODE_EP(2);
+        v3 = DECODE_EP(3);
+    }
+
+    if (hi_bits >= 2)
+    {
+        v4 = DECODE_EP(4);
+        v5 = DECODE_EP(5);
+    }
+
+    if (hi_bits >= 3)
+    {
+        v6 = DECODE_EP(6);
+        v7 = DECODE_EP(7);
+    }
+
+    switch (ep_mode)
+    {
+    case 0:
+        decode_endpoint_ldr_luma_direct(ep0, ep1,
+            v0, v1);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 1:
+        decode_endpoint_ldr_luma_base_offset(ep0, ep1,
+            v0, v1);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 2:
+        decode_endpoint_hdr_luma_direct(ep0, ep1,
+            v0, v1);
+        decode_mode = MODE_HDR;
+        break;
+
+    case 3:
+        decode_endpoint_hdr_luma_direct_small_range(ep0, ep1,
+            v0, v1);
+        decode_mode = MODE_HDR;
+        break;
+
+    case 4:
+        decode_endpoint_ldr_luma_alpha_direct(ep0, ep1,
+            v0, v1, v2, v3);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 5:
+        decode_endpoint_ldr_luma_alpha_base_offset(ep0, ep1,
+            v0, v1, v2, v3);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 6:
+        decode_endpoint_ldr_rgb_base_scale(ep0, ep1,
+            v0, v1, v2, v3);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 7:
+        decode_endpoint_hdr_rgb_scale(ep0, ep1,
+            v0, v1, v2, v3);
+        decode_mode = MODE_HDR;
+        break;
+
+    case 8:
+        decode_endpoint_ldr_rgb_direct(ep0, ep1,
+            v0, v1, v2, v3, v4, v5);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 9:
+        decode_endpoint_ldr_rgb_base_offset(ep0, ep1,
+            v0, v1, v2, v3, v4, v5);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 10:
+        decode_endpoint_ldr_rgb_base_scale_two_a(ep0, ep1,
+            v0, v1, v2, v3, v4, v5);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 11:
+    case 14:
+    case 15:
+        decode_endpoint_hdr_rgb_direct(ep0, ep1,
+            v0, v1, v2, v3, v4, v5);
+        if (ep_mode == 14)
+        {
+            ep0.a = v6;
+            ep1.a = v7;
+            decode_mode = MODE_HDR_LDR_ALPHA;
+        }
+        else if (ep_mode == 15)
+        {
+            decode_endpoint_hdr_alpha(ep0.a, ep1.a, v6, v7);
+            decode_mode = MODE_HDR;
+        }
+        else
+            decode_mode = MODE_HDR;
+        break;
+
+    case 12:
+        decode_endpoint_ldr_rgba_direct(ep0, ep1,
+            v0, v1, v2, v3, v4, v5, v6, v7);
+        decode_mode = MODE_LDR;
+        break;
+
+    case 13:
+        decode_endpoint_ldr_rgba_base_offset(ep0, ep1,
+            v0, v1, v2, v3, v4, v5, v6, v7);
+        decode_mode = MODE_LDR;
+        break;
+    }
+
+    if (DECODE_8BIT && decode_mode != MODE_LDR)
+        decode_error = true;
+}
+
+#ifndef ASTC_TRANSCODE
+#define CHECK_DECODE_ERROR() do { \
+    if (decode_error) \
+    { \
+        emit_decode_error(coord.xy); \
+        return; \
+    } \
+} while(false)
+
+void emit_decode_error(ivec2 coord)
+{
+    // (astc_decoder.comp's FillError: no colour, no alpha)
+    imageStore(dest_image, ivec3(coord, ASTC_LAYER), vec4(0.0));
+}
+#endif
+
+int compute_num_endpoint_pairs(int num_partitions, int cem)
+{
+    int ret;
+    if (num_partitions > 1)
+    {
+        bool single_cem = (cem & 3) == 0;
+        if (single_cem)
+            ret = ((cem >> 4) + 1) * num_partitions;
+        else
+            ret = (cem & 3) * num_partitions + bitCount(bitfieldExtract(uint(cem), 2, num_partitions));
+    }
+    else
+    {
+        ret = (cem >> 2) + 1;
+    }
+    return ret;
+}
+
+void decode_cem_base_endpoint(uvec4 payload, int weight_cost_bits, inout int cem, out int base_endpoint_index,
+    int num_partitions, int partition_index)
+{
+    if (num_partitions > 1)
+    {
+        bool single_cem = (cem & 3) == 0;
+        if (single_cem)
+        {
+            cem >>= 2;
+            base_endpoint_index = ((cem >> 2) + 1) * partition_index;
+        }
+        else
+        {
+            if (partition_index != 0)
+                base_endpoint_index = (cem & 3) * partition_index + bitCount(bitfieldExtract(uint(cem), 2, partition_index));
+            else
+                base_endpoint_index = 0;
+
+            int base_class = (cem & 3) - 1;
+            int extra_cem_bits = num_partitions * 3 - 4;
+            int extra_bits = extract_bits(payload, 128 - weight_cost_bits - extra_cem_bits, extra_cem_bits);
+            cem = (extra_bits << 4) | (cem >> 2);
+
+            int class_offset_bit = (cem >> partition_index) & 1;
+            int ep_bits = (cem >> (num_partitions + 2 * partition_index)) & 3;
+
+            cem = 4 * (base_class + class_offset_bit) + ep_bits;
+        }
+        base_endpoint_index *= 2;
+    }
+    else
+    {
+        base_endpoint_index = 0;
+    }
+}
+
+ivec4 void_extent_color(uvec4 payload, out int decode_mode)
+{
+    int min_s = extract_bits(payload, 12, 13);
+    int max_s = extract_bits(payload, 12 + 13, 13);
+    int min_t = extract_bits(payload, 12 + 2 * 13, 13);
+    int max_t = extract_bits(payload, 12 + 3 * 13, 13);
+
+    int reserved = extract_bits(payload, 10, 2);
+    if (reserved != 3)
+    {
+        decode_error = true;
+        return ivec4(0);
+    }
+
+    if (!all(equal(ivec4(min_s, max_s, min_t, max_t), ivec4((1 << 13) - 1))))
+    {
+        if (any(greaterThanEqual(ivec2(min_s, min_t), ivec2(max_s, max_t))))
+        {
+            decode_error = true;
+            return ivec4(0);
+        }
+    }
+
+    decode_mode = (payload.x & (1u << 9)) != 0u ? MODE_HDR : MODE_LDR;
+
+    int r = extract_bits(payload, 64, 16);
+    int g = extract_bits(payload, 64 + 16, 16);
+    int b = extract_bits(payload, 64 + 32, 16);
+    int a = extract_bits(payload, 64 + 48, 16);
+
+    return ivec4(r, g, b, a);
+}
+
+const uint GOB_SIZE_X_SHIFT = 6u;
+const uint GOB_SIZE_Y_SHIFT = 3u;
+const uint GOB_SIZE_SHIFT = GOB_SIZE_X_SHIFT + GOB_SIZE_Y_SHIFT;
+
+uint SwizzleOffset(uvec2 pos)
+{
+    return ((pos.x & 32u) << 3u) |
+           ((pos.y & 6u)  << 5u) |
+           ((pos.x & 16u) << 1u) |
+           ((pos.y & 1u)  << 4u) |
+           (pos.x & 15u);
+}
+
+// An HDR endpoint mode's 16-bit result as astc_decoder.comp gives it: a half float, clamped to 0..1 by the store
+vec4 hdr_to_float(uvec4 C)
+{
+    const uvec4 E = (C & uvec4(0xF800u)) >> 11u;
+    const uvec4 M = C & uvec4(0x7FFu);
+    const uvec4 Mt_lo = 3u * M;
+    const uvec4 Mt_mid = 4u * M - 512u;
+    const uvec4 Mt_hi = 5u * M - 2048u;
+    const uvec4 Mt =
+        mix(Mt_lo, mix(Mt_mid, Mt_hi, greaterThanEqual(M, uvec4(1536u))),
+            greaterThanEqual(M, uvec4(512u)));
+    const uvec4 Cf = (E << 10u) + (Mt >> 3u);
+    const uvec4 half_bits = mix(Cf, uvec4(0x7BFFu), greaterThanEqual(Cf, uvec4(0x7C00u)));
+    return vec4(unpackHalf2x16(half_bits.x).x, unpackHalf2x16(half_bits.y).x,
+                unpackHalf2x16(half_bits.z).x, unpackHalf2x16(half_bits.w).x);
+}
+
+#ifdef ASTC_TRANSCODE
+// ---------- ASTC_TRANSCODE (EglantinePS5, DM_VK_ASTC_TRANSCODE; vk_nvn_direct_astc.cpp) ----------
+// This file compiled with -DASTC_TRANSCODE (host_shaders/CMakeLists.txt, astc_bc7_transcode_comp_spv.h): ASTC blocks of
+// 4x4 or 8x8 texels straight to BC7 blocks, in the place of this decoder, its RGBA8 image and bc7_encoder.comp. A thread
+// an ASTC block, which is one or four whole BC7 blocks at those sizes: the thread reads the block's mode, every
+// partition's endpoints and the weight grid once (the decoder reads what a texel needs of them for each of the 16 or
+// 64 texels), into registers and two small arrays of its own (no shared memory, no image), then for each of its BC7
+// blocks infills the 4 x 4 texels' weights (from at most 4 x 4 of the grid, each plane), and
+//   - where its texels are of one partition and one weight plane, with LDR endpoints: mode 6 with no texel decoded, its
+//     endpoints the ASTC line at the least and the greatest of the 16 weights, its 4-bit indices those weights on that
+//     line (ASTC and BC7 interpolate alike: 6-bit weights between 8-bit endpoints);
+//   - a void extent, or 16 texels of one colour: mode 5 with that colour exact (tc_solid);
+//   - anything else (two weight planes, several partitions among its texels, HDR endpoints): the 16 texels as the
+//     decoder gives them (the same integers, from the endpoints and weights at hand), encoded by bc7_encode.glsl's
+//     EncodeBc7 as bc7_encoder.comp does: the same block as the two passes';
+//   - an invalid block: the block EncodeBc7 gives for the decoder's 16 transparent black texels.
+layout(binding = 1, std430) writeonly restrict buffer Output {
+    uvec2 blocks[];
+};
+
+#include "bc7_encode.glsl"
+
+// EncodeBc7 of sixteen (0, 0, 0, 0) texels
+const uvec4 TC_ERROR_BLOCK = uvec4(0x40u, 0u, 0u, 0u);
+
+#ifdef TC_VERIFY
+// (the tests' variant: the 16 texels this code's endpoints and weights stand for, to compare with the decoder's)
+uint tc_texels[16];
+#endif
+
+// The decoder's RGBA8 texel of LDR endpoints e0, e1 at each channel's weight w: round(((e * 257 interpolated, + 32) >> 6) / 257)
+ivec4 tc_lerp8(ivec4 e0, ivec4 e1, ivec4 w)
+{
+    return (e0 * (64 - w) + e1 * w + 32) >> 6;
+}
+
+// 16 texels of the colour c (0..255), exactly: mode 5 (7-bit colour endpoints with the top bit repeated below, 8-bit
+// alpha), every colour index 1: of a channel's value v the two endpoints are chosen so that (43 a + 21 b + 32) >> 6
+// is v, for every v in 0..255 (v / 2 twice or v / 2 and the next for v below 128, the same from v - 1 above, 64 and 63
+// for 128)
+uvec4 tc_solid(ivec4 c)
+{
+    const ivec3 u = c.rgb - ivec3(greaterThanEqual(c.rgb, ivec3(129)));
+    const bvec3 mid = equal(c.rgb, ivec3(128));
+    const uvec3 a = uvec3(mix(u >> 1, ivec3(64), mid));
+    const uvec3 b = uvec3(mix((u >> 1) + (u & 1), ivec3(63), mid));
+    const uint alpha = uint(c.a);
+    // (bc7_encode.glsl's mode 5 layout; the colour indices' 31 bits are 1, then 15 x 01)
+    return uvec4(0x20u | (a.r << 8) | (b.r << 15) | (a.g << 22) | (b.g << 29),
+                 (b.g >> 3) | (a.b << 4) | (b.b << 11) | (alpha << 18) | (alpha << 26),
+                 (alpha >> 6) | (0x2AAAAAABu << 2),
+                 0x2AAAAAABu >> 30);
+}
+
+// Mode 6 from LDR ASTC endpoints, the 16 texel weights (a byte a texel, a word a row) and their least and greatest
+// (not equal)
+uvec4 tc_mode6(ivec4 ep0, ivec4 ep1, uvec4 tw, ivec2 range)
+{
+    const vec4 base = vec4(ep0);
+    const vec4 span = vec4(ep1 - ep0);
+    const vec4 e0 = base + span * (float(range.x) * (1.0 / 64.0));
+    const vec4 e1 = base + span * (float(range.y) * (1.0 / 64.0));
+    // 7 bits and a p-bit shared by the endpoint's four channels (bc7_encode.glsl): 2 q + p, the closer p; an
+    // endpoint of alpha 255 keeps it (p = 1), one of alpha 0 too (p = 0)
+    const vec4 q00 = clamp(floor(e0 * 0.5 + 0.5), 0.0, 127.0);
+    const vec4 q01 = clamp(floor(e0 * 0.5), 0.0, 127.0);
+    const vec4 q10 = clamp(floor(e1 * 0.5 + 0.5), 0.0, 127.0);
+    const vec4 q11 = clamp(floor(e1 * 0.5), 0.0, 127.0);
+    const vec4 d00 = q00 * 2.0 - e0;
+    const vec4 d01 = q01 * 2.0 + 1.0 - e0;
+    const vec4 d10 = q10 * 2.0 - e1;
+    const vec4 d11 = q11 * 2.0 + 1.0 - e1;
+    bool p0 = e0.a >= 254.5 || (e0.a > 0.5 && dot(d01, d01) < dot(d00, d00));
+    bool p1 = e1.a >= 254.5 || (e1.a > 0.5 && dot(d11, d11) < dot(d10, d10));
+    uvec4 a = uvec4(p0 ? q01 : q00);
+    uvec4 b = uvec4(p1 ? q11 : q10);
+    // The indices: the ASTC line's point at each weight, on the line of the endpoints as stored: linear in the weight
+    const vec4 from = vec4(a * 2u + uvec4(p0 ? 1u : 0u));
+    const vec4 line = vec4(b * 2u + uvec4(p1 ? 1u : 0u)) - from;
+    const float line2 = dot(line, line);
+    const float scale = line2 > 0.0 ? 15.0 / line2 : 0.0;
+    const float at0 = dot(base - from, line) * scale + 0.5;
+    const float step = dot(span, line) * scale * (1.0 / 64.0);
+    uint index_lo = 0u;
+    uint index_hi = 0u;
+    for (int i = 0; i < 8; ++i)
+    {
+        const float w0 = float((tw[i >> 2] >> uint(8 * (i & 3))) & 255u);
+        const float w1 = float((tw[2 + (i >> 2)] >> uint(8 * (i & 3))) & 255u);
+        index_lo |= uint(clamp(at0 + step * w0, 0.0, 15.0)) << uint(4 * i);
+        index_hi |= uint(clamp(at0 + step * w1, 0.0, 15.0)) << uint(4 * i);
+    }
+    // The first index's top bit is not stored (0): the endpoints trade places when it would be set
+    if ((index_lo & 8u) != 0u)
+    {
+        index_lo = ~index_lo;
+        index_hi = ~index_hi;
+        const uvec4 t = a;
+        a = b;
+        b = t;
+        const bool p = p0;
+        p0 = p1;
+        p1 = p;
+    }
+    // (bc7_encode.glsl's mode 6 layout)
+    return uvec4(0x40u | (a.r << 7) | (b.r << 14) | (a.g << 21) | (b.g << 28),
+                 (b.g >> 4) | (a.b << 3) | (b.b << 10) | (a.a << 17) | (b.a << 24) | (p0 ? 0x80000000u : 0u),
+                 (index_lo & ~15u) | ((index_lo & 7u) << 1) | (p1 ? 1u : 0u),
+                 index_hi);
+}
+
+// What tc_prepare reads of an ASTC block for tc_sub: its mode, the weights' coding (and tc_weights below), the second
+// plane's channel, every partition's endpoints
+BlockMode tc_mode;
+ivec4 tc_weight_quant;
+int tc_ccs;
+ivec4 tc_ep0[4];
+ivec4 tc_ep1[4];
+int tc_decode_modes[4];
+// The BC7 block of every 4 x 4 texels of an ASTC block that tc_prepare is done with: an invalid one, a void extent
+uvec4 tc_whole;
+// The block's weights as coded (at most 64), six bits each: five in a word (the five trits' of a block of the integer
+// sequence, or five weights of bits alone) or three (a block's three quints')
+uint tc_weights[22];
+
+// The integer sequence of count weights (decode_integer_sequence's values), a block of it at a time: a block of
+// trits is m0 t0t1 m1 t2t3 m2 t4 m3 t5t6 m4 t7 and one of quints m0 q0q1q2 m1 q3q4 m2 q5q6 (quant.x bits an m: at most
+// 3 with trits, 2 with quints, 5 alone, so each block or five weights are within one tc_window)
+void tc_read_weights(uvec4 payload, ivec3 quant, int count)
+{
+    const uint n = uint(quant.x);
+    const uint mask = (1u << n) - 1u;
+    const int per = quant.z != 0 ? 3 : 5;
+    const int stride = quant.y != 0 ? 5 * quant.x + 8 : (quant.z != 0 ? 3 * quant.x + 7 : 5 * quant.x);
+    for (int b = 0; b * per < count; ++b)
+    {
+        const uint x = tc_window(payload, b * stride);
+        uint v;
+        if (quant.y != 0)
+        {
+            const uint t = ((x >> n) & 3u) | (((x >> (2u * n + 2u)) & 3u) << 2) | (((x >> (3u * n + 4u)) & 1u) << 4) |
+                           (((x >> (4u * n + 5u)) & 3u) << 5) | (((x >> (5u * n + 7u)) & 1u) << 7);
+            const uint trits = lut[LUT_TRIT_QUINT + t];
+            v = (((trits & 7u) << n) | (x & mask)) |
+                (((((trits >> 3) & 7u) << n) | ((x >> (n + 2u)) & mask)) << 6) |
+                (((((trits >> 6) & 7u) << n) | ((x >> (2u * n + 4u)) & mask)) << 12) |
+                (((((trits >> 9) & 7u) << n) | ((x >> (3u * n + 5u)) & mask)) << 18) |
+                (((((trits >> 12) & 7u) << n) | ((x >> (4u * n + 7u)) & mask)) << 24);
+        }
+        else if (quant.z != 0)
+        {
+            const uint q = ((x >> n) & 7u) | (((x >> (2u * n + 3u)) & 3u) << 3) | (((x >> (3u * n + 5u)) & 3u) << 5);
+            const uint quints = lut[LUT_TRIT_QUINT + 256 + q];
+            v = (((quints & 7u) << n) | (x & mask)) |
+                (((((quints >> 3) & 7u) << n) | ((x >> (n + 3u)) & mask)) << 6) |
+                (((((quints >> 6) & 7u) << n) | ((x >> (2u * n + 5u)) & mask)) << 12);
+        }
+        else
+        {
+            v = (x & mask) | (((x >> n) & mask) << 6) | (((x >> (2u * n)) & mask) << 12) |
+                (((x >> (3u * n)) & mask) << 18) | (((x >> (4u * n)) & mask) << 24);
+        }
+        tc_weights[b] = v;
+    }
+}
+
+// Weight index of the block, unquantized (decode_weight's value)
+uint tc_weight(int index, ivec4 quant)
+{
+    const int b = quant.z != 0 ? idiv3_floor(index) : idiv5_floor(index);
+    const int j = index - b * (quant.z != 0 ? 3 : 5);
+    return lut[LUT_WEIGHT_UNQUANT + quant.w + int((tc_weights[b] >> uint(6 * j)) & 63u)];
+}
+
+// False: the block's BC7 blocks are all tc_whole
+bool tc_prepare(uvec4 payload)
+{
+    tc_whole = TC_ERROR_BLOCK;
+#ifdef TC_VERIFY
+    for (int i = 0; i < 16; ++i)
+        tc_texels[i] = 0u;
+#endif
+    const BlockMode mode = decode_block_mode(payload);
+    if (decode_error)
+        return false;
+    if (mode.void_extent)
+    {
+        int decode_mode;
+        // (the decoder stores the 16-bit colour over 65535 in RGBA8, whichever the block's dynamic range bit)
+        const ivec4 c = (void_extent_color(payload, decode_mode) + 128) / 257;
+        if (decode_error)
+            return false;
+#ifdef TC_VERIFY
+        for (int i = 0; i < 16; ++i)
+            tc_texels[i] = uint(c.r | (c.g << 8) | (c.b << 16) | (c.a << 24));
+#endif
+        tc_whole = tc_solid(c);
+        return false;
+    }
+
+    // The weights' and the endpoints' bits, and what makes the block invalid (the decoder's decode_weights and main())
+    const ivec4 weight_quant = lut_unpack_weight_quant(lut[LUT_WEIGHT_QUANT + mode.weight_mode_index]);
+    const int planes = mode.dual_plane ? 2 : 1;
+    const int num_weights = mode.weight_grid_size.x * mode.weight_grid_size.y * planes;
+    const int weight_cost_bits =
+        weight_quant.x * num_weights +
+        idiv5_ceil(num_weights * 8 * weight_quant.y) +
+        idiv3_ceil(num_weights * 7 * weight_quant.z);
+    if (weight_cost_bits < 24 || weight_cost_bits > 96 || num_weights > 64)
+        return false;
+    int ccs = 0;
+    if (mode.dual_plane)
+    {
+        int extra_cem_bits = 0;
+        if ((mode.cem & 3) != 0)
+            extra_cem_bits = max(mode.num_partitions * 3 - 4, 0);
+        ccs = extract_bits(payload, 126 - weight_cost_bits - extra_cem_bits, 2);
+    }
+    const int num_endpoint_pairs = compute_num_endpoint_pairs(mode.num_partitions, mode.cem);
+    if (num_endpoint_pairs > 9)
+        return false;
+    const ivec4 endpoint_quant = lut_unpack_endpoint_quant(
+        lut[LUT_ENDPOINT_QUANT + 128 * (num_endpoint_pairs - 1) + max(128 - mode.config_bits - weight_cost_bits, 0)]);
+    if (all(equal(endpoint_quant.xyz, ivec3(0))))
+        return false;
+    const int num_endpoint_values = num_endpoint_pairs * 2;
+    const int endpoint_bits =
+        endpoint_quant.x * num_endpoint_values +
+        idiv5_ceil(endpoint_quant.y * 8 * num_endpoint_values) +
+        idiv3_ceil(endpoint_quant.z * 7 * num_endpoint_values);
+
+    // Every partition's endpoints, once (decode_endpoint takes its values from tc_read_endpoints' here)
+    tc_read_endpoints(payload & build_bitmask(mode.primary_config_bits + endpoint_bits), mode.primary_config_bits,
+                      endpoint_quant.xyz, num_endpoint_values);
+    for (int p = 0; p < mode.num_partitions; ++p)
+    {
+        int cem = mode.cem;
+        int base_endpoint_index;
+        decode_cem_base_endpoint(payload, weight_cost_bits, cem, base_endpoint_index, mode.num_partitions, p);
+        ivec4 e0, e1;
+        int decode_mode;
+        decode_endpoint(e0, e1, decode_mode, payload, mode.primary_config_bits, endpoint_quant, cem, base_endpoint_index,
+                        endpoint_bits);
+        tc_ep0[p] = e0;
+        tc_ep1[p] = e1;
+        tc_decode_modes[p] = decode_mode;
+    }
+    tc_mode = mode;
+    tc_weight_quant = weight_quant;
+    tc_read_weights(bitfieldReverse(payload).wzyx & build_bitmask(weight_cost_bits), weight_quant.xyz, num_weights);
+    tc_ccs = ccs;
+    return true;
+}
+
+// The BC7 block of the 4 x 4 texels from first on of the ASTC block tc_prepare read; texels past last (the level's
+// edge) repeat it, as bc7_encoder.comp's do
+uvec4 tc_sub(ivec2 first, ivec2 last)
+{
+    const BlockMode mode = tc_mode;
+    const ivec4 weight_quant = tc_weight_quant;
+    const int planes = mode.dual_plane ? 2 : 1;
+    // The 16 texels' partitions, two bits in a byte a texel, a word a row: the partition table holds a byte a texel
+    // too, and a row of these texels starts a word of it
+    uvec4 parts = uvec4(0u);
+    const ivec2 size = ivec2(block_dims);
+    const ivec4 px = min(first.x + ivec4(0, 1, 2, 3), ivec4(last.x));
+    const ivec4 py = min(first.y + ivec4(0, 1, 2, 3), ivec4(last.y));
+    if (mode.num_partitions > 1)
+    {
+        const uvec4 shifts = uvec4(8 * (px - first.x) + (2 * mode.num_partitions - 4));
+        const int column = first.x + size.x * (mode.seed & 31);
+        for (int y = 0; y < 4; ++y)
+        {
+            const int row = py[y] + size.y * (mode.seed >> 5);
+            const uint word = lut[partition_base + uint((row * (size.x * 32) + column) >> 2)];
+            const uvec4 p = (uvec4(word) >> shifts) & 3u;
+            parts[y] = p.x | (p.y << 8) | (p.z << 16) | (p.w << 24);
+        }
+    }
+    const int part = int(parts.x & 3u);
+    const bool one_line = !mode.dual_plane && tc_decode_modes[part] == MODE_LDR && all(equal(parts, uvec4(uint(part) * 0x01010101u)));
+
+    // The weights: the texels' places in the grid (decode_weights), a column and a row at a time
+    const ivec2 grid = mode.weight_grid_size;
+    // ((1024 + size / 2) / (size - 1), normalize_coord's)
+    const ivec2 D = mix(ivec2(342), ivec2(146), equal(size, ivec2(8)));
+    const ivec4 gx = (D.x * px * (grid.x - 1) + 32) >> 6;
+    const ivec4 gy = (D.y * py * (grid.y - 1) + 32) >> 6;
+    const ivec4 jx = gx >> 4;
+    const ivec4 jy = gy >> 4;
+    // The 4 x 4 grid weights from the first texel's on, a byte each, a word a row: all that these texels are infilled
+    // from (in a block of 4 or 8 texels a side, the fourth column or row past the first texel's only ever counts with
+    // no fraction, so nothing past it is read with a weight). Only up to the last one the texels reach.
+    uvec4 window0 = uvec4(0u);
+    uvec4 window1 = uvec4(0u);
+    const ivec2 reach = min(ivec2(jx.w + min(gx.w & 15, 1), jy.w + min(gy.w & 15, 1)), grid - 1);
+    for (int r = 0; r < 4; ++r)
+    {
+        for (int c = 0; c < 4; ++c)
+        {
+            const ivec2 at = ivec2(jx.x + c, jy.x + r);
+            if (all(lessThanEqual(at, reach)))
+            {
+                const int index = (at.y * grid.x + at.x) * planes;
+                window0[r] |= tc_weight(index, weight_quant) << uint(8 * c);
+                if (mode.dual_plane)
+                    window1[r] |= tc_weight(index + 1, weight_quant) << uint(8 * c);
+            }
+        }
+    }
+    // The texels' weights (decode_weight_bilinear), a byte each, a word a row, and the first plane's least and greatest
+    uvec4 tw0 = uvec4(0u);
+    uvec4 tw1 = uvec4(0u);
+    ivec2 range = ivec2(64, 0);
+    for (int y = 0; y < 4; ++y)
+    {
+        const int row = jy[y] - jy.x;
+        const int next = min(row + 1, 3);
+        const int fy = gy[y] & 15;
+        for (int x = 0; x < 4; ++x)
+        {
+            const uint shift = uint(8 * (jx[x] - jx.x));
+            const int fx = gx[x] & 15;
+            const int w11 = (fx * fy + 8) >> 4;
+            const int w10 = fx - w11;
+            const int w01 = fy - w11;
+            const int w00 = 16 - fx - fy + w11;
+            uint upper = window0[row] >> shift;
+            uint lower = window0[next] >> shift;
+            int w = (int(upper & 255u) * w00 + int((upper >> 8) & 255u) * w10 +
+                     int(lower & 255u) * w01 + int((lower >> 8) & 255u) * w11 + 8) >> 4;
+            tw0[y] |= uint(w) << uint(8 * x);
+            range = ivec2(min(range.x, w), max(range.y, w));
+            if (mode.dual_plane)
+            {
+                upper = window1[row] >> shift;
+                lower = window1[next] >> shift;
+                w = (int(upper & 255u) * w00 + int((upper >> 8) & 255u) * w10 +
+                     int(lower & 255u) * w01 + int((lower >> 8) & 255u) * w11 + 8) >> 4;
+                tw1[y] |= uint(w) << uint(8 * x);
+            }
+        }
+    }
+
+    if (one_line)
+    {
+#ifdef TC_VERIFY
+        for (int i = 0; i < 16; ++i)
+        {
+            const int w = int((tw0[i >> 2] >> uint(8 * (i & 3))) & 255u);
+            const ivec4 c = (interpolate_endpoint(tc_ep0[part], tc_ep1[part], ivec4(w), MODE_LDR) + 128) / 257;
+            tc_texels[i] = uint(c.r | (c.g << 8) | (c.b << 16) | (c.a << 24));
+        }
+#endif
+        // (one colour: one weight, or endpoints so close that the least and the greatest weight round to the same)
+        const ivec4 least = tc_lerp8(tc_ep0[part], tc_ep1[part], ivec4(range.x));
+        if (least == tc_lerp8(tc_ep0[part], tc_ep1[part], ivec4(range.y)))
+            return tc_solid(least);
+        return tc_mode6(tc_ep0[part], tc_ep1[part], tw0, range);
+    }
+
+    // The texels, as the decoder's main() ends and its image rounds them
+    vec4 texels[16];
+    bool same = true;
+    for (int i = 0; i < 16; ++i)
+    {
+        const uint shift = uint(8 * (i & 3));
+        const int p = int((parts[i >> 2] >> shift) & 3u);
+        const int w0 = int((tw0[i >> 2] >> shift) & 255u);
+        const int w1 = int((tw1[i >> 2] >> shift) & 255u);
+        const ivec4 weights = mode.dual_plane ? mix(ivec4(w0), ivec4(w1), equal(ivec4(tc_ccs), ivec4(0, 1, 2, 3))) : ivec4(w0);
+        const int decode_mode = tc_decode_modes[p];
+        if (decode_mode == MODE_LDR)
+        {
+            texels[i] = vec4(tc_lerp8(tc_ep0[p], tc_ep1[p], weights));
+        }
+        else
+        {
+            const ivec4 final_color = interpolate_endpoint(tc_ep0[p], tc_ep1[p], weights, decode_mode);
+            vec4 texel = hdr_to_float(uvec4(final_color));
+            if (decode_mode == MODE_HDR_LDR_ALPHA)
+                texel.a = float(final_color.a) / 65535.0;
+            texels[i] = floor(clamp(texel, 0.0, 1.0) * 255.0 + 0.5);
+        }
+        same = same && texels[i] == texels[0];
+#ifdef TC_VERIFY
+        const uvec4 c = uvec4(texels[i]);
+        tc_texels[i] = c.r | (c.g << 8) | (c.b << 16) | (c.a << 24);
+#endif
+    }
+    if (same)
+        return tc_solid(ivec4(texels[0]));
+    return EncodeBc7(texels);
+}
+
+void main()
+{
+    const ivec2 payload_coord = ivec2(gl_GlobalInvocationID.xy);
+    const ivec2 origin = payload_coord * ivec2(block_dims);
+    if (any(greaterThanEqual(origin, ivec2(texel_end))))
+        return;
+    // The block's 16 bytes in the block-linear input (the decoder's main())
+    uvec2 pos = uvec2(payload_coord);
+    pos.x <<= 4u;
+    uint swizzle = SwizzleOffset(pos);
+    if (native_tiling != 0u)
+    {
+        const uint difference = ((swizzle >> 5u) ^ (swizzle >> 6u)) & 1u;
+        swizzle ^= (difference << 5u) | (difference << 6u);
+    }
+    const uint block_y = pos.y >> GOB_SIZE_Y_SHIFT;
+    uint offset = 0u;
+    offset += (block_y >> block_height) * block_size;
+    offset += (block_y & block_height_mask) << GOB_SIZE_SHIFT;
+    offset += (pos.x >> GOB_SIZE_X_SHIFT) << x_shift;
+    offset += swizzle;
+    const uvec4 payload = astc_data[offset / 16u];
+
+    const bool each = tc_prepare(payload);
+    // The block's BC7 blocks: one, or 2 x 2 (the block's size is 4 or 8 a side), less those past the level's edge
+    const ivec2 last = ivec2(texel_end) - 1 - origin;
+    const int across = int(block_dims.x) >> 3;
+    const int count = int((block_dims.x * block_dims.y) >> 4u);
+    const uint row_blocks = (texel_end.x + 3u) >> 2u;
+    for (int i = 0; i < count; ++i)
+    {
+        const ivec2 first = ivec2(i & across, i >> across) * 4;
+        if (any(greaterThan(first, last)))
+            continue;
+        const uvec4 bits = each ? tc_sub(first, last) : tc_whole;
+        const uint block = uint((origin.y + first.y) >> 2) * row_blocks + uint((origin.x + first.x) >> 2);
+#ifdef TC_VERIFY
+        for (int k = 0; k < 8; ++k)
+            blocks[block * 8u + uint(k)] = uvec2(tc_texels[2 * k], tc_texels[2 * k + 1]);
+#else
+        blocks[block * 2u] = bits.xy;
+        blocks[block * 2u + 1u] = bits.zw;
+#endif
+    }
+}
+#elif defined(ASTC_SHARED)
+// ---------- ASTC_SHARED (EglantinePS5, EDEN_NX2_ASTC_DECODER=2; vk_nvn_direct_astc.cpp) ----------
+// This file compiled with -DASTC_SHARED (host_shaders/CMakeLists.txt, astc_decoder_shared_comp_spv.h): the decoder
+// above with what a block's texels have in common read once a block, not once a texel. A thread a texel still, in
+// workgroups of one block (local size z 1: 8x8 blocks are one wave of 64) or of 2 x 2 blocks (z 4: small blocks). In
+// main() above every texel's thread reads up to 8 weights and its partition's up to 8 endpoint values out of the
+// integer sequences, and unpacks the endpoints; here
+//   1. thread i of a block reads weight i and endpoint value i of the block (and i + the block's texels, ..., where a
+//      block has more of them than texels) into the group's shared memory: one or two values a thread;
+//   2. after a barrier, thread p unpacks partition p's endpoints from those values (decode_endpoint) into it;
+//   3. after another, every thread takes its texel's partition, the four weights around it (each plane) and its
+//      partition's endpoints from there, and interpolates as main() above does.
+// The same texels, bit for bit.
+void main()
+{
+#ifdef ASTC_BATCH
+    if (!batch_begin())
+        return;
+#endif
+    const int z = int(gl_LocalInvocationID.z);
+    const ivec2 size = ivec2(gl_WorkGroupSize.xy);
+    const ivec2 payload_coord = ivec2(ASTC_GROUP_ID) * (gl_WorkGroupSize.z == 4u ? 2 : 1) + ivec2(z & 1, z >> 1);
+    const ivec2 pixel_coord = ivec2(gl_LocalInvocationID.xy);
+    const ivec2 coord = payload_coord * size + pixel_coord;
+    // (a block past the texels decoded has nothing to read; one that is partly past them is read by all its threads)
+    const bool live = all(lessThan(payload_coord * size, ivec2(texel_end)));
+    sh_base = z;
+
+    uvec4 payload = uvec4(0u);
+    BlockMode mode;
+    mode.void_extent = false;
+    mode.dual_plane = false;
+    mode.num_partitions = 1;
+    ivec4 weight_quant = ivec4(0);
+    ivec4 endpoint_quant = ivec4(0);
+    int weight_cost_bits = 0;
+    int endpoint_bits = 0;
+    int num_weights = 0;
+    int num_endpoint_values = 0;
+    int ccs = 0;
+    bool plain = false;
+    if (live)
+    {
+        // The block's 16 bytes in the block-linear input (main() above)
+        uvec2 pos = uvec2(payload_coord);
+        pos.x <<= 4u;
+        uint swizzle = SwizzleOffset(pos);
+        if (native_tiling != 0u)
+        {
+            const uint difference = ((swizzle >> 5u) ^ (swizzle >> 6u)) & 1u;
+            swizzle ^= (difference << 5u) | (difference << 6u);
+        }
+        const uint block_y = pos.y >> GOB_SIZE_Y_SHIFT;
+        uint offset = 0u;
+        offset += (block_y >> block_height) * block_size;
+        offset += (block_y & block_height_mask) << GOB_SIZE_SHIFT;
+        offset += (pos.x >> GOB_SIZE_X_SHIFT) << x_shift;
+        offset += swizzle;
+        payload = ASTC_PAYLOAD(offset / 16u);
+
+        // What the block's threads all need, and what makes it invalid (decode_weights and main() above)
+        mode = decode_block_mode(payload);
+        if (!decode_error && !mode.void_extent)
+        {
+            weight_quant = lut_unpack_weight_quant(lut[LUT_WEIGHT_QUANT + mode.weight_mode_index]);
+            num_weights = (mode.weight_grid_size.x * mode.weight_grid_size.y) << int(mode.dual_plane);
+            weight_cost_bits =
+                weight_quant.x * num_weights +
+                idiv5_ceil(num_weights * 8 * weight_quant.y) +
+                idiv3_ceil(num_weights * 7 * weight_quant.z);
+            if (weight_cost_bits < 24 || weight_cost_bits > 96 || num_weights > 64)
+                decode_error = true;
+            if (mode.dual_plane)
+            {
+                int extra_cem_bits = 0;
+                if ((mode.cem & 3) != 0)
+                    extra_cem_bits = max(mode.num_partitions * 3 - 4, 0);
+                ccs = extract_bits(payload, 126 - weight_cost_bits - extra_cem_bits, 2);
+            }
+            const int num_endpoint_pairs = compute_num_endpoint_pairs(mode.num_partitions, mode.cem);
+            if (num_endpoint_pairs > 9)
+                decode_error = true;
+            if (!decode_error)
+            {
+                endpoint_quant = lut_unpack_endpoint_quant(
+                    lut[LUT_ENDPOINT_QUANT + 128 * (num_endpoint_pairs - 1) + max(128 - mode.config_bits - weight_cost_bits, 0)]);
+                num_endpoint_values = num_endpoint_pairs * 2;
+                endpoint_bits =
+                    endpoint_quant.x * num_endpoint_values +
+                    idiv5_ceil(endpoint_quant.y * 8 * num_endpoint_values) +
+                    idiv3_ceil(endpoint_quant.z * 7 * num_endpoint_values);
+                if (all(equal(endpoint_quant.xyz, ivec3(0))))
+                    decode_error = true;
+            }
+            plain = !decode_error;
+        }
+    }
+
+    // 1. This thread's weights and endpoint values of the block
+    const int lane = pixel_coord.y * size.x + pixel_coord.x;
+    const int lanes = size.x * size.y;
+    if (plain)
+    {
+        const uvec4 weight_payload = bitfieldReverse(payload).wzyx & build_bitmask(weight_cost_bits);
+        // (at most 64 weights and 18 values a block: a turn for a block of 64 texels or more, up to four for one of 16:
+        // a count the block's size gives, so there is no loop left)
+        for (int turn = 0; turn < 63 / lanes + 1; ++turn)
+        {
+            const int i = lane + turn * lanes;
+            if (i < num_weights)
+                sh_weights[z * 64 + i] = uint(decode_weight(weight_payload, i, weight_quant));
+        }
+        const uvec4 endpoint_payload = payload & build_bitmask(mode.primary_config_bits + endpoint_bits);
+        for (int turn = 0; turn < 17 / lanes + 1; ++turn)
+        {
+            const int i = lane + turn * lanes;
+            if (i < num_endpoint_values)
+                sh_values[z * 18 + i] = lut[LUT_ENDPOINT_UNQUANT + endpoint_quant.w +
+                                            decode_integer_sequence(endpoint_payload, mode.primary_config_bits, i, endpoint_quant.xyz)];
+        }
+    }
+    memoryBarrierShared();
+    barrier();
+
+    // 2. A partition's endpoints (a block has at least 16 threads, at most 4 partitions)
+    if (plain && lane < mode.num_partitions)
+    {
+        int cem = mode.cem;
+        int base_endpoint_index;
+        decode_cem_base_endpoint(payload, weight_cost_bits, cem, base_endpoint_index, mode.num_partitions, lane);
+        ivec4 e0, e1;
+        int partition_mode;
+        decode_endpoint(e0, e1, partition_mode, payload, mode.primary_config_bits, endpoint_quant, cem,
+                        base_endpoint_index, endpoint_bits);
+        sh_endpoints[(z * 4 + lane) * 2] = e0;
+        sh_endpoints[(z * 4 + lane) * 2 + 1] = e1;
+        sh_modes[z * 4 + lane] = partition_mode;
+    }
+    memoryBarrierShared();
+    barrier();
+
+    // 3. The texel
+    if (any(greaterThanEqual(coord, ivec2(texel_end))))
+        return;
+    if (decode_error)
+    {
+        emit_decode_error(coord);
+        return;
+    }
+    ivec4 final_color;
+    int decode_mode;
+    if (mode.void_extent)
+    {
+        final_color = void_extent_color(payload, decode_mode);
+        if (decode_error)
+        {
+            emit_decode_error(coord);
+            return;
+        }
+    }
+    else
+    {
+        int partition_index = 0;
+        if (mode.num_partitions > 1)
+        {
+            int lut_x = pixel_coord.x + size.x * (mode.seed & 31);
+            int lut_y = pixel_coord.y + size.y * (mode.seed >> 5);
+            int lut_index = lut_y * (size.x * 32) + lut_x;
+            partition_index = int((lut[partition_base + uint(lut_index >> 2)] >> uint((lut_index & 3) * 8)) & 0xffu);
+            partition_index = (partition_index >> (2 * mode.num_partitions - 4)) & 3;
+        }
+        // The weights around the texel (decode_weights and decode_weight_bilinear, from the shared grid; a neighbour
+        // past the fraction's reach counts for nothing, so it may be any weight of the block)
+        const ivec2 weight_pixel_fixed_point = (normalize_coord(pixel_coord) * (mode.weight_grid_size - 1) + 32) >> 6;
+        const ivec2 weight_pixel = weight_pixel_fixed_point >> 4;
+        const ivec2 fractional = weight_pixel_fixed_point & 0xf;
+        const int w11 = (fractional.x * fractional.y + 8) >> 4;
+        const int w10 = fractional.x - w11;
+        const int w01 = fractional.y - w11;
+        const int w00 = 16 - fractional.x - fractional.y + w11;
+        const int stride = 1 << int(mode.dual_plane);
+        const int index = weight_pixel.y * mode.weight_grid_size.x + weight_pixel.x;
+        const ivec4 at = min(stride * (index + ivec4(0, 1, mode.weight_grid_size.x, mode.weight_grid_size.x + 1)), ivec4(64 - stride)) + z * 64;
+        ivec4 weights = ivec4((int(sh_weights[at.x]) * w00 + int(sh_weights[at.y]) * w10 +
+                               int(sh_weights[at.z]) * w01 + int(sh_weights[at.w]) * w11 + 8) >> 4);
+        if (mode.dual_plane)
+        {
+            const int secondary = (int(sh_weights[at.x + 1]) * w00 + int(sh_weights[at.y + 1]) * w10 +
+                                   int(sh_weights[at.z + 1]) * w01 + int(sh_weights[at.w + 1]) * w11 + 8) >> 4;
+            weights = mix(weights, ivec4(secondary), equal(ivec4(ccs), ivec4(0, 1, 2, 3)));
+        }
+        decode_mode = sh_modes[z * 4 + partition_index];
+        final_color = interpolate_endpoint(sh_endpoints[(z * 4 + partition_index) * 2],
+                                           sh_endpoints[(z * 4 + partition_index) * 2 + 1], weights, decode_mode);
+    }
+
+    vec4 texel;
+    if (mode.void_extent || decode_mode == MODE_LDR)
+    {
+        texel = vec4(final_color) / 65535.0;
+    }
+    else
+    {
+        texel = hdr_to_float(uvec4(final_color));
+        if (decode_mode == MODE_HDR_LDR_ALPHA)
+            texel.a = float(final_color.a) / 65535.0;
+    }
+    imageStore(dest_image, ivec3(coord, ASTC_LAYER), clamp(texel, 0.0, 1.0));
+}
+#else
+void main()
+{
+#ifdef ASTC_BATCH
+    if (!batch_begin())
+        return;
+#endif
+    // The workgroup's 2 x 2 blocks: local z picks the block, local x and y the texel in it
+    ivec2 payload_coord = ivec2(ASTC_GROUP_ID) * 2;
+    payload_coord.x += int(gl_LocalInvocationID.z) & 1;
+    payload_coord.y += (int(gl_LocalInvocationID.z) >> 1) & 1;
+    ivec4 coord = ivec4(payload_coord * ivec2(gl_WorkGroupSize.xy) + ivec2(gl_LocalInvocationID.xy), payload_coord);
+    if (any(greaterThanEqual(coord.xy, ivec2(texel_end))))
+        return;
+
+    // The block's 16 bytes in the block-linear input (astc_decoder.comp's main)
+    uvec2 pos = uvec2(payload_coord);
+    pos.x <<= 4u;
+    uint swizzle = SwizzleOffset(pos);
+    if (native_tiling != 0u)
+    {
+        // Switch 2 GOBs swap offset bits 5 and 6 (see block_linear_unswizzle_2d.comp).
+        const uint difference = ((swizzle >> 5u) ^ (swizzle >> 6u)) & 1u;
+        swizzle ^= (difference << 5u) | (difference << 6u);
+    }
+    const uint block_y = pos.y >> GOB_SIZE_Y_SHIFT;
+    uint offset = 0u;
+    offset += (block_y >> block_height) * block_size;
+    offset += (block_y & block_height_mask) << GOB_SIZE_SHIFT;
+    offset += (pos.x >> GOB_SIZE_X_SHIFT) << x_shift;
+    offset += swizzle;
+
+    ivec2 pixel_coord = ivec2(gl_LocalInvocationID.xy);
+    uvec4 payload = ASTC_PAYLOAD(offset / 16u);
+
+    BlockMode block_mode = decode_block_mode(payload);
+    CHECK_DECODE_ERROR();
+
+    ivec4 final_color;
+    int decode_mode;
+    if (block_mode.void_extent)
+    {
+        final_color = void_extent_color(payload, decode_mode);
+        CHECK_DECODE_ERROR();
+    }
+    else
+    {
+        int weight_cost_bits;
+        ivec4 weights = decode_weights(payload, block_mode, normalize_coord(pixel_coord), weight_cost_bits);
+
+        int partition_index = 0;
+        if (block_mode.num_partitions > 1)
+        {
+            int lut_x = pixel_coord.x + int(gl_WorkGroupSize.x) * (block_mode.seed & 31);
+            int lut_y = pixel_coord.y + int(gl_WorkGroupSize.y) * (block_mode.seed >> 5);
+            int lut_index = lut_y * (int(gl_WorkGroupSize.x) * 32) + lut_x;
+            partition_index = int((lut[partition_base + uint(lut_index >> 2)] >> uint((lut_index & 3) * 8)) & 0xffu);
+            partition_index = (partition_index >> (2 * block_mode.num_partitions - 4)) & 3;
+        }
+
+        int available_endpoint_bits = max(128 - block_mode.config_bits - weight_cost_bits, 0);
+
+        // In multi-partition mode, the 6-bit CEM field is encoded as
+        // First two bits tell if all CEM field are the same, if not we specify a class offset, and N bits
+        // after that will offset the class by 1.
+        int num_endpoint_pairs = compute_num_endpoint_pairs(block_mode.num_partitions, block_mode.cem);
+
+        // Error color must be emitted if we need more than 18 integer sequence encoded values of color.
+        if (num_endpoint_pairs > 9)
+        {
+            decode_error = true;
+            emit_decode_error(coord.xy);
+            return;
+        }
+
+        ivec4 endpoint_quant = lut_unpack_endpoint_quant(lut[LUT_ENDPOINT_QUANT + 128 * (num_endpoint_pairs - 1) + available_endpoint_bits]);
+
+        // Only read the bits we need for endpoints.
+        int num_endpoint_values = num_endpoint_pairs * 2;
+        available_endpoint_bits =
+            endpoint_quant.x * num_endpoint_values +
+            idiv5_ceil(endpoint_quant.y * 8 * num_endpoint_values) +
+            idiv3_ceil(endpoint_quant.z * 7 * num_endpoint_values);
+
+        // No space left for color endpoints.
+        if (all(equal(endpoint_quant.xyz, ivec3(0))))
+        {
+            decode_error = true;
+            emit_decode_error(coord.xy);
+            return;
+        }
+
+        int endpoint_bit_offset = block_mode.primary_config_bits;
+        ivec4 ep0, ep1;
+
+        // Decode CEM for multi-partition schemes.
+        int cem = block_mode.cem;
+        int base_endpoint_index;
+        decode_cem_base_endpoint(payload, weight_cost_bits, cem, base_endpoint_index,
+                                 block_mode.num_partitions, partition_index);
+
+        decode_endpoint(ep0, ep1, decode_mode, payload, endpoint_bit_offset, endpoint_quant,
+                        cem, base_endpoint_index, available_endpoint_bits);
+        CHECK_DECODE_ERROR();
+
+        final_color = interpolate_endpoint(ep0, ep1, weights, decode_mode);
+    }
+
+    vec4 texel;
+    if (block_mode.void_extent || decode_mode == MODE_LDR)
+    {
+        texel = vec4(final_color) / 65535.0;
+    }
+    else
+    {
+        texel = hdr_to_float(uvec4(final_color));
+        if (decode_mode == MODE_HDR_LDR_ALPHA)
+            texel.a = float(final_color.a) / 65535.0;
+    }
+    imageStore(dest_image, ivec3(coord.xy, ASTC_LAYER), clamp(texel, 0.0, 1.0));
+}
+#endif

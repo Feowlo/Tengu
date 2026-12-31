@@ -1,0 +1,79 @@
+name: "Translation"
+description: "A text in Tengu is wrong, unclear, cut off or not translated"
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One report can hold several texts of the same language. Names of features and brands stay in English on purpose.
+        Please do not name games.
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Language"
+      options:
+        - "Arabic"
+        - "Chinese (Simplified)"
+        - "Chinese (Traditional)"
+        - "Czech"
+        - "Danish"
+        - "Dutch"
+        - "English"
+        - "Finnish"
+        - "French (Canada)"
+        - "French (France)"
+        - "German"
+        - "Greek"
+        - "Hungarian"
+        - "Indonesian"
+        - "Italian"
+        - "Japanese"
+        - "Korean"
+        - "Norwegian"
+        - "Polish"
+        - "Portuguese (Brazil)"
+        - "Portuguese (Portugal)"
+        - "Romanian"
+        - "Russian"
+        - "Spanish (Latin America)"
+        - "Spanish (Spain)"
+        - "Swedish"
+        - "Thai"
+        - "Turkish"
+        - "Ukrainian"
+        - "Vietnamese"
+        - "A language that is not there yet"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What is wrong?"
+      options:
+        - "Wrong meaning"
+        - "Sounds unnatural or has a typo"
+        - "Cut off or does not fit"
+        - "Not translated"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: "The text as it is now, and where you see it"
+      placeholder: "Settings > Video > ..."
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: "How should it be?"
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: "App version"
+    validations:
+      required: true

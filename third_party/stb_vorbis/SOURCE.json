@@ -1,0 +1,11 @@
+{
+  "name": "stb_vorbis",
+  "version": "1.25",
+  "license": "MIT OR Unlicense (public domain)",
+  "repository": "https://github.com/nothings/stb.git",
+  "commit": "21866938dc8288aec83f31bb02e655a0d3847cd7",
+  "files": {
+    "LICENSE": "eb36e45c704dd0b59730115523e089b051852625b4db0a6fe76c991900af20e7",
+    "stb_vorbis.c": "97a8febc738e6a29fafc8d8bc557c7f17ad3db7ba6544485f59395cc6008b764"
+  }
+}

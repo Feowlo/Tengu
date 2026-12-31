@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Did a change break something? Runs the project's checks (tools/checks.json), eight at a time.
+
+  python tools/run-checks                  every check that can run on this PC
+  python tools/run-checks --changed        only those whose files changed since they last passed here
+  python tools/run-checks --since REF      only those concerned by `git diff REF` (and what is not committed)
+  python tools/run-checks NAME.. -g GROUP  some of them (--list shows names and groups)
+  python tools/run-checks --libs           also build the emulator's libraries for Linux, for the checks of
+                                           group "eden" (about 1300 files the first time)
+
+One line for each check: ok, FAILED (with the end of its output) or "cannot" run here with the reason.
+Exit code: 0 nothing failed, 1 a check failed, 2 the table is wrong (a check file that no entry names).
+
+The checks run on Linux. From Windows this starts itself in WSL (EG_CHECKS_WSL names the distribution),
+and runs the few entries marked "on": "any" where it was started. The tree is copied to EG_CHECKS_DIR (~/.cache/eg-checks:
+only files whose contents changed), so nothing is written into the checkout, and compiled programs are kept
+there (tools/checks-lib/compiler) until they have not been used for 30 days.
+
+An entry of the table:
+  name, group  what to call it
+  run          shell command, from the copy's top folder. $OUT: an empty folder; $CPM: the packages (fmt, boost, ..);
+               $JSON: nlohmann's headers; $LIBS: the host build of the emulator; $CONSOLE_BUILD: the last console build
+  files        the check's own files: every file that looks like a check has to be named by some entry
+  paths        what it guards (files, or folders ending in /). --learn adds the ones it was seen to read
+  needs        console-build, eden-libs, tool:NAME, python:MODULE, path:PATH
+  manual       it takes a console, a game or a person: never run, and this is why
+  on           "any": Windows as well as Linux; runs in the checkout itself, with its git
+  comes_with   the branch that brings the check: until it is merged the entry is no error
+  known        a fault of the code that this check finds and nobody has mended yet: said each time, not counted as failed
+  alone        true: nothing else runs beside it (it measures time, say)
+  timeout      seconds (900: the PC may be busy); seconds: how long it took when last learned
+"""
+import argparse
+import concurrent.futures
+import fnmatch
+import hashlib
+import json
+import os
+import pathlib
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = pathlib.Path(__file__).resolve()
+ROOT = HERE.parents[1]
+TABLE = ROOT / 'tools/checks.json'
+WINDOWS = os.name == 'nt'
+# What counts as a check. A new one that no entry's `files` names is an error.
+PATTERNS = ('headless/*_check.cpp', 'headless/check*.py', 'headless/elevation/test_*',
+            'headless/eglantineps5/host/*_check.*', 'tools/check-*', 'tools/at9/check.py',
+            'tools/launcher/*check*', 'tools/linux/checks/*_check.*')
+KEEP_DAYS = 30
+JOBS = int(os.environ.get('EG_CHECKS_JOBS', '8'))
+
+
+def git(*args):
+    run = subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True)
+    if run.returncode:
+        sys.exit(f'run-checks: git {" ".join(args)}: {run.stderr.decode(errors="replace").strip()}')
+    return [p for p in run.stdout.decode('utf-8').split('\0') if p]
+
+
+def tree_files():
+    """The tree as it is now, uncommitted files included: path -> [size, mtime]."""
+    found = {}
+    for name in git('ls-files', '-coz', '--exclude-standard'):
+        try:
+            stat = os.stat(ROOT / name)
+        except OSError:
+            continue  # deleted, not committed yet
+        found[name] = [stat.st_size, stat.st_mtime_ns]
+    return found
+
+
+def exists(path, files):
+    return any(f.startswith(path) for f in files) if path.endswith('/') else path in files
+
+
+def concerned(entry, changed):
+    own = [*entry['files'], *entry.get('paths', [])]
+    return any(f == p or p.endswith('/') and f.startswith(p) for p in own for f in changed)
+
+
+def load_table(files):
+    table = json.loads(TABLE.read_text(encoding='utf-8'))['checks']
+    errors, names, owned = [], set(), set()
+    for entry in table:
+        name = entry['name']
+        if name in names:
+            errors.append(f'{name}: twice in the table')
+        names.add(name)
+        if entry.get('comes_with') and entry['files'][0] not in files:
+            entry['manual'] = f'it comes with {entry["comes_with"]}, which is not in this tree'
+            entry.pop('run', None)
+            continue
+        owned.update(entry['files'])
+        errors += [f'{name}: {f} does not exist' for f in entry['files'] if f not in files]
+        errors += [f'{name}: guards {p}, which does not exist' for p in entry.get('paths', []) if not exists(p, files)]
+        if bool(entry.get('run')) == bool(entry.get('manual')):
+            errors.append(f'{name}: needs either run or manual')
+        if not entry.get('paths') and not entry.get('manual'):
+            errors.append(f'{name}: guards no path')
+    for name in files:
+        if name not in owned and any(fnmatch.fnmatchcase(name, p) and name.count('/') == p.count('/') for p in PATTERNS):
+            errors.append(f'{name}: a check that no entry of tools/checks.json names')
+    return table, errors
+
+
+def save_table(whole):
+    rows = ',\n'.join('  ' + json.dumps(e, ensure_ascii=False) for e in whole['checks'])
+    text = '{"about": ' + json.dumps(whole['about'], ensure_ascii=False) + ',\n "checks": [\n' + rows + '\n]}\n'
+    TABLE.write_text(text, encoding='utf-8', newline='\n')
+
+
+def quiet():
+    """Lowest priority; on Windows on the efficiency cores (EG_CHECKS_AFFINITY, hexadecimal), on Linux on JOBS CPUs (EG_CHECKS_CPUS)."""
+    if WINDOWS:
+        import ctypes
+        kernel = ctypes.windll.kernel32
+        kernel.GetCurrentProcess.restype = ctypes.c_void_p
+        process = ctypes.c_void_p(kernel.GetCurrentProcess())
+        kernel.SetPriorityClass(process, 0x40)
+        kernel.SetProcessAffinityMask(process, ctypes.c_size_t(int(os.environ.get('EG_CHECKS_AFFINITY', 'FF0000'), 16)))
+    else:
+        os.nice(19 - os.nice(0))
+        wanted = {int(c) for c in os.environ.get('EG_CHECKS_CPUS', ','.join(map(str, range(JOBS)))).split(',')} & os.sched_getaffinity(0)
+        if wanted:
+            os.sched_setaffinity(0, wanted)
+
+
+# ---- Linux: the copy of the tree, and what the checks find around it
+
+def link(path, target):
+    """path -> target (None: nothing there)"""
+    if path.is_symlink() or path.exists():
+        if target and path.is_symlink() and os.readlink(path) == str(target):
+            return
+        path.unlink()
+    if target:
+        path.symlink_to(target)
+
+
+class Place:
+    def __init__(self):
+        import fcntl
+        self.base = pathlib.Path(os.environ.get('EG_CHECKS_DIR') or pathlib.Path.home() / '.cache/eg-checks')
+        self.tree, self.cache = self.base / 'work/tree', self.base / 'cache'
+        self.tmp, self.logs, self.libs = self.base / 'tmp', self.base / 'logs', self.cache / 'build'
+        for folder in (self.tree, self.cache, self.logs, *(self.base / n for n in ('bin', 'lib', 'programs'))):
+            folder.mkdir(parents=True, exist_ok=True)
+        self.lock = open(self.base / 'lock', 'w')
+        try:
+            fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            print(f'run-checks: another run uses {self.base}, waiting', flush=True)
+            fcntl.flock(self.lock, fcntl.LOCK_EX)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+        self.tmp.mkdir()
+        self.state = self.read('state.json', {})
+        self.env = {}
+
+    def read(self, name, default):
+        try:
+            return json.loads((self.base / name).read_text())
+        except (OSError, ValueError):
+            return default
+
+    def write(self, name, data):
+        temporary = self.base / (name + '.new')
+        temporary.write_text(json.dumps(data))
+        temporary.replace(self.base / name)
+
+    def copy(self, files):
+        """Only contents count: a file that is the same keeps its time in the copy, whatever checkout it came from."""
+        known, now, origin = self.read('tree.json', {}), {}, str(ROOT)
+        for count, (name, stamp) in enumerate(files.items()):
+            if count % 1000 == 999:
+                self.write('tree.json', {**known, **now})  # an interrupted copy goes on from here
+            old, target = known.get(name), self.tree / name
+            there = target.exists()
+            if old and old[:3] == [origin, *stamp] and there:
+                now[name] = old
+                continue
+            data = (ROOT / name).read_bytes()
+            digest = hashlib.sha256(data).hexdigest()[:20]
+            if not old or old[3] != digest or not there:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                target.chmod(0o755 if data[:2] == b'#!' else 0o644)
+            now[name] = [origin, *stamp, digest]
+        for name in known.keys() - now.keys():
+            (self.tree / name).unlink(missing_ok=True)
+        self.write('tree.json', now)
+        return {name: entry[3] for name, entry in now.items()}
+
+    def surroundings(self):
+        """What a build has beside the tree, found on this PC: packages, dependencies, the driver, the last console build."""
+        home = pathlib.Path.home()
+        beside = [ROOT.parent, *map(pathlib.Path, os.environ.get('EG_CHECKS_BESIDE', str(home / 'src')).split(':'))]
+        beside = [b for b in beside if b.is_dir()]
+        found = {p.resolve() for folder in (os.environ.get('XDG_CACHE_HOME'), home / '.cache', home / 'src/ci-cache/xdg') if folder
+                 for p in pathlib.Path(folder).glob('ps5-eden-headless.*')}
+        binary = lambda p: p / 'native-local/bin/eden-headless'
+        caches = sorted(found, key=lambda p: binary(p).stat().st_mtime if binary(p).exists() else 0, reverse=True)
+        packages = next((p / 'source/.cache' for p in caches if (p / 'source/.cache/cpm/boost').is_dir()), None)
+        console = next((p for p in caches if binary(p).exists()), None)
+        # A build cache's layout. Its "source" is the copy, so no check reads the sources of the last build by mistake.
+        source = self.cache / 'source'
+        source.mkdir(exist_ok=True)
+        for item in source.iterdir():
+            if item.is_symlink() and not item.exists():
+                item.unlink()
+        for item in (self.tree / 'Eglantine').iterdir():
+            link(source / item.name, item)
+        link(source / '.cache', packages)
+        for name in ('native-local', 'cdeps', 'sdk'):
+            link(self.cache / name, console / name if console and (console / name).exists() else None)
+        (self.cache / 'owner').write_text(f'{self.tree}\n')
+        (self.tree / '.local').mkdir(exist_ok=True)
+        (self.tree / '.local/headless-cache').write_text(f'{self.cache}\n')
+        dependencies = [ROOT / '.deps', *(q for b in beside for q in sorted(b.glob('*/.deps')))]
+        dependencies = next((p for p in dependencies if (p / 'fmt-12.1.0').is_dir()), None)
+        link(self.tree / '.deps', dependencies)
+        for name in ('mihawk-vulkan-review', 'mihawk-mesa-review', 'mihawk-sdk-review', 'ps5-native-app-boilerplate'):
+            link(self.base / 'work' / name, next((b / name for b in beside if (b / name).is_dir()), None))
+        compiler = self.base / 'bin/compiler'
+        shutil.copyfile(self.tree / 'tools/checks-lib/compiler', compiler)
+        compiler.chmod(0o755)
+        for name in ('cc', 'gcc', 'c++', 'g++', 'clang', 'clang++', 'clang-18', 'clang++-18'):
+            link(self.base / 'bin' / name, compiler if shutil.which(name) else None)
+        # Libraries installed without their development packages: enough to link with.
+        for name in ('curl', 'crypto', 'ssl', 'zstd'):
+            have = sorted(pathlib.Path('/usr/lib/x86_64-linux-gnu').glob(f'lib{name}.so*'), key=lambda p: len(p.name))
+            link(self.base / f'lib/lib{name}.so', have[0] if have else None)
+        cpm = self.cache / 'source/.cache/cpm'
+
+        def first(*patterns):
+            return next((str(p) for pattern in patterns for p in sorted(cpm.glob(pattern))), '')
+        env = dict(os.environ, EG_CHECKS_BASE=str(self.base), EG_CHECKS_JOBS=str(JOBS), TMPDIR=str(self.tmp), CPM=str(cpm), CPM_SOURCE_CACHE=str(cpm),
+                   JSON=first('nlohmann_json/*/include', 'nlohmann_json/*/single_include'), FMT_INCLUDE=first('fmt/*/include'),
+                   LIBS=str(self.libs), CONSOLE_BUILD=str(self.cache / 'native-local'), LIBRARY_PATH=str(self.base / 'lib'),
+                   PATH=f'{self.base / "bin"}:/usr/local/bin:/usr/bin:/bin:{home / ".local/bin"}', LC_ALL='C.UTF-8',
+                   PYTHONPATH=str(self.tree / 'tools/checks-lib'), PYTHONDONTWRITEBYTECODE='1')
+        env['NLOHMANN_INCLUDE'] = env['JSON_INCLUDE'] = env['JSON']
+        # And their headers, one by one, from the console's dependencies.
+        headers, own = self.base / 'include', pathlib.Path('/usr/include')
+        headers.mkdir(exist_ok=True)
+        console_headers = next((p.parents[1] for p in dependencies.glob(
+            'pacbrew-*/opt/ps5-payload-sdk/target/user/homebrew/include/curl/curl.h')), None) if dependencies else None
+        for name in ('curl', 'openssl', 'lzma.h', 'lzma', 'zstd.h', 'zstd_errors.h'):
+            there = (own / name).exists() or (own / 'x86_64-linux-gnu' / name).exists()
+            link(headers / name, console_headers / name if console_headers and not there and (console_headers / name).exists() else None)
+        env['CPATH'] = env['CURL_INCLUDE'] = env['HOST_COMPRESSION_HEADERS'] = str(headers)
+        self.env = {k: v for k, v in env.items() if v}
+
+    def trim(self):
+        limit = time.time() - KEEP_DAYS * 86400
+        for file in (self.base / 'programs').iterdir():
+            if file.stat().st_mtime < limit:
+                file.unlink()
+
+
+def missing(entry, place):
+    """Why this check cannot run here, or None."""
+    if entry.get('manual'):
+        return entry['manual']
+    for need in entry.get('needs', []):
+        kind, _, what = need.partition(':')
+        if kind == 'console-build':
+            if not (place and (place.cache / 'native-local/bin/eden-headless').exists()):
+                return 'no console build on this PC'
+        elif kind == 'eden-libs':
+            if not (place and (place.libs / 'built').exists()):
+                return 'the emulator is not built for Linux here (run-checks --libs: long, and downloads the FFmpeg source once)'
+        elif kind == 'tool':
+            if not shutil.which(what):
+                return f'{what} is not installed'
+        elif kind == 'python':
+            if subprocess.run([sys.executable, '-c', f'import {what}'], capture_output=True).returncode:
+                return f'Python has no {what} here'
+        elif kind == 'path':
+            path = pathlib.Path(re.sub(r'\$(\w+)', lambda m: (place.env if place else os.environ).get(m[1], ''), what))
+            if not ((place.tree if place else ROOT) / path).exists():
+                return f'{what} is not here'
+        else:
+            return f'the table asks for "{need}", which nobody knows'
+    return None
+
+
+def execute(entry, cwd, env, log):
+    """('ok', 'FAILED' or 'cannot', seconds, the output or the reason)"""
+    start, limit = time.monotonic(), entry.get('timeout', 900)
+    # "python" in the table is the Python that runs this.
+    run = re.sub(r'(^|&& )python ', lambda m: f'{m[1]}"{sys.executable}" ', entry['run'])
+    command = run if WINDOWS else ['bash', '-euo', 'pipefail', '-c', run]
+    extra = {} if WINDOWS else {'start_new_session': True}
+    with open(log, 'wb') as out:
+        process = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=out,
+                                   stderr=subprocess.STDOUT, shell=WINDOWS, **extra)
+        try:
+            code = process.wait(limit)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt) as stop:
+            if WINDOWS:
+                subprocess.run(['taskkill', '/T', '/F', '/PID', str(process.pid)], capture_output=True)
+            else:
+                os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+            if isinstance(stop, KeyboardInterrupt):
+                raise
+            code = None
+    seconds = time.monotonic() - start
+    text = pathlib.Path(log).read_text(encoding='utf-8', errors='replace').strip()
+    if code is None:
+        return 'FAILED', seconds, text + f'\n(stopped after {limit} s)'
+    if code:
+        return 'FAILED', seconds, text + f'\n(exit code {code})'
+    # A check that leaves itself out says so and ends well: that is not a pass.
+    left_out = re.search(r'^.*(?:SKIPPED|\bnot run: ).*$', text, re.M)
+    return ('cannot', seconds, left_out[0].strip()) if left_out else ('ok', seconds, text)
+
+
+class Report:
+    def __init__(self):
+        self.results = {}
+
+    def add(self, name, result, seconds=0.0, text='', log=''):
+        self.results[name] = [result, round(seconds, 1)]
+        if result == 'ok':
+            print(f'ok       {name}  ({seconds:.1f} s)', flush=True)
+        elif result == 'FAILED':
+            print(f'FAILED   {name}  ({seconds:.1f} s)  whole output: {log}', flush=True)
+            lines = text.splitlines()
+            # A compiler's first words say more than the traceback after them.
+            first = [line for line in lines[:-8] if re.search(r'error', line, re.I)][:3]
+            for line in first + lines[-8:]:
+                print(f'         | {line[:220]}', flush=True)
+        elif result == 'known':
+            print(f'known    {name}  ({seconds:.1f} s): {text}', flush=True)
+        else:
+            print(f'cannot   {name}: {text[:200]}', flush=True)
+
+    def summary(self):
+        counts = {kind: [n for n, r in self.results.items() if r[0] == kind] for kind in ('ok', 'FAILED', 'known', 'cannot')}
+        print(f'\n{len(counts["ok"])} ok, {len(counts["FAILED"])} FAILED, {len(counts["known"])} with a known fault, {len(counts["cannot"])} cannot run here, '
+              f'{sum(r[1] for r in self.results.values()):.0f} s')
+        if counts['FAILED']:
+            print('FAILED: ' + ' '.join(counts['FAILED']))
+        return 1 if counts['FAILED'] else 0
+
+
+def build_libraries(place, table, report):
+    """The emulator's libraries for Linux and the programs of group "eden" ($LIBS/bin/NAME in their commands)."""
+    targets = sorted({m for e in table.values() if 'eden-libs' in e.get('needs', []) for m in re.findall(r'\$LIBS/bin/([\w-]+)', e['run'])})
+    log, start = place.logs / 'libs.txt', time.monotonic()
+    print(f"building the emulator's libraries for Linux (log: {log})", flush=True)
+    with open(log, 'wb') as out:
+        code = subprocess.run(['bash', str(place.tree / 'tools/checks-lib/host-target.sh'), *targets], env=place.env,
+                              stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
+    if code:
+        (place.libs / 'built').unlink(missing_ok=True)
+        report.add('eden-libs', 'FAILED', time.monotonic() - start, log.read_text(errors='replace'), log)
+    else:
+        (place.libs / 'built').touch()
+        report.add('eden-libs', 'ok', time.monotonic() - start)
+
+
+def inner(job):
+    """The Linux part. job: files, table, names, changed, libs, answer."""
+    quiet()
+    place, start = Place(), time.monotonic()
+    digests = place.copy(job['files'])
+    place.surroundings()
+    place.trim()
+    print(f'(the tree copied to {place.tree} in {time.monotonic() - start:.0f} s)', flush=True)
+    table = {e['name']: e for e in job['table']}
+    report, learned = Report(), {}
+    if job['libs']:
+        build_libraries(place, table, report)
+    passed, seen = place.state.setdefault('passed', {}), place.state.setdefault('seen', {})
+
+    def fingerprint(entry):
+        own = {*entry['files'], *entry.get('paths', []), *seen.get(entry['name'], [])}
+        folders = tuple(p for p in own if p.endswith('/'))
+        names = sorted(n for n in digests if n in own or folders and n.startswith(folders))
+        return hashlib.sha256('\n'.join([entry.get('run', ''), *(f'{n} {digests[n]}' for n in names)]).encode()).hexdigest()[:20]
+
+    unchanged, waiting = 0, []
+    for name in job['names']:
+        entry = table[name]
+        if job['changed'] and (entry.get('manual') or passed.get(name) == fingerprint(entry)):
+            unchanged += not entry.get("manual")
+            continue
+        why = missing(entry, place)
+        if why:
+            report.add(name, 'cannot', text=why)
+        else:
+            waiting.append(entry)
+
+    def work(entry):
+        name = entry['name']
+        out, own, trace, log = (place.tmp / f'out-{name}', place.tmp / f't-{name}', place.tmp / f'trace-{name}', place.logs / f'{name}.txt')
+        out.mkdir()
+        own.mkdir()
+        done = execute(entry, place.tree, dict(place.env, OUT=str(out), TMPDIR=str(own), EG_CHECKS_TRACE=str(trace)), log)
+        read = set(trace.read_text().splitlines()) & digests.keys() if trace.exists() else set()
+        shutil.rmtree(out, ignore_errors=True)
+        shutil.rmtree(own, ignore_errors=True)
+        return entry, log, read, done
+
+    def finished(entry, log, read, done):
+        name, (result, seconds, text) = entry['name'], done
+        if entry.get('known'):
+            if result == 'FAILED':
+                result, text = 'known', entry['known']
+            elif result == 'ok':
+                print(f'         {name} passes: its "known" in tools/checks.json can go', flush=True)
+        report.add(name, result, seconds, text, log)
+        seen[name] = sorted(read - {*entry['files'], 'tools/checks.json'})
+        if result == 'ok':
+            passed[name] = fingerprint(entry)
+            learned[name] = {'paths': seen[name], 'seconds': round(seconds)}
+        else:
+            passed.pop(name, None)
+        place.write('state.json', place.state)
+
+    # The longest first, so that none is left to run by itself at the end.
+    waiting.sort(key=lambda entry: -entry.get('seconds', 0))
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as pool:
+        for one in concurrent.futures.as_completed([pool.submit(work, entry) for entry in waiting if not entry.get('alone')]):
+            finished(*one.result())
+    for entry in waiting:
+        if entry.get('alone'):
+            finished(*work(entry))
+    print(f'(the checks took {time.monotonic() - start:.0f} s, {JOBS} at a time)', flush=True)
+    if unchanged:
+        print(f'({unchanged} checks left out: nothing they guard has changed since they passed)', flush=True)
+    pathlib.Path(job['answer']).write_text(json.dumps({'results': report.results, 'learned': learned}))
+    return 0
+
+
+def run_on_linux(job, report, learned):
+    with tempfile.TemporaryDirectory(prefix='run-checks-') as work:
+        work = pathlib.Path(work)
+        distribution = os.environ.get('EG_CHECKS_WSL')
+        wsl = ['wsl.exe', *(['-d', distribution] if distribution else []), '--exec']
+
+        def linux(path):
+            if not WINDOWS:
+                return str(path)
+            return subprocess.run([*wsl, 'wslpath', '-a', path.as_posix()], capture_output=True, text=True, check=True).stdout.strip()
+        job['answer'] = linux(work / 'answer.json') if not WINDOWS else linux(work) + '/answer.json'
+        (work / 'job.json').write_text(json.dumps(job), encoding='utf-8')
+        command = ['python3', '-B', linux(HERE), '--inner', linux(work / 'job.json')]
+        if WINDOWS:
+            command = [*wsl, 'bash', '-lc', 'exec "$@"', 'run-checks', *command]
+        code = subprocess.run(command).returncode
+        if code or not (work / 'answer.json').exists():
+            print('run-checks: the Linux part did not finish')
+            return False
+        answer = json.loads((work / 'answer.json').read_text())
+        report.results.update(answer['results'])
+        learned.update(answer['learned'])
+        return True
+
+
+def run_here(entries, changed, files, report, learned):
+    """What runs on any system runs where this was started, in the checkout itself: it only reads it."""
+    quiet()
+    folder = pathlib.Path.home() / '.cache/eg-checks-here'
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        state = json.loads((folder / 'state.json').read_text())
+    except (OSError, ValueError):
+        state = {}
+    for entry in entries:
+        name, log = entry['name'], folder / f'{entry["name"]}.txt'
+        mark = hashlib.sha256(b''.join(f.encode() + (ROOT / f).read_bytes() for f in files if concerned(entry, [f]))).hexdigest()
+        if changed and state.get(name) == mark:
+            continue
+        why = missing(entry, None)
+        if why:
+            report.add(name, 'cannot', text=why)
+            continue
+        result, seconds, text = execute(entry, ROOT, dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1'), log)
+        report.add(name, result, seconds, text, log)
+        state[name] = mark if result == 'ok' else ''
+        if result == 'ok':
+            learned[name] = {'paths': [], 'seconds': round(seconds)}
+    (folder / 'state.json').write_text(json.dumps(state))
+
+
+def no_core_files():
+    """Some checks crash on purpose. A limit of 1 byte (not 0: a dump that goes to a program ignores 0) keeps WSL from
+    writing each one's whole memory to the Windows drive."""
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_CORE, (1, 1))
+    except (ImportError, OSError, ValueError):
+        pass
+
+
+def main():
+    no_core_files()
+    if sys.argv[1:2] == ['--inner']:
+        return inner(json.loads(pathlib.Path(sys.argv[2]).read_text(encoding='utf-8')))
+    parser = argparse.ArgumentParser(formatter_class=argparse.RawDescriptionHelpFormatter, description=__doc__)
+    parser.add_argument('names', nargs='*', metavar='NAME')
+    parser.add_argument('-g', '--group', action='append', default=[])
+    parser.add_argument('--not-group', action='append', default=[], metavar='GROUP')
+    parser.add_argument('--changed', action='store_true')
+    parser.add_argument('--since', metavar='REF')
+    parser.add_argument('--libs', action='store_true')
+    parser.add_argument('--list', action='store_true')
+    parser.add_argument('--learn', action='store_true', help='add the files each check read, and its seconds, to the table')
+    args = parser.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    files = tree_files()
+    table, errors = load_table(files)
+    for error in errors:
+        print(f'run-checks: {error}')
+    if errors and not args.learn:
+        return 2
+    unknown = set(args.names) - {e['name'] for e in table}
+    if unknown:
+        sys.exit(f'run-checks: no check named {", ".join(sorted(unknown))}')
+    chosen = [e for e in table if (not args.names and not args.group or e['name'] in args.names or e['group'] in args.group)
+              and e['group'] not in args.not_group]
+    if args.since:
+        changed = {*git('diff', '--name-only', '-z', args.since), *git('ls-files', '-oz', '--exclude-standard')}
+        chosen = [e for e in chosen if concerned(e, changed)]
+        loose = sorted(f for f in changed if not any(concerned(e, [f]) for e in table) and not re.search(r'\.(md|txt|png|po)$', f))
+        print(f'{len(changed)} files changed since {args.since}: {len(chosen)} checks')
+        if loose:
+            print(f'{len(loose)} of the files are guarded by no check: {", ".join(loose[:12])}{" .." if len(loose) > 12 else ""}')
+    if args.list:
+        for e in chosen:
+            print(f'{e["name"]:28} {e["group"]:9} {e.get("seconds", "?"):>4} s  ' +
+                  (f'by hand: {e["manual"]}' if e.get('manual') else e['run'])[:110])
+        return 0
+    if not chosen:
+        print('nothing to check')
+        return 0
+    report, learned = Report(), {}
+    here = [e for e in chosen if e.get('on') == 'any' and not e.get('manual')]
+    there = [e['name'] for e in chosen if e not in here]
+    if there or args.libs:
+        job = dict(files=files, table=table, names=there, changed=args.changed, libs=args.libs)
+        if not run_on_linux(job, report, learned):
+            return 1
+    if here:
+        run_here(here, args.changed, files, report, learned)
+    if args.learn:
+        whole = json.loads(TABLE.read_text(encoding='utf-8'))
+        for entry in whole['checks']:
+            new = learned.get(entry['name'])
+            if new:
+                kept = [p for p in entry.get('paths', []) if exists(p, files)]
+                folders = tuple(p for p in kept if p.endswith('/'))
+                entry['paths'] = sorted({*kept, *(p for p in new['paths'] if not (folders and p.startswith(folders)))})
+                entry['seconds'] = new['seconds']
+        save_table(whole)
+    return report.summary()
+
+
+if __name__ == '__main__':
+    sys.exit(main())

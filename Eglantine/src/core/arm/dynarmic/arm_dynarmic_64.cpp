@@ -1,0 +1,1074 @@
+#include <bit>
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+#include "headless/watch.h"
+#include "core/hle/kernel/k_thread.h"
+#include "core/hle/kernel/kernel.h"
+#include "headless/crash_site.h"
+#include "headless/performance.h"
+#elif defined(EDEN_MKW_DIAGNOSTICS) // PS5 extra diagnostics
+#include "headless/performance.h"
+#include "core/hle/kernel/k_thread.h"
+#else // PS5
+#endif // PS5
+#include <algorithm>
+#include "src/fastmem.h"
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#include <array>
+#include <atomic>
+#include <cstdlib>
+#if defined(_M_X64) || defined(__x86_64__)
+#include <immintrin.h>
+#endif
+#include "common/settings.h"
+#include "core/arm/dynarmic/arm_dynarmic.h"
+#include "core/arm/dynarmic/arm_dynarmic_64.h"
+#include "core/arm/dynarmic/dynarmic_exclusive_monitor.h"
+#include "core/arm/dynarmic/window_trace.h"
+#include "core/arm/dynarmic/free_hooks.h"
+#include "core/device_memory.h"
+
+namespace Common {
+std::size_t GuestMemoryFreedByGame(std::uint64_t offset, std::size_t bytes) noexcept; // src/guest_memory_service.inc
+}
+#include "core/core_timing.h"
+#include "core/hardware_properties.h"
+#include "core/hle/kernel/k_process.h"
+#include "core/hle/kernel/k_scheduler.h"
+#include "core/causal_delay.h"
+#include "core/nvn_hook.h"
+#include "core/hle/kernel/nx2_thread_stats.h"
+#include "dynarmic/interface/A64/config.h"
+#include "video_core/nx2_stutter_trace.h"
+
+namespace Core {
+
+using namespace Common::Literals;
+
+namespace {
+// EDEN_NX2_GUEST_THREAD_STATS and EDEN_NX2_STUTTER_TRACE: the JIT's dispatcher counters of each
+// core's JITs (one per process).
+std::array<Dynarmic::A64::UserConfig::Counters, Hardware::NUM_CPU_CORES> g_jit_counters{};
+// EDEN_NX2_STUTTER_TRACE: each core's counters already added to the stutter trace.
+std::array<Dynarmic::A64::UserConfig::Counters, Hardware::NUM_CPU_CORES> g_jit_traced{};
+
+// The port's dynarmic (src/dynarmic, older than upstream's) counts block lookups, compiled blocks
+// and cache clears only: upstream's compile time, full clears, invalidated blocks and bytes,
+// fastmem faults and recompiles, and code cache use are reported as 0 until it has them.
+void TraceJit(size_t core) {
+    const auto& now = g_jit_counters[core];
+    auto& traced = g_jit_traced[core];
+    if (now.blocks_compiled == traced.blocks_compiled && now.cache_clears == traced.cache_clears) {
+        return;
+    }
+    VideoCommon::StutterTrace::AddJit(
+        core,
+        {
+            .compile_ns = 0,
+            .blocks = now.blocks_compiled - traced.blocks_compiled,
+            .clears = now.cache_clears - traced.cache_clears,
+            .full_clears = 0,
+            .invalidated = 0,
+            .invalidated_bytes = 0,
+            .fastmem_recompiles = 0,
+        },
+        0);
+    traced = now;
+}
+} // Anonymous namespace
+
+DynarmicCallbacks64::DynarmicCallbacks64(ArmDynarmic64& parent, Kernel::KProcess* process)
+    : m_parent{parent}, m_memory(process->GetMemory())
+    , m_process(process), m_debugger_enabled{parent.m_system.DebuggerEnabled()}
+    , m_check_memory_access{m_debugger_enabled || !Settings::values.cpuopt_ignore_memory_aborts.GetValue()}
+{}
+
+u64 DynarmicCallbacks64::MemoryRead(u64 vaddr, size_t size) {
+    CheckMemoryAccess(vaddr, size, Kernel::DebugWatchpointType::Read);
+    u64 value{};
+    switch (size) {
+    case sizeof(u64): value = m_memory.Read64(vaddr); break;
+    case sizeof(u32): value = m_memory.Read32(vaddr); break;
+    case sizeof(u16): value = m_memory.Read16(vaddr); break;
+    case sizeof(u8): value = m_memory.Read8(vaddr); break;
+    default: UNREACHABLE();
+    }
+    // With memory aborts ignored the guest keeps running on zeros: say where it read from.
+    if (auto& unmapped = Core::Memory::UnmappedReadFlag(); unmapped != 0) {
+        unmapped = 0;
+        static std::atomic<u32> logged{};
+        if (logged.fetch_add(1) < 32) {
+            LOG_ERROR(Core_ARM, "Unmapped read {:#x} ({} bytes) at pc {:#x} lr {:#x} sp {:#x}", vaddr, size,
+                      m_parent.m_jit->GetPC(), m_parent.m_jit->GetRegister(30), m_parent.m_jit->GetSP());
+        }
+        NvnHook::OnNullRead(*m_parent.m_jit, m_memory, vaddr); // (EDEN_NULL_TRACE, off by default)
+    }
+    return value;
+}
+Dynarmic::A64::Vector DynarmicCallbacks64::MemoryRead128(u64 vaddr) {
+    CheckMemoryAccess(vaddr, 16, Kernel::DebugWatchpointType::Read);
+    return {m_memory.Read64(vaddr), m_memory.Read64(vaddr + 8)};
+}
+
+std::optional<u32> DynarmicCallbacks64::MemoryReadCode(u64 vaddr) {
+    if (!m_memory.IsValidVirtualAddressRange(vaddr, sizeof(u32)))
+        return std::nullopt;
+    auto const aligned_vaddr = vaddr & ~Core::Memory::LICHII_PAGEMASK;
+    const u32 generation = code_generation.load(std::memory_order_acquire);
+    if (last_code_addr != aligned_vaddr || cached_code_generation != generation) {
+        m_memory.ReadBlock(aligned_vaddr, &cached_code_page, sizeof(cached_code_page));
+        last_code_addr = aligned_vaddr;
+        cached_code_generation = generation;
+    }
+    const u32 instruction = cached_code_page.inst[(vaddr & Core::Memory::LICHII_PAGEMASK) / sizeof(u32)];
+    if (FreeHooks::Enabled()) {
+        if (!m_free_hooks_looked) {
+            m_free_hooks = FreeHooks::sessions.Find(m_process);
+            m_free_hooks_looked = m_free_hooks != nullptr;
+        }
+        if (m_free_hooks) {
+            const u32 shown = m_free_hooks->InstructionFor(vaddr, instruction);
+            if (shown != instruction) {
+                return shown;
+            }
+        }
+    }
+    if (WindowTrace::Enabled() && m_process->GetProgramId() == WindowTrace::ProgramId) {
+        if (!m_window_trace) {
+            m_window_trace = WindowTrace::sessions.Find(m_process);
+        }
+        if (m_window_trace) {
+            return WindowTrace::InstructionFor(m_window_trace->base, vaddr, instruction);
+        }
+    }
+    return instruction;
+}
+
+void DynarmicCallbacks64::MemoryWrite(Dynarmic::A64::VAddr vaddr, u64 value, std::size_t size) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, size)) ::Eden::Watch::Report(vaddr, size, u64(value), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    if (CheckMemoryAccess(vaddr, size, Kernel::DebugWatchpointType::Write)) {
+        switch (size) {
+        case sizeof(u64): return m_memory.Write64(vaddr, u64(value));
+        case sizeof(u32): return m_memory.Write32(vaddr, u32(value));
+        case sizeof(u16): return m_memory.Write16(vaddr, u16(value));
+        case sizeof(u8): return m_memory.Write8(vaddr, u8(value));
+        default: UNREACHABLE();
+        }
+    }
+}
+void DynarmicCallbacks64::MemoryWrite128(u64 vaddr, Dynarmic::A64::Vector value) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, 16)) ::Eden::Watch::Report(vaddr, 16, u64(value[0]), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    if (CheckMemoryAccess(vaddr, 16, Kernel::DebugWatchpointType::Write)) {
+        m_memory.Write64(vaddr, value[0]);
+        m_memory.Write64(vaddr + 8, value[1]);
+    }
+}
+
+bool DynarmicCallbacks64::MemoryWriteExclusive8(u64 vaddr, std::uint8_t value, std::uint8_t expected) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, 1)) ::Eden::Watch::Report(vaddr, 1, u64(value), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    return CheckMemoryAccess(vaddr, 1, Kernel::DebugWatchpointType::Write) &&
+            m_memory.WriteExclusive8(vaddr, value, expected);
+}
+bool DynarmicCallbacks64::MemoryWriteExclusive16(u64 vaddr, std::uint16_t value, std::uint16_t expected) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, 2)) ::Eden::Watch::Report(vaddr, 2, u64(value), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    return CheckMemoryAccess(vaddr, 2, Kernel::DebugWatchpointType::Write) &&
+            m_memory.WriteExclusive16(vaddr, value, expected);
+}
+bool DynarmicCallbacks64::MemoryWriteExclusive32(u64 vaddr, std::uint32_t value, std::uint32_t expected) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, 4)) ::Eden::Watch::Report(vaddr, 4, u64(value), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    return CheckMemoryAccess(vaddr, 4, Kernel::DebugWatchpointType::Write) &&
+            m_memory.WriteExclusive32(vaddr, value, expected);
+}
+bool DynarmicCallbacks64::MemoryWriteExclusive64(u64 vaddr, std::uint64_t value, std::uint64_t expected) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, 8)) ::Eden::Watch::Report(vaddr, 8, u64(value), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    return CheckMemoryAccess(vaddr, 8, Kernel::DebugWatchpointType::Write) &&
+            m_memory.WriteExclusive64(vaddr, value, expected);
+}
+bool DynarmicCallbacks64::MemoryWriteExclusive128(u64 vaddr, Dynarmic::A64::Vector value, Dynarmic::A64::Vector expected) {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    if (::Eden::Watch::Hit(vaddr, 16)) ::Eden::Watch::Report(vaddr, 16, u64(value[0]), m_memory, *m_parent.m_jit, Kernel::GetCurrentThread(m_parent.m_system.Kernel()), m_parent.m_core_index);
+#else // PS5
+#endif // PS5
+    return CheckMemoryAccess(vaddr, 16, Kernel::DebugWatchpointType::Write) &&
+            m_memory.WriteExclusive128(vaddr, value, expected);
+}
+
+void DynarmicCallbacks64::InstructionCacheOperationRaised(Dynarmic::A64::InstructionCacheOperation op, u64 value) {
+    if (op == Dynarmic::A64::InstructionCacheOperation::BlockEntryHook) {
+        if (Core::NvnHook::OnBlockEntry(value, *m_parent.m_jit, m_memory, m_process)) {
+            // An NVN call that may block: it runs from the kernel, as an SVC.
+            m_parent.m_svc = Core::NvnHook::HaltedCallSvc;
+            m_parent.m_jit->HaltExecution(SupervisorCall);
+        }
+        return;
+    }
+    last_code_addr = u64(-1); //invalidate cached page
+    switch (op) {
+    case Dynarmic::A64::InstructionCacheOperation::InvalidateByVAToPoU: {
+        static constexpr u64 ICACHE_LINE_SIZE = 64;
+        const u64 cache_line_start = value & ~(ICACHE_LINE_SIZE - 1);
+        m_parent.InvalidateCacheRange(cache_line_start, ICACHE_LINE_SIZE);
+        break;
+    }
+    case Dynarmic::A64::InstructionCacheOperation::InvalidateAllToPoU:
+        m_parent.ClearInstructionCache();
+        break;
+    case Dynarmic::A64::InstructionCacheOperation::InvalidateAllToPoUInnerSharable:
+    default:
+        LOG_DEBUG(Core_ARM, "Unprocesseed instruction cache operation: {}", op);
+        break;
+    }
+    m_parent.m_jit->HaltExecution(Dynarmic::HaltReason::CacheInvalidation);
+}
+
+// The inside of a block the game freed (free_hooks.h): its pages, by where their memory is, to the
+// guest memory service.
+void DynarmicCallbacks64::GiveBackFreed(u64 begin, u64 end) {
+    const auto* const backing = m_parent.m_system.DeviceMemory().buffer.BackingBasePointer();
+    u64 run_offset = 0, run_bytes = 0, given = 0;
+    const auto flush = [&] {
+        if (run_bytes != 0) {
+            given += ::Common::GuestMemoryFreedByGame(run_offset, run_bytes);
+        }
+        run_bytes = 0;
+    };
+    for (u64 page = begin; page < end; page += Core::Memory::LICHII_PAGESIZE) {
+        const u8* const host = m_memory.GetPointerSilent(page);
+        if (host == nullptr) {
+            flush();
+            continue;
+        }
+        const u64 offset = static_cast<u64>(host - backing);
+        if (run_bytes != 0 && offset == run_offset + run_bytes) {
+            run_bytes += Core::Memory::LICHII_PAGESIZE;
+        } else {
+            flush();
+            run_offset = offset;
+            run_bytes = Core::Memory::LICHII_PAGESIZE;
+        }
+    }
+    flush();
+    m_free_hooks->tracker.CountGivenBack(given);
+    static std::atomic<u64> reports{};
+    if ((reports.fetch_add(1, std::memory_order_relaxed) & 1023) == 0) {
+        const auto numbers = m_free_hooks->tracker.Snapshot();
+        std::fprintf(stderr, "EDEN_FREE_HOOKS recorded=%llu live=%llu frees=%llu given_back=%lluMiB\n",
+                     static_cast<unsigned long long>(numbers.recorded),
+                     static_cast<unsigned long long>(numbers.live),
+                     static_cast<unsigned long long>(numbers.frees),
+                     static_cast<unsigned long long>(numbers.given_back_bytes >> 20));
+    }
+}
+
+void DynarmicCallbacks64::ExceptionRaised(u64 pc, Dynarmic::A64::Exception exception) {
+    // A block translated by another core's JIT (the cores share translated code) can bring a hook's
+    // breakpoint to a core that has not looked its session up yet (MemoryReadCode does that at its
+    // first translation): look it up here too. Without this the breakpoint went unhandled, a hooked
+    // return did not return, and the guest ran on into the next function (a digging game,
+    // 20 s after launch).
+    if (!m_free_hooks && exception == Dynarmic::A64::Exception::Breakpoint && FreeHooks::Enabled()) {
+        m_free_hooks = FreeHooks::sessions.Find(m_process);
+        m_free_hooks_looked = m_free_hooks != nullptr;
+    }
+    if (m_free_hooks && exception == Dynarmic::A64::Exception::Breakpoint) {
+        if (const auto* const point = m_free_hooks->Find(pc)) {
+            auto& jit = *m_parent.m_jit;
+            const u64 sp = jit.GetSP();
+            std::pair<u64, u64> give{};
+            if (point->kind == FreeHooks::Kind::Entry) {
+                give = m_free_hooks->tracker.Enter(point->function, m_tpidrro_el0, sp,
+                                                   {jit.GetRegister(0), jit.GetRegister(1),
+                                                    jit.GetRegister(2), jit.GetRegister(3)});
+            } else {
+                give = m_free_hooks->tracker.Return(point->function, m_tpidrro_el0, sp, jit.GetRegister(0));
+            }
+            if (give.first < give.second) {
+                GiveBackFreed(give.first, give.second);
+            }
+            FreeHooks::Resume(*point, jit);
+            return;
+        }
+    }
+    if (m_window_trace && exception == Dynarmic::A64::Exception::Breakpoint) {
+        const auto point = WindowTrace::Identify(m_window_trace->base, pc, m_memory.Read32(pc));
+        if (point != WindowTrace::Point::None) {
+            auto& jit = *m_parent.m_jit;
+            const u64 x0 = jit.GetRegister(0);
+            const u64 x1 = jit.GetRegister(1);
+            u64 native = 0;
+            if (point == WindowTrace::Point::WindowInitialize) {
+                native = m_memory.Read64(x1 + 0x18);
+            } else if (point == WindowTrace::Point::NativeInitialize ||
+                       point == WindowTrace::Point::Acquire ||
+                       point == WindowTrace::Point::Finalize) {
+                native = m_memory.Read64(x0);
+            }
+            const auto identity = m_window_trace->Record(
+                point, m_tpidrro_el0, point == WindowTrace::Point::WindowInitialize ? x0 : 0, native);
+            if (!identity) {
+                WindowTrace::Resume(point, jit, m_memory);
+                return;
+            }
+            u32 registrations = 0;
+            if (identity->native != 0) {
+                for (u32 i = 0; i < 8; ++i) {
+                    const u64 entry = m_window_trace->base + 0xF633F8 + i * 0x128;
+                    registrations += m_memory.Read64(entry) == identity->native;
+                }
+            }
+            LOG_INFO(Core_ARM, "Star Fox window trace session={} {} pc={:#x} lr={:#x} tls={:#x} window={:#x} native={:#x} registrations={} x0={:#x}",
+                     m_window_trace->id, WindowTrace::Name(point), pc, jit.GetRegister(30),
+                     m_tpidrro_el0, identity->window, identity->native, registrations, x0);
+            if (point == WindowTrace::Point::NativeInitialize) {
+                const u32 count = static_cast<u32>(jit.GetRegister(2));
+                LOG_INFO(Core_ARM, "Star Fox window textures session={} tls={:#x} native={:#x} count={}",
+                         m_window_trace->id, m_tpidrro_el0, identity->native, count);
+                for (u32 i = 0; i < std::min(count, 4U); ++i) {
+                    const u64 texture = x1 + i * 0x28;
+                    LOG_INFO(Core_ARM, "Star Fox window texture session={} tls={:#x} native={:#x} index={} {}x{} format={} block_format={} pitch_gobs={} block_height={} fd={} pool_size={:#x} offset={:#x}",
+                             m_window_trace->id, m_tpidrro_el0, identity->native,
+                             i, m_memory.Read32(texture + 8), m_memory.Read32(texture + 12),
+                             m_memory.Read8(texture + 16), m_memory.Read8(texture + 17),
+                             m_memory.Read32(texture + 20), m_memory.Read32(texture + 24),
+                             m_memory.Read32(texture + 28), m_memory.Read32(texture + 32),
+                             m_memory.Read32(texture + 36));
+                }
+            } else if (point == WindowTrace::Point::ValidateTexture) {
+                const u64 texture = jit.GetRegister(25);
+                LOG_INFO(Core_ARM, "Star Fox window validation session={} tls={:#x} native={:#x} required_size={:#x} alignment={:#x} pool_size={:#x} offset={:#x}",
+                         m_window_trace->id, m_tpidrro_el0, identity->native,
+                         m_memory.Read64(jit.GetSP() + 0x10), m_memory.Read32(jit.GetSP() + 0x18),
+                         m_memory.Read32(texture + 12), m_memory.Read32(texture + 16));
+            } else if (point == WindowTrace::Point::Acquire || point == WindowTrace::Point::Finalize) {
+                if (point == WindowTrace::Point::Acquire && registrations == 0) {
+                    for (u32 i = 0; i < 8; ++i) {
+                        const u64 entry = m_window_trace->base + 0xF633F8 + i * 0x128;
+                        LOG_INFO(Core_ARM, "Star Fox window slot session={} tls={:#x} requested={:#x} slot={} native={:#x} active={}",
+                                 m_window_trace->id, m_tpidrro_el0, identity->native, i,
+                                 m_memory.Read64(entry), m_memory.Read8(entry + 0x120));
+                    }
+                }
+            }
+            WindowTrace::Resume(point, jit, m_memory);
+            return;
+        }
+    }
+    // A breakpoint where the game's memory holds no BRK was shown to the JIT in place of another
+    // instruction (free_hooks.h, window_trace.h): only hints and returns ever are. One no session
+    // took (a hook's table gone with its process, say) still does what that instruction does: a
+    // hint nothing, a return returns. Never the game running on past a return.
+    if (exception == Dynarmic::A64::Exception::Breakpoint) {
+        const u32 real = m_memory.Read32(pc);
+        if ((real & 0xFFE0001Fu) != 0xD4200000u) {
+            if (FreeHooks::IsHint(real)) {
+                return;
+            }
+            if (real == FreeHooks::Retab || real == FreeHooks::Retaa || real == FreeHooks::Ret) {
+                m_parent.m_jit->SetPC(m_parent.m_jit->GetRegister(30));
+                return;
+            }
+        }
+    }
+    switch (exception) {
+    case Dynarmic::A64::Exception::WaitForInterrupt:
+    case Dynarmic::A64::Exception::WaitForEvent:
+    case Dynarmic::A64::Exception::SendEvent:
+    case Dynarmic::A64::Exception::SendEventLocal:
+    case Dynarmic::A64::Exception::Yield:
+        if (Kernel::FramePath::Enabled() && m_parent.m_core_index < Kernel::FramePath::g_cores.size()) {
+            ++Kernel::FramePath::g_cores[m_parent.m_core_index].hints;
+        }
+        if (Kernel::Nx2ThreadStats::g_enabled) {
+            Kernel::Nx2ThreadStats::CountHint(
+                Kernel::Nx2ThreadStats::t_run,
+                static_cast<size_t>(exception) -
+                    static_cast<size_t>(Dynarmic::A64::Exception::WaitForInterrupt),
+                m_parent.m_system.CoreTiming().GetClockTicks(), m_spin_ticks);
+        }
+        LOG_TRACE(Core_ARM, "ExceptionRaised(exception = {}, pc = {:08X}, code = {:08X}, cached = {:08X})", std::size_t(exception), pc, m_memory.Read32(pc), MemoryReadCode(pc).value_or(0));
+        return;
+    case Dynarmic::A64::Exception::NoExecuteFault:
+        LOG_CRITICAL(Core_ARM, "Cannot execute instruction at unmapped address {:#016x}", pc);
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+        ::Eden::CrashSite::Dump(m_memory, *m_parent.m_jit);
+        ::Eden::CrashSite::DumpThreads("fault", *m_process);
+#else // PS5
+#endif // PS5
+        ReturnException(pc, PrefetchAbort);
+        return;
+    default:
+        if (m_debugger_enabled) {
+            ReturnException(pc, InstructionBreakpoint);
+        } else {
+            m_parent.LogBacktrace(m_process);
+            LOG_CRITICAL(Core_ARM, "ExceptionRaised(exception = {}, pc = {:08X}, code = {:08X})", static_cast<std::size_t>(exception), pc, m_memory.Read32(pc));
+        }
+    }
+}
+
+void DynarmicCallbacks64::CallSVC(u32 svc) {
+    // (EglantinePS5) EDEN_YIELD_INLINE (default on, with EDEN_YIELD_FAST): a svcSleepThread yield
+    // (0x0B with 0 or -1) that changes nothing is done here, without leaving the JIT
+    // (KScheduler::TryYieldInline). Not with a debugger (it expects every SVC out of the JIT),
+    // single-core (its cores take turns on SVCs) or EDEN_CAUSAL_SVC_NS (the delay goes on SVCs
+    // that leave the JIT).
+    static constexpr u32 SleepThreadSvc = 0x0B;
+    if (svc == SleepThreadSvc) {
+        static const bool inline_yields = Kernel::KScheduler::YieldInlineEnabled() &&
+                                          !m_parent.m_system.DebuggerEnabled() &&
+                                          m_parent.m_system.IsMulticore() && Core::Causal::SvcNs() == 0;
+        if (inline_yields &&
+            Kernel::KScheduler::TryYieldInline(m_parent.m_system.Kernel(),
+                                               static_cast<s64>(m_parent.m_jit->GetRegister(0)))) {
+            return;
+        }
+    }
+    m_parent.m_svc = svc;
+    m_parent.m_jit->HaltExecution(SupervisorCall);
+}
+
+void DynarmicCallbacks64::AddTicks(u64 ticks) {
+    ASSERT(!m_parent.m_uses_wall_clock && "Dynarmic ticking disabled");
+    // Divide the number of ticks by the amount of CPU cores. TODO(Subv): This yields only a
+    // rough approximation of the amount of executed ticks in the system, it may be thrown off
+    // if not all cores are doing a similar amount of work. Instead of doing this, we should
+    // device a way so that timing is consistent across all cores without increasing the ticks 4
+    // times.
+    u64 amortized_ticks = ticks / Core::Hardware::NUM_CPU_CORES;
+    // Always execute at least one tick.
+    amortized_ticks = std::max<u64>(amortized_ticks, 1);
+    m_parent.m_system.CoreTiming().AddTicks(amortized_ticks);
+}
+
+u64 DynarmicCallbacks64::GetTicksRemaining() {
+    ASSERT(!m_parent.m_uses_wall_clock && "Dynarmic ticking disabled");
+    return std::max<s64>(m_parent.m_system.CoreTiming().downcount, 0);
+}
+
+// Guest loops that read the counter within ~1.7 us of the previous read pause to give the GPU
+// thread on the other SMT sibling time to run. EDEN_NX2_CNTPCT_PAUSE=0 turns the pause off.
+static bool CntpctPauseEnabled() {
+    static const bool pause_spins = [] {
+        const char* value = std::getenv("EDEN_NX2_CNTPCT_PAUSE");
+        return value == nullptr || value[0] != '0';
+    }();
+    return pause_spins;
+}
+
+u64 DynarmicCallbacks64::GetCNTPCT() {
+    const u64 ticks = m_parent.m_system.CoreTiming().GetClockTicks();
+    if (CntpctPauseEnabled() && ticks - m_last_cntpct < m_spin_ticks) {
+#if defined(_M_X64) || defined(__x86_64__)
+        _mm_pause();
+        _mm_pause();
+#elif defined(__aarch64__)
+        asm volatile("yield");
+#endif
+    }
+    m_last_cntpct = ticks;
+    if (Kernel::Nx2ThreadStats::g_enabled) {
+        Kernel::Nx2ThreadStats::CountRead(Kernel::Nx2ThreadStats::t_run, ticks, m_spin_ticks);
+    }
+    return ticks;
+}
+
+bool DynarmicCallbacks64::CheckMemoryAccess(u64 addr, u64 size, Kernel::DebugWatchpointType type) {
+    if (!m_check_memory_access) {
+        return true;
+    }
+
+    if (!m_memory.IsValidVirtualAddressRange(addr, size)) {
+        LOG_CRITICAL(Core_ARM, "Stopping execution due to unmapped memory access at {:#x}",
+                        addr);
+        m_parent.m_jit->HaltExecution(PrefetchAbort);
+        return false;
+    }
+
+    if (!m_debugger_enabled) {
+        return true;
+    }
+
+    const auto match{m_parent.MatchingWatchpoint(addr, size, type)};
+    if (match) {
+        m_parent.m_halted_watchpoint = match;
+        m_parent.m_jit->HaltExecution(DataAbort);
+        return false;
+    }
+
+    return true;
+}
+
+void DynarmicCallbacks64::ReturnException(u64 pc, Dynarmic::HaltReason hr) {
+    m_parent.GetContext(m_parent.m_breakpoint_context);
+    m_parent.m_breakpoint_context.pc = pc;
+    m_parent.m_jit->HaltExecution(hr);
+}
+
+void ArmDynarmic64::MakeJit(Common::PageTable* page_table, std::size_t address_space_bits) {
+    Dynarmic::A64::UserConfig config;
+
+    // Callbacks
+    config.callbacks = std::addressof(*m_cb);
+
+    // Memory
+    if (page_table) {
+        // Dynarmic will not write to the page table, const_cast is safe here
+        config.page_table = reinterpret_cast<void**>(
+            const_cast<Common::PageTable::PageEntryData*>(page_table->entries.data()));
+        config.page_table_address_space_bits = std::uint32_t(address_space_bits);
+        config.page_table_pointer_mask = Common::PageTable::ATTRIBUTE_MASK;
+        config.page_table_marked_bit = uint8_t(0);
+        config.silently_mirror_page_table = false;
+        config.absolute_offset_page_table = true;
+        config.detect_misaligned_access_via_page_table = 16 | 32 | 64 | 128;
+        config.only_detect_misalignment_via_page_table_on_page_boundary = true;
+
+        config.fastmem_pointer = page_table->fastmem_arena ?
+            std::optional<uintptr_t>{reinterpret_cast<uintptr_t>(page_table->fastmem_arena)} :
+            std::nullopt;
+        config.fastmem_address_space_bits = std::uint32_t(address_space_bits);
+        config.silently_mirror_fastmem = false;
+
+#if !defined(EDEN_INLINE_EXCLUSIVES) // PS5 without inline exclusive accesses
+        config.fastmem_exclusive_access = config.fastmem_pointer != std::nullopt;
+#else // PS5
+        config.fastmem_exclusive_access = true;
+#endif // PS5
+        config.recompile_on_exclusive_fastmem_failure = true;
+
+        if (reinterpret_cast<u64>(m_system.DeviceMemory().buffer.BackingBasePointer() +
+            Kernel::Board::Nintendo::Nx::KSystemControl::Init::GetIntendedMemorySize()) < (1ULL << 39)) {
+            // Systems like FreeBSD allocate memory really low by default, and since we pack our page table entries,
+            // we have to manually sign extend when our actual pointer is negative.
+            config.page_table_sign_extension = std::uint8_t(std::countl_zero(Common::PageTable::ATTRIBUTE_MASK));
+        }
+        if (void* const direct = page_table->DirectTable()) {
+            config.page_table = reinterpret_cast<decltype(config.page_table)>(direct);
+            config.page_table_pointer_mask = 0;
+            config.page_table_marked_bit = std::nullopt;
+            config.page_table_sign_extension = std::nullopt;
+        }
+    }
+
+    // Multi-process state
+    config.processor_id = std::uint8_t(m_core_index);
+    config.block_entry_hook = Core::NvnHook::BlockEntryHookFunction();
+    config.global_monitor = &m_exclusive_monitor.monitor;
+
+    // System registers
+    config.tpidrro_el0 = &m_cb->m_tpidrro_el0;
+    config.tpidr_el0 = &m_cb->m_tpidr_el0;
+    config.dczid_el0 = 4;
+    config.ctr_el0 = 0x8444c004;
+    // 31.25 MHz for Switch 2 titles (Common::WallClock::SetGuestCNTFRQ, set at boot).
+    config.cntfrq_el0 = static_cast<u32>(Common::g_wall_clock.GetGuestCNTFRQ());
+    m_cb->m_spin_ticks = config.cntfrq_el0 / 600'000;
+
+    // Unpredictable instructions
+    config.define_unpredictable_behaviour = true;
+
+    // Timing
+    config.wall_clock_cntpct = m_uses_wall_clock;
+    config.enable_cycle_counting = !m_uses_wall_clock;
+
+    // Upstream reads CNTPCT inline in the JIT here (config.inline_cntpct_mode, _factor, _last and
+    // _spin_ticks, from CoreTiming::InlineCntpctMode). The port's dynarmic (src/dynarmic, older
+    // than upstream's) has no such options: every read goes through GetCNTPCT, as before.
+
+    // Code cache size
+#if defined(ARCHITECTURE_arm64) || defined(__sun__) || defined(__NetBSD__) || defined(__DragonFly__) || defined(__OpenBSD__)
+    config.code_cache_size = std::uint32_t(128_MiB);
+#else
+#if !defined(__PROSPERO__) // not PS5
+    config.code_cache_size = std::uint32_t(512_MiB);
+#if defined(__linux__) && defined(ARCHITECTURE_x86_64)
+    if (m_cb->m_process->IsSwitch2()) {
+        // Budget the six shared regions and their writable aliases to fit a rel32-sized span.
+        config.code_cache_size = std::uint32_t(m_core_index == 0 ? 160_MiB :
+                                              m_core_index == 1 ? 144_MiB :
+                                              m_core_index < 6 ? 96_MiB : 16_MiB);
+    }
+#endif
+#else // PS5
+    config.code_cache_size = std::uint32_t(m_cb->m_process->IsSwitch2() ? (m_core_index == 0 ? 160_MiB : m_core_index == 1 ? 144_MiB : m_core_index < 6 ? 96_MiB : 16_MiB) : (m_core_index == 0 ? 256_MiB : m_core_index < 3 ? 192_MiB : 128_MiB));
+    // A cache takes memory as code is written into it, 2 MiB at a time (src/memory_pages.cpp,
+    // "A range that fills"), so its size is only the most it may grow to. A Switch 2 title's
+    // cores get 320 MiB each; the figure and its switch are from PS5_Lichii (mihawk,
+    // codeberg.org/mihawk/PS5_Lichii), src/core/arm/dynarmic/arm_dynarmic_64.cpp. There a cache
+    // of 128 MiB filled every 40 s once Link moved in an adventure game's field, with a full clear
+    // each time (16.6 fps, 327 frames over 100 ms in 220 s), and one of 320 MiB did not fill
+    // (21.9 fps, 106 such frames). Here the cores share their blocks, and one full cache clears
+    // them all. Six caches had to stay under 1 GiB together (the 688 MiB above) for a block in
+    // one to reach a block in any other with a 32-bit offset, as each cache's two views lay one
+    // after the other; the views that run now lie side by side, and six of 320 MiB are in reach.
+    // EDEN_PS5_CODE_CACHE_MIB=<n> (env.txt) is the size of every core's cache instead, for any
+    // 64-bit title, from 64 to 336: six larger ones do not fit that span of just under 2 GiB.
+    // EDEN_JIT_LAZY_CACHE=0 keeps the sizes above, and the memory behind them in 16 MiB steps.
+    {
+        static const bool by_piece = [] {
+            const char* const value = std::getenv("EDEN_JIT_LAZY_CACHE");
+            return value == nullptr || value[0] != '0';
+        }();
+        // (An even number of MiB: a cache is a whole number of 2 MiB pieces.)
+        static const u32 asked_mib = [] {
+            const char* const value = std::getenv("EDEN_PS5_CODE_CACHE_MIB");
+            return value != nullptr ? std::clamp<u32>(static_cast<u32>(std::atoi(value)), 64, 336) & ~1u : 0u;
+        }();
+        if (by_piece && asked_mib != 0) {
+            config.code_cache_size = asked_mib << 20;
+        } else if (by_piece && m_cb->m_process->IsSwitch2()) {
+            config.code_cache_size = std::uint32_t(320_MiB);
+        }
+    }
+#endif // PS5
+#endif
+
+    // Allow memory fault handling to work
+    if (m_system.DebuggerEnabled()) {
+        config.check_halt_on_memory_access = true;
+    }
+
+    // null_jit
+    if (!page_table) {
+        // Don't waste too much memory on null_jit
+        config.code_cache_size = std::uint32_t(8_MiB);
+    }
+
+    switch (Settings::values.cpu_accuracy.GetValue()) {
+    // Debug mode
+    case Settings::CpuAccuracy::Debugging:
+        if (!Settings::values.cpuopt_page_tables) {
+            config.page_table = nullptr;
+        }
+        if (!Settings::values.cpuopt_block_linking) {
+            config.optimizations &= ~Dynarmic::OptimizationFlag::BlockLinking;
+        }
+        if (!Settings::values.cpuopt_return_stack_buffer) {
+            config.optimizations &= ~Dynarmic::OptimizationFlag::ReturnStackBuffer;
+        }
+        if (!Settings::values.cpuopt_fast_dispatcher) {
+            config.optimizations &= ~Dynarmic::OptimizationFlag::FastDispatch;
+        }
+        if (!Settings::values.cpuopt_context_elimination) {
+            config.optimizations &= ~Dynarmic::OptimizationFlag::GetSetElimination;
+        }
+        if (!Settings::values.cpuopt_const_prop) {
+            config.optimizations &= ~Dynarmic::OptimizationFlag::ConstProp;
+        }
+        if (!Settings::values.cpuopt_misc_ir) {
+            config.optimizations &= ~Dynarmic::OptimizationFlag::MiscIROpt;
+        }
+        if (!Settings::values.cpuopt_reduce_misalign_checks) {
+            config.only_detect_misalignment_via_page_table_on_page_boundary = false;
+        }
+        if (!Settings::values.cpuopt_fastmem) {
+            config.fastmem_pointer = std::nullopt;
+            config.fastmem_exclusive_access = false;
+        }
+        if (!Settings::values.cpuopt_fastmem_exclusives) {
+            config.fastmem_exclusive_access = false;
+        }
+        if (!Settings::values.cpuopt_recompile_exclusives) {
+            config.recompile_on_exclusive_fastmem_failure = false;
+        }
+        if (!Settings::values.cpuopt_ignore_memory_aborts) {
+            config.check_halt_on_memory_access = true;
+        }
+        break;
+    // Unsafe optimizations
+    case Settings::CpuAccuracy::Unsafe:
+        config.unsafe_optimizations = true;
+        if (!Settings::values.cpuopt_unsafe_host_mmu) {
+            config.fastmem_pointer = std::nullopt;
+#if !defined(EDEN_INLINE_EXCLUSIVES) // PS5 without inline exclusive accesses
+            config.fastmem_exclusive_access = false;
+#else // PS5
+#endif // PS5
+        }
+        if (Settings::values.cpuopt_unsafe_unfuse_fma) {
+            config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_UnfuseFMA;
+        }
+        if (Settings::values.cpuopt_unsafe_reduce_fp_error) {
+            config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_ReducedErrorFP;
+        }
+        if (Settings::values.cpuopt_unsafe_inaccurate_nan) {
+            config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_InaccurateNaN;
+        }
+        if (Settings::values.cpuopt_unsafe_fastmem_check) {
+            config.fastmem_address_space_bits = 64;
+        }
+        if (Settings::values.cpuopt_unsafe_ignore_global_monitor) {
+            config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_IgnoreGlobalMonitor;
+        }
+        break;
+    // Safe optimisations
+    case Settings::CpuAccuracy::Auto:
+        config.unsafe_optimizations = true;
+        config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_UnfuseFMA;
+        config.fastmem_address_space_bits = 64;
+        config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_IgnoreGlobalMonitor;
+        // EDEN_AUTO_INACCURATE_NAN=1 (experiment): Auto also skips exact NaN propagation, the
+        // one unsafe shortcut that carried a racing game's unsafe_cpu gain (race frames
+        // 36.0 ms without it, ~29 ms with it; the others made no difference).
+        if (const char* value = std::getenv("EDEN_AUTO_INACCURATE_NAN"); value != nullptr && value[0] == '1') {
+            config.optimizations |= Dynarmic::OptimizationFlag::Unsafe_InaccurateNaN;
+        }
+        break;
+    // Paranoia mode for debugging optimizations
+    case Settings::CpuAccuracy::Paranoid:
+        config.unsafe_optimizations = false;
+        config.optimizations = Dynarmic::no_optimizations;
+        break;
+    case Settings::CpuAccuracy::Accurate:
+    default:
+        break;
+    }
+    if (!Settings::IsFastmemEnabled()) {
+        config.fastmem_pointer = std::nullopt;
+#if !defined(EDEN_INLINE_EXCLUSIVES) // PS5 without inline exclusive accesses
+        config.fastmem_exclusive_access = false;
+#else // PS5
+#endif // PS5
+    }
+    if (config.fastmem_pointer && ::Eden::Fastmem::Window64Base() != 0 &&
+        *config.fastmem_pointer == ::Eden::Fastmem::Window64Base())
+        config.fastmem_address_space_bits = std::min<std::uint32_t>(config.fastmem_address_space_bits, ::Eden::Fastmem::Window64Bits);
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+    std::printf("EDEN_DEV_JIT bits=64 core=%zu cache=%u\n", m_core_index, config.code_cache_size);
+#else // PS5
+#endif // PS5
+    if ((Kernel::Nx2ThreadStats::g_enabled || VideoCommon::StutterTrace::Enabled()) &&
+        m_core_index < g_jit_counters.size()) {
+        config.counters = &g_jit_counters[m_core_index];
+    }
+#if defined(ARCHITECTURE_x86_64)
+    // x86-64 host code generation options; Paranoid keeps dynarmic's defaults.
+    if (Settings::values.cpu_accuracy.GetValue() != Settings::CpuAccuracy::Paranoid) {
+        // The JIT spilled ~9% of its instructions to stack slots in an adventure game's hot code
+        // while callee-saved GPRs sat empty: evictions go to a free callee-saved GPR first, and an
+        // operand that is overwritten but still needed is copied to a free register instead.
+        config.spill_to_free_gpr = true;
+        config.scratch_copy_to_free_reg = true;
+        // W-register writes and zero-extends of values a 32-bit instruction produced skip the
+        // second `mov r32, r32`.
+        config.elide_redundant_zext = true;
+        // ldr/str [xN, #imm]: the immediate goes into the fastmem addressing mode instead of a
+        // separate LEA (and often a register copy).
+        config.fold_address_offsets = true;
+        // The per-block %rbp frame is three instructions per block that nothing reads.
+        config.omit_block_frame = true;
+        // Fast dispatch table of 2^16 entries, 4-way set associative: 1 MiB per core instead of
+        // the 16 MiB direct-mapped 2^20 table.
+        config.fast_dispatch_table_bits = 16;
+        config.fast_dispatch_set_associative = true;
+        // EDEN_JIT_FD_BITS=<8..20> (env.txt): log2 of the table's entries instead (13: 128 KiB, inside
+        // the PS5's 512 KiB L2; a set that overflows sends the branch to the dispatcher's map).
+        if (const char* value = std::getenv("EDEN_JIT_FD_BITS"); value != nullptr && value[0] != '\0') {
+            config.fast_dispatch_table_bits = std::clamp<u32>(static_cast<u32>(std::atoi(value)), 8, 20);
+        }
+        // A 32-entry return stack buffer: returns from deeper call chains skip the dispatcher.
+        config.rsb_size = 32;
+        // Unlinked exits jump to one shared stub per target: 5/6-byte patch sites instead of
+        // 22/23 bytes plus an inline exit stub.
+#if !defined(__PROSPERO__) // not PS5
+        config.compact_block_exits = true;
+#else // PS5
+        // Block links go through the JitGroup (jit_group.h), whose sites are 5/6-byte rel32 jumps
+        // already; dynarmic's own patch sites, which this option compacts, are not used.
+#endif // PS5
+        // Fault/abort paths, atomic fallbacks and exit stubs go to a cold region at the end of
+        // the code cache, so hot blocks sit densely.
+        config.far_code = true;
+        // (EglantinePS5) That option did nothing on the console: the code space is filled, and gets its memory,
+        // from the front only. In an adventure game (oot415prof) 62 % of the guest cores' samples are generated code, spread
+        // over 34,000 blocks with none above 0.5 %, and stubs and fallbacks (a fifth of the bytes in memory_check --code-shape) that
+        // never run, between the blocks that do. EDEN_JIT_COLD_PIECES: that code goes into 2 MiB pieces of its own.
+        // EDEN_JIT_DIRECT_JCC: a conditional exit is the jump to the next block, not a jump to a jump, and CBZ/TBZ
+        // branch on the test itself. EDEN_JIT_SHORT_ALU: ADD/SUB immediates without a register or a copy.
+        // EDEN_JIT_FP_XMM: S and D loads and stores stay in XMM registers (Lichii #3756). EDEN_JIT_FCMP_FLAGS: branches and
+        // selects on an FCMP use the host's compare (Lichii #3675, #3679, #3682). EDEN_JIT_FMA_PLAIN: FMADD and FMLA without the
+        // checks around them, where the user's CPU accuracy already lets NaNs be inaccurate.
+        // On by default; 0 turns each off (env.txt, read once).
+        {
+            const auto on = [](const char* name) {
+                const char* const value = std::getenv(name);
+                return value == nullptr || value[0] != '0';
+            };
+            static const bool cold = on("EDEN_JIT_COLD_PIECES"), jcc = on("EDEN_JIT_DIRECT_JCC"), alu = on("EDEN_JIT_SHORT_ALU");
+            config.far_code_pieces = cold;
+            // EDEN_JIT_COLD_ALL: the fallbacks of floating-point operations go there too. They were 205 of the 659 bytes of a
+            // sampled block of an adventure game (ootdump1), most of them of the fused multiply-adds.
+            static const bool all = on("EDEN_JIT_COLD_ALL");
+            config.far_code_all = all;
+            // EDEN_JIT_EXIT_STORES: 1.3 of the 10.8 register stores of a sampled block were only for its side exits (3.2 of 14.7 with 8 exits).
+            static const bool exit_stores = on("EDEN_JIT_EXIT_STORES");
+            config.store_at_side_exits = exit_stores;
+            config.direct_conditional_exits = jcc;
+            config.short_add_sub = alu;
+            static const bool fp_xmm = on("EDEN_JIT_FP_XMM"), fcmp = on("EDEN_JIT_FCMP_FLAGS"), fma = on("EDEN_JIT_FMA_PLAIN");
+            config.fp_memory_in_xmm = fp_xmm;
+            config.fp_compare_flags = fcmp;
+            config.plain_fma = fma;
+            // The same for what every block is full of (oot415prof: 27 % of the samples in generated code are on the
+            // first 8 bytes of a cache line, where 10 % would be by chance: the wait for the line of code): a load's
+            // or store's window check was 13 bytes, a fifth of a hot block, and is 9 with the window's size in r14
+            // (EDEN_JIT_LIMIT_REG); X16 to X30 and the NZCV are 3 bytes nearer (EDEN_JIT_STATE_BIAS).
+            static const bool limit = on("EDEN_JIT_LIMIT_REG"), bias = on("EDEN_JIT_STATE_BIAS");
+            config.fastmem_limit_register = limit;
+            config.centered_state_pointer = bias;
+            // With unmapped space around the window (src/host_memory.cpp, EDEN_FASTMEM64_GUARD) an access checks its base alone, and
+            // its displacement goes into the instruction (EDEN_JIT_WINDOW_FOLD); the accesses of one base in a block, two of three
+            // in an adventure game, share one check (EDEN_JIT_WINDOW_ONCE).
+            static const bool fold = on("EDEN_JIT_WINDOW_FOLD"), once = on("EDEN_JIT_WINDOW_ONCE");
+            static_assert(::Eden::Fastmem::Window64GuardLow >= Dynarmic::A64::UserConfig::window_guard_low &&
+                          ::Eden::Fastmem::Window64GuardHigh >= Dynarmic::A64::UserConfig::window_guard_high);
+            config.fastmem_window_guarded = config.fastmem_pointer && ::Eden::Fastmem::Window64Base() != 0 &&
+                                            *config.fastmem_pointer == ::Eden::Fastmem::Window64Base() &&
+                                            config.fastmem_address_space_bits == ::Eden::Fastmem::Window64Bits && ::Eden::Fastmem::Window64Guarded();
+            config.fold_window_offsets = fold;
+            config.share_window_checks = once;
+        }
+        // Branches, CSEL and CBZ/TBZ read the host flags left by the instruction before them
+        // instead of reloading NZCV from the guest state.
+        config.reuse_host_flags = !config.enable_cycle_counting;
+        // Halt checks on links to lower PCs and on indirect branches instead of every linked
+        // branch (multicore only: dynarmic counts no cycles there).
+        config.halt_check_on_back_edges = !config.enable_cycle_counting;
+        // BL/BLR as host calls and RET as a host return checked against the guest return
+        // address: the CPU's return predictor predicts guest returns instead of one shared
+        // indirect jump through the return stack buffer (multicore only, no cycle counter).
+        config.host_call_return = !config.enable_cycle_counting;
+        // Indirect branch cache: BR and BLR (virtual calls, function pointers, jump tables) end
+        // in a lookup of their own instead of the shared one. A racing game's guest cores
+        // spent 3.0-3.2% of their time in generated code on one instruction of the shared
+        // lookup, the load of its fast dispatch table set (1 MiB a core, hashed: a cache miss),
+        // ahead of one indirect jump that every such branch of the game shares. A site now reads
+        // a slot of its own (the block it went to last), checks it against the location
+        // descriptor kept in front of that block's entry, and jumps through its own indirect
+        // jump, which the host predicts per site; a miss goes through the table as before and
+        // refills the slot. An invalidated block's descriptor is overwritten, so no slot answers
+        // for it. The guest sees no difference. EDEN_JIT_IBC=0 (env.txt) turns it off;
+        // EDEN_JIT_IBC_BITS=<8..22> is log2 of a core's slots (default 16: 512 KiB a core);
+        // EDEN_JIT_IBC_STATS=1 counts hits and shared lookups too (the "ibc:" figures of the
+        // EDEN_FASTMEM64 line; sites and misses are always counted). Blocks grow by the 8-byte
+        // descriptor in front of each.
+        if (!config.enable_cycle_counting) {
+            // (read for each JIT: a game sets its own default, env_snapshot.h undoes it for the next)
+            const u32 ibc_bits = [] {
+                const char* const on = std::getenv("EDEN_JIT_IBC");
+                // Off by default since pgo-use191 (2026-12-09): 2.39e9 hits but no game-speed gain on the
+                // console (cold 2P 93.3/94.7 on vs 95.1/94.3 off, warm 2P 96.6 vs 97.7). EDEN_JIT_IBC=1 turns it on.
+                if (on == nullptr || on[0] != '1') {
+                    return 0u;
+                }
+                const char* const bits = std::getenv("EDEN_JIT_IBC_BITS");
+                return bits != nullptr && bits[0] != '\0' ? std::clamp<u32>(static_cast<u32>(std::atoi(bits)), 8, 22) : 16u;
+            }();
+            static const bool ibc_stats = [] {
+                const char* const value = std::getenv("EDEN_JIT_IBC_STATS");
+                return value != nullptr && value[0] == '1';
+            }();
+            config.indirect_branch_cache_bits = ibc_bits;
+            config.indirect_branch_cache_stats = ibc_stats;
+        }
+        // Superblocks (experiment, off by default): a block goes on past conditional branches
+        // (B.cond, CBZ/CBNZ, TBZ/TBNZ) along their not-taken side, each such branch becoming a
+        // side exit linked like a block's end. In an adventure game's heavy stretch 72% of block
+        // executions end on a conditional branch, about two thirds of those falling through;
+        // the next block's first loads of guest registers (14% of the samples in generated
+        // code sit in a block's first 16 bytes) then read host registers instead. The guest
+        // sees no difference; a block still covers one contiguous guest range.
+        // EDEN_JIT_SUPERBLOCK=<n> (env.txt): at most n side exits a block (1-16; 0 or unset: off);
+        // EDEN_JIT_SUPERBLOCK_INSNS=<m>: no new side exit once the block has run m instructions
+        // (8-256, default 64). Changes the fastmem sites' keys of the continued parts (a site is
+        // its block's start and its IR instruction's number): sites saved without superblocks
+        // keep naming the same instructions (a block's first basic block is translated alike),
+        // the continued parts' sites are learned again.
+        {
+            // (read for each JIT, like EDEN_JIT_IBC)
+            const char* const exits = std::getenv("EDEN_JIT_SUPERBLOCK");
+            config.superblock_max_exits =
+                exits != nullptr && exits[0] != '\0' ? static_cast<u32>(std::clamp(std::atoi(exits), 0, 16)) : 0u;
+            const char* const insns = std::getenv("EDEN_JIT_SUPERBLOCK_INSNS");
+            config.superblock_max_insns =
+                insns != nullptr && insns[0] != '\0' ? static_cast<u32>(std::clamp(std::atoi(insns), 8, 256)) : 64u;
+        }
+    }
+#endif
+    m_jit.emplace(config);
+}
+
+HaltReason ArmDynarmic64::RunThread(Kernel::KThread* thread) {
+    m_jit->ClearExclusiveState();
+    // The Run() itself, with the PS5 builds' profiling around it.
+    const auto run = [&]() -> Dynarmic::HaltReason {
+#if defined(EDEN_DEV_PROFILE) // PS5 development build
+        const auto guest_tid = thread ? thread->GetThreadId() : 0;
+        ::Eden::Performance::NoteRunning(guest_tid, ::Eden::Performance::NowNs());
+        const auto halt = m_jit->Run();
+        ::Eden::Performance::SampleCpu(m_core_index, guest_tid, m_jit->GetPC(), GetSvcNumber(), m_jit->GetFpcr());
+        return halt;
+#elif defined(EDEN_MKW_DIAGNOSTICS) // PS5 extra diagnostics
+        const auto mkw_tid = thread ? thread->GetThreadId() : 0;
+        ::Eden::Performance::NoteRunning(mkw_tid, ::Eden::Performance::NowNs());
+        ::Eden::Performance::Timer mkw_run_timer(::Eden::Performance::mkw_guest_run[mkw_tid < 512 ? mkw_tid : 511]);
+        const auto mkw_start = ::Eden::Performance::NowNs();
+        const auto mkw_halt = m_jit->Run();
+        ::Eden::Performance::MkwRecordRunExit(mkw_tid, m_jit->GetPC(), ::Eden::Performance::NowNs() - mkw_start);
+        ::Eden::Performance::MkwSlowRun(mkw_tid, ::Eden::Performance::NowNs(), ::Eden::Performance::NowNs() - mkw_start, static_cast<unsigned>(mkw_halt), *m_jit, m_cb->m_memory);
+        return mkw_halt;
+#else // PS5
+        return m_jit->Run();
+#endif // PS5
+    };
+    if (m_core_index >= g_jit_counters.size()) {
+        return TranslateHaltReason(run());
+    }
+    if (!Kernel::Nx2ThreadStats::g_enabled) {
+        const Dynarmic::HaltReason hr = run();
+        if (VideoCommon::StutterTrace::Enabled()) {
+            TraceJit(m_core_index);
+        }
+        return TranslateHaltReason(hr);
+    }
+    namespace Stats = Kernel::Nx2ThreadStats;
+    auto& timing = m_system.CoreTiming();
+    Stats::BeginRun();
+    const u64 start = timing.GetClockTicks();
+    const Dynarmic::HaltReason hr = run();
+    const u64 end = timing.GetClockTicks();
+    const Stats::Exit exit = Dynarmic::Has(hr, SupervisorCall) ? Stats::Exit::Svc
+                             : Dynarmic::Has(hr, BreakLoop)    ? Stats::Exit::Interrupt
+                             : Dynarmic::Has(hr, Dynarmic::HaltReason::CacheInvalidation)
+                                 ? Stats::Exit::CacheInvalidation
+                                 : Stats::Exit::Other;
+    const auto& jit = g_jit_counters[m_core_index];
+    // No fastmem fault or recompile counters in the port's dynarmic (see TraceJit).
+    Stats::EndRun(thread, m_core_index, start, end, exit, m_svc, jit.block_lookups,
+                  jit.blocks_compiled, jit.cache_clears, 0, 0);
+    if (VideoCommon::StutterTrace::Enabled()) {
+        TraceJit(m_core_index);
+    }
+    return TranslateHaltReason(hr);
+}
+
+HaltReason ArmDynarmic64::StepThread(Kernel::KThread* thread) {
+    m_jit->ClearExclusiveState();
+    return TranslateHaltReason(m_jit->Step());
+}
+
+u32 ArmDynarmic64::GetSvcNumber() const {
+    return m_svc;
+}
+
+void ArmDynarmic64::GetSvcArguments(std::span<uint64_t, 8> args) const {
+    Dynarmic::A64::Jit const& j = *m_jit;
+    for (size_t i = 0; i < 8; i++)
+        args[i] = j.GetRegister(i);
+}
+
+void ArmDynarmic64::SetSvcArguments(std::span<const uint64_t, 8> args) {
+    Dynarmic::A64::Jit& j = *m_jit;
+    for (size_t i = 0; i < 8; i++)
+        j.SetRegister(i, args[i]);
+}
+
+const Kernel::DebugWatchpoint* ArmDynarmic64::HaltedWatchpoint() const {
+    return m_halted_watchpoint;
+}
+
+void ArmDynarmic64::RewindBreakpointInstruction() {
+    this->SetContext(m_breakpoint_context);
+}
+
+ArmDynarmic64::ArmDynarmic64(System& system, bool uses_wall_clock, Kernel::KProcess* process, DynarmicExclusiveMonitor& exclusive_monitor, std::size_t core_index)
+    : ArmInterface{uses_wall_clock}, m_system{system}, m_exclusive_monitor{exclusive_monitor}
+    , m_cb(std::in_place, *this, process)
+    , m_core_index{core_index}
+{
+    auto& page_table = process->GetPageTable().GetBasePageTable();
+    auto& page_table_impl = page_table.GetImpl();
+    MakeJit(&page_table_impl, page_table.GetAddressSpaceWidth());
+}
+
+ArmDynarmic64::~ArmDynarmic64() = default;
+
+void ArmDynarmic64::SetTpidrroEl0(u64 value) {
+    m_cb->m_tpidrro_el0 = value;
+}
+
+void ArmDynarmic64::GetContext(Kernel::Svc::ThreadContext& ctx) const {
+    Dynarmic::A64::Jit const& j = *m_jit;
+    auto gpr = j.GetRegisters();
+    auto fpr = j.GetVectors();
+    // TODO: this is inconvenient
+    for (size_t i = 0; i < 29; i++)
+        ctx.r[i] = gpr[i];
+    ctx.fp = gpr[29];
+    ctx.lr = gpr[30];
+    ctx.sp = j.GetSP();
+    ctx.pc = j.GetPC();
+    ctx.pstate = j.GetPstate();
+    ctx.v = fpr;
+    ctx.fpcr = j.GetFpcr();
+    ctx.fpsr = j.GetFpsr();
+    ctx.tpidr = m_cb->m_tpidr_el0;
+}
+
+void ArmDynarmic64::SetContext(const Kernel::Svc::ThreadContext& ctx) {
+    Dynarmic::A64::Jit& j = *m_jit;
+    // TODO: this is inconvenient
+    std::array<u64, 31> gpr;
+    for (size_t i = 0; i < 29; i++)
+        gpr[i] = ctx.r[i];
+    gpr[29] = ctx.fp;
+    gpr[30] = ctx.lr;
+    j.SetRegisters(gpr);
+    j.SetSP(ctx.sp);
+    j.SetPC(ctx.pc);
+    j.SetPstate(ctx.pstate);
+    j.SetVectors(ctx.v);
+    j.SetFpcr(ctx.fpcr);
+    j.SetFpsr(ctx.fpsr);
+    m_cb->m_tpidr_el0 = ctx.tpidr;
+}
+
+void ArmDynarmic64::SignalInterrupt(Kernel::KThread* thread) {
+    m_jit->HaltExecution(BreakLoop);
+}
+
+void ArmDynarmic64::ClearInstructionCache() {
+    m_cb->code_generation.fetch_add(1, std::memory_order_release);
+    m_jit->ClearCache();
+}
+
+void ArmDynarmic64::InvalidateCacheRange(u64 addr, std::size_t size) {
+    // Drop the cached code page too: blocks recompiled after the invalidation would
+    // otherwise still decode the old instructions (e.g. a gdbstub breakpoint written
+    // into or removed from that page).
+    m_cb->code_generation.fetch_add(1, std::memory_order_release);
+    m_jit->InvalidateCacheRange(addr, size);
+}
+
+} // namespace Core

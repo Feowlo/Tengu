@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
+
+#include "video_core/engines/fermi_2d.h"
+#include "video_core/engines/maxwell_3d.h"
+#include "video_core/engines/maxwell_dma.h"
+#include "video_core/surface.h"
+#include "video_core/texture_cache/types.h"
+
+namespace VideoCommon {
+
+using Tegra::Texture::TICEntry;
+using VideoCore::Surface::PixelFormat;
+
+// Native descriptors address the selected view directly. The legacy NVN
+// layer-base bookkeeping is not an additional array prefix for this ABI.
+inline TICEntry TextureViewHeader(TICEntry entry, bool native) {
+    if (native) {
+        entry.layer_base_0_2.Assign(0);
+        entry.layer_base_3_7.Assign(0);
+        entry.layer_base_8_10.Assign(0);
+    }
+    return entry;
+}
+
+struct ImageInfo {
+    void FillMissingLayerStride() noexcept;
+    ImageInfo() = default;
+    explicit ImageInfo(const TICEntry& config) noexcept;
+    explicit ImageInfo(const Tegra::Engines::Maxwell3D::Regs::RenderTargetConfig& ct,
+                       Tegra::Texture::MsaaMode msaa_mode) noexcept;
+    explicit ImageInfo(const Tegra::Engines::Maxwell3D::Regs::Zeta& zt,
+                       const Tegra::Engines::Maxwell3D::Regs::ZetaSize& zt_size,
+                       Tegra::Texture::MsaaMode msaa_mode) noexcept;
+    explicit ImageInfo(const Tegra::Engines::Fermi2D::Surface& config) noexcept;
+    explicit ImageInfo(const Tegra::DMA::ImageOperand& config) noexcept;
+
+    PixelFormat format = PixelFormat::Invalid;
+    ImageType type = ImageType::e1D;
+    SubresourceExtent resources;
+    Extent3D size{1, 1, 1};
+    union {
+        Extent3D block{0, 0, 0};
+        u32 pitch;
+    };
+    u32 layer_stride = 0;
+    u32 maybe_unaligned_layer_stride = 0;
+    u32 num_samples = 1;
+    u32 tile_width_spacing = 0;
+    bool native_tiling = false;
+    bool maxwell_gob_layout = false;
+    bool rescaleable = false;
+    bool downscaleable = false;
+    bool forced_flushed = false;
+    bool dma_downloaded = false;
+    bool is_sparse = false;
+    // ASTC data whose blocks carry no alpha: re-compressed to BC1 instead of BC3 (half the size).
+    bool astc_opaque = false;
+    // ASTC data whose BC7 copy, converted ahead of time, is in the texture store (the Vulkan
+    // runtime's FindStoredAstc): its key there, 0 when it has none. The host image is BC7,
+    // uploaded from the store. From PS5_Lichii (mihawk, codeberg.org/mihawk/PS5_Lichii),
+    // src/video_core/texture_cache/image_info.h.
+    u64 astc_store_key = 0;
+};
+
+/// Whether the header asks for the Maxwell GOB order on a surface a role-playing game's Switch 2
+/// Edition uploads that way: its colour grading volumes, its block-compressed art and its 8-bit
+/// coverage atlases. Sampled in the Switch 2 order those show a shifted grid over text and UI art.
+[[nodiscard]] bool IsMaxwellGobUpload(const ImageInfo& info, const TICEntry& config);
+
+} // namespace VideoCommon

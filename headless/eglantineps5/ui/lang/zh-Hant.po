@@ -1,0 +1,7110 @@
+# EglantinePS5 launcher - zh-Hant
+# English text is the key (msgid); msgstr is the translation. Keep {0} {1} {app} as they are,
+# ({app} is the name of the app, headless/app_name.h),
+# keep UPPERCASE labels uppercase, and keep names (EglantinePS5, Eden, PS5, Vulkan, OpenGL,
+# AMD FSR, DLC, NSP, XCI, prod.keys, Ryujinx) unchanged.
+
+#: pe/ui/save_sync.cpp
+msgid "%Y-%m-%d %H:%M"
+msgstr "%Y/%m/%d %H:%M"
+
+#: pe/ui/library.cpp
+msgid "(+{0} more)"
+msgstr "（另有 {0} 個）"
+
+#: pe/ui/mods_browser.cpp
+msgid "+{0} more"
+msgstr "另有 {0} 個"
+
+#: settings_store.h
+msgid "0.5x (faster, softer)"
+msgstr "0.5x（較快，較柔和）"
+
+#: settings_store.h
+msgid "0.75x (faster)"
+msgstr "0.75x（較快）"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 achievement"
+msgstr "1 個成就"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 game"
+msgstr "1 款遊戲"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 game you do not have"
+msgstr "1 款你沒有的遊戲"
+
+#: pe/ui/mods_browser.cpp
+msgid "1 like"
+msgstr "1 個讚"
+
+#: settings_store.h
+msgid "1.25x (a little sharper)"
+msgstr "1.25x（稍微清晰）"
+
+#: settings_store.h
+msgid "1.5x (sharper)"
+msgstr "1.5x（較清晰）"
+
+#: settings_store.h
+msgid "1x (native)"
+msgstr "1x（原生）"
+
+#: settings_store.h
+msgid "2x (sharpest)"
+msgstr "2x（最清晰）"
+
+#: settings_store.h
+msgid "3x (slower)"
+msgstr "3x（較慢）"
+
+#: settings_store.h
+msgid "4x (slowest)"
+msgstr "4x（最慢）"
+
+#: pe/ui/settings_model.cpp
+msgid "5.1 in every game that has it."
+msgstr "所有支援的遊戲都輸出 5.1 聲道。"
+
+#: pe/ui/settings_model.cpp
+msgid "5.1 when the PS5 sends 5.1."
+msgstr "PS5 輸出 5.1 聲道時使用 5.1。"
+
+#: pe/ui/settings_model.cpp
+msgid "A display that cannot show 120 Hz stays at 60 Hz."
+msgstr "不支援 120 Hz 的顯示器會維持 60 Hz。"
+
+#: pe/ui/report_page.cpp
+msgid "A few words"
+msgstr "簡單說幾句"
+
+#: space_saver.cpp
+msgid "A file of this game holds more than the game and its updates. That would be lost."
+msgstr "這個遊戲的某個檔案裡除了遊戲和更新還有其他內容，那些內容會遺失。"
+
+#: pe/ui/tokens.hpp
+msgid "A file of yours."
+msgstr "你自己的檔案。"
+
+#: eden_services.cpp
+msgid "A firmware file cannot be read. Dump your firmware again and copy it over."
+msgstr "無法讀取韌體 NCA。請重新安裝韌體。"
+
+#: pe/ui/settings_model.cpp
+msgid "A fixed seed loads the game the same way each time. Typed on the keyboard."
+msgstr "固定種子後，遊戲每次都以相同方式載入。用鍵盤輸入。"
+
+#: pe/ui/setup.cpp
+msgid "A game can have a size of its own in Game settings > Console memory."
+msgstr "可在「遊戲設定 > 主機記憶體」中為個別遊戲指定容量。"
+
+#: pe/ui/setup.cpp
+msgid "A game can have its own in Game settings > Video, where a preset is recommended for it."
+msgstr "可在「遊戲設定 > 視訊」中為個別遊戲單獨設定，那裡會推薦適合它的預設組合。"
+
+#: eden_home_tiles.cpp
+msgid "A game on a network share cannot start from the PS5 home screen."
+msgstr "網路共用資料夾上的遊戲無法從 PS5 主畫面啟動。"
+
+#: pe/ui/settings_model.cpp
+msgid "A game that runs at 60 FPS by itself gets no extra frames at 60 Hz. More than 60 Hz needs a refresh rate of 120 Hz."
+msgstr "本身以 60 FPS 執行的遊戲在 60 Hz 下不會增加畫格。要超過 60 Hz，需要 120 Hz 的更新率。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A game you do not have"
+msgstr "你沒有的遊戲"
+
+#: pe/ui/settings_model.cpp
+msgid "A game's last two cores get a CPU core each. Next app start."
+msgstr "讓遊戲的最後兩個核心各用一顆 CPU 核心。下次啟動應用程式時生效。"
+
+#: pe/ui/tokens.hpp
+msgid "A gentler version."
+msgstr "較柔和的版本。"
+
+#: pe/ui/job.cpp
+msgid "A job on your games or mods was stopped early. Nothing is lost."
+msgstr "針對遊戲或模組的工作提前中斷了。沒有遺失任何內容。"
+
+#: pe/ui/motion.cpp
+msgid "A longer glide that slows softly into place (Material)."
+msgstr "滑得更久，緩緩停定（Material）。"
+
+#: eden_move.cpp
+msgid "A name has a character that a USB drive can't store. That one is where it was."
+msgstr "有個名稱含有 USB 磁碟機無法儲存的字元。該檔案仍在原處。"
+
+#: pe/ui/settings_model.cpp
+msgid "A note at the top right of the game when you earn one."
+msgstr "獲得成就時，遊戲右上角會顯示提示。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A pack is a list of achievements, each with a rule that checks the game's save. It is published without your name."
+msgstr "成就包是一份成就清單，每個成就都有一條檢查遊戲存檔的規則。發布時不署名。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A pack is published without a name. What you write in it yourself can still give you away: leave out names, nicknames and places."
+msgstr "成就包發布時不署名。但你自己寫的內容仍可能透露身分：請不要寫姓名、暱稱和地點。"
+
+#: pe/ui/packs_draw.cpp
+msgid "A page for a computer or a phone, where a pack can also be put together, changed and deleted."
+msgstr "供電腦或手機使用的網頁，也可以在那裡製作、修改和刪除成就包。"
+
+#: mod_browser.cpp
+msgid "A part is missing: {0}. Nothing was installed."
+msgstr "缺少一部分：{0}。未安裝任何內容。"
+
+#: pe/ui/motion.cpp
+msgid "A quick 167 ms glide with a glowing double border (Xbox)."
+msgstr "167 毫秒的快速滑動，搭配發光雙邊框（Xbox）。"
+
+#: pe/ui/report_page.cpp
+msgid "A report has no name. What you write in it yourself can still give you away: leave out names, nicknames and places."
+msgstr "回報不帶姓名。但你自己寫的內容仍可能透露你的身分：不要寫姓名、暱稱和地點。"
+
+#: pe/ui/motion.cpp
+msgid "A short, crisp move without a bounce."
+msgstr "短促俐落、不回彈的移動。"
+
+#: pe/ui/launcher.cpp
+msgid "A stable version is available"
+msgstr "有穩定版可用"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "A tile for every game"
+msgstr "每款遊戲一個圖示"
+
+#: pe/ui/setup.cpp
+msgid "A tile on the PS5 home screen for each of your games, to start it straight from there. New games get one too."
+msgstr "在 PS5 主畫面上為你的每款遊戲放一個圖示，可直接從那裡啟動。新遊戲也會加入。"
+
+#: pe/ui/versions.cpp
+msgid "A version of {0}"
+msgstr "{0} 的另一個版本"
+
+#: pe/ui/launcher.cpp
+msgid "About"
+msgstr "關於"
+
+#: pe/ui/job.cpp
+msgid "about {0} h {1} min"
+msgstr "約 {0} 小時 {1} 分鐘"
+
+#. About how much less room mods will take once compressed.
+#: pe/ui/job.cpp, pe/ui/space.cpp, space_saver.cpp
+msgid "About {0} less"
+msgstr "約減少 {0}"
+
+#: pe/ui/job.cpp
+msgid "about {0} min"
+msgstr "約 {0} 分鐘"
+
+#. Time left while downloading; {0} is a number of minutes. Keep it short.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "About {0} min left"
+msgstr "約剩 {0} 分鐘"
+
+#. Time left while downloading; {0} is a number of seconds. Keep it short.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "About {0} s left"
+msgstr "約剩 {0} 秒"
+
+#. Settings > Accessibility row: the theme's highlight colour. The colours' names (Rose, Ocean...) stay as they are.
+#: pe/ui/settings_model.cpp
+msgid "Accent color"
+msgstr "強調色"
+
+#. Label: which folders the app can read.
+#: pe/ui/browse.cpp
+msgid "ACCESS"
+msgstr "存取權限"
+
+#: pe/ui/settings_model.cpp
+msgid "Accurate"
+msgstr "精確"
+
+#: pe/ui/browse.cpp
+msgid "Achievement lists, by Imp3r1us and ad3333m"
+msgstr "成就清單：Imp3r1us 與 ad3333m"
+
+#: pe/ui/achievements.cpp, pe/ui/home.cpp, pe/ui/launcher.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Achievements"
+msgstr "成就"
+
+#: pe/ui/achievements.cpp
+msgid "Achievements are turned off. Turn them on in Settings."
+msgstr "成就已關閉。請到「設定」中開啟。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Achievements made by players"
+msgstr "玩家製作的成就"
+
+#: pe/ui/achievements.cpp
+msgid "Achievements show here once you have played a game that has a list."
+msgstr "玩過有成就清單的遊戲後，成就會顯示在這裡。"
+
+#: pe/ui/versions.cpp
+msgid "Add"
+msgstr "新增"
+
+#: pe/ui/settings_model.cpp
+msgid "Add one, change a name or character, hide or delete one."
+msgstr "新增、改名或換角色、隱藏或刪除使用者。"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp
+msgid "Add to PS5 home screen"
+msgstr "加到 PS5 主畫面"
+
+#: pe/ui/library.cpp
+msgid "Add to this game"
+msgstr "加到此遊戲"
+
+#: pe/ui/user_page_look.cpp
+msgid "Add user"
+msgstr "新增使用者"
+
+#: pe/ui/library.cpp
+msgid "Add-ons"
+msgstr "附加內容"
+
+#: pe/ui/remote.cpp
+msgid "Added to the downloads. Settings, Downloads shows the queue."
+msgstr "已加入下載。可在「設定」的「下載」中查看佇列。"
+
+#: pe/ui/versions.cpp
+msgid "Added {0} version."
+msgstr "已新增 {0} 個版本。"
+
+#: pe/ui/versions.cpp
+msgid "Added {0} versions."
+msgstr "已新增 {0} 個版本。"
+
+#: eden_home_tiles.cpp
+msgid "Added. The game will appear on the PS5 home screen shortly."
+msgstr "已加入。遊戲很快就會出現在 PS5 主畫面上。"
+
+#: pe/ui/user_page.cpp
+msgid "Added. The game's own list of users has them now; some games only after they start again."
+msgstr "已新增。遊戲本身的使用者清單現在也有他們；部分遊戲要重新啟動後才會顯示。"
+
+#: pe/ui/versions.cpp
+msgid "Added. The version will appear on the PS5 home screen shortly."
+msgstr "已加入。此版本很快就會出現在 PS5 主畫面上。"
+
+#: pe/ui/setup.cpp
+msgid "Adds calculated frames between a game's own, so movement looks smoother. The game's speed stays the same, and buttons do not react faster."
+msgstr "在遊戲原有畫格之間插入計算出的畫格，使動作看起來更流暢。遊戲速度不變，按鍵反應也不會更快。"
+
+#: pe/ui/settings_model.cpp
+msgid "Adds generated frames between a game's own, up to the target rate. Vulkan only."
+msgstr "在遊戲原有畫格之間插入生成的畫格，最高達到目標畫面更新率。僅限 Vulkan。"
+
+#: pe/ui/settings_model.cpp
+msgid "Advanced"
+msgstr "進階"
+
+#: pe/ui/launcher.cpp, pe/ui/settings_page.cpp
+msgid "Advanced options"
+msgstr "進階選項"
+
+#: host/fake_services.hpp, space_saver.cpp
+msgid "After that, the game can only be played with its newest update."
+msgstr "之後，該遊戲只能以最新的更新遊玩。"
+
+#: space_saver.cpp
+msgid "After that, these games can only be played with their newest update."
+msgstr "之後，這些遊戲只能以各自最新的更新遊玩。"
+
+msgid "After {0} h"
+msgstr "{0} 小時後"
+
+msgid "After {0} min"
+msgstr "{0} 分鐘後"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/mods_browser.cpp
+msgid "All"
+msgstr "全部"
+
+#: pe/ui/versions.cpp
+msgid "All DLC"
+msgstr "所有 DLC"
+
+#: pe/ui/space.cpp
+msgid "All mods"
+msgstr "所有模組"
+
+#: pe/ui/mods_browser.cpp
+msgid "all of these"
+msgstr "符合全部條件"
+
+#: pe/ui/settings_model.cpp
+msgid "All three"
+msgstr "三者全部"
+
+#: pe/ui/settings_model.cpp
+msgid "Always stereo."
+msgstr "一律使用立體聲。"
+
+#: settings_store.h
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+#: settings_store.h
+msgid "AMD FSR 3"
+msgstr "AMD FSR 3"
+
+#: pe/ui/settings_model.cpp
+msgid "AMD FSR 3.1"
+msgstr "AMD FSR 3.1"
+
+#: pe/ui/space.cpp
+msgid "An update that comes out later cannot be added to the one file yet."
+msgstr "以後推出的更新目前還不能加入合成的檔案。"
+
+#: pe/ui/packs_draw.cpp
+msgid "and {0} more"
+msgstr "以及另外 {0} 個"
+
+#: eden_services.cpp
+msgid "Another background is shown ({0}). It stays."
+msgstr "目前顯示的是另一張背景圖（{0}）。它會保留。"
+
+#: eden_services.cpp
+msgid "Another card is shown ({0}). It stays."
+msgstr "目前顯示的是另一張卡片（{0}）。它會保留。"
+
+#: phone_file.cpp
+msgid "Another device uses this page. Start the download on the TV again for a new code."
+msgstr "另一部裝置正在使用此網頁。請在電視上重新開始下載，取得新代碼。"
+
+#: eden_services.cpp
+msgid "Another language"
+msgstr "其他語言"
+
+#: pe/ui/pairing.cpp
+msgid "Another pairing is still running."
+msgstr "已有配對正在進行。"
+
+#: pe/ui/user_page.cpp
+msgid "Another user has that name. This one is now {0}."
+msgstr "已有同名的使用者。這位使用者現在叫 {0}。"
+
+#: pe/ui/settings_model.cpp
+msgid "Anti-aliasing"
+msgstr "反鋸齒"
+
+#: pe/ui/mods_browser.cpp
+msgid "any of these"
+msgstr "符合任一條件"
+
+#: pe/ui/mods_browser.cpp
+msgid "Any of these categories"
+msgstr "下列任一分類"
+
+#: pe/ui/setup.cpp
+msgid "Any other folder: Settings > Game files."
+msgstr "其他資料夾：設定 > 遊戲檔案。"
+
+#: pe/ui/settings_model.cpp
+msgid "App background"
+msgstr "應用程式背景"
+
+#: pe/ui/settings_model.cpp
+msgid "Appearance"
+msgstr "外觀"
+
+#: pe/ui/achievements.cpp
+msgid "Apr"
+msgstr "4月"
+
+#: pe/ui/browse.cpp, pe/ui/settings_model.cpp
+msgid "Art"
+msgstr "美術圖"
+
+#: pe/ui/settings_model.cpp
+msgid "Art for your games on Home from iiDB / SteamGridDB (your key), once. Your own: covers/<title ID>-card.jpg"
+msgstr "用你的金鑰從 iiDB / SteamGridDB 取得一次首頁遊戲的美術圖。自備圖片：covers/<title ID>-card.jpg"
+
+#: pe/ui/settings_model.cpp
+msgid "Art for your games on Home from iiDB / SteamGridDB, once. Your own: covers/<title ID>-card.jpg"
+msgstr "從 iiDB / SteamGridDB 取得一次首頁遊戲的美術圖。自備圖片：covers/<title ID>-card.jpg"
+
+#: eden_services.cpp
+msgid "Art from {0} on SteamGridDB."
+msgstr "來自 SteamGridDB 上 {0} 的美術圖。"
+
+#: pe/ui/browse.cpp
+msgid "Art of your games on Home, by its community"
+msgstr "首頁遊戲的美術圖：SteamGridDB 社群"
+
+#: pe/ui/versions.cpp
+msgid "As installed. Triangle changes it, Square adds another."
+msgstr "維持安裝時的樣子。三角鍵可變更，方塊鍵可再新增一個。"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "As one file with its updates"
+msgstr "與更新合為一個檔案"
+
+#: pe/ui/settings_model.cpp
+msgid "As set up"
+msgstr "依照目前設定"
+
+#. In place of a saving: compressing would not make these mods smaller.
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "As small as it gets"
+msgstr "已經最小"
+
+#. The button mapping has not been changed.
+#: pe/ui/settings_model.cpp
+msgid "As usual"
+msgstr "照常"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask which picture to use"
+msgstr "詢問使用哪張圖片"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask who's playing when a game starts from the PS5 home screen"
+msgstr "從 PS5 主畫面啟動遊戲時詢問是誰要玩"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask who's playing when the app starts"
+msgstr "啟動應用程式時詢問是誰要玩"
+
+#: pe/ui/pairing.cpp
+msgid "Asking the server for a code..."
+msgstr "正在向伺服器要求代碼..."
+
+#: pe/ui/settings_model.cpp
+msgid "Asks before the game opens its save data, whoever plays."
+msgstr "不論誰在玩，遊戲開啟存檔資料前都會詢問。"
+
+#: pe/ui/settings_model.cpp
+msgid "Asset storage"
+msgstr "素材儲存空間"
+
+#. A switch. A shader is a small graphics program; keep the word the language's players use for it.
+#: pe/ui/settings_model.cpp
+msgid "Asynchronous shaders"
+msgstr "非同步著色器"
+
+#: pe/ui/user_page.cpp
+msgid "At least one user must stay visible."
+msgstr "至少要有一位使用者維持顯示。"
+
+msgid "At once"
+msgstr "立即"
+
+#: eden_services.cpp
+msgid "Atmosphere layout"
+msgstr "Atmosphere 資料夾結構"
+
+#: pe/ui/settings_model.cpp
+msgid "Audio"
+msgstr "音訊"
+
+#: pe/ui/achievements.cpp
+msgid "Aug"
+msgstr "8月"
+
+#: eden_services.cpp
+msgid "Australia"
+msgstr "澳洲"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/video_presets.cpp
+msgid "Auto"
+msgstr "自動"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto ({0}, for this game's mods)"
+msgstr "自動（{0}，供此遊戲的模組使用）"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto ({0}, needed last time)"
+msgstr "自動（{0}，上次所需）"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto adds memory when the game runs out."
+msgstr "遊戲記憶體不足時，「自動」會增加記憶體。"
+
+#: pe/ui/settings_model.cpp
+msgid "Automatic"
+msgstr "自動"
+
+#: eden_services.cpp
+msgid "Automatic again."
+msgstr "已恢復自動。"
+
+#. Button hint: go back one screen.
+#: host/components_preview.cpp, pe/ui/achievement_aside.cpp, pe/ui/achievements.cpp, pe/ui/art.cpp, pe/ui/browse.cpp, pe/ui/check.cpp, pe/ui/game_options.cpp, pe/ui/job.cpp, pe/ui/launcher.cpp, pe/ui/library.cpp, pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/packs_draw.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/update.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Back"
+msgstr "返回"
+
+#: pe/ui/settings_model.cpp
+msgid "Background"
+msgstr "背景"
+
+#: pe/ui/settings_model.cpp
+msgid "Background art, the video preset, sounds and more."
+msgstr "背景美術圖、視訊預設組合、音效等。"
+
+#: pe/ui/save_sync.cpp
+msgid "Backing up save data"
+msgstr "正在備份存檔資料"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/settings_model.cpp
+msgid "Balanced"
+msgstr "均衡"
+
+#: pe/ui/packs_draw.cpp
+msgid "Based on"
+msgstr "以此為基礎"
+
+#: pe/ui/settings_model.cpp
+msgid "Before this menu opens. For everyone."
+msgstr "在此選單開啟之前。適用於所有人。"
+
+#: pe/ui/settings_model.cpp
+msgid "Behind the menus. It is also set for the PS5 home screen, which may show it later."
+msgstr "顯示在選單後方。也會設為 PS5 主畫面的背景，那裡可能稍後才顯示。"
+
+#: pe/ui/update.cpp
+msgid "Beta"
+msgstr "測試版"
+
+#. An upscaling filter.
+#: settings_store.h
+msgid "Bicubic"
+msgstr "雙立方"
+
+#. An upscaling filter.
+#: settings_store.h
+msgid "Bilinear"
+msgstr "雙線性"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Blades"
+msgstr "扇葉"
+
+#: eden_services.cpp
+msgid "Both change the game file {0}. With both on, only {1}'s is used."
+msgstr "兩者都會變更遊戲檔案 {0}。兩者都開啟時只使用 {1} 的。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Both change the same part of the game's code."
+msgstr "兩者變更了遊戲程式碼的同一部分。"
+
+#: eden_services.cpp
+msgid "Both replace the program file {0}. With both on, only {1}'s is used."
+msgstr "兩者都會取代程式檔案 {0}。兩者都開啟時只使用 {1} 的。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Both write to the same place in the game's memory."
+msgstr "兩者寫入遊戲記憶體中的同一個位置。"
+
+#: pe/ui/settings_model.cpp
+msgid "Bottom left"
+msgstr "左下"
+
+#: pe/ui/settings_model.cpp
+msgid "Bottom right"
+msgstr "右下"
+
+#: pe/ui/tokens.hpp
+msgid "Bright and bouncy."
+msgstr "明快又有彈性。"
+
+#. Button hint: move through the list.
+#: pe/ui/browse.cpp, pe/ui/multiplayer.cpp
+msgid "Browse"
+msgstr "瀏覽"
+
+#: pe/ui/multiplayer.cpp
+msgid "Browse the public directory and choose a room."
+msgstr "瀏覽公開清單並選擇房間。"
+
+#: eden_services.cpp
+msgid "Built for a version of the game that is not installed"
+msgstr "是為尚未安裝的遊戲版本製作"
+
+#: eden_services.cpp
+msgid "Built for {0} of the game, you have {1}"
+msgstr "是為遊戲的 {0} 製作，你的版本是 {1}"
+
+#: pe/ui/settings_model.cpp
+msgid "Built in."
+msgstr "內建。"
+
+#: pe/ui/settings_model.cpp
+msgid "Built in. The default."
+msgstr "內建。預設選項。"
+
+#: pe/ui/browse.cpp
+msgid "Built on"
+msgstr "基於"
+
+#: pe/ui/browse.cpp
+msgid "BUILT ON"
+msgstr "基於"
+
+#. Which controller button presses each of the game's buttons.
+#: pe/ui/game_options.cpp, pe/ui/settings_model.cpp
+msgid "Button mapping"
+msgstr "按鍵配置"
+
+#: pe/ui/report_page.cpp
+msgid "By itself, now and after later crashes."
+msgstr "自動傳送，包括這次和以後的當機。"
+
+#: pe/ui/mods_browser.cpp
+msgid "By name"
+msgstr "依名稱"
+
+#: pe/ui/mods_browser.cpp, pe/ui/settings_model.cpp
+msgid "by {0}"
+msgstr "作者：{0}"
+
+#: pe/ui/tokens.hpp
+msgid "Calm and steady."
+msgstr "平靜而沉穩。"
+
+#: pe/ui/tokens.hpp
+msgid "Calm Hi-Tech Smile"
+msgstr "Calm Hi-Tech Smile"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Can you still earn this one?"
+msgstr "這個成就現在還拿得到嗎？"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Can't be earned any more"
+msgstr "已經無法獲得"
+
+#: pe/ui/library.cpp
+msgid "Can't be on together with {0}"
+msgstr "無法與 {0} 同時開啟"
+
+#: pe/ui/achievements.cpp
+msgid "Can't earn it"
+msgstr "拿不到"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Can't you earn this one any more?"
+msgstr "這個成就是不是已經拿不到了？"
+
+#: host/components_preview.cpp, mod_browser.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "Cancel"
+msgstr "取消"
+
+#: pe/ui/library.cpp, pe/ui/remote.cpp
+msgid "Cancel download"
+msgstr "取消下載"
+
+#: pe/ui/job.cpp
+msgid "Cancel this?"
+msgstr "要取消嗎？"
+
+#: mod_browser.cpp
+msgid "Cancelled. Nothing was installed."
+msgstr "已取消。未安裝任何內容。"
+
+#: pe/ui/update.cpp
+msgid "Cancelling"
+msgstr "正在取消"
+
+#: eden_services.cpp
+msgid "Cannot read firmware/ in {0}. Copy the unpacked firmware files (.nca) there."
+msgstr "無法讀取 {0} 中的 firmware/。請安裝解開後的韌體 NCA。"
+
+#: pe/ui/settings_model.cpp
+msgid "Card"
+msgstr "卡片"
+
+#: host/components_preview.cpp, pe/ui/settings_page.cpp
+msgid "Categories"
+msgstr "分類"
+
+#: host/components_preview.cpp, pe/ui/mods_browser.cpp
+msgid "Category"
+msgstr "分類"
+
+#. Button hint: change the highlighted setting.
+#: pe/ui/game_options.cpp, pe/ui/mods_browser.cpp, pe/ui/report_page.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Change"
+msgstr "變更"
+
+#: pe/ui/save_sync.cpp
+msgid "Change nothing"
+msgstr "不做變更"
+
+#. The button mapping has been changed.
+#: pe/ui/settings_model.cpp
+msgid "Changed"
+msgstr "已變更"
+
+#: pe/ui/settings_model.cpp
+msgid "Changed for this game. Only Auto adds memory when a game runs out."
+msgstr "已為此遊戲變更。只有「自動」會在遊戲記憶體不足時增加記憶體。"
+
+#: pe/ui/settings_model.cpp
+msgid "Changed for this game. Your setting: {0}"
+msgstr "已為此遊戲變更。你的設定：{0}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Changed rules: {0}"
+msgstr "已變更的規則：{0}"
+
+#: pe/ui/user_page_look.cpp
+msgid "Character"
+msgstr "角色"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Character on Home"
+msgstr "首頁角色"
+
+#. What a mod is made of: cheat codes.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/mods_header.cpp
+msgid "Cheats"
+msgstr "金手指"
+
+#: pe/ui/check.cpp
+msgid "Check files automatically"
+msgstr "自動檢查檔案"
+
+#: pe/ui/update.cpp
+msgid "Check for updates now"
+msgstr "立即檢查更新"
+
+#: pe/ui/check.cpp
+msgid "Check now"
+msgstr "立即檢查"
+
+#: pe/ui/pairing.cpp
+msgid "Check that it shows this same code, then approve."
+msgstr "確認那裡顯示的代碼與此相同，然後核准。"
+
+#: pe/ui/library.cpp
+msgid "Checking for clashes..."
+msgstr "正在檢查衝突..."
+
+#: pe/ui/remote.cpp
+msgid "Checking the game files {0}"
+msgstr "正在檢查遊戲檔案 {0}"
+
+#: pe/ui/remote.cpp
+msgid "Checking {0}"
+msgstr "正在檢查 {0}"
+
+#: pe/ui/update.cpp
+msgid "Checking..."
+msgstr "正在檢查..."
+
+#: eden_services.cpp
+msgid "China"
+msgstr "中國"
+
+#: settings_store.h
+msgid "Chinese (Simplified)"
+msgstr "中文（簡體）"
+
+#: settings_store.h
+msgid "Chinese (Traditional)"
+msgstr "中文（繁體）"
+
+#. Button hint: choose the highlighted language.
+#: pe/ui/achievement_aside.cpp, pe/ui/achievements.cpp, pe/ui/art.cpp, pe/ui/art_question.cpp, pe/ui/browse.cpp, pe/ui/check.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Choose"
+msgstr "選擇"
+
+#: pe/ui/user_page_look.cpp
+msgid "Choose a character"
+msgstr "選擇角色"
+
+#: pe/ui/art.cpp
+msgid "Choose a JPEG or PNG picture, up to 20 MB: a wide picture with the game's name."
+msgstr "請選擇 20 MB 以內的 JPEG 或 PNG 圖片：有遊戲名稱的寬幅圖片。"
+
+#: pe/ui/art.cpp
+msgid "Choose a JPEG or PNG picture, up to 20 MB: wide art without text works best."
+msgstr "請選擇 20 MB 以內的 JPEG 或 PNG 圖片：不含文字的寬幅圖效果最好。"
+
+#: pe/ui/versions.cpp
+msgid "Choose a version"
+msgstr "選擇版本"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose Home music or Menu music first."
+msgstr "請先選擇首頁音樂或選單音樂。"
+
+#: pe/ui/home.cpp
+msgid "Choose its art in Game settings > Art"
+msgstr "在「遊戲設定 > 美術圖」中選擇美術圖"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Choose one"
+msgstr "請選一個"
+
+#: pe/ui/launcher.cpp
+msgid "Choose Stable in Settings > Updates."
+msgstr "請在「設定 > 更新」中選擇「穩定版」。"
+
+#: phone_file.cpp
+msgid "Choose the downloaded file"
+msgstr "選擇下載好的檔案"
+
+#: pe/ui/browse.cpp
+msgid "Choose the folder that holds your keys, firmware and games"
+msgstr "選擇存放金鑰、韌體和遊戲的資料夾"
+
+#: pe/ui/browse.cpp
+msgid "Choose the language games use"
+msgstr "選擇遊戲使用的語言"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose the SteamGridDB game first."
+msgstr "請先選擇 SteamGridDB 上的遊戲。"
+
+#: pe/ui/settings_page.cpp
+msgid "Choose what goes back to its default."
+msgstr "選擇要回復預設值的項目。"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose, add, edit or remove the ways to start this game."
+msgstr "選擇、新增、編輯或刪除啟動此遊戲的方式。"
+
+#: pe/ui/settings_model.cpp
+msgid "Chosen by you ({0}). It stays until you reset."
+msgstr "由你選擇（{0}）。重設前會一直保留。"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp
+msgid "Circle"
+msgstr "圓圈鍵"
+
+#: pe/ui/theme.cpp, pe/ui/tokens.hpp
+msgid "Classic"
+msgstr "經典"
+
+#: pe/ui/browse.cpp
+msgid "Classic interface sounds"
+msgstr "經典介面音效"
+
+#: pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/setup.cpp, pe/ui/update.cpp
+msgid "Close"
+msgstr "關閉"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Closest to done"
+msgstr "最接近完成"
+
+#: mod_fetcher.cpp
+msgid "Closing the browser..."
+msgstr "正在關閉瀏覽器..."
+
+#: phone_file.cpp
+msgid "Come back here and send it to the PS5"
+msgstr "回到這裡，把它傳送到 PS5"
+
+#: pe/ui/setup.cpp
+msgid "Coming from another emulator?"
+msgstr "之前用的是其他模擬器嗎？"
+
+#: pe/ui/settings_model.cpp
+msgid "Compact shader memory"
+msgstr "節省著色器記憶體"
+
+#. A switch: the program code a game used in earlier sessions is prepared (compiled) while the game starts. Keep it short.
+#: pe/ui/settings_model.cpp
+msgid "Compile ahead"
+msgstr "預先編譯"
+
+#: pe/ui/space.cpp
+msgid "Compress"
+msgstr "壓縮"
+
+#: pe/ui/space.cpp
+msgid "Compress all mods"
+msgstr "壓縮所有模組"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Compress mods"
+msgstr "壓縮模組"
+
+#: pe/ui/settings_model.cpp
+msgid "Compress new mods"
+msgstr "壓縮新模組"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Confirmed"
+msgstr "已確認"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connect using a room address, port and password."
+msgstr "使用房間位址、連接埠和密碼連線。"
+
+#: pe/ui/home.cpp, pe/ui/multiplayer.cpp, pe/ui/settings_model.cpp
+msgid "Connected"
+msgstr "已連線"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connecting..."
+msgstr "正在連線..."
+
+#: pe/ui/multiplayer.cpp
+msgid "Connection failed"
+msgstr "連線失敗"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connection problem"
+msgstr "連線問題"
+
+#: pe/ui/space.cpp
+msgid "Console"
+msgstr "主機"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Console memory"
+msgstr "主機記憶體"
+
+#: pe/ui/settings_model.cpp
+msgid "Console mode"
+msgstr "主機模式"
+
+#: pe/ui/job.cpp
+msgid "Continue"
+msgstr "繼續"
+
+#: pe/ui/settings_model.cpp
+msgid "Controller type"
+msgstr "控制器類型"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Controls"
+msgstr "操作"
+
+#: pe/ui/settings_model.cpp
+msgid "Converts textures once and keeps them: faster loads."
+msgstr "紋理只轉換一次並保存：載入更快。"
+
+#: pe/ui/library.cpp
+msgid "Copy a cheat file to {0}. The file needs exactly this name."
+msgstr "將金手指檔案複製到 {0}。檔名必須完全一致。"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy a save in"
+msgstr "匯入存檔"
+
+#: pe/ui/versions.cpp
+msgid "Copy DLC files to {0}/updates."
+msgstr "將 DLC 檔案複製到 {0}/updates。"
+
+#: pe/ui/versions.cpp
+msgid "Copy each mod's folder to {0}/mods (as mods/<title ID>/<mod>/ or as packed for Atmosphere). Mods without a game are added in Game settings, Mods and cheats."
+msgstr "把每個模組的資料夾複製到 {0}/mods（依 mods/<title ID>/<mod>/ 的結構，或依 Atmosphere 的打包方式）。沒有對應遊戲的模組，請在「遊戲設定 > 模組與金手指」中新增。"
+
+#: pe/ui/versions.cpp
+msgid "Copy each mod's folder to {0}/mods."
+msgstr "將每個模組的資料夾複製到 {0}/mods。"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy in or out"
+msgstr "匯入或匯出"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy the save out"
+msgstr "匯出存檔"
+
+#: pe/ui/browse.cpp
+msgid "Copy the unpacked firmware files (.nca) into the firmware folder shown above, then restart the app."
+msgstr "把解開後的韌體檔案（.nca）複製到上方顯示的 firmware 資料夾，然後重新啟動應用程式。"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy this game's save out, or another one in."
+msgstr "匯出此遊戲的存檔，或匯入另一個。"
+
+#: pe/ui/versions.cpp
+msgid "Copy update and DLC files (.nsp or .xci) to {0}/updates. They are found when the Library is read again."
+msgstr "將更新和 DLC 檔案（.nsp 或 .xci）複製到 {0}/updates。下次讀取遊戲庫時就會找到。"
+
+#: pe/ui/setup.cpp
+msgid "Copy your keys and firmware"
+msgstr "複製你的金鑰和韌體"
+
+#: pe/ui/setup.cpp
+msgid "Copy your saves"
+msgstr "複製你的存檔"
+
+#: pe/ui/remote.cpp
+msgid "Could not cancel the download."
+msgstr "無法取消下載。"
+
+#: pe/ui/pairing.cpp
+msgid "Could not change save-sync.json."
+msgstr "無法變更 save-sync.json。"
+
+#: pe/ui/update.cpp
+msgid "Could not check"
+msgstr "無法檢查"
+
+#: pe/ui/multiplayer.cpp
+msgid "Could not connect, or could not save the settings."
+msgstr "無法開始連線或儲存其設定。"
+
+#: pe/ui/library.cpp
+msgid "Could not create the folder. Check that the game files folder can be written to."
+msgstr "無法建立資料夾。請確認遊戲檔案的資料夾可以寫入。"
+
+#: pe/ui/library.cpp
+msgid "Could not delete the game."
+msgstr "無法刪除遊戲。"
+
+#: eden_one_file.cpp, eden_services.cpp
+msgid "Could not delete {0}."
+msgstr "無法刪除 {0}。"
+
+#: pe/ui/library.cpp
+msgid "Could not remove it. Please try again."
+msgstr "無法移除。請再試一次。"
+
+#: pe/ui/launcher.cpp, pe/ui/report_page.cpp
+msgid "Could not save settings. Please try again."
+msgstr "無法儲存設定。請再試一次。"
+
+#: pe/ui/browse.cpp
+msgid "Could not save the folder. Please try again."
+msgstr "無法儲存資料夾。請再試一次。"
+
+#: mod_browser.cpp
+msgid "Could not save the mod. Check that the game files folder can be written to."
+msgstr "無法儲存模組。請確認遊戲檔案的資料夾可以寫入。"
+
+#: eden_home_tiles.cpp, eden_services.cpp, pe/ui/browse.cpp, pe/ui/game_options.cpp, pe/ui/library.cpp, pe/ui/profiles.cpp, pe/ui/settings_model.cpp, pe/ui/user_page.cpp, pe/ui/versions.cpp
+msgid "Could not save. Please try again."
+msgstr "無法儲存。請再試一次。"
+
+#: pe/ui/settings_model.cpp
+msgid "Covers folder"
+msgstr "covers 資料夾"
+
+#: pe/ui/settings_model.cpp
+msgid "CPU"
+msgstr "CPU"
+
+#: pe/ui/report_page.cpp
+msgid "Crashes"
+msgstr "當機"
+
+#. The DualSense button labelled CREATE: keep the label if the language's players do.
+#: pe/ui/game_options.cpp
+msgid "Create"
+msgstr "CREATE"
+
+#. Button hint: make the folder a game's mods go in.
+#: pe/ui/library.cpp
+msgid "Create the folder"
+msgstr "建立資料夾"
+
+#. {0} is a folder.
+#: pe/ui/library.cpp
+msgid "Created {0}. Copy each mod's folder into it."
+msgstr "已建立 {0}。請將每個模組的資料夾複製到其中。"
+
+#: pe/ui/launcher.cpp
+msgid "Credits"
+msgstr "製作名單"
+
+#: pe/ui/tokens.hpp
+msgid "Crisp clicks and bright chimes."
+msgstr "清脆的點擊聲與明亮的鈴聲。"
+
+#. A DualSense button (the X-shaped one). Name the shape, not the letter.
+#: pe/ui/game_options.cpp
+msgid "Cross"
+msgstr "叉鍵"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Current"
+msgstr "目前"
+
+#: pe/ui/settings_model.cpp, pe/ui/video_presets.cpp
+msgid "Custom"
+msgstr "自訂"
+
+#: pe/ui/browse.cpp
+msgid "Cylinder Two and Cylinder Four, edited"
+msgstr "Cylinder Two 與 Cylinder Four（改編版）"
+
+#: pe/ui/tokens.hpp
+msgid "Cylinders"
+msgstr "圓筒"
+
+#: pe/ui/look_row.cpp
+msgid "Darker colors"
+msgstr "較深的顏色"
+
+#: pe/ui/achievements.cpp
+msgid "Dec"
+msgstr "12月"
+
+#: pe/ui/settings_model.cpp
+msgid "Dedicated game cores"
+msgstr "遊戲專用核心"
+
+#: pe/ui/setup.cpp
+msgid "Default"
+msgstr "預設"
+
+#: pe/ui/browse.cpp
+msgid "Default folder"
+msgstr "預設資料夾"
+
+#: pe/ui/browse.cpp
+msgid "Default folder saved. Reopen {app} to use it."
+msgstr "預設資料夾已儲存。重新開啟 {app} 後生效。"
+
+#: pe/ui/settings_model.cpp
+msgid "Delete"
+msgstr "刪除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete #{0} from the marketplace?"
+msgstr "要從市集刪除 #{0} 嗎？"
+
+#: pe/ui/settings_model.cpp
+msgid "Delete from this console"
+msgstr "從此主機刪除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete it"
+msgstr "刪除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete it from the marketplace"
+msgstr "從市集刪除"
+
+#: pe/ui/space.cpp
+msgid "Delete the old files"
+msgstr "刪除舊檔案"
+
+#: pe/ui/space.cpp
+msgid "Delete the old files of this game first."
+msgstr "請先刪除此遊戲的舊檔案。"
+
+#: pe/ui/space.cpp
+msgid "Delete the one file instead"
+msgstr "改為刪除合成的檔案"
+
+#: pe/ui/user_page_look.cpp
+msgid "Delete user"
+msgstr "刪除使用者"
+
+#: eden_one_file.cpp, eden_services.cpp
+msgid "Deleted 1 file ({0}). Save data and settings are kept."
+msgstr "已刪除 1 個檔案（{0}）。存檔資料和設定會保留。"
+
+#: pe/ui/packs.cpp
+msgid "Deleted from the marketplace. Players who have it keep it."
+msgstr "已從市集刪除。已經擁有的玩家仍可保留。"
+
+#: eden_one_file.cpp, eden_services.cpp, host/fake_services.cpp
+msgid "Deleted {1} files ({0}). Save data and settings are kept."
+msgstr "已刪除 {1} 個檔案（{0}）。存檔資料和設定會保留。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Deleting…"
+msgstr "正在刪除…"
+
+#: pe/ui/settings_model.cpp
+msgid "Detailed logging"
+msgstr "詳細記錄"
+
+#: pe/ui/settings_model.cpp
+msgid "Diagnostics"
+msgstr "診斷"
+
+#: pe/ui/mods_browser.cpp
+msgid "Direct file"
+msgstr "直接檔案"
+
+#: pe/ui/settings_model.cpp
+msgid "Direct renderer"
+msgstr "直接繪圖器"
+
+#: pe/ui/versions.cpp
+msgid "DLC"
+msgstr "DLC"
+
+#: pe/ui/check.cpp
+msgid "Do not tell me again"
+msgstr "不再提示"
+
+#: pe/ui/job.cpp
+msgid "Do this when you have time."
+msgstr "請在有時間時進行。"
+
+#: pe/ui/setup.cpp
+msgid "Do you want square pictures or a wide banner for the game you are on?"
+msgstr "選取的遊戲要顯示方形圖片還是寬幅橫幅？"
+
+#. Console mode: the console as if connected to a TV. Keep it short (about 9 letters).
+#: pe/ui/home.cpp, pe/ui/settings_model.cpp
+msgid "Docked"
+msgstr "TV模式"
+
+#: pe/ui/settings_model.cpp
+msgid "Docked draws for a TV, handheld for the Switch's own small screen."
+msgstr "TV模式依電視繪製，手提模式依 Switch 本身的小螢幕繪製。"
+
+#: pe/ui/report_page.cpp
+msgid "Does not start"
+msgstr "無法啟動"
+
+#: pe/ui/settings_model.cpp
+msgid "Doesn't clear memory a game never uses. Next app start."
+msgstr "不清除遊戲從未使用的記憶體。下次啟動應用程式時生效。"
+
+#: pe/ui/job.cpp
+msgid "Don't ask again"
+msgstr "不再詢問"
+
+#: host/fake_services.hpp, mod_browser.cpp
+msgid "Don't download"
+msgstr "不下載"
+
+#: pe/ui/mods_browser.cpp
+msgid "Don't install"
+msgstr "不安裝"
+
+#: pe/ui/space.cpp
+msgid "Don't move this one"
+msgstr "不移動這個"
+
+#: eden_move.cpp, host/fake_services.hpp
+msgid "Don't unplug the drive until this is finished."
+msgstr "完成前請勿拔除磁碟機。"
+
+#: pe/ui/job.cpp
+msgid "Don't use the PS5 for anything else until it is finished."
+msgstr "完成之前，請不要將 PS5 用於其他用途。"
+
+#: pe/ui/art.cpp, pe/ui/pairing.cpp, pe/ui/setup.cpp
+msgid "Done"
+msgstr "完成"
+
+#: space_saver.cpp
+msgid "Done. {0} more is free now."
+msgstr "已完成。可用空間增加了 {0}。"
+
+#: host/fake_services.hpp, mod_browser.cpp, pe/ui/library.cpp, pe/ui/remote.cpp
+msgid "Download"
+msgstr "下載"
+
+#: pe/ui/library.cpp
+msgid "Download and play"
+msgstr "下載並遊玩"
+
+#: pe/ui/remote.cpp
+msgid "Download cancelled."
+msgstr "下載已取消。"
+
+#: pe/ui/remote.cpp
+msgid "Download failed"
+msgstr "下載失敗"
+
+#: pe/ui/remote.cpp
+msgid "Download from"
+msgstr "下載來源"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Download game art"
+msgstr "下載遊戲美術圖"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Download here"
+msgstr "在這裡下載"
+
+#: pe/ui/remote.cpp
+msgid "Download in the background"
+msgstr "在背景下載"
+
+#: phone_file.cpp
+msgid "Download it from {0}"
+msgstr "從 {0} 下載"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Download it with your phone"
+msgstr "用手機下載"
+
+#. {0} is a size such as 36.4 MB.
+#: pe/ui/update.cpp
+msgid "Download size: {0}"
+msgstr "下載大小：{0}"
+
+#: pe/ui/library.cpp
+msgid "Download the game to change its settings."
+msgstr "下載遊戲後才能變更其設定。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Downloaded"
+msgstr "已下載"
+
+#: pe/ui/settings_model.cpp
+msgid "Downloaded game"
+msgstr "已下載的遊戲"
+
+#: pe/ui/update.cpp
+msgid "Downloading"
+msgstr "正在下載"
+
+#: pe/ui/remote.cpp
+msgid "Downloading {0}"
+msgstr "正在下載 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "Downloading... {0} of {1}"
+msgstr "正在下載... {0} / {1}"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "Downloads"
+msgstr "下載"
+
+#: pe/ui/remote.cpp
+msgid "Downloads need an FTP server running on the console, on port {0}."
+msgstr "下載需要主機上執行 FTP 伺服器，連接埠為 {0}。"
+
+#: pe/ui/settings_model.cpp
+msgid "Draws on the console's GPU directly: much faster. Next app start."
+msgstr "直接用主機的 GPU 繪製：快很多。下次啟動應用程式時生效。"
+
+#: pe/ui/settings_model.cpp
+msgid "Draws the menu's small text larger."
+msgstr "將選單中的小字放大顯示。"
+
+#: pe/ui/settings_model.cpp
+msgid "Dual Joy-Cons"
+msgstr "雙 Joy-Con"
+
+#: pe/ui/settings_model.cpp
+msgid "During a game: Touchpad + L1 ends it, Touchpad + R1 shows the FPS overlay."
+msgstr "遊戲中：觸控板 + L1 結束遊戲，觸控板 + R1 顯示 FPS。"
+
+#: settings_store.h
+msgid "Dutch"
+msgstr "荷蘭文"
+
+#: pe/ui/versions.cpp
+msgid "Each DLC on or off for this version."
+msgstr "為此版本開啟或關閉各個 DLC。"
+
+#: pe/ui/versions.cpp
+msgid "Each mod already has a version with this update."
+msgstr "每個模組都已有使用此更新的版本。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each mod on or off for this game."
+msgstr "為此遊戲開啟或關閉各個模組。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each plays as you choose it."
+msgstr "選到哪個就播放哪個的聲音。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each server's address and exported folder, typed on the keyboard."
+msgstr "各伺服器的位址和匯出資料夾，用鍵盤輸入。"
+
+#: pe/ui/pairing.cpp
+msgid "Each user can keep save data on a server, in their own account there. Press Cross to pair a user. No typing: you sign in on your phone."
+msgstr "每位使用者都能把存檔資料保存在伺服器上自己的帳號中。按叉鍵為使用者配對：不必打字，在手機上登入即可。"
+
+#: pe/ui/settings_model.cpp
+msgid "Each user's save data on a server, synced before and after a game."
+msgstr "每位使用者的存檔資料保存在伺服器上，並在遊戲前後同步。"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp
+msgid "Earned"
+msgstr "已獲得"
+
+#: pe/ui/settings_model.cpp
+msgid "Earned by playing. Each game's list is in Achievements."
+msgstr "透過遊玩獲得。各遊戲的清單在「成就」中。"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Earned first"
+msgstr "已獲得的排前面"
+
+#. A button hint: opens the keyboard to type a number. One short word, and not the word used for Change.
+#: pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Edit"
+msgstr "編輯"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Emo"
+msgstr "Emo"
+
+#: pe/ui/motion.cpp
+msgid "Emphasized"
+msgstr "強調"
+
+#: pe/ui/setup.cpp
+msgid "Emulator"
+msgstr "模擬器"
+
+#: eden_services.cpp
+msgid "Encrypted game: needs keys and firmware"
+msgstr "加密的遊戲：需要金鑰和韌體"
+
+#: settings_store.h
+msgid "English (UK)"
+msgstr "英文（英國）"
+
+#: host/fake_services.cpp, settings_store.h
+msgid "English (US)"
+msgstr "英文（美國）"
+
+#. Shown when what was typed for the RNG seed is not such a number.
+#: pe/ui/game_options.cpp
+msgid "Enter a number between 0 and 4294967295."
+msgstr "請輸入 0 到 4294967295 之間的數字。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Enter a UDP port between 1 and 65535."
+msgstr "請輸入 1 到 65535 之間的 UDP 連接埠。"
+
+#: pe/ui/remote.cpp
+msgid "Estimating the time"
+msgstr "正在估計時間"
+
+#: eden_services.cpp
+msgid "Europe"
+msgstr "歐洲"
+
+#: pe/ui/settings_model.cpp
+msgid "Every game"
+msgstr "所有遊戲"
+
+#: pe/ui/setup.cpp
+msgid "Every game is on Auto: it gets the memory it needs, and more when it or its mods need it. There is nothing to set."
+msgstr "每款遊戲都設為「自動」：依需要分配記憶體，遊戲或其模組需要更多時再增加。不必做任何設定。"
+
+#: pe/ui/settings_model.cpp
+msgid "Every shortcut. Some games break."
+msgstr "啟用全部取巧手段。部分遊戲會出錯。"
+
+#: pe/ui/browse.cpp
+msgid "Everyone else is listed in THIRD_PARTY_NOTICES.md, beside the source code."
+msgstr "其他所有人列在原始碼旁的 THIRD_PARTY_NOTICES.md 中。"
+
+#: pe/ui/space.cpp
+msgid "Everything of this game"
+msgstr "此遊戲的全部內容"
+
+#: pe/ui/space.cpp
+msgid "Everything of this game is there already."
+msgstr "此遊戲的全部內容已經在那裡。"
+
+#. {0} is a folder.
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Exported to {0}."
+msgstr "已匯出至 {0}。"
+
+#: pe/ui/settings_model.cpp
+msgid "Extra debug messages in a game's logs."
+msgstr "在遊戲記錄中寫入額外的除錯訊息。"
+
+#: mod_browser.cpp
+msgid "Failed GameBanana's checks"
+msgstr "未通過 GameBanana 的檢查"
+
+#: mod_browser.cpp
+msgid "Failed Nexus Mods' checks"
+msgstr "未通過 Nexus Mods 的檢查"
+
+#: pe/ui/settings_model.cpp
+msgid "Faithful"
+msgstr "忠實"
+
+#: pe/ui/settings_model.cpp
+msgid "Faithful: as the game intends. Stronger: boosts weak vibration."
+msgstr "忠實：照遊戲原意。更強：加強微弱的震動。"
+
+#: pe/ui/settings_model.cpp
+msgid "Fan"
+msgstr "摺扇"
+
+#: pe/ui/tokens.hpp
+msgid "Fantasy landscape"
+msgstr "奇幻風景"
+
+#. A switch: the emulated processor's floating-point math is less exact and faster. CPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Faster CPU emulation"
+msgstr "更快的 CPU 模擬"
+
+#. A switch: memory transfers to the emulated graphics processor are less exact and faster. DMA is a name (unchanged).
+#: pe/ui/settings_model.cpp
+msgid "Faster DMA"
+msgstr "更快的 DMA"
+
+#: pe/ui/settings_model.cpp
+msgid "Faster GPU and CPU emulation."
+msgstr "更快的 GPU 與 CPU 模擬。"
+
+#. A switch: the emulated graphics processor is less exact and faster. GPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Faster GPU emulation"
+msgstr "更快的 GPU 模擬"
+
+#: pe/ui/settings_model.cpp
+msgid "Faster or more exact, for every game."
+msgstr "讓所有遊戲更快或更精確。"
+
+#: pe/ui/settings_model.cpp
+msgid "Fastest"
+msgstr "最快"
+
+#: pe/ui/mods_browser.cpp
+msgid "Featured"
+msgstr "精選"
+
+#: pe/ui/achievements.cpp
+msgid "Feb"
+msgstr "2月"
+
+#: pe/ui/settings_model.cpp
+msgid "Fewer memory checks: textures can be stale."
+msgstr "減少記憶體檢查：紋理可能沒有即時更新。"
+
+#: pe/ui/library.cpp
+msgid "File"
+msgstr "檔案"
+
+#: pe/ui/mods_browser.cpp
+msgid "File page"
+msgstr "檔案頁面"
+
+#. What a mod is made of: files that replace the game's own.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/mods_browser.cpp
+msgid "Files"
+msgstr "檔案"
+
+#: pe/ui/mods_browser.cpp
+msgid "Files and sources"
+msgstr "檔案與來源"
+
+#: file_checker.cpp
+msgid "Files of this mod are cut off or damaged: {0}"
+msgstr "此模組的檔案不完整或已損毀：{0}"
+
+#: pe/ui/achievements.cpp
+msgid "Filter"
+msgstr "篩選"
+
+#: pe/ui/mods_browser.cpp
+msgid "Filters"
+msgstr "濾鏡"
+
+#: pe/ui/library.cpp, pe/ui/setup.cpp
+msgid "Find mods"
+msgstr "尋找模組"
+
+#: pe/ui/job.cpp
+msgid "Finish the stopped job"
+msgstr "完成中斷的工作"
+
+#: pe/ui/browse.cpp
+msgid "FIRMWARE"
+msgstr "韌體"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Firmware ready"
+msgstr "韌體就緒"
+
+#: pe/ui/report_page.cpp
+msgid "First choose how it runs."
+msgstr "請先選擇執行情況。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Fits your version"
+msgstr "適合你的版本"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "Fits {0}"
+msgstr "適合 {0}"
+
+#: pe/ui/check.cpp
+msgid "Fix it"
+msgstr "修復"
+
+#: pe/ui/check.cpp
+msgid "Fix what can be fixed"
+msgstr "修復可修復的項目"
+
+#: file_checker.cpp
+msgid "Fixed: {0}"
+msgstr "已修復：{0}"
+
+#: pe/ui/motion.cpp
+msgid "Fluent"
+msgstr "Fluent"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Focus glint"
+msgstr "焦點閃光"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Focus motion"
+msgstr "焦點動態"
+
+#: pe/ui/browse.cpp
+msgid "FOLDERS"
+msgstr "資料夾"
+
+#: pe/ui/settings_model.cpp
+msgid "Follow what you earn while you play."
+msgstr "邊玩邊查看已獲得的成就。"
+
+#. A kind of setting that this game takes from the launcher's Settings menu.
+#: pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Follows Settings"
+msgstr "依照設定"
+
+#: pe/ui/game_options.cpp
+msgid "For every controller. A game can have its own."
+msgstr "適用於所有控制器。每個遊戲也可有自己的配置。"
+
+#: pe/ui/setup.cpp
+msgid "For many games, earned as you play."
+msgstr "支援許多遊戲，邊玩邊獲得。"
+
+#: pe/ui/versions.cpp
+msgid "For mods that cannot run together."
+msgstr "適用於不能同時執行的模組。"
+
+#: pe/ui/setup.cpp
+msgid "For one game alone: R2 on it in Home or the Library."
+msgstr "只針對單一遊戲：在首頁或遊戲庫中選到它後按 R2。"
+
+#: pe/ui/mods_browser.cpp
+msgid "For this version"
+msgstr "用於此版本"
+
+#: pe/ui/settings_model.cpp
+msgid "For your TV. Sharper."
+msgstr "適合電視。更清晰。"
+
+#: eden_services.cpp
+msgid "For {0}"
+msgstr "適用於 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "for {0}"
+msgstr "適用於 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "for {0}, not yours"
+msgstr "適用於 {0}，不是你的"
+
+#: pe/ui/library.cpp
+msgid "Format and size"
+msgstr "格式與大小"
+
+#: pe/ui/achievements.cpp
+msgid "Found {0}"
+msgstr "找到 {0}"
+
+#: pe/ui/setup.cpp
+msgid "Four things that are easy to miss."
+msgstr "容易忽略的四件事。"
+
+#: pe/ui/settings_model.cpp
+msgid "FPS"
+msgstr "FPS"
+
+#: pe/ui/settings_model.cpp
+msgid "FPS overlay"
+msgstr "FPS 顯示"
+
+#: pe/ui/settings_model.cpp
+msgid "Frame generation"
+msgstr "幀生成"
+
+#: pe/ui/settings_model.cpp
+msgid "Frame generation type"
+msgstr "幀生成類型"
+
+#: pe/ui/art.cpp
+msgid "Free from steamgriddb.com. It is kept on this console only."
+msgstr "可在 steamgriddb.com 免費取得。只保存在此主機上。"
+
+#: pe/ui/settings_model.cpp
+msgid "Free memory"
+msgstr "可用記憶體"
+
+#: pe/ui/job.cpp
+msgid "Free space needed meanwhile: {0}"
+msgstr "期間所需的可用空間：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "Freezes"
+msgstr "卡住"
+
+#: settings_store.h
+msgid "French"
+msgstr "法文"
+
+#: settings_store.h
+msgid "French (Canada)"
+msgstr "法文（加拿大）"
+
+#: pe/ui/packs_draw.cpp
+msgid "From a file on this console"
+msgstr "來自此主機上的檔案"
+
+#: pe/ui/settings_model.cpp
+msgid "From the next game you start."
+msgstr "從下一款啟動的遊戲開始生效。"
+
+#: pe/ui/setup.cpp
+msgid "From the next game."
+msgstr "從下一款遊戲開始生效。"
+
+#: pe/ui/settings_model.cpp
+msgid "From the next start: {0}"
+msgstr "下次啟動起：{0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "From your phone... {0} of {1}"
+msgstr "正在從手機接收... {0} / {1}"
+
+#: pe/ui/remote.cpp
+msgid "From {0}"
+msgstr "來自 {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "FSR sharpness"
+msgstr "FSR 銳利度"
+
+#: pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp
+msgid "Full description"
+msgstr "完整說明"
+
+#. The app can read every folder of the console.
+#: pe/ui/browse.cpp
+msgid "Full filesystem"
+msgstr "完整檔案系統"
+
+#: pe/ui/packs_draw.cpp
+msgid "Game"
+msgstr "遊戲"
+
+#: pe/ui/setup.cpp
+msgid "Game art"
+msgstr "遊戲美術圖"
+
+#: pe/ui/versions.cpp
+msgid "Game file"
+msgstr "遊戲檔案"
+
+#: eden_services.cpp
+msgid "Game file {0} not found"
+msgstr "找不到遊戲檔案 {0}"
+
+#: pe/ui/browse.cpp, pe/ui/settings_model.cpp
+msgid "Game files"
+msgstr "遊戲檔案"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Game files folder"
+msgstr "遊戲檔案的資料夾"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Game language"
+msgstr "遊戲語言"
+
+#: pe/ui/preview_character.cpp
+msgid "Game name"
+msgstr "遊戲名稱"
+
+#: pe/ui/look_row.cpp
+msgid "Game name on Home"
+msgstr "首頁的遊戲名稱"
+
+#: pe/ui/look_row.cpp
+msgid "Game pictures on Home"
+msgstr "首頁的遊戲圖片"
+
+#: eden_one_file.cpp, host/components_preview.cpp, pe/ui/home.cpp, pe/ui/library.cpp, space_saver.cpp
+msgid "Game settings"
+msgstr "遊戲設定"
+
+#: pe/ui/settings_model.cpp
+msgid "Game sound, and the sounds of this menu."
+msgstr "遊戲聲音和此選單的音效。"
+
+#: eden_services.cpp
+msgid "Game version unknown: some cheats may be for other versions"
+msgstr "遊戲版本不明：部分金手指可能適用於其他版本"
+
+#: pe/ui/space.cpp
+msgid "Game versions that use it: {0}"
+msgstr "使用它的遊戲版本：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Game volume"
+msgstr "遊戲音量"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "game {0}"
+msgstr "遊戲 {0}"
+
+#: pe/ui/versions.cpp
+msgid "Game's mods"
+msgstr "遊戲的模組"
+
+#: pe/ui/versions.cpp
+msgid "Game's mods ({0})"
+msgstr "遊戲的模組（{0}）"
+
+#: pe/ui/versions.cpp
+msgid "Game's Mods settings"
+msgstr "遊戲的模組設定"
+
+#: pe/ui/versions.cpp
+msgid "Game's Mods settings: {0} used, {1} left out"
+msgstr "遊戲的模組設定：使用 {0} 個，排除 {1} 個"
+
+#: mod_browser.cpp
+msgid "GameBanana did not answer. Try again later."
+msgstr "GameBanana 沒有回應。請稍後再試。"
+
+#: host/fake_services.hpp, mod_browser.cpp
+msgid "GameBanana has not scanned this file. It is checked here before it is installed."
+msgstr "GameBanana 尚未掃描此檔案。安裝前會在這裡檢查。"
+
+#: pe/ui/settings_model.cpp
+msgid "GameBanana's content ratings. Off: not listed."
+msgstr "GameBanana 的內容分級。關閉：不列出。"
+
+#: pe/ui/browse.cpp
+msgid "GAMES"
+msgstr "遊戲"
+
+#: pe/ui/packs_draw.cpp
+msgid "Games"
+msgstr "遊戲"
+
+#: pe/ui/settings_model.cpp
+msgid "Games make no sound. The menu's sounds stay."
+msgstr "遊戲不發出聲音。選單音效保留。"
+
+#: eden_services.cpp
+msgid "Games moved: {0}."
+msgstr "已移動的遊戲：{0}。"
+
+#: eden_services.cpp
+msgid "Games moved: {0}. Left where they were: {1} (same name here, or another drive)."
+msgstr "已移動的遊戲：{0}。留在原處的遊戲：{1}（這裡有同名檔案，或位於其他磁碟機）。"
+
+#: pe/ui/settings_model.cpp
+msgid "Games on a PC or a NAS, played over the network."
+msgstr "電腦或 NAS 上的遊戲，透過網路遊玩。"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "Games on your network, downloaded when you play them."
+msgstr "網路中的遊戲，遊玩時下載。"
+
+#: pe/ui/browse.cpp
+msgid "Games use this language when they offer it, and their own default otherwise. It applies when a game starts."
+msgstr "遊戲支援此語言時會使用此語言，否則使用遊戲本身的預設語言。啟動遊戲時生效。"
+
+#: pe/ui/setup.cpp
+msgid "Games with saves: {0}. They stay in {1} too."
+msgstr "有存檔的遊戲：{0}。存檔在 {1} 中也會保留。"
+
+#: pe/ui/setup.cpp
+msgid "Games: {0}. With saves: {1}."
+msgstr "遊戲：{0}。有存檔：{1}。"
+
+#: settings_store.h
+msgid "German"
+msgstr "德文"
+
+#: pe/ui/mods_browser.cpp
+msgid "Get it with your phone"
+msgstr "用手機取得"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Get packs"
+msgstr "取得成就包"
+
+#: pe/ui/browse.cpp
+msgid "GETTING STARTED"
+msgstr "開始使用"
+
+#: pe/ui/prepare_page.cpp
+msgid "Getting this game ready so it runs smoothly"
+msgstr "正在準備遊戲，讓它執行更流暢"
+
+#: pe/ui/settings_model.cpp
+msgid "Give back freed memory"
+msgstr "歸還已釋放的記憶體"
+
+#: pe/ui/packs.cpp
+msgid "Give it a name first."
+msgstr "請先為它取名。"
+
+#: eden_services.cpp
+msgid "Given to this game"
+msgstr "已指定給此遊戲"
+
+#: pe/ui/settings_model.cpp
+msgid "Gives back shader compiler memory after loading. Next app start."
+msgstr "載入完成後歸還著色器編譯器的記憶體。下次啟動應用程式時生效。"
+
+#: pe/ui/motion.cpp
+msgid "Glide"
+msgstr "滑行"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Go back to the first page and send the file to the PS5."
+msgstr "回到第一頁，把檔案傳送到 PS5。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Go offline"
+msgstr "切換為離線"
+
+#: pe/ui/packs_draw.cpp
+msgid "Gone: {0}"
+msgstr "已不存在：{0}"
+
+#: pe/ui/setup.cpp
+msgid "Good to know"
+msgstr "使用須知"
+
+#: pe/ui/settings_model.cpp
+msgid "GPU"
+msgstr "GPU"
+
+#: pe/ui/achievements.cpp
+msgid "Group versions"
+msgstr "合併版本"
+
+#. Console mode: the console as if held in the hands. Keep it short (about 9 letters).
+#: pe/ui/home.cpp, pe/ui/settings_model.cpp
+msgid "Handheld"
+msgstr "手提模式"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Happy Dance"
+msgstr "Happy Dance"
+
+#: pe/ui/mods_browser.cpp
+msgid "Has a file"
+msgstr "有檔案"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Help confirm achievements"
+msgstr "協助確認成就"
+
+#: pe/ui/tokens.hpp
+msgid "Hi-Tech Smile"
+msgstr "Hi-Tech Smile"
+
+#: pe/ui/browse.cpp
+msgid "Hi-Tech Smile, edited"
+msgstr "Hi-Tech Smile（改編版）"
+
+#: pe/ui/packs_draw.cpp, pe/ui/user_page_look.cpp
+msgid "Hidden"
+msgstr "已隱藏"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Hidden achievement"
+msgstr "隱藏成就"
+
+#: pe/ui/user_page.cpp
+msgid "Hidden. Everything is kept; \"Show hidden users\" at the end of the row brings it back."
+msgstr "已隱藏。所有內容都會保留；列尾的「顯示隱藏的使用者」可以叫回來。"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Hide"
+msgstr "隱藏"
+
+#: pe/ui/achievements.cpp
+msgid "Hide earned"
+msgstr "隱藏已獲得"
+
+#: pe/ui/user_page_look.cpp
+msgid "Hide on \"Who's playing?\""
+msgstr "不在「誰要玩？」中顯示"
+
+#: pe/ui/mods_browser.cpp
+msgid "Hide other links"
+msgstr "隱藏其他連結"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "High"
+msgstr "高"
+
+#. A switch: solid dark panels, brighter text.
+#: pe/ui/settings_model.cpp
+msgid "High contrast"
+msgstr "高對比"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Highest rank first"
+msgstr "等級由高到低"
+
+#: host/components_preview.cpp
+msgid "Highlight"
+msgstr "反白"
+
+#: pe/ui/launcher.cpp
+msgid "Home"
+msgstr "首頁"
+
+#: pe/ui/settings_model.cpp
+msgid "Home asks when several pictures fit a game equally well."
+msgstr "當多張圖片同樣適合某個遊戲時，主頁會詢問你。"
+
+#: pe/ui/settings_model.cpp
+msgid "Home music"
+msgstr "首頁音樂"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Hoodie"
+msgstr "連帽衫"
+
+#: pe/ui/report_page.cpp
+msgid "How does it run?"
+msgstr "執行得如何？"
+
+#: pe/ui/settings_model.cpp
+msgid "How games are drawn and scaled to your TV."
+msgstr "遊戲的繪製方式，以及如何縮放至電視。"
+
+#: pe/ui/settings_model.cpp
+msgid "How it runs"
+msgstr "執行情況"
+
+#: pe/ui/settings_model.cpp
+msgid "How much AMD FSR sharpens the picture."
+msgstr "AMD FSR 讓畫面銳利化的程度。"
+
+#: pe/ui/settings_model.cpp
+msgid "How much room this game takes."
+msgstr "此遊戲佔用的空間。"
+
+#: pe/ui/setup.cpp
+msgid "How sharp games are drawn, for every game. Low draws them as the game's own console does and suits every game; the others are sharper and ask more of the console."
+msgstr "所有遊戲的繪製清晰度。「低」依遊戲原本主機的方式繪製，適合所有遊戲；其他選項更清晰，對主機要求更高。"
+
+#: pe/ui/settings_model.cpp
+msgid "How sharp games are drawn: higher is sharper and slower."
+msgstr "遊戲的繪製清晰度：越高越清晰，也越慢。"
+
+#: pe/ui/settings_model.cpp
+msgid "How strong, compared with what the game asks for."
+msgstr "相對於遊戲要求值的強度。"
+
+#: pe/ui/settings_model.cpp
+msgid "How the highlight moves from item to item."
+msgstr "反白在項目間移動的方式。"
+
+#: pe/ui/setup.cpp
+msgid "How the highlight moves from item to item. The row below shows the one you are on."
+msgstr "反白在項目間移動的方式。下面一列會示範目前的選項。"
+
+#: pe/ui/settings_model.cpp
+msgid "How the picture is scaled to the output."
+msgstr "畫面縮放到輸出解析度的方式。"
+
+#: pe/ui/settings_model.cpp
+msgid "How this menu feels in your hands. Games have their own setting."
+msgstr "此選單的手感。遊戲有自己的設定。"
+
+#: pe/ui/settings_model.cpp
+msgid "How this menu looks, moves and reads."
+msgstr "此選單的外觀、動態與文字顯示。"
+
+#: pe/ui/setup.cpp
+msgid "How: choose a game in the Library, then press the button on the right."
+msgstr "做法：在遊戲庫中選一款遊戲，然後按右邊的按鈕。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "I can't earn it any more"
+msgstr "我已經拿不到了"
+
+#: pe/ui/packs_draw.cpp
+msgid "I confirm this. Publish it"
+msgstr "我確認。發布"
+
+#: pe/ui/packs_draw.cpp
+msgid "I have written it down"
+msgstr "我記下來了"
+
+#: pe/ui/packs_draw.cpp
+msgid "I made this pack myself, or I may share it. It has no texts or pictures copied from a game or from someone else without permission, and nothing illegal. I am responsible for it."
+msgstr "此成就包由我本人製作，或我有權分享。其中沒有未經許可從遊戲或他人那裡複製的文字或圖片，也沒有違法內容。我對它負責。"
+
+#: pe/ui/packs_draw.cpp
+msgid "I understand and agree"
+msgstr "我了解並同意"
+
+#: pe/ui/look_style.cpp
+msgid "Ice blue"
+msgstr "冰藍色"
+
+#: pe/ui/setup.cpp
+msgid "If a game runs slower than it should or you see picture errors, try turning it off for that game: Game settings > Video."
+msgstr "如果某個遊戲執行得比正常慢，或出現畫面錯誤，請嘗試為該遊戲關閉此功能：遊戲設定 > 視訊。"
+
+#: mod_browser.cpp
+msgid "If the link opens a web page:"
+msgstr "如果連結開啟的是網頁："
+
+#: eden_services.cpp
+msgid "Import failed. The current save is unchanged."
+msgstr "匯入失敗。目前的存檔未變更。"
+
+#: eden_services.cpp
+msgid "Imported."
+msgstr "已匯入。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Imported. The save it replaced was backed up."
+msgstr "已匯入。被取代的存檔已備份。"
+
+#: pe/ui/settings_model.cpp
+msgid "In place of a game's own upscaler, where supported."
+msgstr "在支援的遊戲中取代其內建的放大技術。"
+
+#: mod_fetcher.cpp
+msgid "In the PS5's browser, press the site's download button. This app comes back by itself."
+msgstr "在 PS5 瀏覽器中按網站的下載按鈕。本應用程式會自動返回。"
+
+#. Tag on the language or folder that is in use now.
+#: pe/ui/browse.cpp
+msgid "IN USE"
+msgstr "使用中"
+
+#: pe/ui/art_question.cpp, pe/ui/setup.cpp
+msgid "In use now"
+msgstr "正在使用"
+
+#: pe/ui/multiplayer.cpp
+msgid "Incompatible"
+msgstr "不相容"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Install"
+msgstr "安裝"
+
+#: pe/ui/mods_browser.cpp
+msgid "Install again"
+msgstr "重新安裝"
+
+#: pe/ui/mods_browser.cpp
+msgid "Install anyway"
+msgstr "仍要安裝"
+
+#: pe/ui/mods_browser.cpp, pe/ui/mods_header.cpp, pe/ui/packs_draw.cpp
+msgid "Installed"
+msgstr "已安裝"
+
+#: pe/ui/packs_draw.cpp
+msgid "installed once"
+msgstr "安裝過 1 次"
+
+#: pe/ui/packs_draw.cpp
+msgid "installed {0} times"
+msgstr "安裝過 {0} 次"
+
+#: mod_browser.cpp
+msgid "Installed, but off. Turn it on in the game's settings, or in one of its versions."
+msgstr "已安裝，但未開啟。請在遊戲設定或某個版本中開啟。"
+
+#: mod_browser.cpp
+msgid "Installed."
+msgstr "已安裝。"
+
+#: pe/ui/packs.cpp
+msgid "Installed. Its achievements are in the game's list."
+msgstr "已安裝。其成就在遊戲的清單中。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Installing... {0} of {1}"
+msgstr "正在安裝... {0} / {1}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Installing…"
+msgstr "正在安裝…"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Interface sounds"
+msgstr "介面音效"
+
+#: pe/ui/settings_model.cpp
+msgid "Into the save-export folder of the game files folder."
+msgstr "匯出到遊戲檔案資料夾中的 save-export 資料夾。"
+
+#: pe/ui/settings_model.cpp
+msgid "It can be downloaded again from its source."
+msgstr "可以從來源重新下載。"
+
+#: pe/ui/report_page.cpp
+msgid "It can be played, and nothing gets in the way."
+msgstr "可以玩，沒有任何妨礙。"
+
+#: pe/ui/report_page.cpp
+msgid "It can be played, but something is wrong."
+msgstr "可以玩，但有地方不對。"
+
+#: pe/ui/restart.cpp
+msgid "It closes and opens again by itself."
+msgstr "它會自己關閉再重新開啟。"
+
+#: space_saver.cpp
+msgid "It could not be made smaller. Nothing was changed."
+msgstr "無法縮小。未做任何變更。"
+
+#: space_saver.cpp
+msgid "It could not be measured."
+msgstr "無法測量。"
+
+#: pe/ui/packs.cpp
+msgid "It could not be saved on the console."
+msgstr "無法儲存到主機上。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "It counts again when you move it back to the list."
+msgstr "移回清單後會重新計入。"
+
+#: pe/ui/save_sync.cpp
+msgid "It goes to the server."
+msgstr "將上傳到伺服器。"
+
+#: pe/ui/mods_browser.cpp
+msgid "It has a file to download"
+msgstr "有可下載的檔案"
+
+#: pe/ui/packs_draw.cpp
+msgid "It has something its publisher is not allowed to share"
+msgstr "含有發布者無權分享的內容"
+
+#: pe/ui/settings_model.cpp
+msgid "It is automatic now."
+msgstr "現在已改為自動。"
+
+#: pe/ui/space.cpp
+msgid "It is deleted."
+msgstr "它將被刪除。"
+
+#: mod_browser.cpp
+msgid "It is for {0}."
+msgstr "適用於 {0}。"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "It is gone for good then. Save data stays."
+msgstr "之後它會永久消失。存檔會保留。"
+
+#: pe/ui/packs_draw.cpp
+msgid "It is not in the marketplace any more. It keeps working here."
+msgstr "它已經不在市集中。在這裡仍可使用。"
+
+#: pe/ui/packs_draw.cpp
+msgid "It is offensive"
+msgstr "內容令人反感"
+
+#: eden_services.cpp, pe/ui/settings_model.cpp
+msgid "It isn't matched with a game on SteamGridDB yet."
+msgstr "尚未與 SteamGridDB 上的遊戲配對。"
+
+#: pe/ui/achievements.cpp
+msgid "It may spoil part of the game."
+msgstr "可能會透露部分遊戲內容。"
+
+#: pe/ui/save_sync.cpp
+msgid "It replaces this console's."
+msgstr "將取代此主機的。"
+
+#: pe/ui/report_page.cpp
+msgid "It says which game and version, how long you played, your mods and changed settings, and what went wrong. Anyone can read it at {0}."
+msgstr "其中包括遊戲和版本、你玩了多久、你的模組和變更過的設定，以及出了什麼問題。任何人都能在 {0} 看到。"
+
+#: eden_move.cpp
+msgid "It was copied, but the old one could not be deleted. Both are there now."
+msgstr "已複製，但無法刪除舊檔案。現在兩處都有。"
+
+#: pe/ui/packs_draw.cpp
+msgid "It was reported, and is hidden in the marketplace until it has been looked at."
+msgstr "它被檢舉過，審核完成前在市集中隱藏。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "It won't count any more. You can move it back at any time."
+msgstr "它將不再計入。你隨時可以移回。"
+
+#: pe/ui/report_data.hpp
+msgid "It's anonymous and doesn't slow down your games."
+msgstr "匿名傳送，不會拖慢遊戲。"
+
+#: settings_store.h
+msgid "Italian"
+msgstr "義大利文"
+
+#: pe/ui/packs_draw.cpp
+msgid "Its achievements are wrong"
+msgstr "成就有誤"
+
+#: pe/ui/mods_browser.cpp
+msgid "Its author marks this mod as obsolete."
+msgstr "作者已將此模組標示為過時。"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Its description is shown once you earn it."
+msgstr "獲得後才會顯示說明。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Its name copies another pack's"
+msgstr "名稱仿冒了另一個成就包"
+
+#: pe/ui/settings_model.cpp
+msgid "Its pictures on Home: SteamGridDB's best, or your own."
+msgstr "它在首頁上的圖片：SteamGridDB 的最佳結果，或你自己的。"
+
+#: pe/ui/versions.cpp
+msgid "Its save data stays on the console."
+msgstr "其存檔資料保留在主機上。"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Jacket"
+msgstr "夾克"
+
+#: pe/ui/achievements.cpp
+msgid "Jan"
+msgstr "1月"
+
+#: eden_services.cpp
+msgid "Japan"
+msgstr "日本"
+
+#: settings_store.h
+msgid "Japanese"
+msgstr "日文"
+
+#: pe/ui/settings_model.cpp
+msgid "Join a public room or a private one, then choose Local Wireless in the game."
+msgstr "加入公開或私人房間，然後在遊戲中選擇本機無線通訊。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Join a room before launching a game, then choose Local Wireless in the game."
+msgstr "啟動遊戲前先加入房間，然後在遊戲中選擇本機無線通訊。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Join room"
+msgstr "加入房間"
+
+#: pe/ui/achievements.cpp
+msgid "Jul"
+msgstr "7月"
+
+#: pe/ui/motion.cpp
+msgid "Jumps at once, bounces, then gently pulses."
+msgstr "立刻跳到定位，回彈後輕輕脈動。"
+
+#: pe/ui/achievements.cpp
+msgid "Jun"
+msgstr "6月"
+
+#: pe/ui/space.cpp
+msgid "Keep both"
+msgstr "兩個都保留"
+
+#: pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Keep it"
+msgstr "保留"
+
+#: pe/ui/achievements.cpp
+msgid "Keep it hidden"
+msgstr "繼續隱藏"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Keep it in the list"
+msgstr "保留在清單中"
+
+#. keys, firmware and roms are folder names (unchanged). TRIANGLE is the controller's triangle button, in capitals.
+#: pe/ui/browse.cpp
+msgid "Keep keys, firmware and roms folders together. TRIANGLE uses the folder shown."
+msgstr "請將 keys、firmware 與 roms 資料夾放在一起。按△鍵使用目前顯示的資料夾。"
+
+#: pe/ui/user_page_look.cpp
+msgid "Keep playing"
+msgstr "繼續玩"
+
+#: pe/ui/art_question.cpp
+msgid "Keep the one in use"
+msgstr "保留目前圖片"
+
+#: pe/ui/settings_model.cpp
+msgid "Keep this background"
+msgstr "保留此背景"
+
+#: pe/ui/settings_model.cpp
+msgid "Keep this card"
+msgstr "保留此卡片"
+
+#: pe/ui/save_sync.cpp
+msgid "Keep this console's"
+msgstr "保留此主機的"
+
+#: pe/ui/settings_model.cpp
+msgid "Keeps textures and models in storage, written once. Next app start."
+msgstr "將紋理和模型保存在儲存空間，只寫入一次。下次啟動應用程式時生效。"
+
+#: pe/ui/settings_model.cpp
+msgid "Keeps the last line before a crash; games stutter. Next app start."
+msgstr "保留當機前的最後一行記錄；遊戲會卡頓。下次啟動應用程式時生效。"
+
+#: pe/ui/versions.cpp
+msgid "Keeps this version from starting: {0}"
+msgstr "導致此版本無法啟動：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "Kept for later"
+msgstr "稍後傳送"
+
+#: eden_services.cpp, pe/ui/settings_model.cpp
+msgid "Kept. The app won't replace it."
+msgstr "已保留。應用程式不會取代它。"
+
+#. Label: the encryption keys file (prod.keys).
+#: pe/ui/browse.cpp
+msgid "KEYS"
+msgstr "金鑰"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Keys and firmware were not found. Unencrypted games start without them; for .nsp and .xci games, choose the folder with your keys in Settings, Game files."
+msgstr "找不到金鑰和韌體。未加密的遊戲不需要它們就能啟動；.nsp 和 .xci 遊戲請在「設定 > 遊戲檔案」中選擇放有金鑰的資料夾。"
+
+#: pe/ui/home.cpp
+msgid "Keys or firmware missing"
+msgstr "缺少金鑰或韌體"
+
+#: pe/ui/settings_model.cpp
+msgid "Keys, firmware and games are read from here."
+msgstr "金鑰、韌體和遊戲從這裡讀取。"
+
+#: pe/ui/setup.cpp
+msgid "Keys, firmware, games, updates and mods are read from here."
+msgstr "金鑰、韌體、遊戲、更新和模組都從這裡讀取。"
+
+#: eden_services.cpp
+msgid "Korea"
+msgstr "韓國"
+
+#: settings_store.h
+msgid "Korean"
+msgstr "韓文"
+
+#: pe/ui/browse.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp
+msgid "Language"
+msgstr "語言"
+
+#: pe/ui/browse.cpp
+msgid "LANGUAGES"
+msgstr "語言"
+
+#: pe/ui/settings_model.cpp
+msgid "Large"
+msgstr "大"
+
+#: pe/ui/look_row.cpp
+msgid "Large and wide, where a game has such a picture."
+msgstr "又大又寬，需遊戲有這樣的圖片。"
+
+#. A switch: the menu's small text is drawn larger.
+#: pe/ui/settings_model.cpp
+msgid "Larger text"
+msgstr "放大文字"
+
+#: pe/ui/update.cpp
+msgid "Last checked: {0}"
+msgstr "上次檢查：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Last game in the row"
+msgstr "列中的最後一款遊戲"
+
+#. Caption under the title of the game played last.
+#: eden_services.cpp
+msgid "Last game opened"
+msgstr "上次開啟的遊戲"
+
+#: pe/ui/versions.cpp
+msgid "Last played"
+msgstr "上次遊玩"
+
+#: pe/ui/check.cpp, pe/ui/restart.cpp
+msgid "Later"
+msgstr "稍後"
+
+#: pe/ui/settings_model.cpp
+msgid "Launcher"
+msgstr "啟動器"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave / cancel"
+msgstr "離開 / 取消"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Leave it here"
+msgstr "留在這裡"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave room"
+msgstr "離開房間"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave the room before changing connection details."
+msgstr "請先離開房間，再變更連線資訊。"
+
+#: pe/ui/profiles.cpp
+msgid "Leaving the room. Choose the user again once you have left."
+msgstr "正在離開房間。離開後請重新選擇使用者。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leaving..."
+msgstr "正在離開..."
+
+#: pe/ui/achievement_saves.cpp
+msgid "Left hides them"
+msgstr "按左鍵隱藏"
+
+#: pe/ui/settings_model.cpp
+msgid "Left Joy-Con"
+msgstr "左 Joy-Con"
+
+#: pe/ui/versions.cpp
+msgid "Left out: {0}"
+msgstr "已排除：{0}"
+
+#. Pressing the left stick down like a button.
+#: pe/ui/game_options.cpp
+msgid "Left stick press"
+msgstr "按下左類比搖桿"
+
+#: pe/ui/settings_model.cpp
+msgid "Less exact math: a few games misbehave."
+msgstr "降低運算精確度：少數遊戲會出現異常。"
+
+#: pe/ui/settings_model.cpp
+msgid "Less exact memory transfers: wrong graphics in a few games."
+msgstr "降低記憶體傳輸精確度：少數遊戲畫面出錯。"
+
+#: pe/ui/job.cpp
+msgid "less than a minute left"
+msgstr "剩餘不到一分鐘"
+
+#: pe/ui/look_row.cpp
+msgid "Letters"
+msgstr "文字"
+
+#: pe/ui/launcher.cpp, pe/ui/settings_model.cpp
+msgid "Library"
+msgstr "遊戲庫"
+
+#: pe/ui/settings_model.cpp
+msgid "Library & network"
+msgstr "遊戲庫與網路"
+
+#: pe/ui/packs_draw.cpp
+msgid "Licence"
+msgstr "授權"
+
+#: pe/ui/motion.cpp
+msgid "Lift"
+msgstr "浮起"
+
+#: pe/ui/settings_model.cpp
+msgid "Light"
+msgstr "淺色"
+
+#: pe/ui/tokens.hpp
+msgid "Light and airy."
+msgstr "輕盈通透。"
+
+#: pe/ui/settings_model.cpp
+msgid "Lighter. Some games run faster."
+msgstr "較輕量。部分遊戲跑得更快。"
+
+#. The app can read only its own folder; {0} is a number.
+#: pe/ui/browse.cpp
+msgid "Limited (code {0}): app folder only"
+msgstr "受限（代碼 {0}）：僅限應用程式資料夾"
+
+#: pe/ui/mods_browser.cpp
+msgid "Link only"
+msgstr "僅連結"
+
+#: pe/ui/achievement_saves.cpp
+msgid "List order"
+msgstr "清單順序"
+
+#: pe/ui/tokens.hpp
+msgid "Lively and electronic."
+msgstr "活潑的電子風。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Loading public rooms..."
+msgstr "正在載入公開房間..."
+
+#: pe/ui/mods_browser.cpp
+msgid "Loading..."
+msgstr "載入中..."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Logs"
+msgstr "記錄檔"
+
+#: pe/ui/packs_draw.cpp
+msgid "Look again"
+msgstr "再看一次"
+
+#: pe/ui/packs_draw.cpp
+msgid "Look at it"
+msgstr "去看看"
+
+#: pe/ui/job.cpp
+msgid "Looking at how much there is to do."
+msgstr "正在查看需要處理多少內容。"
+
+#: mod_fetcher.cpp
+msgid "Looking at the page..."
+msgstr "正在查看網頁..."
+
+#: pe/ui/settings_model.cpp
+msgid "Looking for its art..."
+msgstr "正在尋找美術圖..."
+
+#: pe/ui/mods_browser.cpp
+msgid "Looking..."
+msgstr "正在尋找..."
+
+#: pe/ui/check.cpp
+msgid "Looks for damaged games and mods while this menu is open."
+msgstr "在此選單開啟時尋找損毀的遊戲和模組。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Low"
+msgstr "低"
+
+#: pe/ui/tokens.hpp
+msgid "Low-tide island"
+msgstr "退潮小島"
+
+#: pe/ui/settings_model.cpp
+msgid "Lowest GPU accuracy: graphics can be wrong."
+msgstr "GPU 精確度最低：畫面可能出錯。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Made by a player, not by us. Not checked."
+msgstr "由玩家製作，並非我們製作。未經檢查。"
+
+#: host/fake_services.cpp
+msgid "Made for a version that is not installed"
+msgstr "是為未安裝的版本製作"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Made for {0}"
+msgstr "為 {0} 製作"
+
+#: pe/ui/look_style.cpp
+msgid "Magenta"
+msgstr "洋紅色"
+
+#: pe/ui/report_row.cpp
+msgid "Make a report to share"
+msgstr "製作可分享的報告"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Make all of these games smaller"
+msgstr "縮小所有這些遊戲"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Make this game smaller"
+msgstr "縮小此遊戲"
+
+#: pe/ui/space.cpp
+msgid "Makes one file of them. Every update in it can still be chosen."
+msgstr "把它們合成一個檔案。其中的每個更新仍可選擇。"
+
+#: pe/ui/achievements.cpp
+msgid "Mar"
+msgstr "3月"
+
+#: pe/ui/achievements.cpp
+msgid "May"
+msgstr "5月"
+
+#: pe/ui/library.cpp
+msgid "May clash with {0}"
+msgstr "可能與 {0} 衝突"
+
+#: pe/ui/space.cpp
+msgid "Measure"
+msgstr "測量"
+
+#: pe/ui/space.cpp
+msgid "Measures how much room that would save. Nothing is changed."
+msgstr "測量這樣能節省多少空間。不會變更任何內容。"
+
+#: pe/ui/settings_model.cpp
+msgid "Medium"
+msgstr "中"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mega file"
+msgstr "Mega 檔案"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mega folder"
+msgstr "Mega 資料夾"
+
+#: mod_fetcher.cpp
+msgid "Mega's download limit is reached. Try again later."
+msgstr "已達 Mega 的下載上限。請稍後再試。"
+
+#: pe/ui/settings_model.cpp
+msgid "Memory a game frees goes back to the console. Next app start."
+msgstr "遊戲釋放的記憶體歸還給主機。下次啟動應用程式時生效。"
+
+#: pe/ui/browse.cpp
+msgid "Memory, frame generation and the graphics driver on the PS5, by mihawk"
+msgstr "PS5 上的記憶體、幀生成與繪圖驅動程式：mihawk"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu music"
+msgstr "選單音樂"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu sounds"
+msgstr "選單音效"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu vibration"
+msgstr "選單震動"
+
+#: pe/ui/look_style.cpp
+msgid "Mint green"
+msgstr "薄荷綠"
+
+#: eden_services.cpp, host/fake_services.cpp, host/fake_services.hpp
+msgid "Missing or empty keys/prod.keys in {0}."
+msgstr "{0} 中缺少 keys/prod.keys，或該檔案是空的。"
+
+#: pe/ui/library.cpp
+msgid "Mod page"
+msgstr "模組頁面"
+
+#: eden_services.cpp
+msgid "Mod {0} not found"
+msgstr "找不到模組 {0}"
+
+#. Label on the About screen: the folder that holds games' mods (see 'Mods').
+#: pe/ui/browse.cpp
+msgid "MODS"
+msgstr "模組"
+
+#. Changes to a game that the player added: patches, replaced files, cheats. Keep the word 'mod' if the language uses it.
+#: pe/ui/library_look.cpp, pe/ui/mods_header.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/versions.cpp
+msgid "Mods"
+msgstr "模組"
+
+#: pe/ui/browse.cpp, pe/ui/library_look.cpp
+msgid "Mods and cheats"
+msgstr "模組與金手指"
+
+#: pe/ui/versions.cpp
+msgid "Mods and DLC that do not fit an update are turned off with it."
+msgstr "與更新不符的模組和 DLC 會一併關閉。"
+
+#: pe/ui/setup.cpp
+msgid "Mods can be downloaded for each game, or copied into its folder. This is about the list they are downloaded from."
+msgstr "模組可以替各款遊戲下載，或複製到其資料夾中。這裡設定的是下載時使用的清單。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mods from GameBanana and Nexus Mods"
+msgstr "來自 GameBanana 和 Nexus Mods 的模組"
+
+#: pe/ui/space.cpp
+msgid "Mods that need it: {0}"
+msgstr "需要它的模組：{0}"
+
+#: pe/ui/setup.cpp
+msgid "Mods with content ratings."
+msgstr "有內容分級的模組。"
+
+#: pe/ui/settings_model.cpp
+msgid "Mods you download here take less room."
+msgstr "在此下載的模組會佔用較少空間。"
+
+#: pe/ui/browse.cpp
+msgid "Mods, by their authors"
+msgstr "模組：各自的作者"
+
+#: host/components_preview.cpp, pe/ui/versions.cpp
+msgid "More"
+msgstr "更多"
+
+#: pe/ui/settings_model.cpp
+msgid "More memory for heavy mods. No effect on Switch 2 games."
+msgstr "為大型模組提供更多記憶體。對 Switch 2 遊戲無效。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most downloaded"
+msgstr "下載最多"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most liked"
+msgstr "按讚最多"
+
+#: pe/ui/packs_draw.cpp
+msgid "Most of its rules are also in #{0}."
+msgstr "它的大部分規則在 #{0} 中也有。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most viewed"
+msgstr "瀏覽最多"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Move"
+msgstr "移動"
+
+#: pe/ui/achievements.cpp
+msgid "Move back"
+msgstr "移回"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Move it back to the list"
+msgstr "移回清單"
+
+#: eden_move.cpp, host/fake_services.hpp, pe/ui/space.cpp
+msgid "Move the game"
+msgstr "移動遊戲"
+
+#: pe/ui/setup.cpp
+msgid "Move your games here"
+msgstr "把遊戲移到這裡"
+
+#: pe/ui/setup.cpp
+msgid "Moved, not copied: {0} will not find them any more."
+msgstr "是移動而非複製：{0} 將再也找不到它們。"
+
+#: eden_move.cpp
+msgid "Moved."
+msgstr "已移動。"
+
+#: pe/ui/home.cpp, pe/ui/multiplayer.cpp, pe/ui/settings_model.cpp
+msgid "Multiplayer"
+msgstr "多人遊戲"
+
+#: pe/ui/browse.cpp
+msgid "Music"
+msgstr "音樂"
+
+#: pe/ui/tokens.hpp
+msgid "Music from the PS5's first setup."
+msgstr "PS5 首次設定時的音樂。"
+
+#: pe/ui/settings_model.cpp
+msgid "Music volume"
+msgstr "音樂音量"
+
+#: pe/ui/settings_model.cpp
+msgid "Mute"
+msgstr "靜音"
+
+#: pe/ui/packs_draw.cpp
+msgid "My packs"
+msgstr "我的成就包"
+
+#: pe/ui/packs_draw.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Name"
+msgstr "名稱"
+
+#: pe/ui/mods_browser.cpp
+msgid "Name (A to Z)"
+msgstr "名稱（A 到 Z）"
+
+#. Button hint: move the highlight.
+#: host/components_preview.cpp, pe/ui/home.cpp, pe/ui/update.cpp
+msgid "Navigate"
+msgstr "移動"
+
+#. An upscaling filter (nearest neighbour). Keep it short.
+#: settings_store.h
+msgid "Nearest"
+msgstr "最近鄰"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Needed for downloads. Paste it from your phone: no typing."
+msgstr "下載時需要。從手機貼上即可，不必手動輸入。"
+
+#: pe/ui/pairing.cpp, pe/ui/settings_model.cpp
+msgid "Needs attention"
+msgstr "需要處理"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Download game art (Settings > Appearance)."
+msgstr "需要開啟「下載遊戲美術圖」（設定 > 外觀）。"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Download game art and a SteamGridDB key (Settings > Appearance)."
+msgstr "需要開啟「下載遊戲美術圖」並提供 SteamGridDB 金鑰（設定 > 外觀）。"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Lossless.dll from Lossless Scaling in the lossless folder."
+msgstr "需要將 Lossless Scaling 的 Lossless.dll 放在 lossless 資料夾中。"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs ShadowMountPlus."
+msgstr "需要 ShadowMountPlus。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Needs update {0} or newer"
+msgstr "需要更新 {0} 或更新版本"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs your choice"
+msgstr "需要你選擇"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs your own Lossless.dll."
+msgstr "需要你自己的 Lossless.dll。"
+
+#: pe/ui/theme.cpp
+msgid "Neutral glass, clean and still."
+msgstr "中性玻璃質感，乾淨沉靜。"
+
+#: pe/ui/packs_draw.cpp
+msgid "new"
+msgstr "新"
+
+#: pe/ui/packs_draw.cpp, pe/ui/setup.cpp
+msgid "New"
+msgstr "新"
+
+#: pe/ui/setup.cpp
+msgid "New looks, levels and characters for your games."
+msgstr "為你的遊戲帶來新的外觀、關卡和角色。"
+
+#: pe/ui/setup.cpp
+msgid "New options"
+msgstr "新選項"
+
+#: pe/ui/update.cpp
+msgid "New version can't be installed"
+msgstr "無法安裝新版本"
+
+#: pe/ui/settings_model.cpp
+msgid "New versions of {app}, for everyone on this console."
+msgstr "{app} 的新版本，適用於此主機上的所有人。"
+
+#: pe/ui/packs_draw.cpp
+msgid "New: {0}"
+msgstr "新增：{0}"
+
+#: pe/ui/library.cpp
+msgid "Newer version available"
+msgstr "有較新的版本"
+
+#: pe/ui/mods_browser.cpp
+msgid "Newest"
+msgstr "最新"
+
+#: pe/ui/setup.cpp
+msgid "Next"
+msgstr "下一步"
+
+#. {0} is the folder used the next time the app starts.
+#: pe/ui/browse.cpp
+msgid "Next launch: {0}"
+msgstr "下次啟動：{0}"
+
+#: mod_browser.cpp
+msgid "Nexus Mods did not answer. Try again later."
+msgstr "Nexus Mods 沒有回應。請稍後再試。"
+
+#: eden_services.cpp
+msgid "NFS share connected."
+msgstr "NFS 共用資料夾已連線。"
+
+#: eden_services.cpp
+msgid "NFS share not connected:"
+msgstr "NFS 共用資料夾未連線："
+
+#: eden_services.cpp
+msgid "NFS share not connected: the connection was refused or could not be made."
+msgstr "NFS 共用資料夾未連線：連線遭拒絕或無法建立。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the folder is not on the server."
+msgstr "NFS 共用資料夾未連線：伺服器上沒有該資料夾。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server closed the connection."
+msgstr "NFS 共用資料夾未連線：伺服器中斷了連線。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server denies access to this console."
+msgstr "NFS 共用資料夾未連線：伺服器拒絕此主機存取。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server did not answer."
+msgstr "NFS 共用資料夾未連線：伺服器沒有回應。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server does not share that folder. It shares:"
+msgstr "NFS 共用資料夾未連線：伺服器沒有分享該資料夾。它分享的有："
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server refused to open the folder."
+msgstr "NFS 共用資料夾未連線：伺服器拒絕開啟該資料夾。"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server's name could not be found."
+msgstr "NFS 共用資料夾未連線：找不到伺服器名稱。"
+
+#: eden_services.cpp
+msgid "NFS share not saved:"
+msgstr "NFS 共用資料夾未儲存："
+
+#: pe/ui/settings_model.cpp
+msgid "NFS shares"
+msgstr "NFS 共用資料夾"
+
+#: eden_services.cpp
+msgid "NFS shares removed."
+msgstr "已移除 NFS 共用資料夾。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Nickname"
+msgstr "暱稱"
+
+#: pe/ui/multiplayer.cpp
+msgid "Nickname: {0}"
+msgstr "暱稱：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "No"
+msgstr "否"
+
+#: pe/ui/mods_browser.cpp
+msgid "No categories"
+msgstr "沒有分類"
+
+#: pe/ui/library.cpp
+msgid "No cheats for this game yet."
+msgstr "此遊戲尚無金手指。"
+
+#: eden_services.cpp
+msgid "No cheats for this version of the game"
+msgstr "此遊戲版本沒有金手指"
+
+#: pe/ui/library.cpp
+msgid "No cheats match."
+msgstr "沒有符合的金手指。"
+
+#: pe/ui/library.cpp
+msgid "No clash found"
+msgstr "未發現衝突"
+
+#: pe/ui/versions.cpp
+msgid "No DLC"
+msgstr "沒有 DLC"
+
+#: pe/ui/versions.cpp
+msgid "No DLC installed"
+msgstr "未安裝 DLC"
+
+#: pe/ui/remote.cpp
+msgid "No download source is set up. Save a file named {0} that lists your sources, as this one does with a RomM server, then open this menu again. Downloads need an FTP server running on the console, on port {1}."
+msgstr "尚未設定下載來源。請儲存一個名為 {0} 的檔案並列出你的來源（如此範例中的 RomM 伺服器），然後重新開啟此選單。下載需要主機上執行 FTP 伺服器，連接埠為 {1}。"
+
+#: mod_fetcher.cpp
+msgid "No download was seen on the page in time."
+msgstr "未能在時限內偵測到網頁上的下載。"
+
+#: mod_fetcher.cpp
+msgid "No download was seen on the page."
+msgstr "未偵測到網頁上的下載。"
+
+#: pe/ui/remote.cpp
+msgid "No downloads. In the Library, Square puts a game from a source in the queue."
+msgstr "沒有下載。在遊戲庫中按方塊鍵可將來源中的遊戲加入佇列。"
+
+#: pe/ui/mods_browser.cpp
+msgid "No file to install"
+msgstr "沒有可安裝的檔案"
+
+#: mod_browser.cpp
+msgid "No file was found there."
+msgstr "那裡找不到檔案。"
+
+#: pe/ui/browse.cpp
+msgid "No firmware folder"
+msgstr "沒有 firmware 資料夾"
+
+#: eden_services.cpp
+msgid "No firmware NCAs found in {0}."
+msgstr "在 {0} 中找不到韌體 NCA。"
+
+#: pe/ui/browse.cpp
+msgid "No folders here."
+msgstr "這裡沒有資料夾。"
+
+#: pe/ui/job.cpp
+msgid "No game can be started meanwhile. If it is interrupted, nothing is lost."
+msgstr "期間無法啟動任何遊戲。若中斷，不會遺失任何內容。"
+
+#: pe/ui/library.cpp
+msgid "No game selected"
+msgstr "未選擇遊戲"
+
+#: pe/ui/achievements.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "No games found."
+msgstr "找不到遊戲。"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "No internet connection. Try again later."
+msgstr "沒有網際網路連線。請稍後再試。"
+
+#: pe/ui/settings_model.cpp
+msgid "No list"
+msgstr "沒有清單"
+
+#: pe/ui/space.cpp
+msgid "No mod of this game replaces game files."
+msgstr "此遊戲沒有取代遊戲檔案的模組。"
+
+#. Shown on the Mods row of a game that has none.
+#: pe/ui/versions.cpp
+msgid "No mods"
+msgstr "沒有模組"
+
+#: pe/ui/library.cpp
+msgid "No mods for this game yet."
+msgstr "此遊戲尚無模組。"
+
+#: pe/ui/versions.cpp
+msgid "No mods found"
+msgstr "找不到模組"
+
+#: pe/ui/mods_browser.cpp
+msgid "No mods found for this game."
+msgstr "找不到此遊戲的模組。"
+
+#: pe/ui/mods_browser.cpp
+msgid "No mods match."
+msgstr "沒有符合的模組。"
+
+#: pe/ui/packs_draw.cpp
+msgid "No pack has this name or code."
+msgstr "沒有這個名稱或代碼的成就包。"
+
+#: pe/ui/packs_draw.cpp
+msgid "No packs are installed. Look under Popular or New, or search for a code such as #K7Q2."
+msgstr "尚未安裝任何成就包。可到「熱門」或「最新」瀏覽，或搜尋像 #K7Q2 這樣的代碼。"
+
+#: pe/ui/check.cpp
+msgid "No problems found"
+msgstr "未發現問題"
+
+#: pe/ui/multiplayer.cpp
+msgid "No public rooms are available."
+msgstr "沒有可用的公開房間。"
+
+#: pe/ui/browse.cpp
+msgid "No roms folder"
+msgstr "沒有 roms 資料夾"
+
+#: pe/ui/pairing.cpp
+msgid "No server to pair with: add a RomM server to sources.json, or set save-sync.json up over FTP."
+msgstr "沒有可配對的伺服器：請在 sources.json 中新增 RomM 伺服器，或透過 FTP 設定 save-sync.json。"
+
+#: pe/ui/settings_model.cpp
+msgid "No sliding or drifting, here and on the loading screen."
+msgstr "這裡和載入畫面都沒有滑動或飄移效果。"
+
+#: pe/ui/update.cpp
+msgid "No stable version yet"
+msgstr "尚無穩定版"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/home.cpp
+msgid "No storage access"
+msgstr "無法存取儲存空間"
+
+#: eden_achievements.cpp, eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "No update"
+msgstr "沒有更新"
+
+#: pe/ui/update.cpp
+msgid "No version yet"
+msgstr "尚無版本"
+
+#: pe/ui/user_page_look.cpp
+msgid "Nobody"
+msgstr "沒有人"
+
+#: pe/ui/pairing.cpp
+msgid "Nobody approved the code in time."
+msgstr "無人及時核准代碼。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody can install it any more. Players who have it keep it. This cannot be undone."
+msgstr "以後任何人都無法安裝。已經擁有的玩家仍可保留。此操作無法復原。"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Nobody has earned these yet, so it is not certain that they work."
+msgstr "還沒有人獲得過這些成就，因此無法確定是否有效。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody has published a pack for this game yet."
+msgstr "還沒有人為此遊戲發布成就包。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody has published a pack yet. The first one could be yours: see My packs."
+msgstr "還沒有人發布成就包。第一個可以是你的：請看「我的成就包」。"
+
+#. No add-ons (updates or DLC).
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/report_page.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "None"
+msgstr "無"
+
+#: pe/ui/settings_model.cpp
+msgid "None fits on SteamGridDB: Home shows the cover."
+msgstr "SteamGridDB 上沒有合適的圖：首頁顯示封面。"
+
+#: pe/ui/versions.cpp
+msgid "None installed"
+msgstr "未安裝任何項目"
+
+#: pe/ui/versions.cpp
+msgid "None installed. Copy update files to {0}/updates."
+msgstr "未安裝任何項目。請將更新檔複製到 {0}/updates。"
+
+#: mod_browser.cpp
+msgid "None of the files says it is for {0}, so the newest is selected."
+msgstr "沒有檔案註明適用於 {0}，因此選取最新的。"
+
+#: pe/ui/mods_browser.cpp
+msgid "None so far. Show more keeps looking."
+msgstr "目前沒有。「顯示更多」會繼續尋找。"
+
+#: pe/ui/packs_draw.cpp
+msgid "None yet"
+msgstr "尚無"
+
+#: pe/ui/settings_model.cpp
+msgid "Normal"
+msgstr "普通"
+
+#: pe/ui/settings_model.cpp
+msgid "Not available"
+msgstr "無法使用"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available on this game version"
+msgstr "此遊戲版本無法使用"
+
+#: pe/ui/update.cpp
+msgid "Not available yet"
+msgstr "尚無法使用"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available yet: this game's save cannot be read"
+msgstr "尚無法使用：讀不到此遊戲的存檔"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available: {app} cannot check this one"
+msgstr "無法使用：{app} 無法檢查這一項"
+
+#: eden_home_tiles.cpp
+msgid "Not available: {app} cannot reach its files."
+msgstr "無法使用：{app} 無法存取其檔案。"
+
+#: pe/ui/update.cpp
+msgid "Not checked yet."
+msgstr "尚未檢查。"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp
+msgid "Not confirmed yet"
+msgstr "尚未確認"
+
+#: pe/ui/achievements.cpp
+msgid "Not confirmed yet: {0}"
+msgstr "尚未確認：{0}"
+
+#: pe/ui/remote.cpp
+msgid "Not connected yet"
+msgstr "尚未連線"
+
+#: pe/ui/start_memory.cpp
+msgid "Not enough free memory"
+msgstr "可用記憶體不足"
+
+#: phone_file.cpp
+msgid "Not enough free space, or the drive could not be written to."
+msgstr "可用空間不足，或無法寫入磁碟機。"
+
+#: mod_fetcher.cpp
+msgid "Not enough free space."
+msgstr "可用空間不足。"
+
+#: eden_move.cpp, space_saver.cpp
+msgid "Not enough free space. Nothing was changed."
+msgstr "可用空間不足。未做任何變更。"
+
+#: mod_browser.cpp
+msgid "Not enough free space. Nothing was installed."
+msgstr "可用空間不足。未安裝任何內容。"
+
+#: pe/ui/settings_model.cpp
+msgid "Not in a room"
+msgstr "不在房間中"
+
+#: pe/ui/user_page_look.cpp
+msgid "Not in my games"
+msgstr "不在我的遊戲中"
+
+#: eden_services.cpp
+msgid "Not in the chosen version's mods"
+msgstr "不在所選版本的模組中"
+
+#: pe/ui/settings_model.cpp
+msgid "Not in this build"
+msgstr "此組建版本不包含"
+
+#: pe/ui/report_page.cpp
+msgid "Not known"
+msgstr "不明"
+
+#: pe/ui/job.cpp, pe/ui/packs_draw.cpp
+msgid "Not now"
+msgstr "現在不要"
+
+#: pe/ui/library.cpp
+msgid "Not on the console yet. Download it to play."
+msgstr "主機上還沒有。下載後即可遊玩。"
+
+#: pe/ui/pairing.cpp
+msgid "Not paired"
+msgstr "未配對"
+
+#: pe/ui/pairing.cpp
+msgid "Not paired: its save data stays on the console"
+msgstr "未配對：其存檔資料保留在主機上"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Not part of this version. Nothing is sent."
+msgstr "不屬於此版本。不會傳送任何內容。"
+
+#: pe/ui/home.cpp
+msgid "Not played yet"
+msgstr "尚未玩過"
+
+#: pe/ui/remote.cpp
+msgid "Not reachable"
+msgstr "無法連線"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Not set"
+msgstr "未設定"
+
+#: pe/ui/settings_model.cpp
+msgid "Not set up"
+msgstr "未設定"
+
+#: pe/ui/library.cpp
+msgid "Not this game's"
+msgstr "不屬於此遊戲"
+
+#: pe/ui/report_page.cpp
+msgid "Nothing comes up, or it closes at once."
+msgstr "什麼都沒出現，或馬上關閉。"
+
+#: pe/ui/achievements.cpp
+msgid "Nothing earned yet."
+msgstr "尚未獲得任何成就。"
+
+#: pe/ui/space.cpp
+msgid "Nothing is changed."
+msgstr "不會變更任何內容。"
+
+#: pe/ui/report_page.cpp
+msgid "Nothing is sent, and you are not asked again."
+msgstr "不會傳送任何內容，也不會再詢問。"
+
+#: pe/ui/achievements.cpp
+msgid "Nothing left to earn."
+msgstr "已全部獲得。"
+
+#: pe/ui/settings_page.cpp
+msgid "Nothing to set here."
+msgstr "這裡沒有可設定的項目。"
+
+#: pe/ui/achievement_figure.cpp
+msgid "Nothing won here yet."
+msgstr "這裡還沒有任何收穫。"
+
+#: pe/ui/achievements.cpp
+msgid "Nov"
+msgstr "11月"
+
+#: pe/ui/achievements.cpp
+msgid "Oct"
+msgstr "10月"
+
+#. A setting that is switched off.
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/video_presets.cpp
+msgid "Off"
+msgstr "關"
+
+#: pe/ui/setup.cpp
+msgid "Off by default."
+msgstr "預設為關閉。"
+
+#: pe/ui/setup.cpp
+msgid "Off for the best performance: no log files are written. Turn them on to report a problem, and off again afterwards."
+msgstr "關閉時效能最佳：不寫入任何記錄檔。需要回報問題時再開啟，之後再關掉。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off is faster; some effects break."
+msgstr "關閉較快；部分特效會出錯。"
+
+#: eden_home_tiles.cpp
+msgid "Off. Close {app} to remove the games from the PS5 home screen."
+msgstr "關。關閉 {app} 後，遊戲會從 PS5 主畫面移除。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off: no log files, for the best performance. On to report a problem."
+msgstr "關：不寫記錄檔，效能最佳。回報問題時請開啟。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off: the row of games on Home has the whole width."
+msgstr "關：首頁的遊戲列佔滿整個寬度。"
+
+#: pe/ui/settings_model.cpp
+msgid "Off: the row on Home ends before the character. The games stay in the Library."
+msgstr "關：首頁的遊戲列在角色前結束。遊戲仍在遊戲庫中。"
+
+#: pe/ui/versions.cpp
+msgid "Off: this version has a list of its own."
+msgstr "關：此版本使用自己的清單。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Offline"
+msgstr "離線"
+
+#: pe/ui/packs_draw.cpp, pe/ui/report_page.cpp
+msgid "OK"
+msgstr "確定"
+
+#: pe/ui/space.cpp
+msgid "Old files that updates replaced are still inside. They can go."
+msgstr "裡面仍有已被更新取代的舊檔案，可以移除。"
+
+#: pe/ui/tokens.hpp
+msgid "Old keys and switches."
+msgstr "老式按鍵和開關。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Older"
+msgstr "最舊"
+
+#. A setting that is switched on.
+#: pe/ui/mods_browser.cpp, pe/ui/settings_model.cpp
+msgid "On"
+msgstr "開"
+
+#: pe/ui/setup.cpp
+msgid "On by default."
+msgstr "預設為開啟。"
+
+#: pe/ui/settings_model.cpp
+msgid "On every page but Home."
+msgstr "除首頁外的所有頁面。"
+
+#: pe/ui/packs_draw.cpp
+msgid "On the marketplace's web page"
+msgstr "在市集的網頁上"
+
+#: pe/ui/mod_page_source.cpp
+msgid "On your phone, open the mod's page with the button. Sign in if it asks, and download the file."
+msgstr "在手機上用此按鈕開啟模組頁面。如果網頁要求請登入，然後下載檔案。"
+
+#: eden_home_tiles.cpp
+msgid "On. The games will appear on the PS5 home screen shortly."
+msgstr "開。遊戲很快就會出現在 PS5 主畫面上。"
+
+#: pe/ui/library.cpp
+msgid "On. {0}: it is used when you start that version."
+msgstr "開。{0}：啟動該版本時使用。"
+
+#: pe/ui/settings_model.cpp
+msgid "One"
+msgstr "一"
+
+#: pe/ui/settings_model.cpp
+msgid "One game alone: R2 on it in Home or the Library."
+msgstr "只針對單一遊戲：在首頁或遊戲庫中選到它後按 R2。"
+
+#: pe/ui/setup.cpp
+msgid "One game, started in different ways: other updates, other mods."
+msgstr "同一款遊戲，用不同方式啟動：不同的更新、不同的模組。"
+
+#: eden_services.cpp
+msgid "One replaces the program that the other's cheats were made for."
+msgstr "其中一個取代了另一個的金手指所針對的程式。"
+
+#: pe/ui/versions.cpp
+msgid "One version per mod"
+msgstr "每個模組一個版本"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "One's cheat changes code that the other one changes too."
+msgstr "其中一個的金手指和另一個改到同一段程式碼。"
+
+#: pe/ui/report_page.cpp
+msgid "Online rooms"
+msgstr "線上房間"
+
+#: pe/ui/settings_model.cpp
+msgid "Online rooms for Local Wireless play."
+msgstr "用於本機無線連線遊玩的線上房間。"
+
+msgid "only in the copy"
+msgstr "僅在副本中"
+
+#: pe/ui/packs_draw.cpp
+msgid "Only its words have changed."
+msgstr "只有文字有變動。"
+
+#: pe/ui/space.cpp
+msgid "Only mods"
+msgstr "僅模組"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Only noticed while you play here. If you started this game elsewhere and brought the save along, it may never unlock."
+msgstr "只有在這裡遊玩時才會偵測。如果你在別處開始遊戲再帶存檔過來，可能永遠不會解鎖。"
+
+#: pe/ui/remote.cpp
+msgid "Only the first time takes long. After that, the game starts at once."
+msgstr "只有第一次比較久。之後遊戲會立刻啟動。"
+
+#: pe/ui/space.cpp
+msgid "Only the game"
+msgstr "僅遊戲"
+
+#: pe/ui/settings_page.cpp
+msgid "Only the settings on this page go back to their defaults."
+msgstr "只有此頁面上的設定會回復預設值。"
+
+#: pe/ui/space.cpp
+msgid "Only updates and DLC"
+msgstr "僅更新和 DLC"
+
+#: pe/ui/versions.cpp
+msgid "Only versions with the same update can share save data."
+msgstr "只有使用相同更新的版本才能共用存檔資料。"
+
+#: pe/ui/setup.cpp
+msgid "Only what is missing here. They stay in {0} too."
+msgstr "只複製這裡缺少的內容。{0} 中的也會保留。"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Only {app} can play the one file. For another emulator, keep the old files."
+msgstr "只有 {app} 能執行合成的檔案。如果還要用其他模擬器，請保留舊檔案。"
+
+#. Button hint: open the highlighted folder.
+#: host/components_preview.cpp, pe/ui/achievements.cpp, pe/ui/browse.cpp, pe/ui/home.cpp, pe/ui/launcher.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Open"
+msgstr "開啟"
+
+#. Short tag on a folder row.
+#: pe/ui/browse.cpp
+msgid "OPEN"
+msgstr "開啟"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Open in the PS5's browser"
+msgstr "在 PS5 瀏覽器中開啟"
+
+#: pe/ui/update.cpp
+msgid "Open it again to use version {0}."
+msgstr "再次開啟即可使用版本 {0}。"
+
+#: pe/ui/home.cpp
+msgid "Open library"
+msgstr "開啟遊戲庫"
+
+#: pe/ui/art.cpp
+msgid "Open on this console"
+msgstr "在此主機上開啟"
+
+#: pe/ui/home.cpp
+msgid "Open settings"
+msgstr "開啟設定"
+
+#: pe/ui/art.cpp
+msgid "Open the link on the page, copy your key, paste it in the page and press Save."
+msgstr "開啟網頁上的連結，複製你的金鑰，貼到網頁中，然後按「儲存」。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Open this page on a computer, or scan the code with a phone. There you can put a pack together, publish it, and change or delete one with its edit code. Installing a pack works only here."
+msgstr "用電腦開啟此網頁，或用手機掃描此碼。在那裡可以製作和發布成就包，並憑編輯碼修改或刪除。安裝成就包只能在這裡進行。"
+
+#: phone_file.cpp
+msgid "Open {0}"
+msgstr "開啟 {0}"
+
+#: pe/ui/art.cpp
+msgid "Opened in the console's browser. Come back here when the key is saved."
+msgstr "已在主機的瀏覽器中開啟。金鑰儲存後回到這裡。"
+
+#: pe/ui/art.cpp
+msgid "Opens the page again."
+msgstr "重新開啟網頁。"
+
+#: pe/ui/report_page.cpp
+msgid "Optional"
+msgstr "選填"
+
+#. The DualSense button labelled OPTIONS: keep the label if the language's players do.
+#: pe/ui/game_options.cpp, pe/ui/setup.cpp
+msgid "Options"
+msgstr "OPTIONS"
+
+#: pe/ui/art.cpp
+msgid "Or put it in the covers folder:"
+msgstr "或放到 covers 資料夾："
+
+#: pe/ui/art.cpp
+msgid "or {0}.png. It comes before everything else."
+msgstr "或 {0}.png。它優先於其他一切。"
+
+#: pe/ui/look_style.cpp
+msgid "Orange"
+msgstr "橘色"
+
+#: pe/ui/mods_browser.cpp
+msgid "Order"
+msgstr "順序"
+
+#: space_saver.cpp
+msgid "Other emulators can't read compressed mods. Unpack them here before you copy them."
+msgstr "其他模擬器無法讀取壓縮過的模組。複製之前，請先在這裡解壓縮。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Other link"
+msgstr "其他連結"
+
+#: pe/ui/mods_browser.cpp
+msgid "Other links ({0})"
+msgstr "其他連結（{0}）"
+
+#: pe/ui/browse.cpp
+msgid "Other side"
+msgstr "另一側"
+
+#. Setting: the size of the picture sent to the TV (1080p, 1440p or 2160p). Not the same as 'Resolution', which scales the game's own picture (1x, 2x...).
+#: pe/ui/settings_model.cpp
+msgid "Output resolution"
+msgstr "輸出解析度"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay"
+msgstr "疊加層"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay corner"
+msgstr "顯示位置"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay size"
+msgstr "顯示大小"
+
+#: pe/ui/versions.cpp
+msgid "Own save data"
+msgstr "獨立的存檔資料"
+
+#: pe/ui/packs_draw.cpp
+msgid "Packs are made by players"
+msgstr "成就包由玩家製作"
+
+#: pe/ui/packs_draw.cpp
+msgid "Packs here are made and published by players, not by us. We do not check them before they appear, do not endorse them and are not responsible for them. You use and publish them at your own risk. Whoever publishes a pack is responsible for it and confirms that they may share it. This project is not connected with or approved by any console maker or game publisher. Packs that are reported can be hidden or removed."
+msgstr "這裡的成就包是由玩家而非我們製作和發布。上架前我們不會檢查，不為其背書，也不對其負責。使用和發布的風險由你自行承擔。發布者須對其成就包負責，並確認自己有權分享。本專案與任何主機製造商或遊戲發行商均無關聯，也未經其認可。遭檢舉的成就包可能會被隱藏或移除。"
+
+#. Button hint: jump a page of the list (L1 / R1).
+#: pe/ui/achievements.cpp, pe/ui/browse.cpp, pe/ui/multiplayer.cpp, pe/ui/packs_draw.cpp, pe/ui/update.cpp
+msgid "Page"
+msgstr "翻頁"
+
+#: pe/ui/launcher.cpp
+msgid "Pages"
+msgstr "頁面"
+
+#: pe/ui/setup.cpp
+msgid "Paintings by David Revoy. Settings > Appearance changes it at any time."
+msgstr "畫作：David Revoy。隨時可在「設定 > 外觀」中變更。"
+
+#: pe/ui/pairing.cpp
+msgid "Pair"
+msgstr "配對"
+
+#: pe/ui/settings_model.cpp
+msgid "Pair a user with their server by a QR code."
+msgstr "用 QR Code 將使用者與其伺服器配對。"
+
+#: pe/ui/pairing.cpp
+msgid "Pair again"
+msgstr "重新配對"
+
+#: pe/ui/pairing.cpp
+msgid "Pair {0}"
+msgstr "配對 {0}"
+
+#: pe/ui/pairing.cpp
+msgid "Pair {0} with"
+msgstr "將 {0} 配對到"
+
+#: pe/ui/pairing.cpp
+msgid "Paired"
+msgstr "已配對"
+
+#: pe/ui/pairing.cpp
+msgid "Paired. The user's save data syncs from now on."
+msgstr "已配對。此使用者的存檔資料今後將同步。"
+
+#: pe/ui/browse.cpp
+msgid "Parent folder"
+msgstr "上層資料夾"
+
+#: phone_file.cpp
+msgid "Part of the file got lost on the way."
+msgstr "檔案有一部分在傳輸途中遺失。"
+
+#: pe/ui/versions.cpp
+msgid "Part of {0} cannot be opened: its ticket does not work with your keys. Dump the file again with its tickets."
+msgstr "{0} 有一部分無法開啟：其 ticket 與你的金鑰不符。請連同 ticket 重新傾印檔案。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Password"
+msgstr "密碼"
+
+#. What a mod is made of: a change to the game's program (not a game update).
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Patch"
+msgstr "修補檔"
+
+#: pe/ui/mods_browser.cpp
+msgid "Pause ({0} of {1})"
+msgstr "暫停（{0} / {1}）"
+
+#: pe/ui/library.cpp
+msgid "Paused download: {0} of {1} MB from {2}. To continue, open the mod's page."
+msgstr "下載已暫停：來自 {2}，{0} / {1} MB。若要繼續，請開啟模組頁面。"
+
+#: mod_browser.cpp
+msgid "Paused. Choose the same source again within 3 days to go on."
+msgstr "已暫停。3 天內再次選擇同一來源即可繼續。"
+
+#. A settings category: options that make games run faster, at some cost in accuracy.
+#: pe/ui/settings_model.cpp
+msgid "Performance"
+msgstr "效能"
+
+#: pe/ui/settings_model.cpp
+msgid "Performance preset"
+msgstr "效能預設組合"
+
+#: pe/ui/setup.cpp
+msgid "Pick any of the app's pieces to play in turn, or one of the others alone. Each plays when you stop on it."
+msgstr "挑選應用程式內的幾首曲子輪流播放，或只播放其他某一首。停在項目上即可試聽。"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Picture"
+msgstr "圖片"
+
+#: pe/ui/art_question.cpp
+msgid "Picture {0}"
+msgstr "圖片 {0}"
+
+#: pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp
+msgid "Pictures"
+msgstr "圖片"
+
+#: pe/ui/settings_model.cpp
+msgid "Ping"
+msgstr "Ping"
+
+#: pe/ui/look_style.cpp
+msgid "Pink"
+msgstr "粉紅色"
+
+#: host/components_preview.cpp, pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Play"
+msgstr "開始遊玩"
+
+#: pe/ui/save_sync.cpp
+msgid "Play anyway"
+msgstr "仍要遊玩"
+
+#: pe/ui/library.cpp
+msgid "Play time"
+msgstr "遊玩時間"
+
+#: pe/ui/library.cpp
+msgid "Play when downloaded"
+msgstr "下載完成後遊玩"
+
+#: pe/ui/save_sync.cpp
+msgid "Play with this console's; you are asked again next time."
+msgstr "使用此主機的存檔遊玩；下次會再次詢問。"
+
+#: pe/ui/report_page.cpp
+msgid "Playable, with problems"
+msgstr "可以玩，但有問題"
+
+#: pe/ui/home.cpp
+msgid "Played 1 hour ago"
+msgstr "1 小時前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played 1 minute ago"
+msgstr "1 分鐘前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played 1 month ago"
+msgstr "1 個月前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played 1 year ago"
+msgstr "1 年前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played just now"
+msgstr "剛剛玩過"
+
+#: pe/ui/home.cpp
+msgid "Played yesterday"
+msgstr "昨天玩過"
+
+#: pe/ui/home.cpp
+msgid "Played {0} days ago"
+msgstr "{0} 天前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played {0} hours ago"
+msgstr "{0} 小時前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played {0} minutes ago"
+msgstr "{0} 分鐘前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played {0} months ago"
+msgstr "{0} 個月前玩過"
+
+#: pe/ui/home.cpp
+msgid "Played {0} years ago"
+msgstr "{0} 年前玩過"
+
+#: pe/ui/user_page_look.cpp
+msgid "Player {0}"
+msgstr "玩家 {0}"
+
+#: pe/ui/tokens.hpp
+msgid "Playful, with a beat."
+msgstr "俏皮，節奏分明。"
+
+#: pe/ui/pairing.cpp
+msgid "playing"
+msgstr "遊玩中"
+
+#: pe/ui/profiles.cpp
+msgid "Playing as {0}"
+msgstr "以 {0} 遊玩"
+
+#: pe/ui/user_page_look.cpp
+msgid "Playing now"
+msgstr "正在遊玩"
+
+#: phone_file.cpp
+msgid "Please try again."
+msgstr "請再試一次。"
+
+#: mod_browser.cpp, pe/ui/mods_browser.cpp
+msgid "Please wait and try again."
+msgstr "請稍候再試一次。"
+
+#: pe/ui/space.cpp
+msgid "Plug in a USB drive that is formatted as exFAT."
+msgstr "請插入格式化為 exFAT 的 USB 磁碟機。"
+
+#: settings_store.h
+msgid "Polish"
+msgstr "波蘭文"
+
+#: pe/ui/settings_model.cpp
+msgid "Pop-up"
+msgstr "彈出提示"
+
+#: pe/ui/settings_model.cpp
+msgid "Pop-up sound"
+msgstr "提示音效"
+
+#: pe/ui/packs_draw.cpp
+msgid "Popular"
+msgstr "熱門"
+
+#: settings_store.h
+msgid "Portuguese"
+msgstr "葡萄牙文"
+
+#: settings_store.h
+msgid "Portuguese (Brazil)"
+msgstr "葡萄牙文（巴西）"
+
+#: pe/ui/settings_model.cpp
+msgid "Power"
+msgstr "功耗"
+
+#. Update dialog headline while the download starts.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "Preparing"
+msgstr "正在準備"
+
+#: pe/ui/setup.cpp
+msgid "Press again"
+msgstr "請再按一次"
+
+#: pe/ui/library.cpp
+msgid "Press again to delete the game, updates and DLC. Your saves stay."
+msgstr "再按一次將從主機刪除遊戲及其更新和 DLC。存檔資料和設定會保留。"
+
+#: pe/ui/versions.cpp
+msgid "Press again to remove {0}. Its save data stays on the console."
+msgstr "再按一次移除 {0}。其存檔資料保留在主機上。"
+
+#. Asked before a save is imported over the one in use.
+#: pe/ui/settings_model.cpp
+msgid "Press again to replace this game's save. The current one is backed up."
+msgstr "再按一次將取代此遊戲的存檔。目前的存檔會先備份。"
+
+#: pe/ui/user_page.cpp
+msgid "Press again to take {0} off the list. The save data stays on the console."
+msgstr "再按一次將 {0} 移出清單。存檔資料保留在主機上。"
+
+#: pe/ui/settings.cpp
+msgid "Press again to turn this off. Games added individually remain on the PS5 home screen."
+msgstr "再按一次關閉。個別加入的遊戲仍會留在 PS5 主畫面上。"
+
+#: mod_fetcher.cpp
+msgid "Press the PS button to come back to this app."
+msgstr "按 PS 鍵回到本應用程式。"
+
+#: pe/ui/multiplayer.cpp
+msgid "Private room"
+msgstr "私人房間"
+
+#: pe/ui/settings_model.cpp
+msgid "Pro Controller"
+msgstr "Pro 控制器"
+
+#: pe/ui/check.cpp
+msgid "Problems found: {0}"
+msgstr "發現的問題：{0}"
+
+#: pe/ui/browse.cpp
+msgid "prod.keys found"
+msgstr "已找到 prod.keys"
+
+#: eden_services.cpp
+msgid "prod.keys lacks a key that every game needs. Dump your keys again."
+msgstr "prod.keys 無法提供 NCA 標頭金鑰。請換成有效的金鑰檔。"
+
+#: pe/ui/browse.cpp
+msgid "prod.keys missing"
+msgstr "缺少 prod.keys"
+
+#: pe/ui/settings_model.cpp
+msgid "PS5 home screen"
+msgstr "PS5 主畫面"
+
+#: pe/ui/setup.cpp
+msgid "PS5 home screen tiles"
+msgstr "PS5 主畫面圖示"
+
+#: pe/ui/tokens.hpp
+msgid "PS5 Settings"
+msgstr "PS5 設定"
+
+#: pe/ui/tokens.hpp
+msgid "PS5 setup"
+msgstr "PS5 設置"
+
+#: pe/ui/multiplayer.cpp
+msgid "Public rooms"
+msgstr "公開房間"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a new version"
+msgstr "發布新版本"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a new version of #{0}?"
+msgstr "要發布 #{0} 的新版本嗎？"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a pack"
+msgstr "發布成就包"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish from a computer"
+msgstr "從電腦發布"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish this pack?"
+msgstr "要發布此成就包嗎？"
+
+#: pe/ui/packs_draw.cpp
+msgid "Published as #{0}"
+msgstr "已發布為 #{0}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Published by this project."
+msgstr "由本專案發布。"
+
+#: pe/ui/packs.cpp
+msgid "Publishing is closed at the moment. Your file stays where it is: try again later."
+msgstr "目前暫停發布。你的檔案原樣保留：請稍後再試。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publishing…"
+msgstr "正在發布…"
+
+#: pe/ui/motion.cpp
+msgid "Pulse"
+msgstr "脈動"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Punk"
+msgstr "龐克"
+
+#: pe/ui/settings_model.cpp
+msgid "Put a save in the save-import folder of the game files folder first."
+msgstr "請先把存檔放進遊戲檔案資料夾中的 save-import 資料夾。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Put packs into this folder of the console, as .json files. A list in the app's own format works too."
+msgstr "把成就包以 .json 檔案放進主機的此資料夾。應用程式本身格式的清單也可以。"
+
+#: pe/ui/settings_model.cpp
+msgid "Quality"
+msgstr "畫質"
+
+#: pe/ui/remote.cpp
+msgid "Queued"
+msgstr "排隊中"
+
+#: pe/ui/remote.cpp
+msgid "Queued, from {0}"
+msgstr "排隊中，來自 {0}"
+
+#: pe/ui/tokens.hpp
+msgid "Quiet wooden ticks, airy swells."
+msgstr "輕柔的木質敲擊聲，輕盈的漸起音。"
+
+#. The usual value of RNG seed: no fixed seed, a new random one at every start of the game.
+#: pe/ui/settings_model.cpp
+msgid "Random"
+msgstr "隨機"
+
+#. A switch, on by default: what a game reads back from the graphics processor is kept exact. Keep the term the language's emulator players use, or translate it plainly.
+#: pe/ui/settings_model.cpp
+msgid "Reactive flushing"
+msgstr "反應式刷新"
+
+#: pe/ui/remote.cpp
+msgid "Read the lists again"
+msgstr "重新讀取清單"
+
+#: pe/ui/mods_browser.cpp
+msgid "Reading the categories..."
+msgstr "正在讀取分類..."
+
+#: pe/ui/remote.cpp
+msgid "Reading the game lists..."
+msgstr "正在讀取遊戲清單..."
+
+#: pe/ui/remote.cpp
+msgid "Reading the game's files from the server"
+msgstr "正在從伺服器讀取遊戲的檔案"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Reading your games…"
+msgstr "正在讀取你的遊戲…"
+
+#: pe/ui/remote.cpp
+msgid "Reading..."
+msgstr "正在讀取..."
+
+#: pe/ui/achievements.cpp, pe/ui/job.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "Reading…"
+msgstr "正在讀取…"
+
+#: pe/ui/settings_model.cpp
+msgid "Ready"
+msgstr "就緒"
+
+#: pe/ui/art.cpp
+msgid "Receiving the picture  ·  {0}"
+msgstr "正在接收圖片  ·  {0}"
+
+#: eden_services.cpp
+msgid "Recognised by its files"
+msgstr "依檔案辨識"
+
+#: pe/ui/setup.cpp
+msgid "Recommended"
+msgstr "建議"
+
+#. A switch: no drifting, sliding or zooming on screen.
+#: pe/ui/settings_model.cpp
+msgid "Reduce motion"
+msgstr "減少動態效果"
+
+#: pe/ui/multiplayer.cpp
+msgid "Refresh"
+msgstr "重新整理"
+
+#. Setting: how many times a second the TV picture is refreshed while a game runs (60 or 120 Hz).
+#: pe/ui/settings_model.cpp
+msgid "Refresh rate"
+msgstr "更新率"
+
+#: pe/ui/browse.cpp
+msgid "REGION"
+msgstr "地區"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Region: {0}"
+msgstr "地區：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Regular"
+msgstr "一般"
+
+#: pe/ui/library.cpp, pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Remove"
+msgstr "移除"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Remove an update"
+msgstr "移除一個更新"
+
+#: pe/ui/mods_browser.cpp
+msgid "Remove filter"
+msgstr "清除篩選"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp
+msgid "Remove from PS5 home screen"
+msgstr "從 PS5 主畫面移除"
+
+#: pe/ui/packs_draw.cpp
+msgid "Remove it"
+msgstr "移除"
+
+#: pe/ui/versions.cpp
+msgid "Remove this version"
+msgstr "移除此版本"
+
+#: pe/ui/versions.cpp
+msgid "Remove this version?"
+msgstr "要移除此版本嗎？"
+
+#: pe/ui/versions.cpp
+msgid "Remove {0}"
+msgstr "移除 {0}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Remove {0}?"
+msgstr "要移除 {0} 嗎？"
+
+#: pe/ui/library.cpp
+msgid "Remove {0}? Press Square again."
+msgstr "要移除 {0} 嗎？請再按一次方塊鍵。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Removed"
+msgstr "已移除"
+
+#: pe/ui/user_page.cpp
+msgid "Removed from the list. The save data stays on the console."
+msgstr "已從清單移除。存檔資料保留在主機上。"
+
+#: eden_home_tiles.cpp
+msgid "Removed. Close {app} to remove the game from the PS5 home screen."
+msgstr "已移除。關閉 {app} 後，遊戲會從 PS5 主畫面移除。"
+
+#: pe/ui/versions.cpp
+msgid "Removed. Close {app} to remove the version from the PS5 home screen."
+msgstr "已移除。關閉 {app} 後，該版本會從 PS5 主畫面移除。"
+
+#: pe/ui/versions.cpp
+msgid "Removed. Its save data stays on the console."
+msgstr "已移除。其存檔資料保留在主機上。"
+
+#: pe/ui/packs.cpp
+msgid "Removed. What you earned with it is kept."
+msgstr "已移除。用它獲得的成就會保留。"
+
+#: pe/ui/settings_model.cpp
+msgid "Removes the game, its updates and DLC. Save data stays."
+msgstr "移除遊戲及其更新和 DLC。存檔資料保留。"
+
+#: pe/ui/settings_model.cpp
+msgid "Removes this game's own settings. Its mode, mods and versions stay."
+msgstr "將刪除此遊戲的專屬設定。其模式、模組和版本會保留。"
+
+#: pe/ui/settings_model.cpp
+msgid "Removes your uploads and choices. Pictures in the covers folder stay."
+msgstr "你上傳的內容和所做的選擇會清除。covers 資料夾中的圖片會保留。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Removing…"
+msgstr "正在移除…"
+
+#: pe/ui/versions.cpp
+msgid "Rename"
+msgstr "重新命名"
+
+#: pe/ui/settings_model.cpp
+msgid "Render size"
+msgstr "算繪尺寸"
+
+#: pe/ui/settings_model.cpp
+msgid "Renderer"
+msgstr "繪圖器"
+
+#: pe/ui/mods_browser.cpp
+msgid "Reopen the page"
+msgstr "重新開啟網頁"
+
+#: pe/ui/space.cpp
+msgid "Replace the one there"
+msgstr "取代那裡的檔案"
+
+#: pe/ui/settings_model.cpp
+msgid "Replaces the save in use; it is backed up first."
+msgstr "取代使用中的存檔；會先備份。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Report"
+msgstr "檢舉"
+
+#: pe/ui/report_page.cpp
+msgid "Report how it runs"
+msgstr "回報執行情況"
+
+#: pe/ui/packs.cpp
+msgid "Reported. Enough reports hide a pack until it is looked at."
+msgstr "已檢舉。檢舉達一定數量後，成就包會隱藏到審核完成為止。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Reporting…"
+msgstr "正在檢舉…"
+
+#: pe/ui/report_page.cpp
+msgid "Reports about this game are not taken in."
+msgstr "不接收關於這款遊戲的回報。"
+
+#: host/components_preview.cpp, pe/ui/game_options.cpp, pe/ui/settings_page.cpp
+msgid "Reset"
+msgstr "重設"
+
+#: pe/ui/settings_page.cpp
+msgid "Reset all"
+msgstr "全部重設"
+
+#: pe/ui/settings_model.cpp, pe/ui/settings_page.cpp
+msgid "Reset all settings"
+msgstr "重設所有設定"
+
+#: pe/ui/settings_model.cpp
+msgid "Reset to automatic"
+msgstr "重設為自動"
+
+#: pe/ui/settings_page.cpp
+msgid "Reset {0}"
+msgstr "重設{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Resolution"
+msgstr "解析度"
+
+#: pe/ui/user_page_look.cpp
+msgid "Restart"
+msgstr "重新啟動"
+
+#: pe/ui/restart.cpp
+msgid "Restart now"
+msgstr "立即重新啟動"
+
+#: pe/ui/user_page_look.cpp
+msgid "Restart the game as {0}?"
+msgstr "要以 {0} 的身分重新啟動遊戲嗎？"
+
+#: pe/ui/restart.cpp
+msgid "Restart {app}?"
+msgstr "要重新啟動 {app} 嗎？"
+
+#: pe/ui/tokens.hpp
+msgid "Retro"
+msgstr "復古"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a cassette player"
+msgstr "復古音效：卡帶播放機"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a game console's mechanics"
+msgstr "復古音效：遊戲主機的機械聲"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a reel-to-reel tape machine"
+msgstr "復古音效：盤式錄音機"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a rotary selector"
+msgstr "復古音效：旋轉式選擇鈕"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: tape deck buttons"
+msgstr "復古音效：卡座按鍵"
+
+#: pe/ui/achievements.cpp
+msgid "Reveal"
+msgstr "顯示內容"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Rhythm Garden"
+msgstr "Rhythm Garden"
+
+#: pe/ui/settings_model.cpp
+msgid "Right Joy-Con"
+msgstr "右 Joy-Con"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Right shows them"
+msgstr "按右鍵顯示"
+
+#: pe/ui/game_options.cpp
+msgid "Right stick press"
+msgstr "按下右類比搖桿"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Ring"
+msgstr "圓環"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Ring and light"
+msgstr "圓環與光"
+
+#: pe/ui/settings_page.cpp
+msgid "Riskier settings, hidden: {0}"
+msgstr "{0} 項風險較高的設定（已隱藏）"
+
+#: pe/ui/settings_page.cpp
+msgid "Riskier settings: {0}. Faster, but some games can break"
+msgstr "{0} 項風險較高的設定：更快，但部分遊戲可能出錯"
+
+#. A game setting. RNG is a random number generator and the seed is the number it starts from. A game with a seed is loaded at the same place in memory at every start, which some mods need. Keep it short; RNG and seed may stay in English where players say them so.
+#: pe/ui/settings_model.cpp
+msgid "RNG seed"
+msgstr "亂數種子"
+
+#: eden_services.cpp, pe/ui/launcher.cpp
+msgid "ROM missing from the game files folder"
+msgstr "遊戲檔案的資料夾中缺少 ROM"
+
+#: pe/ui/multiplayer.cpp
+msgid "Room address"
+msgstr "房間位址"
+
+#: pe/ui/multiplayer.cpp
+msgid "Room {0} of {1}"
+msgstr "房間 {0} / {1}"
+
+#: pe/ui/settings_model.cpp
+msgid "Rooms"
+msgstr "房間"
+
+#: pe/ui/settings_model.cpp
+msgid "Run the setup guide"
+msgstr "執行設定指南"
+
+#: settings_store.h
+msgid "Russian"
+msgstr "俄文"
+
+#: pe/ui/user_page_look.cpp
+msgid "Same as the user"
+msgstr "與使用者設定相同"
+
+#: pe/ui/mods_browser.cpp
+msgid "same file as above"
+msgstr "與上面相同的檔案"
+
+#. A row of a game's settings: the game's saved progress, which can be copied in or out.
+#: pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Save data"
+msgstr "存檔資料"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data backed up"
+msgstr "存檔資料已備份"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data changed on both sides"
+msgstr "兩邊的存檔資料都有變更"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data from the server"
+msgstr "來自伺服器的存檔資料"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data left as it was"
+msgstr "存檔資料保持不變"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data not backed up"
+msgstr "存檔資料未備份"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data not synced"
+msgstr "存檔資料未同步"
+
+#: pe/ui/versions.cpp
+msgid "Save data of a removed version"
+msgstr "已移除版本的存檔資料"
+
+#: pe/ui/start_memory.cpp
+msgid "Save often."
+msgstr "記得常存檔。"
+
+#: pe/ui/pairing.cpp, pe/ui/settings_model.cpp
+msgid "Save sync"
+msgstr "存檔同步"
+
+#: pe/ui/pairing.cpp
+msgid "save-sync.json cannot be read ({0}). Nothing syncs until it is corrected over FTP."
+msgstr "無法讀取 save-sync.json（{0}）。透過 FTP 修正前不會同步任何內容。"
+
+#: pe/ui/pairing.cpp
+msgid "save-sync.json cannot be read: correct it over FTP first."
+msgstr "無法讀取 save-sync.json：請先透過 FTP 修正。"
+
+#: pe/ui/game_options.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Saved for this game. Applies on next launch."
+msgstr "已為此遊戲儲存。下次啟動時生效。"
+
+#: pe/ui/save_sync.cpp
+msgid "Saved {0}. It goes to the server."
+msgstr "儲存於 {0}。將上傳到伺服器。"
+
+#: pe/ui/save_sync.cpp
+msgid "Saved {0}. It replaces this console's."
+msgstr "儲存於 {0}。將取代此主機的。"
+
+#. Shown after choosing 120 Hz.
+#: pe/ui/settings_model.cpp
+msgid "Saved. A display that cannot show 120 Hz stays at 60 Hz."
+msgstr "已儲存。不支援 120 Hz 的顯示器會維持 60 Hz。"
+
+#: pe/ui/browse.cpp, pe/ui/launcher.cpp
+msgid "Saved. Applies when a game starts."
+msgstr "已儲存。啟動遊戲時生效。"
+
+#: pe/ui/browse.cpp
+msgid "Saved. Reopen {app} to use this folder."
+msgstr "已儲存。重新開啟 {app} 後使用此資料夾。"
+
+#: pe/ui/versions.cpp
+msgid "Saved. {0} is now marked as working with {1}."
+msgstr "已儲存。{0} 現已標示為可搭配 {1} 使用。"
+
+#: pe/ui/report_row.cpp
+msgid "Saved: {0}. Read it before you share it."
+msgstr "已儲存：{0}。分享前請先閱讀。"
+
+#: pe/ui/report_page.cpp
+msgid "Saving"
+msgstr "存檔"
+
+#: pe/ui/mods_browser.cpp
+msgid "Says it is made for your version"
+msgstr "註明適用於你的版本"
+
+#: phone_file.cpp
+msgid "Scan the code on the TV. Typing the address is not enough."
+msgstr "請掃描電視上的 QR Code。只輸入網址是不夠的。"
+
+#: pe/ui/pairing.cpp
+msgid "Scan the code with your phone, or open the address below."
+msgstr "用手機掃描此碼，或開啟下方的網址。"
+
+#: pe/ui/art.cpp
+msgid "Scan the code with your phone, or open the address on a PC on the same network."
+msgstr "用手機掃描此碼，或在同一網路的電腦上開啟該網址。"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Scan the code."
+msgstr "掃描 QR Code。"
+
+#. Button hint: move through a long text (Up/Down).
+#: pe/ui/mod_page_side.cpp, pe/ui/update.cpp
+msgid "Scroll"
+msgstr "捲動"
+
+#: pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Search"
+msgstr "搜尋"
+
+#: pe/ui/packs_draw.cpp
+msgid "Search: {0}"
+msgstr "搜尋：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "See achievements"
+msgstr "查看成就"
+
+#. Button hint: choose the highlighted item (not the Select button).
+#: host/components_preview.cpp, pe/ui/art_question.cpp, pe/ui/check.cpp, pe/ui/game_options.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/update.cpp
+msgid "Select"
+msgstr "確定"
+
+#. Heading: the language highlighted in the list.
+#: pe/ui/browse.cpp
+msgid "SELECTED"
+msgstr "已選取"
+
+#: pe/ui/report_page.cpp
+msgid "Send crash reports"
+msgstr "傳送當機報告"
+
+#: pe/ui/report_page.cpp
+msgid "Send crash reports?"
+msgstr "要傳送當機報告嗎？"
+
+#: phone_file.cpp
+msgid "Send the file as it was downloaded: a .zip, .7z or .rar file."
+msgstr "請照下載時的原樣傳送檔案：.zip、.7z 或 .rar 檔案。"
+
+#: pe/ui/report_page.cpp
+msgid "Send the report"
+msgstr "傳送回報"
+
+#: phone_file.cpp
+msgid "Sending. Keep this page open."
+msgstr "正在傳送。請保持此網頁開啟。"
+
+#: pe/ui/report_page.cpp
+msgid "Sending…"
+msgstr "正在傳送…"
+
+#: pe/ui/settings_model.cpp
+msgid "Sends which unconfirmed ones you earn, to be counted. No name, account or save."
+msgstr "傳送你獲得的未確認成就，用於計數。不含姓名、帳號或存檔。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Sensitive"
+msgstr "敏感內容"
+
+#: phone_file.cpp
+msgid "Sent. Now look at the TV to finish installing. You can close this page."
+msgstr "已傳送。現在請看電視完成安裝。你可以關閉此網頁了。"
+
+#: pe/ui/achievements.cpp
+msgid "Sep"
+msgstr "9月"
+
+#: pe/ui/save_sync.cpp
+msgid "Server too old for save sync"
+msgstr "伺服器版本過舊，無法同步存檔"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Set"
+msgstr "設定"
+
+#: pe/ui/setup.cpp
+msgid "Set up {app}"
+msgstr "設定 {app}"
+
+#: pe/ui/settings_model.cpp
+msgid "Sets resolution, filter, anti-aliasing and texture filtering at once."
+msgstr "一次設定解析度、濾鏡、反鋸齒和紋理過濾。"
+
+#: pe/ui/settings_model.cpp
+msgid "Sets the riskier options below at once."
+msgstr "一次設定下方風險較高的選項。"
+
+#: pe/ui/launcher.cpp
+msgid "Settings"
+msgstr "設定"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Appearance changes it at any time."
+msgstr "隨時可在「設定 > 外觀」中變更。"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Mods changes this later."
+msgstr "之後可在「設定 > 模組」中變更。"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Setup guide shows these steps again."
+msgstr "在「設定 > 設定指南」中可再次查看這些步驟。"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Settings changed: {0}"
+msgstr "已變更的設定：{0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Settings go back to defaults. Language, API key, users and games stay."
+msgstr "設定會回復預設值。語言、API 金鑰、使用者和遊戲會保留。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Setup guide"
+msgstr "設定指南"
+
+#: pe/ui/settings_model.cpp
+msgid "Setup status and logs for reporting a problem."
+msgstr "設定狀態，以及回報問題用的記錄檔。"
+
+#: pe/ui/settings_model.cpp
+msgid "Several games there have a name like this one. Choose the right one."
+msgstr "那裡有幾款名稱類似的遊戲。請選擇正確的那一款。"
+
+#: pe/ui/settings_model.cpp
+msgid "Several pictures would fit equally well. Keep this one, or try another."
+msgstr "有幾張圖片同樣合適。保留這張，或換一張試試。"
+
+#: pe/ui/settings_model.cpp
+msgid "Several pictures would have fitted. This keeps the one you see."
+msgstr "原本有多張圖片合適。會保留你現在看到的這張。"
+
+#: pe/ui/pairing.cpp
+msgid "Several servers can keep the save data. Which one should this user's go to?"
+msgstr "有多個伺服器可保存存檔資料。這位使用者的要存到哪一個？"
+
+#: pe/ui/remote.cpp
+msgid "Several sources have this game. Which one should it come from?"
+msgstr "多個來源都有此遊戲。要從哪一個下載？"
+
+#: pe/ui/versions.cpp
+msgid "Shared with {0}"
+msgstr "與 {0} 共用"
+
+#: pe/ui/settings_model.cpp
+msgid "Shares"
+msgstr "共用資料夾"
+
+#: pe/ui/settings_model.cpp
+msgid "Sharper textures at an angle."
+msgstr "斜角觀看時紋理更清晰。"
+
+#: pe/ui/preview.cpp
+msgid "Sharpness"
+msgstr "銳利度"
+
+#: pe/ui/settings_model.cpp
+msgid "She stands at the right of Home and moves a little."
+msgstr "她站在首頁右側，會輕輕動。"
+
+#: pe/ui/report_page.cpp
+msgid "Short stops"
+msgstr "短暫停頓"
+
+#: pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Show"
+msgstr "顯示"
+
+#: pe/ui/library.cpp
+msgid "Show all cheats"
+msgstr "顯示所有金手指"
+
+#: pe/ui/achievements.cpp
+msgid "Show earned"
+msgstr "顯示已獲得"
+
+#: pe/ui/user_page_look.cpp
+msgid "Show hidden users"
+msgstr "顯示隱藏的使用者"
+
+#: pe/ui/achievements.cpp
+msgid "Show it"
+msgstr "顯示"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show mods"
+msgstr "顯示模組"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Show mods marked as sensitive"
+msgstr "顯示標示為敏感的模組"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show mods that match"
+msgstr "顯示符合的模組"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show more"
+msgstr "顯示更多"
+
+#: pe/ui/achievements.cpp
+msgid "Show this hidden achievement?"
+msgstr "要顯示這個隱藏成就嗎？"
+
+#: pe/ui/achievements.cpp
+msgid "Show versions apart"
+msgstr "分開顯示版本"
+
+#: pe/ui/settings_model.cpp
+msgid "Show {0}"
+msgstr "顯示 {0}"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Show: {0}"
+msgstr "顯示：{0}"
+
+#: pe/ui/multiplayer.cpp
+msgid "Showing the previous list."
+msgstr "正在顯示先前的清單。"
+
+#: phone_file.cpp
+msgid "Sign in there if it asks. A free account is enough."
+msgstr "如果網頁要求，請在那裡登入。免費帳號即可。"
+
+#: pe/ui/pairing.cpp
+msgid "Sign in to {0} as the person this user's save data belongs to."
+msgstr "請以此使用者存檔資料擁有者的身分登入 {0}。"
+
+#: pe/ui/library_look.cpp
+msgid "Size"
+msgstr "大小"
+
+#. Button and hint: not now (the dialog shows again the next time the app opens).
+#: pe/ui/update.cpp
+msgid "Skip"
+msgstr "略過"
+
+#. A switch: fewer checks when a game changes memory the graphics processor uses. CPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Skip CPU invalidation"
+msgstr "略過 CPU 失效處理"
+
+#: pe/ui/settings_model.cpp
+msgid "Skip GPU zero writes"
+msgstr "略過 GPU 零值寫入"
+
+#: pe/ui/settings_model.cpp
+msgid "Smooths jagged edges."
+msgstr "讓鋸齒邊緣更平滑。"
+
+#: pe/ui/motion.cpp
+msgid "Snap"
+msgstr "瞬移"
+
+#: pe/ui/tokens.hpp
+msgid "Soft"
+msgstr "柔和"
+
+#: pe/ui/settings_model.cpp
+msgid "Solid panels, brighter text and an outlined highlight."
+msgstr "不透明的面板、更亮的文字與帶外框的反白。"
+
+#: eden_move.cpp
+msgid "Some could not be moved. They are where they were."
+msgstr "部分內容無法移動，仍在原處。"
+
+#: file_checker.cpp, pe/ui/job.cpp, space_saver.cpp
+msgid "Some files could not be changed. They are as they were."
+msgstr "有些檔案無法變更，它們保持原樣。"
+
+#: pe/ui/user_page.cpp
+msgid "Some games show it only after their next start."
+msgstr "部分遊戲要到下次啟動後才會顯示。"
+
+#: pe/ui/restart.cpp
+msgid "Some of your changes need it."
+msgstr "部分變更需要重新啟動才會生效。"
+
+#: pe/ui/pairing.cpp
+msgid "Someone declined it on the server."
+msgstr "已在伺服器上遭拒絕。"
+
+#: pe/ui/report_page.cpp
+msgid "Something comes up, but it cannot be played."
+msgstr "有畫面出現，但不能玩。"
+
+#: pe/ui/report_page.cpp
+msgid "Something else"
+msgstr "其他問題"
+
+#: pe/ui/achievements.cpp
+msgid "Sort"
+msgstr "排序"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Sort: {0}"
+msgstr "排序：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "Sound"
+msgstr "聲音"
+
+#: pe/ui/settings_model.cpp
+msgid "Sound output"
+msgstr "聲音輸出"
+
+#: pe/ui/browse.cpp
+msgid "Sounds"
+msgstr "音效"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Source"
+msgstr "來源"
+
+#: pe/ui/setup.cpp
+msgid "Source: SteamGridDB, with your own API key; no other site is used. Pictures you put in the covers folder always come first."
+msgstr "來源：SteamGridDB，使用你自己的 API 金鑰；不使用其他網站。放進 covers 資料夾的圖片一律優先。"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Sources"
+msgstr "下載來源"
+
+#: pe/ui/settings_model.cpp
+msgid "Sources and queue"
+msgstr "來源與佇列"
+
+#: settings_store.h
+msgid "Spanish"
+msgstr "西班牙文"
+
+#: settings_store.h
+msgid "Spanish (Latin America)"
+msgstr "西班牙文（拉丁美洲）"
+
+#: pe/ui/preview.cpp, pe/ui/settings_model.cpp
+msgid "Speed"
+msgstr "速度"
+
+#: pe/ui/motion.cpp
+msgid "Springs to the next item with a small bounce, as on PS5."
+msgstr "輕輕回彈著跳到下一項，就像 PS5。"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp, pe/ui/setup.cpp
+msgid "Square"
+msgstr "方塊鍵"
+
+#: pe/ui/pairing.cpp
+msgid "Square again unpairs {0}. Its save data stays on the console and on the server."
+msgstr "再按方塊鍵會取消 {0} 的配對。其存檔資料仍保留在主機和伺服器上。"
+
+#: pe/ui/look_row.cpp
+msgid "Square pictures"
+msgstr "方形圖片"
+
+#: pe/ui/look_row.cpp
+msgid "Square, as the other games."
+msgstr "方形，與其他遊戲相同。"
+
+#: pe/ui/update.cpp
+msgid "Stable"
+msgstr "穩定版"
+
+#: host/components_preview.cpp, pe/ui/job.cpp, pe/ui/versions.cpp
+msgid "Start"
+msgstr "開始"
+
+#: pe/ui/setup.cpp
+msgid "Start a game straight from the PS5 home screen."
+msgstr "直接從 PS5 主畫面啟動遊戲。"
+
+#. The app creates its user the first time a game runs.
+#: eden_services.cpp
+msgid "Start any game once before importing a save."
+msgstr "匯入存檔前，請先啟動任一款遊戲一次。"
+
+#: pe/ui/start_memory.cpp
+msgid "Start anyway"
+msgstr "仍要啟動"
+
+#: pe/ui/settings_model.cpp
+msgid "Starts this game from the PS5 home screen."
+msgstr "從 PS5 主畫面啟動此遊戲。"
+
+#: pe/ui/versions.cpp
+msgid "Starts this version from the PS5 home screen."
+msgstr "從 PS5 主畫面啟動此版本。"
+
+#: pe/ui/report_page.cpp
+msgid "Starts, not playable"
+msgstr "能啟動，但不能玩"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB"
+msgstr "SteamGridDB"
+
+#: pe/ui/art.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "SteamGridDB API key"
+msgstr "SteamGridDB API 金鑰"
+
+#: eden_services.cpp
+msgid "SteamGridDB did not answer. Try again later."
+msgstr "SteamGridDB 沒有回應。請稍後再試。"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB game"
+msgstr "SteamGridDB 遊戲"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB has no game of this name. Use your own picture."
+msgstr "SteamGridDB 上沒有這個名稱的遊戲。請使用你自己的圖片。"
+
+#: eden_services.cpp
+msgid "SteamGridDB has no other background that fits."
+msgstr "SteamGridDB 上沒有其他合適的背景圖。"
+
+#: eden_services.cpp
+msgid "SteamGridDB has no other card that fits."
+msgstr "SteamGridDB 上沒有其他合適的卡片。"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB has none that fits, so the card is shown blurred."
+msgstr "SteamGridDB 上沒有合適的，因此卡片以模糊方式顯示。"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB, chosen"
+msgstr "SteamGridDB（已選定）"
+
+#: pe/ui/settings_model.cpp
+msgid "Stereo"
+msgstr "立體聲"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Still to earn"
+msgstr "尚未獲得"
+
+#: pe/ui/settings_model.cpp
+msgid "Still working on the last change."
+msgstr "上一項變更仍在處理中。"
+
+#: pe/ui/space.cpp
+msgid "Stop"
+msgstr "停止"
+
+#: pe/ui/space.cpp
+msgid "Stop this?"
+msgstr "要停止嗎？"
+
+#: eden_move.cpp, host/fake_services.hpp, space_saver.cpp
+msgid "Stopped. Nothing was changed."
+msgstr "已停止。未做任何變更。"
+
+#: eden_move.cpp, host/fake_services.hpp, space_saver.cpp
+msgid "Stopped. What was done stays."
+msgstr "已停止。已完成的部分會保留。"
+
+#: pe/ui/job.cpp
+msgid "Stopping…"
+msgstr "正在停止…"
+
+#: eden_one_file.cpp, pe/ui/settings_model.cpp, space_saver.cpp
+msgid "Storage"
+msgstr "儲存空間"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Streetwear"
+msgstr "街頭服飾"
+
+#: pe/ui/settings_model.cpp
+msgid "Strong"
+msgstr "強"
+
+#: pe/ui/settings_model.cpp
+msgid "Stronger"
+msgstr "更強"
+
+#: pe/ui/browse.cpp
+msgid "Supply your own files"
+msgstr "請自備檔案"
+
+#: pe/ui/settings_model.cpp
+msgid "Surround"
+msgstr "環繞音效"
+
+#: pe/ui/library.cpp
+msgid "Switch off {0} and turn this on"
+msgstr "關閉 {0} 並開啟此項"
+
+#: pe/ui/launcher.cpp
+msgid "Switch user"
+msgstr "切換使用者"
+
+#: pe/ui/setup.cpp
+msgid "Switch: 4 GB, up to 8 GB when needed. Switch 2: 12 GB."
+msgstr "Switch：4 GB，需要時最多 8 GB。Switch 2：12 GB。"
+
+#: pe/ui/save_sync.cpp
+msgid "Sync the save data once more."
+msgstr "再次同步存檔資料。"
+
+#: pe/ui/save_sync.cpp
+msgid "Syncing save data"
+msgstr "正在同步存檔資料"
+
+#: pe/ui/settings_page.cpp
+msgid "Tabs"
+msgstr "分頁"
+
+#: eden_services.cpp
+msgid "Taiwan"
+msgstr "台灣"
+
+#: pe/ui/save_sync.cpp
+msgid "Take the server's"
+msgstr "採用伺服器的"
+
+#: pe/ui/setup.cpp
+msgid "Take your saves and games with you, or start from scratch: then just choose Next."
+msgstr "帶著你的存檔和遊戲一起過來，也可以從頭開始：直接選「下一步」即可。"
+
+#: pe/ui/job.cpp, pe/ui/space.cpp
+msgid "Takes {0} more."
+msgstr "多佔用 {0}。"
+
+#: pe/ui/settings_model.cpp
+msgid "Target rate"
+msgstr "目標更新率"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Tell other players how well this game runs."
+msgstr "告訴其他玩家這款遊戲執行得如何。"
+
+#: pe/ui/report_page.cpp
+msgid "Tell others"
+msgstr "告訴大家"
+
+#: pe/ui/settings_model.cpp
+msgid "Temperature"
+msgstr "溫度"
+
+#: pe/ui/settings_model.cpp
+msgid "Texture cache"
+msgstr "紋理快取"
+
+#: pe/ui/settings_model.cpp
+msgid "Texture filtering"
+msgstr "紋理過濾"
+
+#: settings_store.h
+msgid "Thai"
+msgstr "泰文"
+
+#: pe/ui/report_page.cpp
+msgid "Thank you!"
+msgstr "謝謝！"
+
+#. Heading of the acknowledgements.
+#: pe/ui/browse.cpp
+msgid "THANKS"
+msgstr "致謝"
+
+#: pe/ui/browse.cpp
+msgid "Thanks to the whole PS5 homebrew community and to every developer whose drivers, tools and libraries make {app} possible."
+msgstr "感謝整個 PS5 自製軟體社群，以及讓 {app} 得以實現的驅動程式、工具與程式庫的每一位開發者。"
+
+#: pe/ui/user_page.cpp
+msgid "That can't be a name, so the old one stays."
+msgstr "這個名稱不能用，因此保留原名稱。"
+
+#: phone_file.cpp
+msgid "That didn't work. Scan the code on the TV again."
+msgstr "沒有成功。請重新掃描電視上的 QR Code。"
+
+#: pe/ui/packs.cpp, pe/ui/report_page.cpp
+msgid "That didn't work. Try again."
+msgstr "沒有成功。請再試一次。"
+
+#: eden_services.cpp
+msgid "That doesn't look like an API key, which has 32 letters and digits. Copy the whole key again."
+msgstr "這看起來不是 API 金鑰，金鑰由 32 個英文字母和數字組成。請重新複製完整的金鑰。"
+
+#: eden_services.cpp
+msgid "That game is no longer offered."
+msgstr "該遊戲已不再提供。"
+
+#: pe/ui/settings.cpp
+msgid "That isn't an API key. A key has only letters and digits."
+msgstr "這不是 API 金鑰。金鑰只包含英文字母和數字。"
+
+#: pe/ui/save_sync.cpp
+msgid "The app reminds you at the next sync."
+msgstr "下次同步時會再次提示。"
+
+#: pe/ui/save_sync.cpp
+msgid "The app tries again the next time the menu opens."
+msgstr "下次開啟選單時會重試。"
+
+#: pe/ui/browse.cpp
+msgid "The app's backgrounds, cropped and blurred"
+msgstr "應用程式的背景圖，經裁切和模糊處理"
+
+#: mod_browser.cpp
+msgid "The archive has unsafe file names or links. Nothing was installed."
+msgstr "壓縮檔中有不安全的檔名或連結。未安裝任何內容。"
+
+#: mod_browser.cpp
+msgid "The archive is packed in a way that can't be unpacked here. Nothing was installed."
+msgstr "此壓縮檔的壓縮方式在這裡無法解壓縮。未安裝任何內容。"
+
+#: mod_browser.cpp
+msgid "The archive is protected with a password. Nothing was installed."
+msgstr "壓縮檔有密碼保護。未安裝任何內容。"
+
+#: mod_browser.cpp
+msgid "The archive is too big to unpack. Nothing was installed."
+msgstr "壓縮檔太大，無法解壓縮。未安裝任何內容。"
+
+#: pe/ui/browse.cpp
+msgid "The base of the direct renderer, by hugorosario and seedds"
+msgstr "直接繪圖器的基礎：hugorosario 與 seedds"
+
+#: pe/ui/settings_model.cpp
+msgid "The best of {0} on SteamGridDB for {1}."
+msgstr "SteamGridDB 上 {0} 為 {1} 提供的最佳結果。"
+
+#: mod_fetcher.cpp
+msgid "The browser's helper did not start. The console's ELF loader is needed for web pages."
+msgstr "瀏覽器輔助程式未能啟動。開啟網頁需要主機的 ELF 載入器。"
+
+#: pe/ui/look_row.cpp
+msgid "The character's color."
+msgstr "角色的顏色。"
+
+#: pe/ui/user_page_look.cpp
+msgid "The character's name in games"
+msgstr "遊戲中使用的角色名字"
+
+#: pe/ui/settings_model.cpp
+msgid "The color of the highlight in this theme."
+msgstr "此佈景主題中反白的顏色。"
+
+#: pe/ui/look_row.cpp
+msgid "The color on the side of its letters."
+msgstr "文字側面的顏色。"
+
+#: pe/ui/look_row.cpp, pe/ui/setup.cpp
+msgid "The colors of the menus. Each character has a theme."
+msgstr "選單的顏色。每個角色都有一個佈景主題。"
+
+#: phone_file.cpp
+msgid "The connection broke off. Trying again."
+msgstr "連線中斷。正在重試。"
+
+#: pe/ui/art.cpp
+msgid "The console's browser did not open. Scan the code instead."
+msgstr "主機的瀏覽器未能開啟。請改為掃描 QR Code。"
+
+#: pe/ui/tokens.hpp
+msgid "The console's Settings music."
+msgstr "主機設定畫面的音樂。"
+
+#. Why a game did not start.
+#: eden_services.cpp
+msgid "The controller could not be set up. Start the game again."
+msgstr "無法設定控制器。請重新啟動遊戲。"
+
+#: pe/ui/settings_model.cpp
+msgid "The controller the game asks for. Some games need another."
+msgstr "遊戲要求的控制器類型。部分遊戲需要其他類型。"
+
+#: mod_browser.cpp
+msgid "The download could not be unpacked. Nothing was installed."
+msgstr "無法解壓縮下載的內容。未安裝任何內容。"
+
+#: mod_browser.cpp, mod_fetcher.cpp
+msgid "The download did not finish. Nothing was installed."
+msgstr "下載未完成。未安裝任何內容。"
+
+#: pe/ui/remote.cpp
+msgid "The download stopped"
+msgstr "下載已中斷"
+
+#: mod_browser.cpp, mod_fetcher.cpp
+msgid "The downloaded file is damaged. Nothing was installed."
+msgstr "下載的檔案已損毀。未安裝任何內容。"
+
+#: pe/ui/packs_draw.cpp
+msgid "The edit code could not be saved on this console. Write it down: without it, the pack can never be changed."
+msgstr "無法在此主機上儲存編輯碼。請抄下來：沒有它，成就包就永遠無法修改。"
+
+#: pe/ui/browse.cpp
+msgid "The emulator at its core, itself based on yuzu"
+msgstr "核心模擬器，本身以 yuzu 為基礎"
+
+#: mod_fetcher.cpp, pe/ui/report_row.cpp
+msgid "The file could not be written."
+msgstr "無法寫入檔案。"
+
+#: mod_fetcher.cpp
+msgid "The file is not there any more."
+msgstr "該檔案已不存在。"
+
+#: pe/ui/mods_browser.cpp
+msgid "The file's order"
+msgstr "檔案中的順序"
+
+#: host/fake_services.hpp, space_saver.cpp
+msgid "The files it is made of stay until you delete them."
+msgstr "原來的檔案會保留，直到你刪除它們。"
+
+#: eden_services.cpp
+msgid "The firmware could not be checked (code {0}). Your prod.keys may be older than your firmware."
+msgstr "韌體 NCA 驗證失敗（代碼 {0}）。請確認韌體與 prod.keys 相符。"
+
+#: eden_services.cpp
+msgid "The firmware is incomplete: its version cannot be read. Copy the whole firmware dump."
+msgstr "韌體的 SystemVersion 資料遺失或無法讀取。請安裝完整的韌體。"
+
+#: pe/ui/settings_model.cpp
+msgid "The folder with your keys, firmware and games."
+msgstr "存放金鑰、韌體和遊戲的資料夾。"
+
+#: pe/ui/setup.cpp
+msgid "The frame round the selected game. It shows with the Lift focus motion."
+msgstr "選取中遊戲周圍的外框。焦點動態為「浮起」時顯示。"
+
+#: pe/ui/settings_model.cpp
+msgid "The frame round the selected game. Only with the Lift focus motion."
+msgstr "選取中遊戲周圍的外框。只有焦點動態為「浮起」時才顯示。"
+
+#: pe/ui/user_page_look.cpp
+msgid "The game closes and opens with that user's save data. What it has not saved is lost."
+msgstr "遊戲會關閉，並以該使用者的存檔資料重新開啟。尚未存檔的內容會遺失。"
+
+#. {0} is the reason: one of the translated reasons, or a sentence in English.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "The game could not start. {0}"
+msgstr "遊戲無法啟動。{0}"
+
+#: eden_services.cpp
+msgid "The game couldn't start because {app} crashed while running the game's code with its mods. Try it with its mods switched off. A crash report was saved."
+msgstr "{app} 在執行套用模組的遊戲程式碼時當機，遊戲無法啟動。請關閉模組後再試。已儲存當機報告。"
+
+#: eden_services.cpp
+msgid "The game couldn't start because {app} crashed while running the game's code. A crash report was saved."
+msgstr "{app} 在執行遊戲程式碼時當機，遊戲無法啟動。已儲存當機報告。"
+
+#: pe/ui/space.cpp
+msgid "The game has not been started from the one file yet."
+msgstr "還沒有從合成的檔案啟動過遊戲。"
+
+#: eden_one_file.cpp, space_saver.cpp
+msgid "The game is one file now. Start it once, then delete its old files in {0} > {1}."
+msgstr "遊戲現在是一個檔案。先啟動一次，然後在 {0} > {1} 中刪除舊檔案。"
+
+#: pe/ui/space.cpp
+msgid "The game is one file now. The files it was made of are still there."
+msgstr "遊戲現在是一個檔案。原來的檔案仍然保留著。"
+
+#: pe/ui/remote.cpp
+msgid "The game list of {0} could not be read."
+msgstr "無法讀取 {0} 的遊戲清單。"
+
+#: pe/ui/remote.cpp
+msgid "The game lists are read: {0} game."
+msgstr "已讀取遊戲清單：{0} 個遊戲。"
+
+#: pe/ui/remote.cpp
+msgid "The game lists are read: {0} games."
+msgstr "已讀取遊戲清單：{0} 個遊戲。"
+
+#: file_checker.cpp
+msgid "The game may crash on them."
+msgstr "遊戲可能會在這些賽道上當機。"
+
+#: file_checker.cpp
+msgid "The game may crash with this mod. Copy the mod to the console again."
+msgstr "使用此模組時遊戲可能會當機。請將模組重新複製到主機。"
+
+#: file_checker.cpp
+msgid "The game may not start, or it may crash. Copy the file to the console again."
+msgstr "遊戲可能無法啟動或會當機。請將檔案重新複製到主機。"
+
+#: pe/ui/save_sync.cpp
+msgid "The game starts once its save data is up to date."
+msgstr "存檔資料同步後遊戲即會啟動。"
+
+#: pe/ui/remote.cpp
+msgid "The game starts when the download is done."
+msgstr "下載完成後遊戲即會啟動。"
+
+#. Why a game stopped.
+#: eden_services.cpp
+msgid "The game stopped unexpectedly. Start it again from the library."
+msgstr "遊戲意外停止。請從遊戲庫重新啟動。"
+
+#: pe/ui/save_sync.cpp, pe/ui/start_memory.cpp
+msgid "The game won't start."
+msgstr "遊戲不會啟動。"
+
+#. Why a game did not start (the file is gone).
+#: eden_services.cpp
+msgid "The game's file is no longer there."
+msgstr "遊戲的檔案已不存在。"
+
+#. Why a game stopped. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "The game's graphics stopped. Try the other renderer in Settings, Video, then start the game again."
+msgstr "遊戲畫面停住了。請在「設定 > 視訊」中改用另一個繪圖器，然後重新啟動遊戲。"
+
+#: pe/ui/versions.cpp
+msgid "The game's Mods settings, or a list of its own."
+msgstr "遊戲的模組設定，或自己的清單。"
+
+#: pe/ui/report_data.hpp
+msgid "The game, its version, your mods and changed settings, and what went wrong. Anyone can read them."
+msgstr "遊戲及其版本、你的模組和變更過的設定，以及出了什麼問題。任何人都能看到。"
+
+#. Why a game did not start. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "The graphics could not start. Try the other renderer in Settings, Video."
+msgstr "繪圖功能無法啟動。請在「設定 > 視訊」中改用另一個繪圖器。"
+
+#: pe/ui/motion.cpp
+msgid "The item you move to rises in place with a shadow (Apple TV)."
+msgstr "移到的項目會帶著陰影原地浮起（Apple TV）。"
+
+#: pe/ui/settings.cpp
+msgid "The key could not be saved."
+msgstr "無法儲存金鑰。"
+
+#: pe/ui/settings.cpp
+msgid "The key was removed."
+msgstr "金鑰已移除。"
+
+#: pe/ui/art.cpp
+msgid "The key's page could not open"
+msgstr "無法開啟金鑰頁面"
+
+#: pe/ui/game_options.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/packs.cpp, pe/ui/report_page.cpp, pe/ui/settings.cpp, pe/ui/user_page.cpp, pe/ui/versions.cpp
+msgid "The keyboard could not be opened."
+msgstr "無法開啟鍵盤。"
+
+#: pe/ui/settings_model.cpp
+msgid "The language games use when they offer it."
+msgstr "遊戲支援時使用的語言。"
+
+#: pe/ui/setup.cpp
+msgid "The language games use when they offer it. A game can have its own in its settings."
+msgstr "遊戲支援時使用的語言。各遊戲可在自己的設定中另外指定。"
+
+#: pe/ui/remote.cpp
+msgid "The last download is still stopping. Its files are kept. Try again in a moment."
+msgstr "上一次下載還在停止中。其檔案會保留。請稍後再試。"
+
+#: pe/ui/report_row.cpp
+msgid "The last logs in one file, without game names, users and addresses."
+msgstr "將最近的記錄檔合成一個檔案，不含遊戲名稱、使用者和位址。"
+
+#: pe/ui/space.cpp
+msgid "The last update stays."
+msgstr "最後一個更新會保留。"
+
+#: pe/ui/look_row.cpp
+msgid "The letters' own color, darker."
+msgstr "文字本身的顏色，較深。"
+
+#: mod_browser.cpp
+msgid "The list of mods could not be read."
+msgstr "無法讀取模組清單。"
+
+#: pe/ui/settings_model.cpp
+msgid "The list, with what you have earned."
+msgstr "成就清單及你已獲得的內容。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace cannot be reached. Is the console online? The packs you have keep working."
+msgstr "無法連上市集。主機有連上網路嗎？你已有的成就包仍可使用。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace does not accept the edit code of this pack."
+msgstr "市集不接受此成就包的編輯碼。"
+
+msgid "The marketplace does not answer, and its copy does not have this pack. Try again later."
+msgstr "市集沒有回應，其副本中也沒有這個成就包。請稍後再試。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace has had more visitors today than it can serve. It opens again tomorrow. The packs you have keep working."
+msgstr "市集今天的訪客超過負荷。明天重新開放。你已有的成就包仍可使用。"
+
+#: pe/ui/packs.cpp
+msgid "The marketplace is closed at the moment. The packs you have keep working."
+msgstr "市集目前暫停開放。你已有的成就包仍可使用。"
+
+msgid "The marketplace is missing this pack at the moment. It comes from the marketplace's copy on GitHub."
+msgstr "市集目前缺少這個成就包。它來自市集在 GitHub 上的副本。"
+
+#: pe/ui/settings_model.cpp
+msgid "The menus have the theme's own background. The picture shows with high contrast and on the PS5 home screen."
+msgstr "選單使用佈景主題自己的背景。此圖片會在高對比時和 PS5 主畫面上顯示。"
+
+#: pe/ui/user_page.cpp
+msgid "The name was too long and was shortened."
+msgstr "名稱太長，已縮短。"
+
+#: pe/ui/settings_model.cpp
+msgid "The next best on SteamGridDB. It stays until you reset."
+msgstr "SteamGridDB 上的次佳結果。重設前會一直保留。"
+
+#: pe/ui/settings_model.cpp
+msgid "The options most people want, one step at a time."
+msgstr "大多數人需要的選項，一步一步設定。"
+
+#: pe/ui/packs.cpp
+msgid "The pack was changed in the meantime. Try again."
+msgstr "成就包在這期間已被變更。請再試一次。"
+
+#: phone_file.cpp
+msgid "The page for your phone closed. Please try again."
+msgstr "供手機使用的網頁已關閉。請再試一次。"
+
+#: mod_browser.cpp
+msgid "The page for your phone could not be opened. Please try again."
+msgstr "無法開啟供手機使用的網頁。請再試一次。"
+
+#: pe/ui/setup.cpp
+msgid "The picture behind the menus. It is also set for the PS5 home screen, which may show it later."
+msgstr "選單後方的圖片。也會設為 PS5 主畫面的背景，那裡可能稍後才顯示。"
+
+#: eden_services.cpp
+msgid "The picture could not be saved on the console."
+msgstr "無法將圖片儲存到主機上。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "The plain white ring."
+msgstr "樸素的白色圓環。"
+
+#: phone_file.cpp
+msgid "The PS5 could not save the file."
+msgstr "PS5 無法儲存檔案。"
+
+#: phone_file.cpp
+msgid "The PS5 does not answer. Start the download on the TV again."
+msgstr "PS5 沒有回應。請在電視上重新開始下載。"
+
+#: pe/ui/browse.cpp
+msgid "The PS5 port EglantinePS5 is based on, by BlackBearReloaded"
+msgstr "EglantinePS5 所依據的 PS5 移植版：BlackBearReloaded"
+
+#: pe/ui/browse.cpp
+msgid "The PS5 port this app grew from, by heydemoura"
+msgstr "本應用程式起源的 PS5 移植版：heydemoura"
+
+#: mod_fetcher.cpp
+msgid "The PS5's browser did not open. Scan the code with a phone instead."
+msgstr "PS5 瀏覽器未能開啟。請改用手機掃描 QR Code。"
+
+#: browser_download.cpp, host/fake_services.hpp
+msgid "The PS5's browser opens the page. Do what the page asks for, such as a wait or a check that you are human, then press its download button. The browser may say that it cannot save the file. That is fine: {app} takes over and comes back by itself. To come back yourself, press the PS button and choose {app}. While this runs, {app} looks in the browser for the file's address, and for nothing else."
+msgstr "PS5 瀏覽器會開啟網頁。依網頁要求操作，例如等待或真人驗證，然後按它的下載按鈕。瀏覽器可能顯示無法儲存檔案。沒關係：{app} 會接手並自動返回。若要自己返回，請按 PS 鍵並選擇 {app}。這段期間，{app} 只在瀏覽器中尋找檔案的位址，不查看其他任何東西。"
+
+#. Shown at the end of release notes that were cut short; GitHub is a site's name and stays as it is.
+#: pe/ui/update.cpp
+msgid "The rest is on the release's page on GitHub."
+msgstr "其餘內容請見 GitHub 上的應用程式頁面。"
+
+#: pe/ui/art.cpp
+msgid "The same page in the PS5's browser."
+msgstr "在 PS5 瀏覽器中開啟同一個網頁。"
+
+#: eden_services.cpp
+msgid "The save could not be copied out. Check that the game files folder can be written to."
+msgstr "無法匯出存檔。請確認遊戲檔案的資料夾可以寫入。"
+
+#: pe/ui/save_sync.cpp
+msgid "The server runs RomM {0}; the save sync needs RomM {1} or newer. Update the server: until then no save data is synced with it."
+msgstr "伺服器執行的是 RomM {0}；存檔同步需要 RomM {1} 或更新版本。請更新伺服器：在此之前不會與其同步存檔資料。"
+
+#: pe/ui/report_page.cpp
+msgid "The site cannot take it now. Your report is sent by itself later."
+msgstr "網站現在無法接收。你的回報稍後會自動傳送。"
+
+#: pe/ui/settings_model.cpp
+msgid "The size of the picture sent to your TV, menu included."
+msgstr "傳送到電視的畫面尺寸（包含選單）。"
+
+#: pe/ui/setup.cpp
+msgid "The sounds this menu makes as you move and choose. Each set plays as you choose it."
+msgstr "在選單中移動和選擇時發出的聲音。選到哪一組就播放哪一組。"
+
+#: pe/ui/remote.cpp
+msgid "The source no longer has this game."
+msgstr "來源已沒有此遊戲。"
+
+#: pe/ui/browse.cpp
+msgid "The Switch 2 core and the direct renderer"
+msgstr "Switch 2 核心與直接繪圖器"
+
+#: pe/ui/browse.cpp
+msgid "The Switch 2 fork of Eden, by Djihads80"
+msgstr "Eden 的 Switch 2 分支：Djihads80"
+
+#: pe/ui/packs.cpp
+msgid "The text you agree to when you publish has changed. Please read it again."
+msgstr "發布時要同意的條文已變更。請重新閱讀。"
+
+#: pe/ui/versions.cpp
+msgid "The update and {1} DLC in {0} cannot be opened: their tickets are missing. Dump the file again with its tickets."
+msgstr "無法開啟 {0} 中的更新和 {1} 個 DLC：缺少 ticket。請連同 ticket 重新傾印檔案。"
+
+#: pe/ui/update.cpp
+msgid "The update could not finish"
+msgstr "無法完成更新"
+
+#: pe/ui/versions.cpp
+msgid "The update in {0} cannot be opened: its ticket is missing. Dump the file again with its tickets."
+msgstr "無法開啟 {0} 中的更新：缺少 ticket。請連同 ticket 重新傾印檔案。"
+
+#: pe/ui/art.cpp
+msgid "The upload page could not open"
+msgstr "無法開啟上傳頁面"
+
+#: eden_move.cpp
+msgid "The USB drive is not plugged in."
+msgstr "USB 磁碟機未插入。"
+
+#: pe/ui/pairing.cpp
+msgid "The user's save data syncs as {0} from now on."
+msgstr "此使用者的存檔資料今後將以 {0} 的身分同步。"
+
+#: pe/ui/pairing.cpp
+msgid "The user's save data syncs with the server from now on."
+msgstr "此使用者的存檔資料今後將與伺服器同步。"
+
+#: pe/ui/user_page_look.cpp
+msgid "The users you switch on don't appear in the games {0} plays. Nothing of theirs is deleted."
+msgstr "你開啟的使用者不會出現在 {0} 玩的遊戲中。他們的任何資料都不會被刪除。"
+
+#: pe/ui/settings_model.cpp
+msgid "The volume of this menu's sounds."
+msgstr "此選單音效的音量。"
+
+#: pe/ui/report_page.cpp
+msgid "The words cannot have a link or a special sign in them. Please change them."
+msgstr "文字中不能有連結或特殊符號，請修改。"
+
+#: pe/ui/setup.cpp
+msgid "Their volume is in Settings > Audio > Menu sounds."
+msgstr "音量在「設定 > 音訊 > 選單音效」中調整。"
+
+#. Settings > Accessibility row: the launcher's look (its colours). The themes' names (Slate) stay as they are.
+#: pe/ui/settings_model.cpp
+msgid "Theme"
+msgstr "佈景主題"
+
+#: pe/ui/profiles.cpp
+msgid "There are eight users already. {0} plays as {1}, with that user's save data."
+msgstr "已經有八位使用者。{0} 以 {1} 的身分遊玩，使用該使用者的存檔資料。"
+
+#: pe/ui/setup.cpp
+msgid "There are no games there."
+msgstr "那裡沒有遊戲。"
+
+#: pe/ui/report_row.cpp
+msgid "There are no logs yet. Turn on Logs and play first."
+msgstr "還沒有記錄檔。請開啟記錄檔並先玩遊戲。"
+
+#: pe/ui/setup.cpp
+msgid "There are no saves there."
+msgstr "那裡沒有存檔。"
+
+#: pe/ui/setup.cpp
+msgid "There are none there."
+msgstr "那裡沒有。"
+
+#: pe/ui/setup.cpp
+msgid "There are two on this console. Choose the one to use. The other one stays as it is."
+msgstr "此主機上有兩個。請選擇要使用的那一個。另一個維持原狀。"
+
+#: pe/ui/report_page.cpp
+msgid "There is a word in it that is not allowed there. Please change it."
+msgstr "其中有那裡不允許的字詞，請修改。"
+
+#: pe/ui/space.cpp
+msgid "There is already one with this name: {0}"
+msgstr "已有同名檔案：{0}"
+
+#: mod_fetcher.cpp
+msgid "There is no .zip, .7z or .rar file at this address."
+msgstr "此網址沒有 .zip、.7z 或 .rar 檔案。"
+
+#: phone_file.cpp
+msgid "There is not enough free space on the PS5."
+msgstr "PS5 的可用空間不足。"
+
+#: pe/ui/job.cpp
+msgid "There is not enough free space. {0} more is needed. Nothing was changed."
+msgstr "可用空間不足。還需要 {0}。未做任何變更。"
+
+#: pe/ui/job.cpp
+msgid "There is not room for all of it. Only what fits will be done."
+msgstr "空間不足以全部處理。只處理放得下的部分。"
+
+#: pe/ui/job.cpp, pe/ui/space.cpp, space_saver.cpp
+msgid "There is nothing left to make smaller."
+msgstr "沒有可再縮小的內容。"
+
+#: eden_move.cpp
+msgid "There is nothing left to move."
+msgstr "沒有可移動的內容了。"
+
+#: pe/ui/profiles.cpp
+msgid "There is only one user to choose from."
+msgstr "只有一位使用者可供選擇。"
+
+#: eden_move.cpp, space_saver.cpp
+msgid "There was not enough free space for the rest. What was done stays."
+msgstr "可用空間不足以處理其餘部分。已完成的部分會保留。"
+
+#. Why a game stopped. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "There was not enough graphics memory. Lower the resolution in Settings, Video, then start the game again."
+msgstr "繪圖記憶體不足。請在「設定 > 視訊」中調低解析度，然後重新啟動遊戲。"
+
+#: pe/ui/space.cpp
+msgid "These are no longer needed: {0}"
+msgstr "這些不再需要：{0}"
+
+#: pe/ui/space.cpp
+msgid "They take less room and work as before. Each can still be removed alone."
+msgstr "佔用較少空間，效果與以前相同。每個仍可單獨移除。"
+
+#: mod_fetcher.cpp
+msgid "This address cannot be used."
+msgstr "無法使用此網址。"
+
+#: pe/ui/setup.cpp
+msgid "This app's server looks your games up; the pictures load from iiDB / SteamGridDB, which sees this console's internet address. Your covers folder comes first."
+msgstr "本應用程式的伺服器負責查詢你的遊戲；圖片從 iiDB / SteamGridDB 載入，它看得到此主機的網際網路位址。covers 資料夾優先。"
+
+#: pe/ui/packs.cpp
+msgid "This cannot be sent at the moment. Try again later."
+msgstr "目前無法傳送。請稍後再試。"
+
+#: pe/ui/check.cpp
+msgid "This cannot be undone."
+msgstr "此操作無法復原。"
+
+#: pe/ui/save_sync.cpp
+msgid "This console and the server have different save data. Which one should stay? The other is kept as a backup."
+msgstr "此主機和伺服器上的存檔資料不同。要保留哪一個？另一個會保留為備份。"
+
+#: pe/ui/packs_draw.cpp
+msgid "This console keeps it too: here the pack can be changed under My packs."
+msgstr "此主機也會保留它：在這裡可從「我的成就包」中修改。"
+
+#: mod_browser.cpp
+msgid "This download is {0}. Writing that much takes a long time. Go on?"
+msgstr "此下載內容為 {0}。寫入這麼多資料需要很長時間。要繼續嗎？"
+
+#: mod_browser.cpp
+msgid "This download only contains a link. It is listed with the files now."
+msgstr "此下載內容只有一個連結。該連結現在已列在檔案中。"
+
+#: pe/ui/mods_browser.cpp
+msgid "This file cannot be installed"
+msgstr "無法安裝此檔案"
+
+#: file_checker.cpp
+msgid "This file is cut off or damaged."
+msgstr "此檔案不完整或已損毀。"
+
+#: mod_fetcher.cpp
+msgid "This file is larger than allowed."
+msgstr "此檔案超過允許的大小。"
+
+#: phone_file.cpp
+msgid "This file is too large."
+msgstr "此檔案太大。"
+
+#: pe/ui/browse.cpp
+msgid "THIS FOLDER"
+msgstr "此資料夾"
+
+#: pe/ui/browse.cpp
+msgid "This folder cannot be opened."
+msgstr "無法開啟此資料夾。"
+
+#. The game has a button mapping of its own.
+#: pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "This game"
+msgstr "此遊戲"
+
+#: pe/ui/settings_model.cpp
+msgid "This game has its own."
+msgstr "此遊戲有自己的設定。"
+
+#: pe/ui/achievements.cpp
+msgid "This game has no achievements list."
+msgstr "此遊戲沒有成就清單。"
+
+#: eden_services.cpp
+msgid "This game has no save to export yet."
+msgstr "此遊戲還沒有可匯出的存檔。"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "This game is encrypted and needs keys and firmware: {0}"
+msgstr "此遊戲已加密，需要金鑰和韌體：{0}"
+
+#: eden_services.cpp
+msgid "This game is not in the library."
+msgstr "此遊戲不在遊戲庫中。"
+
+#: eden_services.cpp
+msgid "This game needed more memory. It now starts with {0} GB."
+msgstr "此遊戲需要更多記憶體。今後會以 {0} GB 啟動。"
+
+#: pe/ui/settings_model.cpp
+msgid "This game runs at 60 FPS by itself. Extra frames would need a refresh rate of 120 Hz."
+msgstr "此遊戲本身以 60 FPS 執行。要增加畫格，需要 120 Hz 的更新率。"
+
+#: pe/ui/achievements.cpp
+msgid "This game's list is fetched when the console is online. It is not here yet."
+msgstr "主機連上網路時會取得此遊戲的清單。目前還沒有。"
+
+#: pe/ui/settings_model.cpp
+msgid "This game's own picture. The rest follows Settings."
+msgstr "此遊戲專屬的圖片。其餘依照「設定」。"
+
+#: pe/ui/settings_model.cpp
+msgid "This game's own speed options."
+msgstr "此遊戲專屬的速度選項。"
+
+#: pe/ui/library.cpp
+msgid "This game's settings cannot be saved (no title ID)."
+msgstr "無法儲存此遊戲的設定（沒有遊戲 ID）。"
+
+#: mod_browser.cpp
+msgid "This is a program for a computer, not a console mod."
+msgstr "這是電腦程式，不是主機模組。"
+
+#: pe/ui/packs_draw.cpp
+msgid "This is its edit code. With it, and only with it, the pack can be changed or deleted from another console or a computer. It is shown once, and nobody can give it to you again: write it down."
+msgstr "這是它的編輯碼。只有憑它才能從另一部主機或電腦修改或刪除此成就包。它只顯示一次，任何人都無法再給你：請抄下來。"
+
+#: phone_file.cpp
+msgid "This is not the file chosen on the TV."
+msgstr "這不是在電視上選的檔案。"
+
+#: phone_file.cpp
+msgid "This is not the file chosen on the TV. Choose {0} ({1})."
+msgstr "這不是在電視上選的檔案。請選擇 {0}（{1}）。"
+
+#: mod_browser.cpp
+msgid "This is one part of an archive in several parts. Nothing was installed."
+msgstr "這是分割壓縮檔的其中一部分。未安裝任何內容。"
+
+#: pe/ui/packs_draw.cpp
+msgid "This isn't a pack: {0}"
+msgstr "這不是成就包：{0}"
+
+#: mod_browser.cpp
+msgid "This kind of file can't be installed"
+msgstr "無法安裝這類檔案"
+
+#: pe/ui/look_row.cpp
+msgid "This light look, in dark colors."
+msgstr "這款淺色外觀的深色版本。"
+
+#: mod_browser.cpp
+msgid "This mod is built for another version of the game. You only have {0} installed. Install it anyway?"
+msgstr "此模組是為遊戲的另一個版本製作。你只安裝了 {0}。仍要安裝嗎？"
+
+#: mod_browser.cpp
+msgid "This mod is built for version {0} of the game, but you only have {1} installed. Install it anyway?"
+msgstr "此模組是為遊戲版本 {0} 製作，但你只安裝了 {1}。仍要安裝嗎？"
+
+#: mod_browser.cpp
+msgid "This mod is for another game. Nothing was installed."
+msgstr "此模組適用於另一款遊戲。未安裝任何內容。"
+
+#: mod_browser.cpp
+msgid "This mod's layout isn't recognised. Nothing was installed."
+msgstr "無法辨識此模組的資料夾結構。未安裝任何內容。"
+
+#: mod_browser.cpp
+msgid "This mod's page could not be read."
+msgstr "無法讀取此模組的頁面。"
+
+#: pe/ui/space.cpp
+msgid "This one becomes {0}"
+msgstr "這個將改名為 {0}"
+
+#: pe/ui/packs.cpp
+msgid "This pack is not in the marketplace any more."
+msgstr "此成就包已經不在市集中。"
+
+#: pe/ui/packs.cpp
+msgid "This pack was reported. It is hidden until it has been looked at."
+msgstr "此成就包遭到檢舉。審核完成前會隱藏。"
+
+#: mod_fetcher.cpp
+msgid "This page makes the file inside the browser, so it cannot be downloaded here."
+msgstr "此網頁在瀏覽器內部產生檔案，因此無法在這裡下載。"
+
+#: mod_fetcher.cpp
+msgid "This page seems to make the file itself. Cancel, and try another source."
+msgstr "此網頁似乎是自己產生檔案。請取消，改試其他來源。"
+
+#: eden_services.cpp
+msgid "This picture can't be read. Send a JPEG or PNG."
+msgstr "無法讀取此圖片。請傳送 JPEG 或 PNG。"
+
+#: eden_services.cpp
+msgid "This picture is too small ({0}). It has to be at least 320x180; 1280 pixels wide looks best."
+msgstr "此圖片太小（{0}）。至少要有 320x180；寬 1280 像素效果最好。"
+
+#: mod_fetcher.cpp
+msgid "This site gives the file only to its own browser. Use a phone or a PC."
+msgstr "此網站只把檔案交給它自己的瀏覽器。請使用手機或電腦。"
+
+#: pe/ui/pairing.cpp
+msgid "This user or server no longer exists."
+msgstr "此使用者或伺服器已不存在。"
+
+#: eden_services.cpp
+msgid "This version uses another download of it"
+msgstr "此版本使用它的另一個下載"
+
+#: pe/ui/space.cpp
+msgid "This works only with games in the app's own games folder."
+msgstr "此功能僅適用於應用程式本身遊戲資料夾中的遊戲。"
+
+#: pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Tile on the PS5 home screen"
+msgstr "PS5 主畫面上的圖示"
+
+#: pe/ui/settings_model.cpp
+msgid "Tiles on the PS5 home screen that start a game."
+msgstr "PS5 主畫面上用來啟動遊戲的圖示。"
+
+#: pe/ui/job.cpp
+msgid "Time: {0}"
+msgstr "時間：{0}"
+
+#: pe/ui/space.cpp
+msgid "To a USB drive or back, with its updates and mods."
+msgstr "連同更新和模組移到 USB 磁碟機或移回。"
+
+#: pe/ui/setup.cpp
+msgid "To count each person once, a scrambled form of your internet address is kept. You can turn both off in Settings."
+msgstr "為了每人只計一次，會保存你網路位址的加密形式。兩項都可以在設定中關閉。"
+
+#. ryujinx/, save-import/ and roms/ are folder names (unchanged); {0} is the game's ID.
+#: eden_services.cpp
+msgid "To import, copy a Ryujinx folder to ryujinx/ or a save to save-import/{0}/, next to roms/."
+msgstr "若要匯入，請將 Ryujinx 資料夾複製到 ryujinx/，或將存檔複製到 save-import/{0}/（與 roms/ 同層）。"
+
+#: mod_browser.cpp
+msgid "Too large"
+msgstr "太大"
+
+#: pe/ui/library.cpp
+msgid "Too many cheats on: none will run."
+msgstr "開啟的金手指過多：全部都不會執行。"
+
+#: pe/ui/library.cpp
+msgid "Too many cheats on: together they are over 1024 code words, so none will run. Switch some off."
+msgstr "開啟的金手指過多：合計超過 1024 個代碼字，全部都不會執行。請關閉一些。"
+
+#: pe/ui/packs.cpp
+msgid "Too many requests at once. Wait a minute, then try again."
+msgstr "一下子要求太多了。請等一分鐘後再試。"
+
+#: pe/ui/report_page.cpp
+msgid "Too slow"
+msgstr "太慢"
+
+#: pe/ui/settings_model.cpp
+msgid "Top left"
+msgstr "左上"
+
+#: pe/ui/settings_model.cpp
+msgid "Top right"
+msgstr "右上"
+
+#. The DualSense controller's touch pad, pressed as a button. Use the name players know.
+#: pe/ui/game_options.cpp
+msgid "Touchpad"
+msgstr "觸控板"
+
+#: pe/ui/settings_model.cpp
+msgid "Touchpad + R1 shows or hides it during a game."
+msgstr "遊戲中按觸控板 + R1 顯示或隱藏。"
+
+#: file_checker.cpp
+msgid "Tracks of this mod use objects that they do not load: {0}"
+msgstr "此模組的賽道使用了未載入的物件：{0}"
+
+#: pe/ui/tokens.hpp
+msgid "Tree house"
+msgstr "樹屋"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp
+msgid "Triangle"
+msgstr "三角鍵"
+
+#: mod_browser.cpp, pe/ui/art.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/save_sync.cpp, pe/ui/update.cpp
+msgid "Try again"
+msgstr "重試"
+
+#: pe/ui/settings_model.cpp
+msgid "Try another background"
+msgstr "換一張背景"
+
+#: pe/ui/settings_model.cpp
+msgid "Try another card"
+msgstr "換一張卡片"
+
+#: pe/ui/remote.cpp
+msgid "Trying again."
+msgstr "正在重試。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art and add your SteamGridDB key, or use your own."
+msgstr "請開啟「下載遊戲美術圖」並新增 SteamGridDB 金鑰，或使用你自己的圖片。"
+
+#: eden_services.cpp
+msgid "Turn on Download game art and set your SteamGridDB key first."
+msgstr "請先開啟「下載背景美術圖」並設定 SteamGridDB 金鑰。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art first."
+msgstr "請先開啟「下載遊戲美術圖」。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art, or use your own picture."
+msgstr "請開啟「下載遊戲美術圖」，或使用你自己的圖片。"
+
+#. Button hint: switch the highlighted mod on or off.
+#: pe/ui/library.cpp, pe/ui/report_page.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Turn on or off"
+msgstr "開啟或關閉"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on the FPS overlay first."
+msgstr "請先開啟 FPS 顯示。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on vibration first."
+msgstr "請先開啟震動。"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn the character on first."
+msgstr "請先開啟角色。"
+
+#: pe/ui/setup.cpp
+msgid "Turning it off takes away the tiles it made."
+msgstr "關閉後會移除它建立的圖示。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Turning ring only."
+msgstr "只有旋轉的圓環。"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Turning ring, passing light."
+msgstr "旋轉圓環，流光掠過。"
+
+#: pe/ui/space.cpp
+msgid "Turns all of this game's mods on or off. Each one's own switch stays as it is."
+msgstr "開啟或關閉此遊戲的所有模組。各模組本身的開關維持不變。"
+
+#: pe/ui/versions.cpp
+msgid "Turns off: {0}"
+msgstr "將關閉：{0}"
+
+#: pe/ui/art.cpp
+msgid "Type it"
+msgstr "手動輸入"
+
+#: pe/ui/versions.cpp
+msgid "Type it on the PS5's keyboard. Leave it empty to name it from its update and mods."
+msgstr "用 PS5 的鍵盤輸入。留空則依其更新和模組命名。"
+
+#: pe/ui/multiplayer.cpp
+msgid "UDP port"
+msgstr "UDP 連接埠"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Ultra"
+msgstr "極高"
+
+#: pe/ui/home.cpp
+msgid "Under a minute in total"
+msgstr "總計不到 1 分鐘"
+
+#: pe/ui/save_sync.cpp
+msgid "Understood"
+msgstr "知道了"
+
+#: pe/ui/settings_page.cpp
+msgid "Undo your changes here"
+msgstr "復原此處的變更"
+
+#: pe/ui/settings_page.cpp
+msgid "Undoes what you changed on this page since you opened it."
+msgstr "復原開啟此頁面後所做的變更。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Unencrypted games (.nup files, extracted game folders) start without keys and firmware."
+msgstr "未加密的遊戲（.nup 檔案、解開的遊戲資料夾）不需要金鑰和韌體即可啟動。"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/settings_model.cpp
+msgid "Unencrypted games only"
+msgstr "僅限未加密的遊戲"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Unpack again"
+msgstr "重新解壓縮"
+
+#: space_saver.cpp
+msgid "Unpacked again."
+msgstr "已重新解壓縮。"
+
+#. Update dialog headline while the downloaded release is extracted.
+#: pe/ui/update.cpp
+msgid "Unpacking"
+msgstr "正在解壓縮"
+
+#: pe/ui/pairing.cpp
+msgid "Unpair"
+msgstr "取消配對"
+
+#: pe/ui/pairing.cpp
+msgid "Unpaired. Its save data is no longer synced."
+msgstr "已取消配對。其存檔資料不再同步。"
+
+#. Short tag on the 'Parent folder' row.
+#: pe/ui/browse.cpp
+msgid "UP"
+msgstr "上層"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Up in the Sky"
+msgstr "Up in the Sky"
+
+#: pe/ui/update.cpp
+msgid "Up to date"
+msgstr "已是最新版本"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Update"
+msgstr "更新"
+
+#. Notification title: a newer release of this app is listed (not a game update).
+#: pe/ui/launcher.cpp, pe/ui/update.cpp
+msgid "Update available"
+msgstr "有可用的更新"
+
+#: pe/ui/update.cpp
+msgid "Update channel"
+msgstr "更新頻道"
+
+#. Button: download and install the newer release of this app now.
+#: pe/ui/update.cpp
+msgid "Update now"
+msgstr "立即更新"
+
+#: pe/ui/update.cpp
+msgid "Update ready"
+msgstr "更新已就緒"
+
+#: pe/ui/packs_draw.cpp
+msgid "Update to version {0}?"
+msgstr "要更新到版本 {0} 嗎？"
+
+#. A game update; {0} is its version, for example 1.2.0.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/versions.cpp
+msgid "Update {0}"
+msgstr "更新 {0}"
+
+#: eden_services.cpp
+msgid "Update {0} is inside another game file"
+msgstr "更新 {0} 在另一個遊戲檔案裡"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Update {0} not found"
+msgstr "找不到更新 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "Updated"
+msgstr "更新時間"
+
+#: pe/ui/settings_model.cpp
+msgid "Updates"
+msgstr "更新"
+
+#: pe/ui/browse.cpp
+msgid "UPDATES, DLC"
+msgstr "更新、DLC"
+
+#: pe/ui/settings_model.cpp
+msgid "Upscaling filter"
+msgstr "縮放濾鏡"
+
+#: eden_services.cpp
+msgid "USA"
+msgstr "美國"
+
+#: pe/ui/space.cpp
+msgid "USB drive"
+msgstr "USB 磁碟機"
+
+#: pe/ui/space.cpp
+msgid "USB drive {0}"
+msgstr "USB 磁碟機 {0}"
+
+#: pe/ui/space.cpp
+msgid "Use mods"
+msgstr "使用模組"
+
+#: pe/ui/settings_model.cpp
+msgid "Use Settings for everything"
+msgstr "全部使用「設定」"
+
+#: pe/ui/versions.cpp
+msgid "Use the game's Mods settings"
+msgstr "使用遊戲的模組設定"
+
+#: pe/ui/browse.cpp
+msgid "Use this folder"
+msgstr "使用此資料夾"
+
+#: pe/ui/settings_model.cpp
+msgid "Use your setting ({0})"
+msgstr "使用你的設定（{0}）"
+
+#: pe/ui/setup.cpp
+msgid "Use {app}'s own folder, or one you already have. Nothing is moved or copied."
+msgstr "使用 {app} 自己的資料夾，或你已有的資料夾。不會移動或複製任何東西。"
+
+#: pe/ui/save_sync.cpp
+msgid "User: {0}"
+msgstr "使用者：{0}"
+
+#: pe/ui/settings_model.cpp, pe/ui/user_page_look.cpp
+msgid "Users"
+msgstr "使用者"
+
+#: pe/ui/settings_model.cpp
+msgid "Users and servers"
+msgstr "使用者與伺服器"
+
+#: pe/ui/settings_model.cpp
+msgid "Uses the menu's sounds and their volume."
+msgstr "使用選單音效及其音量。"
+
+#: pe/ui/settings_model.cpp
+msgid "Uses your setting: {0}"
+msgstr "使用你的設定：{0}"
+
+#: pe/ui/versions.cpp
+msgid "Usual save data"
+msgstr "平常的存檔資料"
+
+#: pe/ui/settings_model.cpp
+msgid "Verified"
+msgstr "已驗證"
+
+#: pe/ui/achievements.cpp, pe/ui/library_look.cpp, pe/ui/versions.cpp
+msgid "Version"
+msgstr "版本"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Version not set"
+msgstr "未設定版本"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Version not set, so the game's versions don't use it"
+msgstr "未設定版本，因此遊戲的各版本都不會使用它"
+
+#: pe/ui/report_page.cpp
+msgid "Version of the game"
+msgstr "遊戲版本"
+
+#: eden_services.cpp
+msgid "Version unknown: the game's code could not be read"
+msgstr "版本不明：無法讀取遊戲程式碼"
+
+#. {0} is the app's new version number, for example 1.000.060.
+#: pe/ui/packs_draw.cpp, pe/ui/update.cpp
+msgid "Version {0}"
+msgstr "版本 {0}"
+
+#: pe/ui/update.cpp
+msgid "Version {0} available"
+msgstr "版本 {0} 可用"
+
+#. {0}: the newer release's number, for example 1.000.050; GitHub is a site's name and stays as it is.
+#: pe/ui/launcher.cpp
+msgid "Version {0} is on GitHub"
+msgstr "版本 {0} 已在 GitHub 發布"
+
+#. Update dialog: a newer release of this app; {0} is its number, for example 1.000.060.
+#: pe/ui/update.cpp
+msgid "Version {0} is ready to install."
+msgstr "版本 {0} 已可安裝。"
+
+#: pe/ui/packs.cpp
+msgid "Version {0} of #{1} is in the marketplace."
+msgstr "市集中有 #{1} 的版本 {0}。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Version {0}. Version {1} is available."
+msgstr "版本 {0}。版本 {1} 可用。"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Versions"
+msgstr "版本"
+
+#: pe/ui/settings_model.cpp, pe/ui/report_page.cpp
+msgid "Vibration"
+msgstr "震動"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration feel"
+msgstr "震動手感"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration off"
+msgstr "震動已關閉"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration on"
+msgstr "震動已開啟"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration strength"
+msgstr "震動強度"
+
+#: pe/ui/settings_model.cpp
+msgid "Video"
+msgstr "視訊"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Video preset"
+msgstr "視訊預設組合"
+
+#: pe/ui/tokens.hpp
+msgid "Village in the air"
+msgstr "空中村落"
+
+#: pe/ui/look_style.cpp
+msgid "Violet"
+msgstr "紫色"
+
+#. Vulkan is a name (unchanged).
+#: pe/ui/settings_model.cpp
+msgid "Vulkan (recommended)"
+msgstr "Vulkan（建議）"
+
+#: pe/ui/settings_model.cpp
+msgid "Vulkan is faster and recommended."
+msgstr "Vulkan 較快，建議使用。"
+
+#: pe/ui/settings_model.cpp
+msgid "Vulkan: draws effects once ready instead of pausing."
+msgstr "Vulkan：特效準備好後才繪製，而不是停下來等。"
+
+#: pe/ui/space.cpp
+msgid "Wait until the other job is finished."
+msgstr "請等待另一個工作完成。"
+
+#: pe/ui/job.cpp
+msgid "Wait until this is finished, or cancel it."
+msgstr "請等待完成，或將其取消。"
+
+#: pe/ui/launcher.cpp
+msgid "Wait until you have joined the room, or leave it, before you start a game."
+msgstr "開始遊戲前，請先加入房間或離開房間。"
+
+#: pe/ui/art.cpp
+msgid "Waiting for a picture..."
+msgstr "正在等待圖片..."
+
+#: pe/ui/pairing.cpp
+msgid "Waiting for the approval  ·  the code works for {0} more"
+msgstr "正在等待核准  ·  代碼有效時間還剩 {0}"
+
+#: pe/ui/art.cpp
+msgid "Waiting for your key..."
+msgstr "正在等待你的金鑰..."
+
+#: pe/ui/remote.cpp
+msgid "Waiting for {0}"
+msgstr "正在等待 {0}"
+
+#: pe/ui/remote.cpp
+msgid "Waiting to download"
+msgstr "等待下載"
+
+#: pe/ui/setup.cpp
+msgid "Want to help other players?"
+msgstr "想幫助其他玩家嗎？"
+
+#: pe/ui/settings_model.cpp
+msgid "Ways to start this game: an update, its DLC and mods."
+msgstr "啟動此遊戲的方式：一個更新、其 DLC 和模組。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Web page"
+msgstr "網頁"
+
+#: pe/ui/settings_model.cpp
+msgid "What games expect. The default."
+msgstr "遊戲預期的值。預設選項。"
+
+#: pe/ui/job.cpp
+msgid "What is finished stays. The rest is as it was."
+msgstr "已完成的部分會保留。其餘部分維持原樣。"
+
+#: pe/ui/space.cpp
+msgid "What is installed, and mods to download."
+msgstr "已安裝的內容和可下載的模組。"
+
+#: pe/ui/packs_draw.cpp
+msgid "What is wrong with #{0}?"
+msgstr "#{0} 有什麼問題？"
+
+#: pe/ui/report_page.cpp
+msgid "What is wrong?"
+msgstr "哪裡不對？"
+
+#: pe/ui/versions.cpp
+msgid "What starts: its game file, update and save data."
+msgstr "啟動內容：遊戲檔案、更新和存檔資料。"
+
+#: pe/ui/settings_model.cpp
+msgid "What the list of mods shows."
+msgstr "模組清單顯示的內容。"
+
+#: pe/ui/packs_draw.cpp
+msgid "What you earned stays."
+msgstr "你獲得的內容會保留。"
+
+#: pe/ui/packs_draw.cpp
+msgid "What you earned with it is kept, and shows again when you install it again."
+msgstr "用它獲得的成就會保留，重新安裝後會再顯示。"
+
+#: pe/ui/settings_model.cpp
+msgid "What you have earned in this game."
+msgstr "你在此遊戲中獲得的內容。"
+
+#. Button on the update dialog: opens the new release's notes (what changes in it). Keep it short.
+#: pe/ui/update.cpp
+msgid "What's new"
+msgstr "新功能"
+
+#. Title of the release notes view; {0} is the new version, for example 1.000.080.
+#: pe/ui/update.cpp
+msgid "What's new in version {0}"
+msgstr "版本 {0} 的新功能"
+
+#: pe/ui/settings_model.cpp
+msgid "When a game starts, prepares code it used before: less stutter."
+msgstr "遊戲啟動時預先準備以前用過的程式碼：減少卡頓。"
+
+msgid "When did it first happen?"
+msgstr "第一次發生是在什麼時候？"
+
+#: pe/ui/setup.cpp
+msgid "Where are your games?"
+msgstr "你的遊戲放在哪裡？"
+
+#: pe/ui/browse.cpp
+msgid "Where games keep some values, for the achievements"
+msgstr "成就判定用：遊戲保存某些數值的位置"
+
+#: pe/ui/art_question.cpp
+msgid "Which background do you like best?"
+msgstr "你最喜歡哪個背景？"
+
+#: pe/ui/settings_model.cpp
+msgid "Which DualSense button is which game button."
+msgstr "DualSense 的哪個按鍵對應遊戲的哪個按鍵。"
+
+#: pe/ui/packs_draw.cpp
+msgid "Which file is the new version of #{0}?"
+msgstr "哪個檔案是 #{0} 的新版本？"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Which file?"
+msgstr "哪個檔案？"
+
+#: pe/ui/setup.cpp
+msgid "Which folder is yours?"
+msgstr "哪一個是你的資料夾？"
+
+#: pe/ui/settings_model.cpp
+msgid "Which game is {0}?"
+msgstr "{0} 是哪一款遊戲？"
+
+#: pe/ui/report_page.cpp
+msgid "Which mods were on?"
+msgstr "當時開啟了哪些模組？"
+
+#: pe/ui/mods_browser.cpp
+msgid "Which of GameBanana's games is this?"
+msgstr "這是 GameBanana 上的哪一款遊戲？"
+
+#: pe/ui/versions.cpp
+msgid "Which of the game's files starts."
+msgstr "要啟動遊戲的哪個檔案。"
+
+#: pe/ui/art_question.cpp
+msgid "Which picture do you like best?"
+msgstr "你最喜歡哪張圖片？"
+
+#: pe/ui/report_page.cpp
+msgid "Which risky settings were changed?"
+msgstr "變更了哪些有風險的設定？"
+
+#: pe/ui/setup.cpp
+msgid "Which unconfirmed achievements you earn. After 7 players, one counts as confirmed."
+msgstr "你獲得的未確認成就。有 7 名玩家獲得後，即視為已確認。"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "White coat"
+msgstr "白色外套"
+
+#: pe/ui/settings_model.cpp
+msgid "Who is playing. Each user has their own save data."
+msgstr "誰在玩。每位使用者有自己的存檔資料。"
+
+#: pe/ui/user_page_look.cpp
+msgid "Who's playing?"
+msgstr "誰要玩？"
+
+#: pe/ui/setup.cpp
+msgid "Wide art of your games behind Home. It is downloaded by itself, once, for the games in your library only, and kept on this console."
+msgstr "首頁後方顯示的遊戲寬幅美術圖。只針對遊戲庫中的遊戲自動下載一次，並保存在此主機上。"
+
+#: pe/ui/setup.cpp
+msgid "Wide art of your games behind Home. Off until you turn it on and add your own SteamGridDB API key: then art is downloaded once, for the games in your library only, and kept on this console."
+msgstr "首頁後方顯示的遊戲寬幅美術圖。預設關閉，開啟並新增你自己的 SteamGridDB API 金鑰後才啟用：只針對遊戲庫中的遊戲下載一次，並保存在此主機上。"
+
+#: pe/ui/look_row.cpp
+msgid "Wide banner"
+msgstr "寬幅橫幅"
+
+#: pe/ui/preview.cpp
+msgid "With background art"
+msgstr "附背景美術圖"
+
+#: pe/ui/achievements.cpp
+msgid "with cheats"
+msgstr "含金手指"
+
+#: pe/ui/art.cpp
+msgid "With the PS5's keyboard."
+msgstr "用 PS5 的鍵盤輸入。"
+
+#: pe/ui/save_sync.cpp
+msgid "With this console's save data; it is not synced."
+msgstr "使用此主機的存檔資料；不會同步。"
+
+#: pe/ui/save_sync.cpp
+msgid "With this console's save data; it is synced after the game."
+msgstr "使用此主機的存檔資料；遊戲結束後同步。"
+
+#: pe/ui/versions.cpp
+msgid "With update {0}"
+msgstr "含更新 {0}"
+
+#: pe/ui/pairing.cpp
+msgid "with {0}"
+msgstr "與 {0}"
+
+#: pe/ui/preview.cpp
+msgid "Without"
+msgstr "不含"
+
+#: pe/ui/library.cpp
+msgid "Without a game: Cross adds it to this one"
+msgstr "沒有對應遊戲：按叉鍵加到此遊戲"
+
+#: pe/ui/user_page_look.cpp
+msgid "Without a user"
+msgstr "沒有使用者"
+
+#: pe/ui/versions.cpp
+msgid "Without an update"
+msgstr "沒有更新"
+
+#: pe/ui/settings_model.cpp
+msgid "Working..."
+msgstr "處理中..."
+
+#. {0} is a percentage. Keep it short.
+#: pe/ui/space.cpp
+msgid "Working: {0}"
+msgstr "進行中：{0}"
+
+#: pe/ui/report_page.cpp
+msgid "Works well"
+msgstr "執行良好"
+
+#: pe/ui/library.cpp
+msgid "Works with"
+msgstr "適用於"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Works with a version that is not installed"
+msgstr "適用於未安裝的版本"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Works with any version"
+msgstr "適用於任何版本"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Works with {0}"
+msgstr "適用於 {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Worst frame"
+msgstr "最差畫格"
+
+#: pe/ui/settings_model.cpp
+msgid "Write logs at once"
+msgstr "立即寫入記錄"
+
+#: pe/ui/settings_model.cpp
+msgid "Year not given"
+msgstr "未註明年份"
+
+#: pe/ui/look_style.cpp
+msgid "Yellow and teal"
+msgstr "黃色和藍綠色"
+
+#: pe/ui/report_page.cpp
+msgid "Yes, send them"
+msgstr "是，傳送"
+
+#: pe/ui/setup.cpp
+msgid "You already have saves here. They are never replaced."
+msgstr "這裡已經有存檔了。它們絕不會被取代。"
+
+#: pe/ui/setup.cpp
+msgid "You already have them here."
+msgstr "這裡已經有了。"
+
+#: pe/ui/save_sync.cpp
+msgid "You are asked again next time."
+msgstr "下次會再次詢問。"
+
+#: pe/ui/library.cpp
+msgid "You can also copy each mod's folder to {0}, next to roms/."
+msgstr "也可以把每個模組的資料夾複製到 roms/ 旁邊的 {0}。"
+
+#: pe/ui/mod_page_source.cpp
+msgid "You can also scan the code with a phone, download the file there, and copy the mod into this game's mods folder."
+msgstr "也可以用手機掃描 QR Code，在手機上下載檔案，再把模組複製到此遊戲的 mods 資料夾。"
+
+#: pe/ui/report_page.cpp
+msgid "You can change it in Settings > Diagnostics."
+msgstr "可以在「設定 > 診斷」中更改。"
+
+#: pe/ui/art_question.cpp
+msgid "You can change it later in Game settings > Art."
+msgstr "之後可以在「遊戲設定 > 美術圖」中更改。"
+
+#: pe/ui/multiplayer.cpp
+msgid "You cannot join this room. It uses a different multiplayer version."
+msgstr "無法加入此房間。它使用的多人遊戲版本不同。"
+
+#: pe/ui/settings_model.cpp
+msgid "You don't need one. With your own key, the app asks SteamGridDB directly."
+msgstr "你不需要金鑰。如果有自己的金鑰，應用程式會直接向 SteamGridDB 查詢。"
+
+#: pe/ui/packs.cpp
+msgid "You have as many packs as there is room for. Remove one first."
+msgstr "成就包數量已達上限。請先移除一個。"
+
+#: pe/ui/achievement_saves.cpp
+msgid "You moved these here. They don't count."
+msgstr "這些是你移到這裡的。它們不計入。"
+
+#: pe/ui/achievement_aside.cpp
+msgid "You moved this one here. If it is earned after all, it counts again."
+msgstr "這是你移到這裡的。如果之後還是獲得了，會重新計入。"
+
+#: pe/ui/packs.cpp
+msgid "You reached today's limit. Try again tomorrow."
+msgstr "今天已達上限。請明天再試。"
+
+#: pe/ui/report_page.cpp
+msgid "You sent many reports today. This one is sent by itself tomorrow."
+msgstr "你今天已傳送很多回報。這份會在明天自動傳送。"
+
+#: pe/ui/art.cpp
+msgid "Your background is on Home now. Reset to automatic takes it away."
+msgstr "你的背景圖現在顯示在首頁上。「重設為自動」會把它移除。"
+
+#: eden_services.cpp
+msgid "Your background is shown."
+msgstr "正在顯示你的背景圖。"
+
+#: pe/ui/art.cpp
+msgid "Your card is on Home now. Reset to automatic takes it away."
+msgstr "你的卡片現在顯示在首頁上。「重設為自動」會把它移除。"
+
+#: eden_services.cpp
+msgid "Your card is shown."
+msgstr "正在顯示你的卡片。"
+
+#: pe/ui/restart.cpp
+msgid "Your changes apply the next time you open it."
+msgstr "變更會在下次開啟應用程式時生效。"
+
+#: pe/ui/setup.cpp
+msgid "Your character can stand on Home and move a little. Without it, the row of games has the whole width."
+msgstr "你的角色可以站在主頁上並輕微活動。沒有角色時，遊戲列會占滿整個寬度。"
+
+#. Home screen line under 'Start a game'.
+#: pe/ui/home.cpp
+msgid "Your games are in the library."
+msgstr "你的遊戲在遊戲庫中。"
+
+#. Update dialog: installing the new app version keeps the player's files.
+#: pe/ui/update.cpp
+msgid "Your games, saves and settings are kept."
+msgstr "你的遊戲、存檔和設定都會保留。"
+
+#: pe/ui/art.cpp
+msgid "Your key is saved. Art for your games downloads by itself now."
+msgstr "金鑰已儲存。遊戲美術圖現在會自動下載。"
+
+#: pe/ui/art.cpp
+msgid "Your key is saved. Turn on Download game art to use it."
+msgstr "金鑰已儲存。開啟「下載背景美術圖」即可使用。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Your keys and firmware work."
+msgstr "你的金鑰和韌體可以使用。"
+
+#: eden_services.cpp
+msgid "Your keys or firmware could not be read. Check that both were copied whole."
+msgstr "設定驗證失敗。請確認韌體與金鑰檔案可以讀取且有效。"
+
+#: pe/ui/setup.cpp
+msgid "Your name, account and saves are never sent."
+msgstr "絕不會傳送你的名字、帳號和存檔。"
+
+#: pe/ui/mods_browser.cpp, pe/ui/tokens.hpp
+msgid "Your own"
+msgstr "自備"
+
+#: pe/ui/art.cpp
+msgid "Your own background"
+msgstr "自備背景圖"
+
+#: pe/ui/art.cpp
+msgid "Your own card"
+msgstr "自備卡片"
+
+#: pe/ui/settings_model.cpp
+msgid "Your own: music/home.ogg or home.at9 in {0}, 48 kHz."
+msgstr "自備音樂：{0} 中的 music/home.ogg 或 home.at9，48 kHz。"
+
+#: phone_file.cpp
+msgid "Your phone could not read this file. Choose it again."
+msgstr "手機無法讀取此檔案。請重新選擇。"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Your phone has to be on the same network as the PS5. The file is encrypted on the way."
+msgstr "手機必須和 PS5 在同一個網路。檔案在傳輸時會加密。"
+
+#: pe/ui/settings_model.cpp
+msgid "Your picture in the covers folder comes first."
+msgstr "covers 資料夾中你的圖片優先。"
+
+#: pe/ui/settings_model.cpp
+msgid "Your picture in the covers folder. It comes before everything else."
+msgstr "covers 資料夾中你的圖片。它優先於其他一切。"
+
+#: pe/ui/report_page.cpp
+msgid "Your report goes to {0}, where everyone can read it."
+msgstr "你的回報會傳送到 {0}，所有人都能看到。"
+
+#: pe/ui/report_page.cpp
+msgid "Your report shows at {0} in about ten minutes."
+msgstr "你的回報大約十分鐘後會顯示在 {0}。"
+
+#: pe/ui/save_sync.cpp
+msgid "Your save data is being compared with the server's."
+msgstr "正在將你的存檔資料與伺服器上的進行核對。"
+
+#: pe/ui/settings_model.cpp
+msgid "Your upload"
+msgstr "你上傳的圖片"
+
+#: pe/ui/settings_model.cpp
+msgid "Your upload. Reset to automatic takes it away."
+msgstr "你上傳的圖片。「重設為自動」會把它移除。"
+
+#: pe/ui/mods_browser.cpp
+msgid "Your version"
+msgstr "你的版本"
+
+#: pe/ui/setup.cpp
+msgid "{0} (games: {1})"
+msgstr "{0}（遊戲：{1}）"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1}"
+msgstr "{0} / {1}"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1} h"
+msgstr "{0} / {1} 小時"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1} min"
+msgstr "{0} / {1} 分鐘"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} achievements"
+msgstr "{0} 個成就"
+
+#: eden_services.cpp
+msgid "{0} and {1}"
+msgstr "{0} 和 {1}"
+
+#: pe/ui/library.cpp
+msgid "{0} and {1} more"
+msgstr "{0} 以及另外 {1} 個"
+
+#: pe/ui/library.cpp
+msgid "{0} can't be on together with {1}"
+msgstr "{0} 無法與 {1} 同時開啟"
+
+#. {0} is how many DLC (add-on content) a game has installed.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} DLC"
+msgstr "{0} 個 DLC"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} downloads"
+msgstr "{0} 次下載"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} downloads queued. FTP server on port {1}."
+msgstr "{0} 個下載排隊中。FTP 伺服器連接埠為 {1}。"
+
+#: pe/ui/remote.cpp
+msgid "{0} folders, {1} files"
+msgstr "{0} 個資料夾，{1} 個檔案"
+
+#: pe/ui/space.cpp
+msgid "{0} free"
+msgstr "可用 {0}"
+
+#. Exactly one game. In a language with more than two plural forms, word it so that it reads well with any number (Games: {0}).
+#: pe/ui/browse.cpp, pe/ui/remote.cpp
+msgid "{0} game"
+msgstr "{0} 款遊戲"
+
+#. Exactly one game. See '{0} game'.
+#: eden_services.cpp
+msgid "{0} game installed"
+msgstr "已安裝 {0} 款遊戲"
+
+#: pe/ui/remote.cpp
+msgid "{0} game lists could not be read."
+msgstr "有 {0} 個遊戲清單無法讀取。"
+
+#. Any number of games other than one (also 0). See '{0} game'.
+#: pe/ui/browse.cpp, pe/ui/packs_draw.cpp, pe/ui/remote.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "{0} games"
+msgstr "{0} 款遊戲"
+
+#. Any number of games other than one. See '{0} game'.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} games installed"
+msgstr "已安裝 {0} 款遊戲"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} games you do not have"
+msgstr "{0} 款你沒有的遊戲"
+
+#: pe/ui/settings_model.cpp, pe/ui/space_data.hpp
+msgid "{0} GB"
+msgstr "{0} GB"
+
+#: pe/ui/start_memory.cpp
+msgid "{0} GB of memory is free and this game needs about {1} GB: it could stutter or stop. Close other apps, then close {app} and open it again. If this comes back, restart the console."
+msgstr "目前可用記憶體 {0} GB，此遊戲需要約 {1} GB：可能會卡頓或停止。請關閉其他應用程式，再關閉 {app} 後重新開啟。若再次發生，請重新啟動主機。"
+
+#: pe/ui/home.cpp
+msgid "{0} h in total"
+msgstr "總計 {0} 小時"
+
+#: pe/ui/home.cpp
+msgid "{0} h {1} min in total"
+msgstr "總計 {0} 小時 {1} 分鐘"
+
+#. {0} is 60 or 120 (hertz).
+#: pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "{0} Hz"
+msgstr "{0} Hz"
+
+#: pe/ui/profiles.cpp
+msgid "{0} is a new user here, with save data of their own. The picture at the top left changes who plays."
+msgstr "{0} 是這裡的新使用者，有自己的存檔資料。左上角的圖片可切換玩的人。"
+
+#: pe/ui/library.cpp
+msgid "{0} is no longer this game's."
+msgstr "{0} 已不再屬於此遊戲。"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} is not in the server's game list."
+msgstr "伺服器的遊戲清單中沒有 {0}。"
+
+#: pe/ui/library.cpp
+msgid "{0} is now this game's. Applies on next launch."
+msgstr "{0} 現在屬於此遊戲。下次啟動時生效。"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} is still being downloaded. Wait until it is done, or cancel it on its page."
+msgstr "{0} 仍在下載中。請等它完成，或在其頁面取消。"
+
+#: pe/ui/job.cpp
+msgid "{0} left"
+msgstr "剩餘 {0}"
+
+#. How much less room a game will take: 5.2 GB less.
+#: pe/ui/space.cpp
+msgid "{0} less"
+msgstr "減少 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} likes"
+msgstr "{0} 個讚"
+
+#: pe/ui/art.cpp, pe/ui/mods_browser.cpp, pe/ui/space_data.hpp
+msgid "{0} MB"
+msgstr "{0} MB"
+
+#: pe/ui/job.cpp
+msgid "{0} MB/s"
+msgstr "{0} MB/秒"
+
+#: pe/ui/home.cpp
+msgid "{0} min in total"
+msgstr "總計 {0} 分鐘"
+
+#. Exactly one mod, in the list of what a game comes with (Update 1.2.0, 2 DLC, 1 mod). See '{0} game'.
+#: pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "{0} mod"
+msgstr "{0} 個模組"
+
+#: pe/ui/versions.cpp
+msgid "{0} mod is made for another update, so no version was added for it."
+msgstr "{0} 個模組是為其他更新製作的，因此未為其新增版本。"
+
+#. Any number of mods other than one. See '{0} mod'.
+#: pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "{0} mods"
+msgstr "{0} 個模組"
+
+#: pe/ui/versions.cpp
+msgid "{0} mods are made for other updates, so no versions were added for them."
+msgstr "{0} 個模組是為其他更新製作的，因此未為它們新增版本。"
+
+#. Exactly one file. See '{0} game'.
+#: pe/ui/browse.cpp
+msgid "{0} NCA file"
+msgstr "{0} 個 NCA 檔案"
+
+#. Any number of files other than one. See '{0} game'.
+#: pe/ui/browse.cpp
+msgid "{0} NCA files"
+msgstr "{0} 個 NCA 檔案"
+
+#. {0} is a language name. Shown beside a game that lacks that language.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} not available"
+msgstr "{0}無法使用"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} of its achievements are left out: a pack can only read the save."
+msgstr "有 {0} 個成就未收錄：成就包只能讀取存檔。"
+
+#: eden_services.cpp, pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp, pe/ui/art_question.cpp, pe/ui/browse.cpp, pe/ui/components.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Position in a list: 3 OF 12.
+#: pe/ui/widgets.cpp
+msgid "{0} OF {1}"
+msgstr "{0} / {1}"
+
+#: pe/ui/versions.cpp
+msgid "{0} of {1} DLC"
+msgstr "{0}/{1} 個 DLC"
+
+#. In the same list, when some of the game's mods are switched off: 1 of 2 mods on. Keep it short.
+#: pe/ui/library.cpp
+msgid "{0} of {1} mods on"
+msgstr "已開啟 {0}/{1} 個模組"
+
+#. How many of a game's mods are switched on: 2 of 3 on.
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/versions.cpp
+msgid "{0} of {1} on"
+msgstr "已開啟 {0}/{1}"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} of {1} users"
+msgstr "{0}/{1} 位使用者"
+
+#: pe/ui/space.cpp
+msgid "{0} on"
+msgstr "已開啟 {0} 項"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} on {1}"
+msgstr "{1} 上的 {0}"
+
+#: pe/ui/multiplayer.cpp
+msgid "{0} public rooms"
+msgstr "{0} 個公開房間"
+
+#. How much less room mods take since they were compressed (nothing to do with save data).
+#: pe/ui/space.cpp
+msgid "{0} saved"
+msgstr "已節省 {0}"
+
+#: pe/ui/achievement_saves.cpp
+msgid "{0} saves"
+msgstr "{0} 個存檔"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} shares"
+msgstr "{0} 個共用資料夾"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "{0} sources"
+msgstr "{0} 個來源"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} steps"
+msgstr "{0} 個步驟"
+
+#: pe/ui/user_page_look.cpp
+msgid "{0} users"
+msgstr "{0} 位使用者"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp
+msgid "{0} versions"
+msgstr "{0} 個版本"
+
+#: pe/ui/library.cpp
+msgid "{0} was removed."
+msgstr "{0} 已移除。"
+
+#: pe/ui/achievements.cpp
+msgid "{0} {1} {2}"
+msgstr "{0} {1} {2}"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} · {1}"
+msgstr "{0} · {1}"
+
+#. A percentage (a volume): write it as the language does, for example with a space before the sign.
+#: pe/ui/check.cpp, pe/ui/job.cpp, pe/ui/remote.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp, pe/ui/update.cpp
+msgid "{0}%"
+msgstr "{0}%"
+
+#: eden_services.cpp
+msgid "{0}, {1}"
+msgstr "{0}，{1}"
+
+#: pe/ui/library.cpp
+msgid "{0}. The mod says so itself, so it can't be changed."
+msgstr "{0}。這是模組本身宣告的，因此無法變更。"
+
+#. {0} is a folder; NSP and XCI are file types.
+#: pe/ui/browse.cpp
+msgid "{0}/ (NSP or XCI)"
+msgstr "{0}/（NSP 或 XCI）"
+
+#. {0} is the mods folder; inside it each game has a folder named after its ID (16 letters and digits).
+#: pe/ui/browse.cpp
+msgid "{0}/ (one folder per game ID)"
+msgstr "{0}/（每個遊戲 ID 一個資料夾）"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "{0}: {1}"
+msgstr "{0}：{1}"
+
+#: pe/ui/library.cpp
+msgid "{0}: {1}. Triangle changes what it works with."
+msgstr "{0}：{1}。按三角鍵可變更其適用對象。"
+
+#: pe/ui/versions.cpp
+msgid "{1} DLC in {0} cannot be opened: the tickets are missing. Dump the file again with its tickets."
+msgstr "無法開啟 {0} 中的 {1} 個 DLC：缺少 ticket。請連同 ticket 重新傾印檔案。"
+
+#. Shown on the home screen after the app crashed and started again.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{app} closed unexpectedly. A crash report was saved with its logs."
+msgstr "{app} 意外關閉。當機報告和記錄檔已儲存。"
+
+#: eden_services.cpp
+msgid "{app} closed unexpectedly. A crash report was saved. Logs were off: turn them on in Settings > Diagnostics for more detail if it happens again."
+msgstr "{app} 意外關閉。當機報告已儲存。記錄功能是關閉的：若再次發生，請在「設定 > 診斷」中開啟記錄，以取得更多資訊。"
+
+#: pe/ui/update.cpp
+msgid "{app} closes now."
+msgstr "{app} 現在將關閉。"
+
+#: pe/ui/update.cpp
+msgid "{app} closes to finish the update."
+msgstr "{app} 將關閉以完成更新。"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{app} could not get access to the console's storage, so it cannot read your settings, saves and games. Nothing was changed. Close {app} and open it again. (Code {0})"
+msgstr "{app} 無法存取主機的儲存空間，因此無法讀取你的設定、存檔和遊戲。沒有任何內容被變更。請關閉 {app} 後重新開啟。（代碼 {0}）"
+
+#: pe/ui/update.cpp
+msgid "{app} was not changed."
+msgstr "{app} 未被變更。"

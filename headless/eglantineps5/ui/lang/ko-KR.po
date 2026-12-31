@@ -1,0 +1,7110 @@
+# EglantinePS5 launcher - ko-KR
+# English text is the key (msgid); msgstr is the translation. Keep {0} {1} {app} as they are,
+# ({app} is the name of the app, headless/app_name.h),
+# keep UPPERCASE labels uppercase, and keep names (EglantinePS5, Eden, PS5, Vulkan, OpenGL,
+# AMD FSR, DLC, NSP, XCI, prod.keys, Ryujinx) unchanged.
+
+#: pe/ui/save_sync.cpp
+msgid "%Y-%m-%d %H:%M"
+msgstr "%Y.%m.%d %H:%M"
+
+#: pe/ui/library.cpp
+msgid "(+{0} more)"
+msgstr "(외 {0}개)"
+
+#: pe/ui/mods_browser.cpp
+msgid "+{0} more"
+msgstr "외 {0}개"
+
+#: settings_store.h
+msgid "0.5x (faster, softer)"
+msgstr "0.5x(빠름, 부드러움)"
+
+#: settings_store.h
+msgid "0.75x (faster)"
+msgstr "0.75x(빠름)"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 achievement"
+msgstr "업적 1개"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 game"
+msgstr "게임 1개"
+
+#: pe/ui/packs_draw.cpp
+msgid "1 game you do not have"
+msgstr "없는 게임 1개"
+
+#: pe/ui/mods_browser.cpp
+msgid "1 like"
+msgstr "좋아요 1개"
+
+#: settings_store.h
+msgid "1.25x (a little sharper)"
+msgstr "1.25x(약간 선명함)"
+
+#: settings_store.h
+msgid "1.5x (sharper)"
+msgstr "1.5x(선명함)"
+
+#: settings_store.h
+msgid "1x (native)"
+msgstr "1x(기본)"
+
+#: settings_store.h
+msgid "2x (sharpest)"
+msgstr "2x(가장 선명함)"
+
+#: settings_store.h
+msgid "3x (slower)"
+msgstr "3x(느림)"
+
+#: settings_store.h
+msgid "4x (slowest)"
+msgstr "4x(가장 느림)"
+
+#: pe/ui/settings_model.cpp
+msgid "5.1 in every game that has it."
+msgstr "지원하는 모든 게임에서 5.1 채널."
+
+#: pe/ui/settings_model.cpp
+msgid "5.1 when the PS5 sends 5.1."
+msgstr "PS5가 5.1 채널을 출력할 때는 5.1."
+
+#: pe/ui/settings_model.cpp
+msgid "A display that cannot show 120 Hz stays at 60 Hz."
+msgstr "120Hz를 지원하지 않는 디스플레이는 60Hz로 유지됩니다."
+
+#: pe/ui/report_page.cpp
+msgid "A few words"
+msgstr "짧은 설명"
+
+#: space_saver.cpp
+msgid "A file of this game holds more than the game and its updates. That would be lost."
+msgstr "이 게임의 파일에 게임과 업데이트 외의 내용이 있습니다. 그 내용은 사라집니다."
+
+#: pe/ui/tokens.hpp
+msgid "A file of yours."
+msgstr "직접 넣은 파일."
+
+#: eden_services.cpp
+msgid "A firmware file cannot be read. Dump your firmware again and copy it over."
+msgstr "펌웨어 NCA를 읽을 수 없습니다. 펌웨어를 다시 설치하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "A fixed seed loads the game the same way each time. Typed on the keyboard."
+msgstr "시드를 고정하면 게임을 매번 같은 방식으로 불러옵니다. 키보드로 입력합니다."
+
+#: pe/ui/setup.cpp
+msgid "A game can have a size of its own in Game settings > Console memory."
+msgstr "게임 설정 > 본체 메모리에서 게임마다 크기를 따로 정할 수 있습니다."
+
+#: pe/ui/setup.cpp
+msgid "A game can have its own in Game settings > Video, where a preset is recommended for it."
+msgstr "게임 설정 > 비디오에서 게임마다 따로 정할 수 있으며, 추천 프리셋도 거기에 표시됩니다."
+
+#: eden_home_tiles.cpp
+msgid "A game on a network share cannot start from the PS5 home screen."
+msgstr "네트워크 공유에 있는 게임은 PS5 홈 화면에서 실행할 수 없습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "A game that runs at 60 FPS by itself gets no extra frames at 60 Hz. More than 60 Hz needs a refresh rate of 120 Hz."
+msgstr "원래 60 FPS로 실행되는 게임에는 60 Hz에서 프레임을 추가하지 않습니다. 60 Hz를 넘으려면 주사율 120 Hz가 필요합니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "A game you do not have"
+msgstr "없는 게임"
+
+#: pe/ui/settings_model.cpp
+msgid "A game's last two cores get a CPU core each. Next app start."
+msgstr "게임의 마지막 두 코어에 CPU 코어를 하나씩 배정합니다. 다음 앱 실행부터."
+
+#: pe/ui/tokens.hpp
+msgid "A gentler version."
+msgstr "더 부드러운 버전."
+
+#: pe/ui/job.cpp
+msgid "A job on your games or mods was stopped early. Nothing is lost."
+msgstr "게임이나 모드 작업이 도중에 중단되었습니다. 잃은 것은 없습니다."
+
+#: pe/ui/motion.cpp
+msgid "A longer glide that slows softly into place (Material)."
+msgstr "더 길게 미끄러지다가 부드럽게 멈춥니다(Material)."
+
+#: eden_move.cpp
+msgid "A name has a character that a USB drive can't store. That one is where it was."
+msgstr "USB 드라이브에 저장할 수 없는 문자가 있는 이름이 있습니다. 그 파일은 원래 자리에 있습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "A note at the top right of the game when you earn one."
+msgstr "업적을 달성하면 게임 오른쪽 위에 알림이 뜹니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "A pack is a list of achievements, each with a rule that checks the game's save. It is published without your name."
+msgstr "팩은 업적 목록이며, 업적마다 게임의 세이브 데이터를 확인하는 규칙이 있습니다. 게시할 때 이름은 표시되지 않습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "A pack is published without a name. What you write in it yourself can still give you away: leave out names, nicknames and places."
+msgstr "팩은 이름 없이 게시됩니다. 하지만 직접 쓴 내용으로 누구인지 드러날 수 있으니 이름, 별명, 장소는 쓰지 마세요."
+
+#: pe/ui/packs_draw.cpp
+msgid "A page for a computer or a phone, where a pack can also be put together, changed and deleted."
+msgstr "컴퓨터나 휴대폰용 페이지입니다. 여기에서도 팩을 만들고, 바꾸고, 삭제할 수 있습니다."
+
+#: mod_browser.cpp
+msgid "A part is missing: {0}. Nothing was installed."
+msgstr "빠진 부분이 있습니다: {0}. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/motion.cpp
+msgid "A quick 167 ms glide with a glowing double border (Xbox)."
+msgstr "빛나는 이중 테두리와 함께 167ms 동안 빠르게 미끄러집니다(Xbox)."
+
+#: pe/ui/report_page.cpp
+msgid "A report has no name. What you write in it yourself can still give you away: leave out names, nicknames and places."
+msgstr "보고에는 이름이 없습니다. 그래도 직접 쓴 내용으로 누구인지 드러날 수 있으니 이름, 별명, 장소는 쓰지 마세요."
+
+#: pe/ui/motion.cpp
+msgid "A short, crisp move without a bounce."
+msgstr "튀지 않는 짧고 또렷한 움직임."
+
+#: pe/ui/launcher.cpp
+msgid "A stable version is available"
+msgstr "안정판이 있습니다"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "A tile for every game"
+msgstr "모든 게임에 아이콘"
+
+#: pe/ui/setup.cpp
+msgid "A tile on the PS5 home screen for each of your games, to start it straight from there. New games get one too."
+msgstr "각 게임의 아이콘을 PS5 홈 화면에 만들어 거기에서 바로 실행합니다. 새 게임에도 생깁니다."
+
+#: pe/ui/versions.cpp
+msgid "A version of {0}"
+msgstr "{0}의 다른 버전"
+
+#: pe/ui/launcher.cpp
+msgid "About"
+msgstr "정보"
+
+#: pe/ui/job.cpp
+msgid "about {0} h {1} min"
+msgstr "약 {0}시간 {1}분"
+
+#. About how much less room mods will take once compressed.
+#: pe/ui/job.cpp, pe/ui/space.cpp, space_saver.cpp
+msgid "About {0} less"
+msgstr "약 {0} 감소"
+
+#: pe/ui/job.cpp
+msgid "about {0} min"
+msgstr "약 {0}분"
+
+#. Time left while downloading; {0} is a number of minutes. Keep it short.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "About {0} min left"
+msgstr "약 {0}분 남음"
+
+#. Time left while downloading; {0} is a number of seconds. Keep it short.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "About {0} s left"
+msgstr "약 {0}초 남음"
+
+#. Settings > Accessibility row: the theme's highlight colour. The colours' names (Rose, Ocean...) stay as they are.
+#: pe/ui/settings_model.cpp
+msgid "Accent color"
+msgstr "강조 색상"
+
+#. Label: which folders the app can read.
+#: pe/ui/browse.cpp
+msgid "ACCESS"
+msgstr "접근 권한"
+
+#: pe/ui/settings_model.cpp
+msgid "Accurate"
+msgstr "정확"
+
+#: pe/ui/browse.cpp
+msgid "Achievement lists, by Imp3r1us and ad3333m"
+msgstr "업적 목록: Imp3r1us, ad3333m"
+
+#: pe/ui/achievements.cpp, pe/ui/home.cpp, pe/ui/launcher.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Achievements"
+msgstr "업적"
+
+#: pe/ui/achievements.cpp
+msgid "Achievements are turned off. Turn them on in Settings."
+msgstr "업적이 꺼져 있습니다. 설정에서 켜세요."
+
+#: pe/ui/packs_draw.cpp
+msgid "Achievements made by players"
+msgstr "플레이어가 만든 업적"
+
+#: pe/ui/achievements.cpp
+msgid "Achievements show here once you have played a game that has a list."
+msgstr "업적 목록이 있는 게임을 플레이하면 여기에 업적이 표시됩니다."
+
+#: pe/ui/versions.cpp
+msgid "Add"
+msgstr "추가"
+
+#: pe/ui/settings_model.cpp
+msgid "Add one, change a name or character, hide or delete one."
+msgstr "추가, 이름이나 캐릭터 변경, 숨기기나 삭제를 할 수 있습니다."
+
+#: pe/ui/home.cpp, pe/ui/library.cpp
+msgid "Add to PS5 home screen"
+msgstr "PS5 홈 화면에 추가"
+
+#: pe/ui/library.cpp
+msgid "Add to this game"
+msgstr "이 게임에 추가"
+
+#: pe/ui/user_page_look.cpp
+msgid "Add user"
+msgstr "사용자 추가"
+
+#: pe/ui/library.cpp
+msgid "Add-ons"
+msgstr "추가 콘텐츠"
+
+#: pe/ui/remote.cpp
+msgid "Added to the downloads. Settings, Downloads shows the queue."
+msgstr "다운로드에 추가했습니다. 설정, 다운로드에서 대기열을 볼 수 있습니다."
+
+#: pe/ui/versions.cpp
+msgid "Added {0} version."
+msgstr "버전 {0}개를 추가했습니다."
+
+#: pe/ui/versions.cpp
+msgid "Added {0} versions."
+msgstr "버전 {0}개를 추가했습니다."
+
+#: eden_home_tiles.cpp
+msgid "Added. The game will appear on the PS5 home screen shortly."
+msgstr "추가했습니다. 곧 PS5 홈 화면에 게임이 나타납니다."
+
+#: pe/ui/user_page.cpp
+msgid "Added. The game's own list of users has them now; some games only after they start again."
+msgstr "추가했습니다. 게임의 사용자 목록에도 들어갔습니다. 일부 게임은 다시 시작해야 반영됩니다."
+
+#: pe/ui/versions.cpp
+msgid "Added. The version will appear on the PS5 home screen shortly."
+msgstr "추가했습니다. 곧 PS5 홈 화면에 버전이 나타납니다."
+
+#: pe/ui/setup.cpp
+msgid "Adds calculated frames between a game's own, so movement looks smoother. The game's speed stays the same, and buttons do not react faster."
+msgstr "게임의 원래 프레임 사이에 계산한 프레임을 넣어 움직임이 더 부드럽게 보입니다. 게임 속도는 그대로이며 버튼 반응은 빨라지지 않습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Adds generated frames between a game's own, up to the target rate. Vulkan only."
+msgstr "게임의 원래 프레임 사이에 생성한 프레임을 넣어 목표 주사율까지 올립니다. Vulkan 전용."
+
+#: pe/ui/settings_model.cpp
+msgid "Advanced"
+msgstr "고급"
+
+#: pe/ui/launcher.cpp, pe/ui/settings_page.cpp
+msgid "Advanced options"
+msgstr "고급 옵션"
+
+#: host/fake_services.hpp, space_saver.cpp
+msgid "After that, the game can only be played with its newest update."
+msgstr "그 후에는 최신 업데이트로만 게임을 플레이할 수 있습니다."
+
+#: space_saver.cpp
+msgid "After that, these games can only be played with their newest update."
+msgstr "그 후에는 이 게임들을 최신 업데이트로만 플레이할 수 있습니다."
+
+msgid "After {0} h"
+msgstr "{0}시간 후"
+
+msgid "After {0} min"
+msgstr "{0}분 후"
+
+#: pe/ui/achievement_saves.cpp, pe/ui/mods_browser.cpp
+msgid "All"
+msgstr "전체"
+
+#: pe/ui/versions.cpp
+msgid "All DLC"
+msgstr "모든 DLC"
+
+#: pe/ui/space.cpp
+msgid "All mods"
+msgstr "모든 모드"
+
+#: pe/ui/mods_browser.cpp
+msgid "all of these"
+msgstr "모두 해당"
+
+#: pe/ui/settings_model.cpp
+msgid "All three"
+msgstr "세 가지 모두"
+
+#: pe/ui/settings_model.cpp
+msgid "Always stereo."
+msgstr "항상 스테레오."
+
+#: settings_store.h
+msgid "AMD FSR"
+msgstr "AMD FSR"
+
+#: settings_store.h
+msgid "AMD FSR 3"
+msgstr "AMD FSR 3"
+
+#: pe/ui/settings_model.cpp
+msgid "AMD FSR 3.1"
+msgstr "AMD FSR 3.1"
+
+#: pe/ui/space.cpp
+msgid "An update that comes out later cannot be added to the one file yet."
+msgstr "나중에 나오는 업데이트는 아직 하나로 만든 파일에 추가할 수 없습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "and {0} more"
+msgstr "외 {0}개"
+
+#: eden_services.cpp
+msgid "Another background is shown ({0}). It stays."
+msgstr "다른 배경({0})이 표시되어 있습니다. 그대로 유지됩니다."
+
+#: eden_services.cpp
+msgid "Another card is shown ({0}). It stays."
+msgstr "다른 카드({0})가 표시되어 있습니다. 그대로 유지됩니다."
+
+#: phone_file.cpp
+msgid "Another device uses this page. Start the download on the TV again for a new code."
+msgstr "다른 기기가 이 페이지를 사용 중입니다. TV에서 다운로드를 다시 시작해 새 코드를 받으세요."
+
+#: eden_services.cpp
+msgid "Another language"
+msgstr "다른 언어"
+
+#: pe/ui/pairing.cpp
+msgid "Another pairing is still running."
+msgstr "이미 페어링이 진행 중입니다."
+
+#: pe/ui/user_page.cpp
+msgid "Another user has that name. This one is now {0}."
+msgstr "같은 이름의 사용자가 있습니다. 이 사용자의 이름은 이제 {0}입니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Anti-aliasing"
+msgstr "안티에일리어싱"
+
+#: pe/ui/mods_browser.cpp
+msgid "any of these"
+msgstr "하나라도 해당"
+
+#: pe/ui/mods_browser.cpp
+msgid "Any of these categories"
+msgstr "다음 카테고리 중 하나"
+
+#: pe/ui/setup.cpp
+msgid "Any other folder: Settings > Game files."
+msgstr "다른 폴더: 설정 > 게임 파일."
+
+#: pe/ui/settings_model.cpp
+msgid "App background"
+msgstr "앱 배경"
+
+#: pe/ui/settings_model.cpp
+msgid "Appearance"
+msgstr "외관"
+
+#: pe/ui/achievements.cpp
+msgid "Apr"
+msgstr "4월"
+
+#: pe/ui/browse.cpp, pe/ui/settings_model.cpp
+msgid "Art"
+msgstr "아트"
+
+#: pe/ui/settings_model.cpp
+msgid "Art for your games on Home from iiDB / SteamGridDB (your key), once. Your own: covers/<title ID>-card.jpg"
+msgstr "홈에 있는 게임의 아트를 iiDB / SteamGridDB에서 한 번 가져옵니다(내 키 사용). 직접 넣는 그림: covers/<title ID>-card.jpg"
+
+#: pe/ui/settings_model.cpp
+msgid "Art for your games on Home from iiDB / SteamGridDB, once. Your own: covers/<title ID>-card.jpg"
+msgstr "홈에 있는 게임의 아트를 iiDB / SteamGridDB에서 한 번 가져옵니다. 직접 넣는 그림: covers/<title ID>-card.jpg"
+
+#: eden_services.cpp
+msgid "Art from {0} on SteamGridDB."
+msgstr "SteamGridDB의 {0} 아트입니다."
+
+#: pe/ui/browse.cpp
+msgid "Art of your games on Home, by its community"
+msgstr "홈에 있는 게임의 아트: SteamGridDB 커뮤니티"
+
+#: pe/ui/versions.cpp
+msgid "As installed. Triangle changes it, Square adds another."
+msgstr "설치된 그대로입니다. 세모로 바꾸고, 네모로 하나 더 추가합니다."
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "As one file with its updates"
+msgstr "업데이트와 한 파일로 합칠 때"
+
+#: pe/ui/settings_model.cpp
+msgid "As set up"
+msgstr "설정한 대로"
+
+#. In place of a saving: compressing would not make these mods smaller.
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "As small as it gets"
+msgstr "더 줄일 수 없음"
+
+#. The button mapping has not been changed.
+#: pe/ui/settings_model.cpp
+msgid "As usual"
+msgstr "평소대로"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask which picture to use"
+msgstr "사용할 그림 물어보기"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask who's playing when a game starts from the PS5 home screen"
+msgstr "PS5 홈 화면에서 게임을 시작할 때 누가 플레이하는지 묻기"
+
+#: pe/ui/settings_model.cpp
+msgid "Ask who's playing when the app starts"
+msgstr "앱을 시작할 때 누가 플레이하는지 묻기"
+
+#: pe/ui/pairing.cpp
+msgid "Asking the server for a code..."
+msgstr "서버에 코드를 요청하는 중..."
+
+#: pe/ui/settings_model.cpp
+msgid "Asks before the game opens its save data, whoever plays."
+msgstr "누가 플레이하든 게임이 세이브 데이터를 열기 전에 묻습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Asset storage"
+msgstr "에셋 저장소"
+
+#. A switch. A shader is a small graphics program; keep the word the language's players use for it.
+#: pe/ui/settings_model.cpp
+msgid "Asynchronous shaders"
+msgstr "비동기 셰이더"
+
+#: pe/ui/user_page.cpp
+msgid "At least one user must stay visible."
+msgstr "적어도 한 명의 사용자는 표시되어야 합니다."
+
+msgid "At once"
+msgstr "바로"
+
+#: eden_services.cpp
+msgid "Atmosphere layout"
+msgstr "Atmosphere 구조"
+
+#: pe/ui/settings_model.cpp
+msgid "Audio"
+msgstr "오디오"
+
+#: pe/ui/achievements.cpp
+msgid "Aug"
+msgstr "8월"
+
+#: eden_services.cpp
+msgid "Australia"
+msgstr "호주"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/video_presets.cpp
+msgid "Auto"
+msgstr "자동"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto ({0}, for this game's mods)"
+msgstr "자동({0}, 이 게임의 모드용)"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto ({0}, needed last time)"
+msgstr "자동({0}, 지난번에 필요했음)"
+
+#: pe/ui/settings_model.cpp
+msgid "Auto adds memory when the game runs out."
+msgstr "자동은 게임의 메모리가 모자라면 늘립니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Automatic"
+msgstr "자동"
+
+#: eden_services.cpp
+msgid "Automatic again."
+msgstr "다시 자동입니다."
+
+#. Button hint: go back one screen.
+#: host/components_preview.cpp, pe/ui/achievement_aside.cpp, pe/ui/achievements.cpp, pe/ui/art.cpp, pe/ui/browse.cpp, pe/ui/check.cpp, pe/ui/game_options.cpp, pe/ui/job.cpp, pe/ui/launcher.cpp, pe/ui/library.cpp, pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/packs_draw.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/update.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Back"
+msgstr "뒤로"
+
+#: pe/ui/settings_model.cpp
+msgid "Background"
+msgstr "배경"
+
+#: pe/ui/settings_model.cpp
+msgid "Background art, the video preset, sounds and more."
+msgstr "배경 아트, 비디오 프리셋, 사운드 등."
+
+#: pe/ui/save_sync.cpp
+msgid "Backing up save data"
+msgstr "세이브 데이터 백업 중"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/settings_model.cpp
+msgid "Balanced"
+msgstr "균형"
+
+#: pe/ui/packs_draw.cpp
+msgid "Based on"
+msgstr "기반"
+
+#: pe/ui/settings_model.cpp
+msgid "Before this menu opens. For everyone."
+msgstr "이 메뉴가 열리기 전. 모두에게 적용됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Behind the menus. It is also set for the PS5 home screen, which may show it later."
+msgstr "메뉴 뒤에 표시됩니다. PS5 홈 화면에도 설정되며, 거기에는 나중에 표시될 수 있습니다."
+
+#: pe/ui/update.cpp
+msgid "Beta"
+msgstr "베타"
+
+#. An upscaling filter.
+#: settings_store.h
+msgid "Bicubic"
+msgstr "바이큐빅"
+
+#. An upscaling filter.
+#: settings_store.h
+msgid "Bilinear"
+msgstr "바이리니어"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Blades"
+msgstr "부챗살"
+
+#: eden_services.cpp
+msgid "Both change the game file {0}. With both on, only {1}'s is used."
+msgstr "둘 다 게임 파일 {0}을(를) 바꿉니다. 둘 다 켜면 {1}의 것만 사용됩니다."
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Both change the same part of the game's code."
+msgstr "둘 다 게임 코드의 같은 부분을 바꿉니다."
+
+#: eden_services.cpp
+msgid "Both replace the program file {0}. With both on, only {1}'s is used."
+msgstr "둘 다 프로그램 파일 {0}을(를) 교체합니다. 둘 다 켜면 {1}의 것만 사용됩니다."
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Both write to the same place in the game's memory."
+msgstr "둘 다 게임 메모리의 같은 위치에 씁니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Bottom left"
+msgstr "왼쪽 아래"
+
+#: pe/ui/settings_model.cpp
+msgid "Bottom right"
+msgstr "오른쪽 아래"
+
+#: pe/ui/tokens.hpp
+msgid "Bright and bouncy."
+msgstr "밝고 통통 튀는 느낌."
+
+#. Button hint: move through the list.
+#: pe/ui/browse.cpp, pe/ui/multiplayer.cpp
+msgid "Browse"
+msgstr "이동"
+
+#: pe/ui/multiplayer.cpp
+msgid "Browse the public directory and choose a room."
+msgstr "공개 목록을 둘러보고 방을 선택하세요."
+
+#: eden_services.cpp
+msgid "Built for a version of the game that is not installed"
+msgstr "설치되지 않은 게임 버전용으로 만들어졌습니다"
+
+#: eden_services.cpp
+msgid "Built for {0} of the game, you have {1}"
+msgstr "게임의 {0}용으로 만들어졌고, 내 버전은 {1}입니다"
+
+#: pe/ui/settings_model.cpp
+msgid "Built in."
+msgstr "기본 제공."
+
+#: pe/ui/settings_model.cpp
+msgid "Built in. The default."
+msgstr "기본 제공. 기본값입니다."
+
+#: pe/ui/browse.cpp
+msgid "Built on"
+msgstr "기반"
+
+#: pe/ui/browse.cpp
+msgid "BUILT ON"
+msgstr "기반"
+
+#. Which controller button presses each of the game's buttons.
+#: pe/ui/game_options.cpp, pe/ui/settings_model.cpp
+msgid "Button mapping"
+msgstr "버튼 배치"
+
+#: pe/ui/report_page.cpp
+msgid "By itself, now and after later crashes."
+msgstr "지금과 다음 충돌 뒤에 자동으로 보냅니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "By name"
+msgstr "이름순"
+
+#: pe/ui/mods_browser.cpp, pe/ui/settings_model.cpp
+msgid "by {0}"
+msgstr "제작: {0}"
+
+#: pe/ui/tokens.hpp
+msgid "Calm and steady."
+msgstr "차분하고 안정적인 느낌."
+
+#: pe/ui/tokens.hpp
+msgid "Calm Hi-Tech Smile"
+msgstr "Calm Hi-Tech Smile"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Can you still earn this one?"
+msgstr "이 업적을 아직 달성할 수 있나요?"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Can't be earned any more"
+msgstr "더 이상 달성할 수 없음"
+
+#: pe/ui/library.cpp
+msgid "Can't be on together with {0}"
+msgstr "{0}과(와) 함께 켤 수 없음"
+
+#: pe/ui/achievements.cpp
+msgid "Can't earn it"
+msgstr "달성할 수 없음"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Can't you earn this one any more?"
+msgstr "이 업적은 이제 달성할 수 없나요?"
+
+#: host/components_preview.cpp, mod_browser.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "Cancel"
+msgstr "취소"
+
+#: pe/ui/library.cpp, pe/ui/remote.cpp
+msgid "Cancel download"
+msgstr "다운로드 취소"
+
+#: pe/ui/job.cpp
+msgid "Cancel this?"
+msgstr "취소할까요?"
+
+#: mod_browser.cpp
+msgid "Cancelled. Nothing was installed."
+msgstr "취소했습니다. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/update.cpp
+msgid "Cancelling"
+msgstr "취소하는 중"
+
+#: eden_services.cpp
+msgid "Cannot read firmware/ in {0}. Copy the unpacked firmware files (.nca) there."
+msgstr "{0}의 firmware/를 읽을 수 없습니다. 추출한 펌웨어 NCA를 설치하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Card"
+msgstr "카드"
+
+#: host/components_preview.cpp, pe/ui/settings_page.cpp
+msgid "Categories"
+msgstr "카테고리"
+
+#: host/components_preview.cpp, pe/ui/mods_browser.cpp
+msgid "Category"
+msgstr "카테고리"
+
+#. Button hint: change the highlighted setting.
+#: pe/ui/game_options.cpp, pe/ui/mods_browser.cpp, pe/ui/report_page.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Change"
+msgstr "변경"
+
+#: pe/ui/save_sync.cpp
+msgid "Change nothing"
+msgstr "변경하지 않음"
+
+#. The button mapping has been changed.
+#: pe/ui/settings_model.cpp
+msgid "Changed"
+msgstr "변경됨"
+
+#: pe/ui/settings_model.cpp
+msgid "Changed for this game. Only Auto adds memory when a game runs out."
+msgstr "이 게임에 맞게 바꿨습니다. 게임의 메모리가 모자랄 때 늘리는 것은 자동뿐입니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Changed for this game. Your setting: {0}"
+msgstr "이 게임에 맞게 바꿨습니다. 내 설정: {0}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Changed rules: {0}"
+msgstr "바뀐 규칙: {0}"
+
+#: pe/ui/user_page_look.cpp
+msgid "Character"
+msgstr "캐릭터"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Character on Home"
+msgstr "홈의 캐릭터"
+
+#. What a mod is made of: cheat codes.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/mods_header.cpp
+msgid "Cheats"
+msgstr "치트"
+
+#: pe/ui/check.cpp
+msgid "Check files automatically"
+msgstr "파일 자동 검사"
+
+#: pe/ui/update.cpp
+msgid "Check for updates now"
+msgstr "지금 업데이트 확인"
+
+#: pe/ui/check.cpp
+msgid "Check now"
+msgstr "지금 검사"
+
+#: pe/ui/pairing.cpp
+msgid "Check that it shows this same code, then approve."
+msgstr "그곳의 코드가 이 코드와 같은지 확인하고 승인하세요."
+
+#: pe/ui/library.cpp
+msgid "Checking for clashes..."
+msgstr "충돌을 확인하는 중..."
+
+#: pe/ui/remote.cpp
+msgid "Checking the game files {0}"
+msgstr "게임 파일 확인 중 {0}"
+
+#: pe/ui/remote.cpp
+msgid "Checking {0}"
+msgstr "확인 중 {0}"
+
+#: pe/ui/update.cpp
+msgid "Checking..."
+msgstr "확인하는 중..."
+
+#: eden_services.cpp
+msgid "China"
+msgstr "중국"
+
+#: settings_store.h
+msgid "Chinese (Simplified)"
+msgstr "중국어(간체)"
+
+#: settings_store.h
+msgid "Chinese (Traditional)"
+msgstr "중국어(번체)"
+
+#. Button hint: choose the highlighted language.
+#: pe/ui/achievement_aside.cpp, pe/ui/achievements.cpp, pe/ui/art.cpp, pe/ui/art_question.cpp, pe/ui/browse.cpp, pe/ui/check.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Choose"
+msgstr "선택"
+
+#: pe/ui/user_page_look.cpp
+msgid "Choose a character"
+msgstr "캐릭터 선택"
+
+#: pe/ui/art.cpp
+msgid "Choose a JPEG or PNG picture, up to 20 MB: a wide picture with the game's name."
+msgstr "20 MB 이하의 JPEG 또는 PNG 그림을 선택하세요. 게임 이름이 들어간 가로로 넓은 그림이 좋습니다."
+
+#: pe/ui/art.cpp
+msgid "Choose a JPEG or PNG picture, up to 20 MB: wide art without text works best."
+msgstr "20 MB 이하의 JPEG 또는 PNG 그림을 선택하세요. 글자 없는 가로로 넓은 아트가 가장 좋습니다."
+
+#: pe/ui/versions.cpp
+msgid "Choose a version"
+msgstr "버전 선택"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose Home music or Menu music first."
+msgstr "먼저 홈 음악이나 메뉴 음악을 선택하세요."
+
+#: pe/ui/home.cpp
+msgid "Choose its art in Game settings > Art"
+msgstr "게임 설정 > 아트에서 아트를 선택하세요"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Choose one"
+msgstr "하나를 선택하세요"
+
+#: pe/ui/launcher.cpp
+msgid "Choose Stable in Settings > Updates."
+msgstr "설정 > 업데이트에서 안정판을 선택하세요."
+
+#: phone_file.cpp
+msgid "Choose the downloaded file"
+msgstr "다운로드한 파일 선택"
+
+#: pe/ui/browse.cpp
+msgid "Choose the folder that holds your keys, firmware and games"
+msgstr "키, 펌웨어, 게임이 들어 있는 폴더를 선택하세요"
+
+#: pe/ui/browse.cpp
+msgid "Choose the language games use"
+msgstr "게임에서 사용할 언어를 선택하세요"
+
+#: pe/ui/settings_model.cpp
+msgid "Choose the SteamGridDB game first."
+msgstr "먼저 SteamGridDB의 게임을 선택하세요."
+
+#: pe/ui/settings_page.cpp
+msgid "Choose what goes back to its default."
+msgstr "기본값으로 되돌릴 항목을 선택하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Choose, add, edit or remove the ways to start this game."
+msgstr "이 게임을 시작하는 방법을 선택, 추가, 편집, 삭제합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Chosen by you ({0}). It stays until you reset."
+msgstr "직접 고른 것입니다({0}). 초기화할 때까지 유지됩니다."
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp
+msgid "Circle"
+msgstr "동그라미"
+
+#: pe/ui/theme.cpp, pe/ui/tokens.hpp
+msgid "Classic"
+msgstr "클래식"
+
+#: pe/ui/browse.cpp
+msgid "Classic interface sounds"
+msgstr "클래식 인터페이스 효과음"
+
+#: pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/setup.cpp, pe/ui/update.cpp
+msgid "Close"
+msgstr "닫기"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Closest to done"
+msgstr "달성에 가까운 순"
+
+#: mod_fetcher.cpp
+msgid "Closing the browser..."
+msgstr "브라우저를 닫는 중..."
+
+#: phone_file.cpp
+msgid "Come back here and send it to the PS5"
+msgstr "여기로 돌아와 PS5로 보내세요"
+
+#: pe/ui/setup.cpp
+msgid "Coming from another emulator?"
+msgstr "다른 에뮬레이터를 쓰셨나요?"
+
+#: pe/ui/settings_model.cpp
+msgid "Compact shader memory"
+msgstr "셰이더 메모리 절약"
+
+#. A switch: the program code a game used in earlier sessions is prepared (compiled) while the game starts. Keep it short.
+#: pe/ui/settings_model.cpp
+msgid "Compile ahead"
+msgstr "미리 컴파일"
+
+#: pe/ui/space.cpp
+msgid "Compress"
+msgstr "압축"
+
+#: pe/ui/space.cpp
+msgid "Compress all mods"
+msgstr "모든 모드 압축"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Compress mods"
+msgstr "모드 압축"
+
+#: pe/ui/settings_model.cpp
+msgid "Compress new mods"
+msgstr "새 모드 압축"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Confirmed"
+msgstr "확인됨"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connect using a room address, port and password."
+msgstr "방 주소, 포트, 비밀번호로 연결합니다."
+
+#: pe/ui/home.cpp, pe/ui/multiplayer.cpp, pe/ui/settings_model.cpp
+msgid "Connected"
+msgstr "연결됨"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connecting..."
+msgstr "연결하는 중..."
+
+#: pe/ui/multiplayer.cpp
+msgid "Connection failed"
+msgstr "연결 실패"
+
+#: pe/ui/multiplayer.cpp
+msgid "Connection problem"
+msgstr "연결 문제"
+
+#: pe/ui/space.cpp
+msgid "Console"
+msgstr "본체"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Console memory"
+msgstr "본체 메모리"
+
+#: pe/ui/settings_model.cpp
+msgid "Console mode"
+msgstr "본체 모드"
+
+#: pe/ui/job.cpp
+msgid "Continue"
+msgstr "계속"
+
+#: pe/ui/settings_model.cpp
+msgid "Controller type"
+msgstr "컨트롤러 유형"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Controls"
+msgstr "조작"
+
+#: pe/ui/settings_model.cpp
+msgid "Converts textures once and keeps them: faster loads."
+msgstr "텍스처를 한 번만 변환해 보관합니다. 로딩이 빨라집니다."
+
+#: pe/ui/library.cpp
+msgid "Copy a cheat file to {0}. The file needs exactly this name."
+msgstr "치트 파일을 {0}에 복사하세요. 파일 이름이 정확히 같아야 합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Copy a save in"
+msgstr "세이브 데이터 가져오기"
+
+#: pe/ui/versions.cpp
+msgid "Copy DLC files to {0}/updates."
+msgstr "DLC 파일을 {0}/updates에 복사하세요."
+
+#: pe/ui/versions.cpp
+msgid "Copy each mod's folder to {0}/mods (as mods/<title ID>/<mod>/ or as packed for Atmosphere). Mods without a game are added in Game settings, Mods and cheats."
+msgstr "각 모드의 폴더를 {0}/mods에 복사하세요(mods/<title ID>/<mod>/ 형태 또는 Atmosphere용 패키지 그대로). 게임이 없는 모드는 게임 설정, 모드 및 치트에서 추가합니다."
+
+#: pe/ui/versions.cpp
+msgid "Copy each mod's folder to {0}/mods."
+msgstr "각 모드의 폴더를 {0}/mods에 복사하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Copy in or out"
+msgstr "가져오기와 내보내기"
+
+#: pe/ui/settings_model.cpp
+msgid "Copy the save out"
+msgstr "세이브 데이터 내보내기"
+
+#: pe/ui/browse.cpp
+msgid "Copy the unpacked firmware files (.nca) into the firmware folder shown above, then restart the app."
+msgstr "압축을 푼 펌웨어 파일(.nca)을 위에 표시된 firmware 폴더에 복사한 다음 앱을 다시 시작하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Copy this game's save out, or another one in."
+msgstr "이 게임의 세이브 데이터를 내보내거나 다른 것을 가져옵니다."
+
+#: pe/ui/versions.cpp
+msgid "Copy update and DLC files (.nsp or .xci) to {0}/updates. They are found when the Library is read again."
+msgstr "업데이트와 DLC 파일(.nsp 또는 .xci)을 {0}/updates에 복사하세요. 라이브러리를 다시 읽을 때 인식됩니다."
+
+#: pe/ui/setup.cpp
+msgid "Copy your keys and firmware"
+msgstr "키와 펌웨어 복사"
+
+#: pe/ui/setup.cpp
+msgid "Copy your saves"
+msgstr "세이브 데이터 복사"
+
+#: pe/ui/remote.cpp
+msgid "Could not cancel the download."
+msgstr "다운로드를 취소할 수 없습니다."
+
+#: pe/ui/pairing.cpp
+msgid "Could not change save-sync.json."
+msgstr "save-sync.json을 변경할 수 없습니다."
+
+#: pe/ui/update.cpp
+msgid "Could not check"
+msgstr "확인할 수 없음"
+
+#: pe/ui/multiplayer.cpp
+msgid "Could not connect, or could not save the settings."
+msgstr "연결을 시작하거나 설정을 저장할 수 없습니다."
+
+#: pe/ui/library.cpp
+msgid "Could not create the folder. Check that the game files folder can be written to."
+msgstr "폴더를 만들지 못했습니다. 게임 파일 폴더에 쓸 수 있는지 확인하세요."
+
+#: pe/ui/library.cpp
+msgid "Could not delete the game."
+msgstr "게임을 삭제할 수 없습니다."
+
+#: eden_one_file.cpp, eden_services.cpp
+msgid "Could not delete {0}."
+msgstr "{0}을(를) 삭제할 수 없습니다."
+
+#: pe/ui/library.cpp
+msgid "Could not remove it. Please try again."
+msgstr "제거하지 못했습니다. 다시 시도해 주세요."
+
+#: pe/ui/launcher.cpp, pe/ui/report_page.cpp
+msgid "Could not save settings. Please try again."
+msgstr "설정을 저장하지 못했습니다. 다시 시도해 주세요."
+
+#: pe/ui/browse.cpp
+msgid "Could not save the folder. Please try again."
+msgstr "폴더를 저장하지 못했습니다. 다시 시도해 주세요."
+
+#: mod_browser.cpp
+msgid "Could not save the mod. Check that the game files folder can be written to."
+msgstr "모드를 저장하지 못했습니다. 게임 파일 폴더에 쓸 수 있는지 확인하세요."
+
+#: eden_home_tiles.cpp, eden_services.cpp, pe/ui/browse.cpp, pe/ui/game_options.cpp, pe/ui/library.cpp, pe/ui/profiles.cpp, pe/ui/settings_model.cpp, pe/ui/user_page.cpp, pe/ui/versions.cpp
+msgid "Could not save. Please try again."
+msgstr "저장하지 못했습니다. 다시 시도해 주세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Covers folder"
+msgstr "covers 폴더"
+
+#: pe/ui/settings_model.cpp
+msgid "CPU"
+msgstr "CPU"
+
+#: pe/ui/report_page.cpp
+msgid "Crashes"
+msgstr "충돌함"
+
+#. The DualSense button labelled CREATE: keep the label if the language's players do.
+#: pe/ui/game_options.cpp
+msgid "Create"
+msgstr "CREATE"
+
+#. Button hint: make the folder a game's mods go in.
+#: pe/ui/library.cpp
+msgid "Create the folder"
+msgstr "폴더 만들기"
+
+#. {0} is a folder.
+#: pe/ui/library.cpp
+msgid "Created {0}. Copy each mod's folder into it."
+msgstr "{0}을(를) 만들었습니다. 각 모드의 폴더를 그 안에 복사하세요."
+
+#: pe/ui/launcher.cpp
+msgid "Credits"
+msgstr "크레딧"
+
+#: pe/ui/tokens.hpp
+msgid "Crisp clicks and bright chimes."
+msgstr "또렷한 클릭음과 밝은 차임."
+
+#. A DualSense button (the X-shaped one). Name the shape, not the letter.
+#: pe/ui/game_options.cpp
+msgid "Cross"
+msgstr "엑스"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Current"
+msgstr "현재"
+
+#: pe/ui/settings_model.cpp, pe/ui/video_presets.cpp
+msgid "Custom"
+msgstr "사용자 지정"
+
+#: pe/ui/browse.cpp
+msgid "Cylinder Two and Cylinder Four, edited"
+msgstr "Cylinder Two와 Cylinder Four(편집판)"
+
+#: pe/ui/tokens.hpp
+msgid "Cylinders"
+msgstr "실린더"
+
+#: pe/ui/look_row.cpp
+msgid "Darker colors"
+msgstr "더 어두운 색"
+
+#: pe/ui/achievements.cpp
+msgid "Dec"
+msgstr "12월"
+
+#: pe/ui/settings_model.cpp
+msgid "Dedicated game cores"
+msgstr "게임 전용 코어"
+
+#: pe/ui/setup.cpp
+msgid "Default"
+msgstr "기본값"
+
+#: pe/ui/browse.cpp
+msgid "Default folder"
+msgstr "기본 폴더"
+
+#: pe/ui/browse.cpp
+msgid "Default folder saved. Reopen {app} to use it."
+msgstr "기본 폴더를 저장했습니다. {app}를 다시 열면 적용됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Delete"
+msgstr "삭제"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete #{0} from the marketplace?"
+msgstr "마켓플레이스에서 #{0}을(를) 삭제할까요?"
+
+#: pe/ui/settings_model.cpp
+msgid "Delete from this console"
+msgstr "이 본체에서 삭제"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete it"
+msgstr "삭제"
+
+#: pe/ui/packs_draw.cpp
+msgid "Delete it from the marketplace"
+msgstr "마켓플레이스에서 삭제"
+
+#: pe/ui/space.cpp
+msgid "Delete the old files"
+msgstr "이전 파일 삭제"
+
+#: pe/ui/space.cpp
+msgid "Delete the old files of this game first."
+msgstr "먼저 이 게임의 이전 파일을 삭제하세요."
+
+#: pe/ui/space.cpp
+msgid "Delete the one file instead"
+msgstr "대신 하나로 만든 파일 삭제"
+
+#: pe/ui/user_page_look.cpp
+msgid "Delete user"
+msgstr "사용자 삭제"
+
+#: eden_one_file.cpp, eden_services.cpp
+msgid "Deleted 1 file ({0}). Save data and settings are kept."
+msgstr "파일 1개를 삭제했습니다({0}). 세이브 데이터와 설정은 유지됩니다."
+
+#: pe/ui/packs.cpp
+msgid "Deleted from the marketplace. Players who have it keep it."
+msgstr "마켓플레이스에서 삭제했습니다. 이미 받은 플레이어는 계속 가지고 있습니다."
+
+#: eden_one_file.cpp, eden_services.cpp, host/fake_services.cpp
+msgid "Deleted {1} files ({0}). Save data and settings are kept."
+msgstr "파일 {1}개를 삭제했습니다({0}). 세이브 데이터와 설정은 유지됩니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Deleting…"
+msgstr "삭제하는 중…"
+
+#: pe/ui/settings_model.cpp
+msgid "Detailed logging"
+msgstr "상세 로그"
+
+#: pe/ui/settings_model.cpp
+msgid "Diagnostics"
+msgstr "진단"
+
+#: pe/ui/mods_browser.cpp
+msgid "Direct file"
+msgstr "직접 파일"
+
+#: pe/ui/settings_model.cpp
+msgid "Direct renderer"
+msgstr "다이렉트 렌더러"
+
+#: pe/ui/versions.cpp
+msgid "DLC"
+msgstr "DLC"
+
+#: pe/ui/check.cpp
+msgid "Do not tell me again"
+msgstr "다시 알리지 않기"
+
+#: pe/ui/job.cpp
+msgid "Do this when you have time."
+msgstr "시간이 있을 때 하세요."
+
+#: pe/ui/setup.cpp
+msgid "Do you want square pictures or a wide banner for the game you are on?"
+msgstr "선택한 게임을 정사각형 이미지로 표시할까요, 넓은 배너로 표시할까요?"
+
+#. Console mode: the console as if connected to a TV. Keep it short (about 9 letters).
+#: pe/ui/home.cpp, pe/ui/settings_model.cpp
+msgid "Docked"
+msgstr "TV 모드"
+
+#: pe/ui/settings_model.cpp
+msgid "Docked draws for a TV, handheld for the Switch's own small screen."
+msgstr "TV 모드는 TV에 맞게, 휴대 모드는 Switch 자체의 작은 화면에 맞게 그립니다."
+
+#: pe/ui/report_page.cpp
+msgid "Does not start"
+msgstr "시작되지 않음"
+
+#: pe/ui/settings_model.cpp
+msgid "Doesn't clear memory a game never uses. Next app start."
+msgstr "게임이 한 번도 쓰지 않는 메모리는 지우지 않습니다. 다음 앱 실행부터."
+
+#: pe/ui/job.cpp
+msgid "Don't ask again"
+msgstr "다시 묻지 않기"
+
+#: host/fake_services.hpp, mod_browser.cpp
+msgid "Don't download"
+msgstr "다운로드 안 함"
+
+#: pe/ui/mods_browser.cpp
+msgid "Don't install"
+msgstr "설치 안 함"
+
+#: pe/ui/space.cpp
+msgid "Don't move this one"
+msgstr "이 파일은 옮기지 않기"
+
+#: eden_move.cpp, host/fake_services.hpp
+msgid "Don't unplug the drive until this is finished."
+msgstr "끝날 때까지 드라이브를 뽑지 마세요."
+
+#: pe/ui/job.cpp
+msgid "Don't use the PS5 for anything else until it is finished."
+msgstr "끝날 때까지 PS5를 다른 용도로 사용하지 마세요."
+
+#: pe/ui/art.cpp, pe/ui/pairing.cpp, pe/ui/setup.cpp
+msgid "Done"
+msgstr "완료"
+
+#: space_saver.cpp
+msgid "Done. {0} more is free now."
+msgstr "완료되었습니다. 여유 공간이 {0} 늘었습니다."
+
+#: host/fake_services.hpp, mod_browser.cpp, pe/ui/library.cpp, pe/ui/remote.cpp
+msgid "Download"
+msgstr "다운로드"
+
+#: pe/ui/library.cpp
+msgid "Download and play"
+msgstr "다운로드 후 플레이"
+
+#: pe/ui/remote.cpp
+msgid "Download cancelled."
+msgstr "다운로드를 취소했습니다."
+
+#: pe/ui/remote.cpp
+msgid "Download failed"
+msgstr "다운로드 실패"
+
+#: pe/ui/remote.cpp
+msgid "Download from"
+msgstr "다운로드할 소스"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Download game art"
+msgstr "게임 아트 다운로드"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Download here"
+msgstr "여기에서 다운로드"
+
+#: pe/ui/remote.cpp
+msgid "Download in the background"
+msgstr "백그라운드에서 다운로드"
+
+#: phone_file.cpp
+msgid "Download it from {0}"
+msgstr "{0}에서 다운로드"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Download it with your phone"
+msgstr "휴대폰으로 다운로드"
+
+#. {0} is a size such as 36.4 MB.
+#: pe/ui/update.cpp
+msgid "Download size: {0}"
+msgstr "다운로드 크기: {0}"
+
+#: pe/ui/library.cpp
+msgid "Download the game to change its settings."
+msgstr "설정을 변경하려면 게임을 다운로드하세요."
+
+#: pe/ui/mods_browser.cpp
+msgid "Downloaded"
+msgstr "다운로드됨"
+
+#: pe/ui/settings_model.cpp
+msgid "Downloaded game"
+msgstr "다운로드한 게임"
+
+#: pe/ui/update.cpp
+msgid "Downloading"
+msgstr "다운로드 중"
+
+#: pe/ui/remote.cpp
+msgid "Downloading {0}"
+msgstr "다운로드 중 {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "Downloading... {0} of {1}"
+msgstr "다운로드 중... {0} / {1}"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "Downloads"
+msgstr "다운로드"
+
+#: pe/ui/remote.cpp
+msgid "Downloads need an FTP server running on the console, on port {0}."
+msgstr "다운로드하려면 본체의 포트 {0}에서 FTP 서버가 실행 중이어야 합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Draws on the console's GPU directly: much faster. Next app start."
+msgstr "본체의 GPU에 직접 그려 훨씬 빠릅니다. 다음 앱 실행부터."
+
+#: pe/ui/settings_model.cpp
+msgid "Draws the menu's small text larger."
+msgstr "메뉴의 작은 글자를 더 크게 표시합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Dual Joy-Cons"
+msgstr "Joy-Con 2개"
+
+#: pe/ui/settings_model.cpp
+msgid "During a game: Touchpad + L1 ends it, Touchpad + R1 shows the FPS overlay."
+msgstr "게임 중: 터치패드 + L1은 게임 종료, 터치패드 + R1은 FPS 표시."
+
+#: settings_store.h
+msgid "Dutch"
+msgstr "네덜란드어"
+
+#: pe/ui/versions.cpp
+msgid "Each DLC on or off for this version."
+msgstr "이 버전에서 DLC를 각각 켜고 끕니다."
+
+#: pe/ui/versions.cpp
+msgid "Each mod already has a version with this update."
+msgstr "모든 모드에 이 업데이트를 쓰는 버전이 이미 있습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Each mod on or off for this game."
+msgstr "이 게임의 모드를 각각 켜고 끕니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Each plays as you choose it."
+msgstr "선택하면 해당 소리가 재생됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Each server's address and exported folder, typed on the keyboard."
+msgstr "각 서버의 주소와 내보낸 폴더를 키보드로 입력합니다."
+
+#: pe/ui/pairing.cpp
+msgid "Each user can keep save data on a server, in their own account there. Press Cross to pair a user. No typing: you sign in on your phone."
+msgstr "사용자마다 서버의 자기 계정에 세이브 데이터를 보관할 수 있습니다. 엑스를 눌러 사용자를 페어링하세요. 입력할 필요 없이 휴대폰으로 로그인합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Each user's save data on a server, synced before and after a game."
+msgstr "사용자마다 세이브 데이터를 서버에 두고, 게임 전후에 동기화합니다."
+
+#: pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp
+msgid "Earned"
+msgstr "달성함"
+
+#: pe/ui/settings_model.cpp
+msgid "Earned by playing. Each game's list is in Achievements."
+msgstr "플레이해서 달성합니다. 게임별 목록은 업적에 있습니다."
+
+#: pe/ui/achievement_saves.cpp
+msgid "Earned first"
+msgstr "달성한 것 먼저"
+
+#. A button hint: opens the keyboard to type a number. One short word, and not the word used for Change.
+#: pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Edit"
+msgstr "편집"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Emo"
+msgstr "이모"
+
+#: pe/ui/motion.cpp
+msgid "Emphasized"
+msgstr "강조"
+
+#: pe/ui/setup.cpp
+msgid "Emulator"
+msgstr "에뮬레이터"
+
+#: eden_services.cpp
+msgid "Encrypted game: needs keys and firmware"
+msgstr "암호화된 게임: 키와 펌웨어가 필요합니다"
+
+#: settings_store.h
+msgid "English (UK)"
+msgstr "영어(영국)"
+
+#: host/fake_services.cpp, settings_store.h
+msgid "English (US)"
+msgstr "영어(미국)"
+
+#. Shown when what was typed for the RNG seed is not such a number.
+#: pe/ui/game_options.cpp
+msgid "Enter a number between 0 and 4294967295."
+msgstr "0에서 4294967295 사이의 숫자를 입력하세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Enter a UDP port between 1 and 65535."
+msgstr "1에서 65535 사이의 UDP 포트를 입력하세요."
+
+#: pe/ui/remote.cpp
+msgid "Estimating the time"
+msgstr "남은 시간 계산 중"
+
+#: eden_services.cpp
+msgid "Europe"
+msgstr "유럽"
+
+#: pe/ui/settings_model.cpp
+msgid "Every game"
+msgstr "모든 게임"
+
+#: pe/ui/setup.cpp
+msgid "Every game is on Auto: it gets the memory it needs, and more when it or its mods need it. There is nothing to set."
+msgstr "모든 게임이 자동입니다. 필요한 메모리를 주고, 게임이나 모드에 더 필요하면 늘립니다. 설정할 것은 없습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Every shortcut. Some games break."
+msgstr "모든 편법을 사용합니다. 일부 게임은 문제가 생깁니다."
+
+#: pe/ui/browse.cpp
+msgid "Everyone else is listed in THIRD_PARTY_NOTICES.md, beside the source code."
+msgstr "그 밖의 모든 분은 소스 코드 옆의 THIRD_PARTY_NOTICES.md에 있습니다."
+
+#: pe/ui/space.cpp
+msgid "Everything of this game"
+msgstr "이 게임의 모든 것"
+
+#: pe/ui/space.cpp
+msgid "Everything of this game is there already."
+msgstr "이 게임의 모든 것이 이미 그곳에 있습니다."
+
+#. {0} is a folder.
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Exported to {0}."
+msgstr "{0}에 내보냈습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Extra debug messages in a game's logs."
+msgstr "게임 로그에 추가 디버그 메시지를 남깁니다."
+
+#: mod_browser.cpp
+msgid "Failed GameBanana's checks"
+msgstr "GameBanana의 검사에 통과하지 못함"
+
+#: mod_browser.cpp
+msgid "Failed Nexus Mods' checks"
+msgstr "Nexus Mods의 검사에 통과하지 못함"
+
+#: pe/ui/settings_model.cpp
+msgid "Faithful"
+msgstr "충실"
+
+#: pe/ui/settings_model.cpp
+msgid "Faithful: as the game intends. Stronger: boosts weak vibration."
+msgstr "충실: 게임이 의도한 그대로. 더 강하게: 약한 진동을 키웁니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Fan"
+msgstr "부채"
+
+#: pe/ui/tokens.hpp
+msgid "Fantasy landscape"
+msgstr "환상의 풍경"
+
+#. A switch: the emulated processor's floating-point math is less exact and faster. CPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Faster CPU emulation"
+msgstr "더 빠른 CPU 에뮬레이션"
+
+#. A switch: memory transfers to the emulated graphics processor are less exact and faster. DMA is a name (unchanged).
+#: pe/ui/settings_model.cpp
+msgid "Faster DMA"
+msgstr "더 빠른 DMA"
+
+#: pe/ui/settings_model.cpp
+msgid "Faster GPU and CPU emulation."
+msgstr "더 빠른 GPU 및 CPU 에뮬레이션."
+
+#. A switch: the emulated graphics processor is less exact and faster. GPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Faster GPU emulation"
+msgstr "더 빠른 GPU 에뮬레이션"
+
+#: pe/ui/settings_model.cpp
+msgid "Faster or more exact, for every game."
+msgstr "모든 게임을 더 빠르게 또는 더 정확하게."
+
+#: pe/ui/settings_model.cpp
+msgid "Fastest"
+msgstr "가장 빠름"
+
+#: pe/ui/mods_browser.cpp
+msgid "Featured"
+msgstr "추천"
+
+#: pe/ui/achievements.cpp
+msgid "Feb"
+msgstr "2월"
+
+#: pe/ui/settings_model.cpp
+msgid "Fewer memory checks: textures can be stale."
+msgstr "메모리 확인을 줄입니다. 텍스처가 갱신되지 않을 수 있습니다."
+
+#: pe/ui/library.cpp
+msgid "File"
+msgstr "파일"
+
+#: pe/ui/mods_browser.cpp
+msgid "File page"
+msgstr "파일 페이지"
+
+#. What a mod is made of: files that replace the game's own.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/mods_browser.cpp
+msgid "Files"
+msgstr "파일"
+
+#: pe/ui/mods_browser.cpp
+msgid "Files and sources"
+msgstr "파일과 소스"
+
+#: file_checker.cpp
+msgid "Files of this mod are cut off or damaged: {0}"
+msgstr "이 모드의 파일이 잘렸거나 손상되었습니다: {0}"
+
+#: pe/ui/achievements.cpp
+msgid "Filter"
+msgstr "필터"
+
+#: pe/ui/mods_browser.cpp
+msgid "Filters"
+msgstr "필터"
+
+#: pe/ui/library.cpp, pe/ui/setup.cpp
+msgid "Find mods"
+msgstr "모드 찾기"
+
+#: pe/ui/job.cpp
+msgid "Finish the stopped job"
+msgstr "중단된 작업 마치기"
+
+#: pe/ui/browse.cpp
+msgid "FIRMWARE"
+msgstr "펌웨어"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Firmware ready"
+msgstr "펌웨어 준비됨"
+
+#: pe/ui/report_page.cpp
+msgid "First choose how it runs."
+msgstr "먼저 작동 상태를 고르세요."
+
+#: pe/ui/mods_browser.cpp
+msgid "Fits your version"
+msgstr "내 버전에 맞음"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "Fits {0}"
+msgstr "{0}에 맞음"
+
+#: pe/ui/check.cpp
+msgid "Fix it"
+msgstr "수정"
+
+#: pe/ui/check.cpp
+msgid "Fix what can be fixed"
+msgstr "고칠 수 있는 것 수정"
+
+#: file_checker.cpp
+msgid "Fixed: {0}"
+msgstr "수정됨: {0}"
+
+#: pe/ui/motion.cpp
+msgid "Fluent"
+msgstr "Fluent"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Focus glint"
+msgstr "포커스 반짝임"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Focus motion"
+msgstr "포커스 움직임"
+
+#: pe/ui/browse.cpp
+msgid "FOLDERS"
+msgstr "폴더"
+
+#: pe/ui/settings_model.cpp
+msgid "Follow what you earn while you play."
+msgstr "플레이하면서 달성한 것을 확인하세요."
+
+#. A kind of setting that this game takes from the launcher's Settings menu.
+#: pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Follows Settings"
+msgstr "설정을 따름"
+
+#: pe/ui/game_options.cpp
+msgid "For every controller. A game can have its own."
+msgstr "모든 컨트롤러에 적용됩니다. 게임마다 따로 정할 수 있습니다."
+
+#: pe/ui/setup.cpp
+msgid "For many games, earned as you play."
+msgstr "많은 게임에서, 플레이하면서 획득합니다."
+
+#: pe/ui/versions.cpp
+msgid "For mods that cannot run together."
+msgstr "함께 실행할 수 없는 모드용."
+
+#: pe/ui/setup.cpp
+msgid "For one game alone: R2 on it in Home or the Library."
+msgstr "게임 하나만: 홈이나 라이브러리에서 게임을 고르고 R2."
+
+#: pe/ui/mods_browser.cpp
+msgid "For this version"
+msgstr "이 버전용"
+
+#: pe/ui/settings_model.cpp
+msgid "For your TV. Sharper."
+msgstr "TV용. 더 선명합니다."
+
+#: eden_services.cpp
+msgid "For {0}"
+msgstr "{0}용"
+
+#: pe/ui/mods_browser.cpp
+msgid "for {0}"
+msgstr "{0}용"
+
+#: pe/ui/mods_browser.cpp
+msgid "for {0}, not yours"
+msgstr "{0}용, 내 버전 아님"
+
+#: pe/ui/library.cpp
+msgid "Format and size"
+msgstr "형식과 크기"
+
+#: pe/ui/achievements.cpp
+msgid "Found {0}"
+msgstr "{0} 찾음"
+
+#: pe/ui/setup.cpp
+msgid "Four things that are easy to miss."
+msgstr "놓치기 쉬운 네 가지."
+
+#: pe/ui/settings_model.cpp
+msgid "FPS"
+msgstr "FPS"
+
+#: pe/ui/settings_model.cpp
+msgid "FPS overlay"
+msgstr "FPS 표시"
+
+#: pe/ui/settings_model.cpp
+msgid "Frame generation"
+msgstr "프레임 생성"
+
+#: pe/ui/settings_model.cpp
+msgid "Frame generation type"
+msgstr "프레임 생성 유형"
+
+#: pe/ui/art.cpp
+msgid "Free from steamgriddb.com. It is kept on this console only."
+msgstr "steamgriddb.com에서 무료로 받을 수 있습니다. 이 본체에만 저장됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Free memory"
+msgstr "여유 메모리"
+
+#: pe/ui/job.cpp
+msgid "Free space needed meanwhile: {0}"
+msgstr "진행 중 필요한 여유 공간: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "Freezes"
+msgstr "멈춰 버림"
+
+#: settings_store.h
+msgid "French"
+msgstr "프랑스어"
+
+#: settings_store.h
+msgid "French (Canada)"
+msgstr "프랑스어(캐나다)"
+
+#: pe/ui/packs_draw.cpp
+msgid "From a file on this console"
+msgstr "이 본체의 파일에서"
+
+#: pe/ui/settings_model.cpp
+msgid "From the next game you start."
+msgstr "다음에 시작하는 게임부터 적용됩니다."
+
+#: pe/ui/setup.cpp
+msgid "From the next game."
+msgstr "다음 게임부터 적용됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "From the next start: {0}"
+msgstr "다음 실행부터: {0}"
+
+#: pe/ui/mods_browser.cpp
+msgid "From your phone... {0} of {1}"
+msgstr "휴대폰에서 받는 중... {0} / {1}"
+
+#: pe/ui/remote.cpp
+msgid "From {0}"
+msgstr "{0}에서"
+
+#: pe/ui/settings_model.cpp
+msgid "FSR sharpness"
+msgstr "FSR 선명도"
+
+#: pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp
+msgid "Full description"
+msgstr "전체 설명"
+
+#. The app can read every folder of the console.
+#: pe/ui/browse.cpp
+msgid "Full filesystem"
+msgstr "전체 파일 시스템"
+
+#: pe/ui/packs_draw.cpp
+msgid "Game"
+msgstr "게임"
+
+#: pe/ui/setup.cpp
+msgid "Game art"
+msgstr "게임 아트"
+
+#: pe/ui/versions.cpp
+msgid "Game file"
+msgstr "게임 파일"
+
+#: eden_services.cpp
+msgid "Game file {0} not found"
+msgstr "게임 파일 {0}을(를) 찾을 수 없음"
+
+#: pe/ui/browse.cpp, pe/ui/settings_model.cpp
+msgid "Game files"
+msgstr "게임 파일"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Game files folder"
+msgstr "게임 파일 폴더"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Game language"
+msgstr "게임 언어"
+
+#: pe/ui/preview_character.cpp
+msgid "Game name"
+msgstr "게임 이름"
+
+#: pe/ui/look_row.cpp
+msgid "Game name on Home"
+msgstr "홈의 게임 이름"
+
+#: pe/ui/look_row.cpp
+msgid "Game pictures on Home"
+msgstr "홈의 게임 이미지"
+
+#: eden_one_file.cpp, host/components_preview.cpp, pe/ui/home.cpp, pe/ui/library.cpp, space_saver.cpp
+msgid "Game settings"
+msgstr "게임 설정"
+
+#: pe/ui/settings_model.cpp
+msgid "Game sound, and the sounds of this menu."
+msgstr "게임 소리와 이 메뉴의 효과음."
+
+#: eden_services.cpp
+msgid "Game version unknown: some cheats may be for other versions"
+msgstr "게임 버전을 알 수 없음: 일부 치트는 다른 버전용일 수 있습니다"
+
+#: pe/ui/space.cpp
+msgid "Game versions that use it: {0}"
+msgstr "이것을 사용하는 게임 버전: {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Game volume"
+msgstr "게임 음량"
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "game {0}"
+msgstr "게임 {0}"
+
+#: pe/ui/versions.cpp
+msgid "Game's mods"
+msgstr "게임의 모드"
+
+#: pe/ui/versions.cpp
+msgid "Game's mods ({0})"
+msgstr "게임의 모드({0})"
+
+#: pe/ui/versions.cpp
+msgid "Game's Mods settings"
+msgstr "게임의 모드 설정"
+
+#: pe/ui/versions.cpp
+msgid "Game's Mods settings: {0} used, {1} left out"
+msgstr "게임의 모드 설정: {0}개 사용, {1}개 제외"
+
+#: mod_browser.cpp
+msgid "GameBanana did not answer. Try again later."
+msgstr "GameBanana가 응답하지 않았습니다. 나중에 다시 시도하세요."
+
+#: host/fake_services.hpp, mod_browser.cpp
+msgid "GameBanana has not scanned this file. It is checked here before it is installed."
+msgstr "GameBanana가 이 파일을 검사하지 않았습니다. 설치하기 전에 여기에서 확인합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "GameBanana's content ratings. Off: not listed."
+msgstr "GameBanana의 콘텐츠 등급. 끔: 목록에 표시하지 않습니다."
+
+#: pe/ui/browse.cpp
+msgid "GAMES"
+msgstr "게임"
+
+#: pe/ui/packs_draw.cpp
+msgid "Games"
+msgstr "게임"
+
+#: pe/ui/settings_model.cpp
+msgid "Games make no sound. The menu's sounds stay."
+msgstr "게임에서 소리가 나지 않습니다. 메뉴 소리는 그대로입니다."
+
+#: eden_services.cpp
+msgid "Games moved: {0}."
+msgstr "옮긴 게임: {0}."
+
+#: eden_services.cpp
+msgid "Games moved: {0}. Left where they were: {1} (same name here, or another drive)."
+msgstr "옮긴 게임: {0}. 그대로 둔 게임: {1}(여기에 같은 이름이 있거나 다른 드라이브에 있음)."
+
+#: pe/ui/settings_model.cpp
+msgid "Games on a PC or a NAS, played over the network."
+msgstr "PC나 NAS에 있는 게임을 네트워크로 플레이합니다."
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "Games on your network, downloaded when you play them."
+msgstr "네트워크에 있는 게임을 플레이할 때 다운로드합니다."
+
+#: pe/ui/browse.cpp
+msgid "Games use this language when they offer it, and their own default otherwise. It applies when a game starts."
+msgstr "게임이 이 언어를 지원하면 이 언어를, 그렇지 않으면 게임의 기본 언어를 사용합니다. 게임을 시작할 때 적용됩니다."
+
+#: pe/ui/setup.cpp
+msgid "Games with saves: {0}. They stay in {1} too."
+msgstr "세이브 데이터가 있는 게임: {0}. 세이브 데이터는 {1}에도 남습니다."
+
+#: pe/ui/setup.cpp
+msgid "Games: {0}. With saves: {1}."
+msgstr "게임: {0}. 세이브 데이터 있음: {1}."
+
+#: settings_store.h
+msgid "German"
+msgstr "독일어"
+
+#: pe/ui/mods_browser.cpp
+msgid "Get it with your phone"
+msgstr "휴대폰으로 받기"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Get packs"
+msgstr "팩 받기"
+
+#: pe/ui/browse.cpp
+msgid "GETTING STARTED"
+msgstr "시작하기"
+
+#: pe/ui/prepare_page.cpp
+msgid "Getting this game ready so it runs smoothly"
+msgstr "게임이 원활하게 실행되도록 준비하는 중"
+
+#: pe/ui/settings_model.cpp
+msgid "Give back freed memory"
+msgstr "해제된 메모리 반환"
+
+#: pe/ui/packs.cpp
+msgid "Give it a name first."
+msgstr "먼저 이름을 정하세요."
+
+#: eden_services.cpp
+msgid "Given to this game"
+msgstr "이 게임에 배정됨"
+
+#: pe/ui/settings_model.cpp
+msgid "Gives back shader compiler memory after loading. Next app start."
+msgstr "로딩이 끝나면 셰이더 컴파일러의 메모리를 돌려줍니다. 다음 앱 실행부터."
+
+#: pe/ui/motion.cpp
+msgid "Glide"
+msgstr "글라이드"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Go back to the first page and send the file to the PS5."
+msgstr "첫 페이지로 돌아가 파일을 PS5로 보내세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Go offline"
+msgstr "오프라인으로 전환"
+
+#: pe/ui/packs_draw.cpp
+msgid "Gone: {0}"
+msgstr "없어짐: {0}"
+
+#: pe/ui/setup.cpp
+msgid "Good to know"
+msgstr "알아 두면 좋은 점"
+
+#: pe/ui/settings_model.cpp
+msgid "GPU"
+msgstr "GPU"
+
+#: pe/ui/achievements.cpp
+msgid "Group versions"
+msgstr "버전 묶기"
+
+#. Console mode: the console as if held in the hands. Keep it short (about 9 letters).
+#: pe/ui/home.cpp, pe/ui/settings_model.cpp
+msgid "Handheld"
+msgstr "휴대 모드"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Happy Dance"
+msgstr "Happy Dance"
+
+#: pe/ui/mods_browser.cpp
+msgid "Has a file"
+msgstr "파일 있음"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Help confirm achievements"
+msgstr "업적 확인 돕기"
+
+#: pe/ui/tokens.hpp
+msgid "Hi-Tech Smile"
+msgstr "Hi-Tech Smile"
+
+#: pe/ui/browse.cpp
+msgid "Hi-Tech Smile, edited"
+msgstr "Hi-Tech Smile(편집판)"
+
+#: pe/ui/packs_draw.cpp, pe/ui/user_page_look.cpp
+msgid "Hidden"
+msgstr "숨김"
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Hidden achievement"
+msgstr "숨겨진 업적"
+
+#: pe/ui/user_page.cpp
+msgid "Hidden. Everything is kept; \"Show hidden users\" at the end of the row brings it back."
+msgstr "숨겼습니다. 모두 유지되며, 줄 끝의 \"숨긴 사용자 표시\"로 다시 불러옵니다."
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Hide"
+msgstr "숨기기"
+
+#: pe/ui/achievements.cpp
+msgid "Hide earned"
+msgstr "달성한 것 숨기기"
+
+#: pe/ui/user_page_look.cpp
+msgid "Hide on \"Who's playing?\""
+msgstr "“누가 플레이하나요?”에서 숨기기"
+
+#: pe/ui/mods_browser.cpp
+msgid "Hide other links"
+msgstr "다른 링크 숨기기"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "High"
+msgstr "높음"
+
+#. A switch: solid dark panels, brighter text.
+#: pe/ui/settings_model.cpp
+msgid "High contrast"
+msgstr "고대비"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Highest rank first"
+msgstr "높은 등급순"
+
+#: host/components_preview.cpp
+msgid "Highlight"
+msgstr "강조 표시"
+
+#: pe/ui/launcher.cpp
+msgid "Home"
+msgstr "홈"
+
+#: pe/ui/settings_model.cpp
+msgid "Home asks when several pictures fit a game equally well."
+msgstr "게임에 똑같이 잘 맞는 그림이 여러 개면 홈에서 물어봅니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Home music"
+msgstr "홈 음악"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Hoodie"
+msgstr "후드티"
+
+#: pe/ui/report_page.cpp
+msgid "How does it run?"
+msgstr "얼마나 잘 돌아가나요?"
+
+#: pe/ui/settings_model.cpp
+msgid "How games are drawn and scaled to your TV."
+msgstr "게임을 그리는 방식과 TV에 맞춘 확대 방식."
+
+#: pe/ui/settings_model.cpp
+msgid "How it runs"
+msgstr "작동 상태"
+
+#: pe/ui/settings_model.cpp
+msgid "How much AMD FSR sharpens the picture."
+msgstr "AMD FSR이 화면을 선명하게 하는 정도."
+
+#: pe/ui/settings_model.cpp
+msgid "How much room this game takes."
+msgstr "이 게임이 차지하는 공간입니다."
+
+#: pe/ui/setup.cpp
+msgid "How sharp games are drawn, for every game. Low draws them as the game's own console does and suits every game; the others are sharper and ask more of the console."
+msgstr "모든 게임을 그리는 선명도. 낮음은 게임의 원래 본체처럼 그려 모든 게임에 맞고, 나머지는 더 선명하지만 본체에 부담이 큽니다."
+
+#: pe/ui/settings_model.cpp
+msgid "How sharp games are drawn: higher is sharper and slower."
+msgstr "게임을 그리는 선명도: 높을수록 선명하고 느립니다."
+
+#: pe/ui/settings_model.cpp
+msgid "How strong, compared with what the game asks for."
+msgstr "게임이 요구하는 값에 견준 강도."
+
+#: pe/ui/settings_model.cpp
+msgid "How the highlight moves from item to item."
+msgstr "강조 표시가 항목 사이를 움직이는 방식."
+
+#: pe/ui/setup.cpp
+msgid "How the highlight moves from item to item. The row below shows the one you are on."
+msgstr "강조 표시가 항목 사이를 움직이는 방식. 아래 줄에서 지금 고른 것을 볼 수 있습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "How the picture is scaled to the output."
+msgstr "화면을 출력 크기에 맞춰 확대하는 방식."
+
+#: pe/ui/settings_model.cpp
+msgid "How this menu feels in your hands. Games have their own setting."
+msgstr "이 메뉴의 손맛. 게임에는 따로 설정이 있습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "How this menu looks, moves and reads."
+msgstr "이 메뉴의 모양, 움직임, 읽기 편함."
+
+#: pe/ui/setup.cpp
+msgid "How: choose a game in the Library, then press the button on the right."
+msgstr "방법: 라이브러리에서 게임을 고른 다음 오른쪽 버튼을 누르세요."
+
+#: pe/ui/achievement_aside.cpp
+msgid "I can't earn it any more"
+msgstr "이제 달성할 수 없어요"
+
+#: pe/ui/packs_draw.cpp
+msgid "I confirm this. Publish it"
+msgstr "확인했습니다. 게시"
+
+#: pe/ui/packs_draw.cpp
+msgid "I have written it down"
+msgstr "적어 두었습니다"
+
+#: pe/ui/packs_draw.cpp
+msgid "I made this pack myself, or I may share it. It has no texts or pictures copied from a game or from someone else without permission, and nothing illegal. I am responsible for it."
+msgstr "이 팩은 내가 직접 만들었거나 공유해도 되는 것입니다. 게임이나 다른 사람에게서 허락 없이 복사한 글이나 그림이 없고, 불법적인 내용도 없습니다. 이 팩의 책임은 나에게 있습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "I understand and agree"
+msgstr "이해했으며 동의합니다"
+
+#: pe/ui/look_style.cpp
+msgid "Ice blue"
+msgstr "아이스 블루"
+
+#: pe/ui/setup.cpp
+msgid "If a game runs slower than it should or you see picture errors, try turning it off for that game: Game settings > Video."
+msgstr "게임이 원래보다 느리거나 화면 오류가 보이면 게임 설정 > 비디오에서 그 게임만 꺼 보세요."
+
+#: mod_browser.cpp
+msgid "If the link opens a web page:"
+msgstr "링크를 열었을 때 웹 페이지가 나오면:"
+
+#: eden_services.cpp
+msgid "Import failed. The current save is unchanged."
+msgstr "가져오지 못했습니다. 현재 세이브 데이터는 그대로입니다."
+
+#: eden_services.cpp
+msgid "Imported."
+msgstr "가져왔습니다."
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "Imported. The save it replaced was backed up."
+msgstr "가져왔습니다. 대체된 세이브 데이터는 백업했습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "In place of a game's own upscaler, where supported."
+msgstr "지원하는 게임에서 게임 자체의 업스케일러 대신 사용합니다."
+
+#: mod_fetcher.cpp
+msgid "In the PS5's browser, press the site's download button. This app comes back by itself."
+msgstr "PS5 브라우저에서 사이트의 다운로드 버튼을 누르세요. 앱이 저절로 돌아옵니다."
+
+#. Tag on the language or folder that is in use now.
+#: pe/ui/browse.cpp
+msgid "IN USE"
+msgstr "사용 중"
+
+#: pe/ui/art_question.cpp, pe/ui/setup.cpp
+msgid "In use now"
+msgstr "지금 사용 중"
+
+#: pe/ui/multiplayer.cpp
+msgid "Incompatible"
+msgstr "호환되지 않음"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Install"
+msgstr "설치"
+
+#: pe/ui/mods_browser.cpp
+msgid "Install again"
+msgstr "다시 설치"
+
+#: pe/ui/mods_browser.cpp
+msgid "Install anyway"
+msgstr "그래도 설치"
+
+#: pe/ui/mods_browser.cpp, pe/ui/mods_header.cpp, pe/ui/packs_draw.cpp
+msgid "Installed"
+msgstr "설치됨"
+
+#: pe/ui/packs_draw.cpp
+msgid "installed once"
+msgstr "1번 설치됨"
+
+#: pe/ui/packs_draw.cpp
+msgid "installed {0} times"
+msgstr "{0}번 설치됨"
+
+#: mod_browser.cpp
+msgid "Installed, but off. Turn it on in the game's settings, or in one of its versions."
+msgstr "설치했지만 꺼져 있습니다. 게임 설정이나 버전 중 하나에서 켜세요."
+
+#: mod_browser.cpp
+msgid "Installed."
+msgstr "설치했습니다."
+
+#: pe/ui/packs.cpp
+msgid "Installed. Its achievements are in the game's list."
+msgstr "설치했습니다. 업적은 게임의 목록에 있습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "Installing... {0} of {1}"
+msgstr "설치 중... {0} / {1}"
+
+#: pe/ui/packs_draw.cpp
+msgid "Installing…"
+msgstr "설치하는 중…"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Interface sounds"
+msgstr "인터페이스 효과음"
+
+#: pe/ui/settings_model.cpp
+msgid "Into the save-export folder of the game files folder."
+msgstr "게임 파일 폴더의 save-export 폴더에 넣습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "It can be downloaded again from its source."
+msgstr "소스에서 다시 다운로드할 수 있습니다."
+
+#: pe/ui/report_page.cpp
+msgid "It can be played, and nothing gets in the way."
+msgstr "플레이할 수 있고 불편한 점이 없습니다."
+
+#: pe/ui/report_page.cpp
+msgid "It can be played, but something is wrong."
+msgstr "플레이할 수 있지만 이상한 점이 있습니다."
+
+#: pe/ui/restart.cpp
+msgid "It closes and opens again by itself."
+msgstr "자동으로 닫혔다가 다시 열립니다."
+
+#: space_saver.cpp
+msgid "It could not be made smaller. Nothing was changed."
+msgstr "줄이지 못했습니다. 아무것도 바뀌지 않았습니다."
+
+#: space_saver.cpp
+msgid "It could not be measured."
+msgstr "측정하지 못했습니다."
+
+#: pe/ui/packs.cpp
+msgid "It could not be saved on the console."
+msgstr "본체에 저장하지 못했습니다."
+
+#: pe/ui/achievement_aside.cpp
+msgid "It counts again when you move it back to the list."
+msgstr "목록으로 되돌리면 다시 집계됩니다."
+
+#: pe/ui/save_sync.cpp
+msgid "It goes to the server."
+msgstr "서버로 보냅니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "It has a file to download"
+msgstr "다운로드할 파일이 있음"
+
+#: pe/ui/packs_draw.cpp
+msgid "It has something its publisher is not allowed to share"
+msgstr "게시자가 공유하면 안 되는 내용이 있음"
+
+#: pe/ui/settings_model.cpp
+msgid "It is automatic now."
+msgstr "이제 자동입니다."
+
+#: pe/ui/space.cpp
+msgid "It is deleted."
+msgstr "그 파일은 삭제됩니다."
+
+#: mod_browser.cpp
+msgid "It is for {0}."
+msgstr "{0}용입니다."
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "It is gone for good then. Save data stays."
+msgstr "완전히 삭제됩니다. 저장 데이터는 남습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "It is not in the marketplace any more. It keeps working here."
+msgstr "마켓플레이스에는 더 이상 없습니다. 여기에서는 계속 작동합니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "It is offensive"
+msgstr "불쾌한 내용이 있음"
+
+#: eden_services.cpp, pe/ui/settings_model.cpp
+msgid "It isn't matched with a game on SteamGridDB yet."
+msgstr "아직 SteamGridDB의 게임과 연결되지 않았습니다."
+
+#: pe/ui/achievements.cpp
+msgid "It may spoil part of the game."
+msgstr "게임 일부가 스포일러가 될 수 있습니다."
+
+#: pe/ui/save_sync.cpp
+msgid "It replaces this console's."
+msgstr "이 본체의 데이터를 대체합니다."
+
+#: pe/ui/report_page.cpp
+msgid "It says which game and version, how long you played, your mods and changed settings, and what went wrong. Anyone can read it at {0}."
+msgstr "게임과 버전, 플레이 시간, 모드와 바꾼 설정, 무엇이 잘못됐는지 알립니다. {0}에서 누구나 읽을 수 있습니다."
+
+#: eden_move.cpp
+msgid "It was copied, but the old one could not be deleted. Both are there now."
+msgstr "복사했지만 이전 파일을 삭제하지 못했습니다. 지금은 둘 다 있습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "It was reported, and is hidden in the marketplace until it has been looked at."
+msgstr "신고되어 검토할 때까지 마켓플레이스에서 숨겨졌습니다."
+
+#: pe/ui/achievement_aside.cpp
+msgid "It won't count any more. You can move it back at any time."
+msgstr "더 이상 집계되지 않습니다. 언제든 되돌릴 수 있습니다."
+
+#: pe/ui/report_data.hpp
+msgid "It's anonymous and doesn't slow down your games."
+msgstr "익명이며 게임이 느려지지 않습니다."
+
+#: settings_store.h
+msgid "Italian"
+msgstr "이탈리아어"
+
+#: pe/ui/packs_draw.cpp
+msgid "Its achievements are wrong"
+msgstr "업적이 잘못됨"
+
+#: pe/ui/mods_browser.cpp
+msgid "Its author marks this mod as obsolete."
+msgstr "제작자가 이 모드를 더 이상 권장하지 않는다고 표시했습니다."
+
+#: pe/ui/achievements.cpp, pe/ui/packs_draw.cpp
+msgid "Its description is shown once you earn it."
+msgstr "달성하면 설명이 표시됩니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Its name copies another pack's"
+msgstr "다른 팩의 이름을 베꼈음"
+
+#: pe/ui/settings_model.cpp
+msgid "Its pictures on Home: SteamGridDB's best, or your own."
+msgstr "홈에 표시할 그림: SteamGridDB의 추천 그림 또는 직접 넣은 그림."
+
+#: pe/ui/versions.cpp
+msgid "Its save data stays on the console."
+msgstr "세이브 데이터는 본체에 남습니다."
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Jacket"
+msgstr "재킷"
+
+#: pe/ui/achievements.cpp
+msgid "Jan"
+msgstr "1월"
+
+#: eden_services.cpp
+msgid "Japan"
+msgstr "일본"
+
+#: settings_store.h
+msgid "Japanese"
+msgstr "일본어"
+
+#: pe/ui/settings_model.cpp
+msgid "Join a public room or a private one, then choose Local Wireless in the game."
+msgstr "공개 방이나 비공개 방에 참가한 다음 게임에서 로컬 통신을 선택하세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Join a room before launching a game, then choose Local Wireless in the game."
+msgstr "게임을 실행하기 전에 방에 참가한 다음 게임에서 로컬 통신을 선택하세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Join room"
+msgstr "방 참가"
+
+#: pe/ui/achievements.cpp
+msgid "Jul"
+msgstr "7월"
+
+#: pe/ui/motion.cpp
+msgid "Jumps at once, bounces, then gently pulses."
+msgstr "바로 이동해 튕긴 뒤 은은하게 맥박칩니다."
+
+#: pe/ui/achievements.cpp
+msgid "Jun"
+msgstr "6월"
+
+#: pe/ui/space.cpp
+msgid "Keep both"
+msgstr "둘 다 남기기"
+
+#: pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Keep it"
+msgstr "남겨 두기"
+
+#: pe/ui/achievements.cpp
+msgid "Keep it hidden"
+msgstr "계속 숨기기"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Keep it in the list"
+msgstr "목록에 두기"
+
+#. keys, firmware and roms are folder names (unchanged). TRIANGLE is the controller's triangle button, in capitals.
+#: pe/ui/browse.cpp
+msgid "Keep keys, firmware and roms folders together. TRIANGLE uses the folder shown."
+msgstr "keys, firmware, roms 폴더를 한곳에 두세요. △ 버튼을 누르면 표시된 폴더를 사용합니다."
+
+#: pe/ui/user_page_look.cpp
+msgid "Keep playing"
+msgstr "계속 플레이"
+
+#: pe/ui/art_question.cpp
+msgid "Keep the one in use"
+msgstr "지금 그림 유지"
+
+#: pe/ui/settings_model.cpp
+msgid "Keep this background"
+msgstr "이 배경 유지"
+
+#: pe/ui/settings_model.cpp
+msgid "Keep this card"
+msgstr "이 카드 유지"
+
+#: pe/ui/save_sync.cpp
+msgid "Keep this console's"
+msgstr "이 본체의 데이터 유지"
+
+#: pe/ui/settings_model.cpp
+msgid "Keeps textures and models in storage, written once. Next app start."
+msgstr "텍스처와 모델을 저장소에 한 번만 써 두고 보관합니다. 다음 앱 실행부터."
+
+#: pe/ui/settings_model.cpp
+msgid "Keeps the last line before a crash; games stutter. Next app start."
+msgstr "충돌 직전의 마지막 줄까지 남깁니다. 게임이 끊깁니다. 다음 앱 실행부터."
+
+#: pe/ui/versions.cpp
+msgid "Keeps this version from starting: {0}"
+msgstr "이 버전을 시작할 수 없는 이유: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "Kept for later"
+msgstr "나중에 보냄"
+
+#: eden_services.cpp, pe/ui/settings_model.cpp
+msgid "Kept. The app won't replace it."
+msgstr "유지했습니다. 앱이 바꾸지 않습니다."
+
+#. Label: the encryption keys file (prod.keys).
+#: pe/ui/browse.cpp
+msgid "KEYS"
+msgstr "키"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Keys and firmware were not found. Unencrypted games start without them; for .nsp and .xci games, choose the folder with your keys in Settings, Game files."
+msgstr "키와 펌웨어를 찾지 못했습니다. 암호화되지 않은 게임은 없이도 실행됩니다. .nsp와 .xci 게임은 설정 > 게임 파일에서 키가 있는 폴더를 선택하세요."
+
+#: pe/ui/home.cpp
+msgid "Keys or firmware missing"
+msgstr "키 또는 펌웨어가 없습니다"
+
+#: pe/ui/settings_model.cpp
+msgid "Keys, firmware and games are read from here."
+msgstr "키, 펌웨어, 게임을 여기에서 읽습니다."
+
+#: pe/ui/setup.cpp
+msgid "Keys, firmware, games, updates and mods are read from here."
+msgstr "키, 펌웨어, 게임, 업데이트, 모드는 여기에서 읽어 옵니다."
+
+#: eden_services.cpp
+msgid "Korea"
+msgstr "한국"
+
+#: settings_store.h
+msgid "Korean"
+msgstr "한국어"
+
+#: pe/ui/browse.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp
+msgid "Language"
+msgstr "언어"
+
+#: pe/ui/browse.cpp
+msgid "LANGUAGES"
+msgstr "언어"
+
+#: pe/ui/settings_model.cpp
+msgid "Large"
+msgstr "크게"
+
+#: pe/ui/look_row.cpp
+msgid "Large and wide, where a game has such a picture."
+msgstr "크고 넓습니다. 게임에 그런 이미지가 있을 때만 표시됩니다."
+
+#. A switch: the menu's small text is drawn larger.
+#: pe/ui/settings_model.cpp
+msgid "Larger text"
+msgstr "큰 글자"
+
+#: pe/ui/update.cpp
+msgid "Last checked: {0}"
+msgstr "마지막 확인: {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Last game in the row"
+msgstr "줄의 마지막 게임"
+
+#. Caption under the title of the game played last.
+#: eden_services.cpp
+msgid "Last game opened"
+msgstr "마지막으로 연 게임"
+
+#: pe/ui/versions.cpp
+msgid "Last played"
+msgstr "마지막 플레이"
+
+#: pe/ui/check.cpp, pe/ui/restart.cpp
+msgid "Later"
+msgstr "나중에"
+
+#: pe/ui/settings_model.cpp
+msgid "Launcher"
+msgstr "런처"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave / cancel"
+msgstr "나가기 / 취소"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Leave it here"
+msgstr "여기에 두기"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave room"
+msgstr "방 나가기"
+
+#: pe/ui/multiplayer.cpp
+msgid "Leave the room before changing connection details."
+msgstr "연결 정보를 변경하기 전에 방에서 나가세요."
+
+#: pe/ui/profiles.cpp
+msgid "Leaving the room. Choose the user again once you have left."
+msgstr "방에서 나가는 중입니다. 나간 뒤에 사용자를 다시 선택하세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Leaving..."
+msgstr "나가는 중..."
+
+#: pe/ui/achievement_saves.cpp
+msgid "Left hides them"
+msgstr "왼쪽을 누르면 숨깁니다"
+
+#: pe/ui/settings_model.cpp
+msgid "Left Joy-Con"
+msgstr "Joy-Con (L)"
+
+#: pe/ui/versions.cpp
+msgid "Left out: {0}"
+msgstr "제외: {0}"
+
+#. Pressing the left stick down like a button.
+#: pe/ui/game_options.cpp
+msgid "Left stick press"
+msgstr "왼쪽 스틱 누르기"
+
+#: pe/ui/settings_model.cpp
+msgid "Less exact math: a few games misbehave."
+msgstr "계산이 덜 정확합니다. 일부 게임이 오작동합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Less exact memory transfers: wrong graphics in a few games."
+msgstr "메모리 전송이 덜 정확합니다. 일부 게임에서 그래픽이 깨집니다."
+
+#: pe/ui/job.cpp
+msgid "less than a minute left"
+msgstr "1분 미만 남음"
+
+#: pe/ui/look_row.cpp
+msgid "Letters"
+msgstr "글자"
+
+#: pe/ui/launcher.cpp, pe/ui/settings_model.cpp
+msgid "Library"
+msgstr "라이브러리"
+
+#: pe/ui/settings_model.cpp
+msgid "Library & network"
+msgstr "라이브러리와 네트워크"
+
+#: pe/ui/packs_draw.cpp
+msgid "Licence"
+msgstr "라이선스"
+
+#: pe/ui/motion.cpp
+msgid "Lift"
+msgstr "떠오르기"
+
+#: pe/ui/settings_model.cpp
+msgid "Light"
+msgstr "라이트"
+
+#: pe/ui/tokens.hpp
+msgid "Light and airy."
+msgstr "가볍고 산뜻한 느낌."
+
+#: pe/ui/settings_model.cpp
+msgid "Lighter. Some games run faster."
+msgstr "더 가볍습니다. 일부 게임은 더 빨리 실행됩니다."
+
+#. The app can read only its own folder; {0} is a number.
+#: pe/ui/browse.cpp
+msgid "Limited (code {0}): app folder only"
+msgstr "제한됨(코드 {0}): 앱 폴더만"
+
+#: pe/ui/mods_browser.cpp
+msgid "Link only"
+msgstr "링크만 있음"
+
+#: pe/ui/achievement_saves.cpp
+msgid "List order"
+msgstr "목록 순서"
+
+#: pe/ui/tokens.hpp
+msgid "Lively and electronic."
+msgstr "경쾌한 일렉트로닉."
+
+#: pe/ui/multiplayer.cpp
+msgid "Loading public rooms..."
+msgstr "공개 방을 불러오는 중..."
+
+#: pe/ui/mods_browser.cpp
+msgid "Loading..."
+msgstr "불러오는 중..."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Logs"
+msgstr "로그"
+
+#: pe/ui/packs_draw.cpp
+msgid "Look again"
+msgstr "다시 확인"
+
+#: pe/ui/packs_draw.cpp
+msgid "Look at it"
+msgstr "살펴보기"
+
+#: pe/ui/job.cpp
+msgid "Looking at how much there is to do."
+msgstr "할 일이 얼마나 되는지 확인하는 중입니다."
+
+#: mod_fetcher.cpp
+msgid "Looking at the page..."
+msgstr "페이지를 확인하는 중..."
+
+#: pe/ui/settings_model.cpp
+msgid "Looking for its art..."
+msgstr "아트를 찾는 중..."
+
+#: pe/ui/mods_browser.cpp
+msgid "Looking..."
+msgstr "찾는 중..."
+
+#: pe/ui/check.cpp
+msgid "Looks for damaged games and mods while this menu is open."
+msgstr "이 메뉴가 열려 있는 동안 손상된 게임과 모드를 찾습니다."
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Low"
+msgstr "낮음"
+
+#: pe/ui/tokens.hpp
+msgid "Low-tide island"
+msgstr "썰물의 섬"
+
+#: pe/ui/settings_model.cpp
+msgid "Lowest GPU accuracy: graphics can be wrong."
+msgstr "GPU 정확도가 가장 낮습니다. 그래픽이 잘못될 수 있습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Made by a player, not by us. Not checked."
+msgstr "우리가 아니라 플레이어가 만들었습니다. 검토하지 않았습니다."
+
+#: host/fake_services.cpp
+msgid "Made for a version that is not installed"
+msgstr "설치되지 않은 버전용"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Made for {0}"
+msgstr "{0}용"
+
+#: pe/ui/look_style.cpp
+msgid "Magenta"
+msgstr "마젠타"
+
+#: pe/ui/report_row.cpp
+msgid "Make a report to share"
+msgstr "공유할 보고서 만들기"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Make all of these games smaller"
+msgstr "이 게임을 모두 작게 만들기"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Make this game smaller"
+msgstr "이 게임 용량 줄이기"
+
+#: pe/ui/space.cpp
+msgid "Makes one file of them. Every update in it can still be chosen."
+msgstr "하나의 파일로 만듭니다. 모든 업데이트를 계속 선택할 수 있습니다."
+
+#: pe/ui/achievements.cpp
+msgid "Mar"
+msgstr "3월"
+
+#: pe/ui/achievements.cpp
+msgid "May"
+msgstr "5월"
+
+#: pe/ui/library.cpp
+msgid "May clash with {0}"
+msgstr "{0}과(와) 충돌할 수 있음"
+
+#: pe/ui/space.cpp
+msgid "Measure"
+msgstr "측정"
+
+#: pe/ui/space.cpp
+msgid "Measures how much room that would save. Nothing is changed."
+msgstr "그러면 공간이 얼마나 절약되는지 측정합니다. 아무것도 바뀌지 않습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Medium"
+msgstr "중간"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mega file"
+msgstr "Mega 파일"
+
+#: pe/ui/mods_browser.cpp
+msgid "Mega folder"
+msgstr "Mega 폴더"
+
+#: mod_fetcher.cpp
+msgid "Mega's download limit is reached. Try again later."
+msgstr "Mega의 다운로드 한도에 도달했습니다. 나중에 다시 시도하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Memory a game frees goes back to the console. Next app start."
+msgstr "게임이 해제한 메모리를 본체에 돌려줍니다. 다음 앱 실행부터."
+
+#: pe/ui/browse.cpp
+msgid "Memory, frame generation and the graphics driver on the PS5, by mihawk"
+msgstr "PS5의 메모리, 프레임 생성, 그래픽 드라이버: mihawk"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu music"
+msgstr "메뉴 음악"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu sounds"
+msgstr "메뉴 효과음"
+
+#: pe/ui/settings_model.cpp
+msgid "Menu vibration"
+msgstr "메뉴 진동"
+
+#: pe/ui/look_style.cpp
+msgid "Mint green"
+msgstr "민트 그린"
+
+#: eden_services.cpp, host/fake_services.cpp, host/fake_services.hpp
+msgid "Missing or empty keys/prod.keys in {0}."
+msgstr "{0}에 keys/prod.keys가 없거나 비어 있습니다."
+
+#: pe/ui/library.cpp
+msgid "Mod page"
+msgstr "모드 페이지"
+
+#: eden_services.cpp
+msgid "Mod {0} not found"
+msgstr "모드 {0}을(를) 찾을 수 없음"
+
+#. Label on the About screen: the folder that holds games' mods (see 'Mods').
+#: pe/ui/browse.cpp
+msgid "MODS"
+msgstr "모드"
+
+#. Changes to a game that the player added: patches, replaced files, cheats. Keep the word 'mod' if the language uses it.
+#: pe/ui/library_look.cpp, pe/ui/mods_header.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/versions.cpp
+msgid "Mods"
+msgstr "모드"
+
+#: pe/ui/browse.cpp, pe/ui/library_look.cpp
+msgid "Mods and cheats"
+msgstr "모드와 치트"
+
+#: pe/ui/versions.cpp
+msgid "Mods and DLC that do not fit an update are turned off with it."
+msgstr "업데이트에 맞지 않는 모드와 DLC는 함께 꺼집니다."
+
+#: pe/ui/setup.cpp
+msgid "Mods can be downloaded for each game, or copied into its folder. This is about the list they are downloaded from."
+msgstr "모드는 게임마다 다운로드하거나 게임 폴더에 복사할 수 있습니다. 여기는 다운로드에 쓰는 목록에 대한 설정입니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "Mods from GameBanana and Nexus Mods"
+msgstr "GameBanana와 Nexus Mods의 모드"
+
+#: pe/ui/space.cpp
+msgid "Mods that need it: {0}"
+msgstr "이것이 필요한 모드: {0}"
+
+#: pe/ui/setup.cpp
+msgid "Mods with content ratings."
+msgstr "콘텐츠 등급이 있는 모드."
+
+#: pe/ui/settings_model.cpp
+msgid "Mods you download here take less room."
+msgstr "여기서 다운로드한 모드가 공간을 덜 차지합니다."
+
+#: pe/ui/browse.cpp
+msgid "Mods, by their authors"
+msgstr "모드: 각 제작자"
+
+#: host/components_preview.cpp, pe/ui/versions.cpp
+msgid "More"
+msgstr "더 보기"
+
+#: pe/ui/settings_model.cpp
+msgid "More memory for heavy mods. No effect on Switch 2 games."
+msgstr "무거운 모드를 위한 추가 메모리. Switch 2 게임에는 효과가 없습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "Most downloaded"
+msgstr "다운로드 많은 순"
+
+#: pe/ui/mods_browser.cpp
+msgid "Most liked"
+msgstr "좋아요 많은 순"
+
+#: pe/ui/packs_draw.cpp
+msgid "Most of its rules are also in #{0}."
+msgstr "규칙 대부분이 #{0}에도 있습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "Most viewed"
+msgstr "조회 많은 순"
+
+#: pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Move"
+msgstr "이동"
+
+#: pe/ui/achievements.cpp
+msgid "Move back"
+msgstr "되돌리기"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Move it back to the list"
+msgstr "목록으로 되돌리기"
+
+#: eden_move.cpp, host/fake_services.hpp, pe/ui/space.cpp
+msgid "Move the game"
+msgstr "게임 이동"
+
+#: pe/ui/setup.cpp
+msgid "Move your games here"
+msgstr "게임을 여기로 옮기기"
+
+#: pe/ui/setup.cpp
+msgid "Moved, not copied: {0} will not find them any more."
+msgstr "복사가 아니라 옮겼습니다. {0}에서는 더 이상 찾을 수 없습니다."
+
+#: eden_move.cpp
+msgid "Moved."
+msgstr "옮겼습니다."
+
+#: pe/ui/home.cpp, pe/ui/multiplayer.cpp, pe/ui/settings_model.cpp
+msgid "Multiplayer"
+msgstr "멀티플레이"
+
+#: pe/ui/browse.cpp
+msgid "Music"
+msgstr "음악"
+
+#: pe/ui/tokens.hpp
+msgid "Music from the PS5's first setup."
+msgstr "PS5 최초 설정의 음악."
+
+#: pe/ui/settings_model.cpp
+msgid "Music volume"
+msgstr "음악 음량"
+
+#: pe/ui/settings_model.cpp
+msgid "Mute"
+msgstr "음소거"
+
+#: pe/ui/packs_draw.cpp
+msgid "My packs"
+msgstr "내 팩"
+
+#: pe/ui/packs_draw.cpp, pe/ui/user_page_look.cpp, pe/ui/versions.cpp
+msgid "Name"
+msgstr "이름"
+
+#: pe/ui/mods_browser.cpp
+msgid "Name (A to Z)"
+msgstr "이름순(A→Z)"
+
+#. Button hint: move the highlight.
+#: host/components_preview.cpp, pe/ui/home.cpp, pe/ui/update.cpp
+msgid "Navigate"
+msgstr "이동"
+
+#. An upscaling filter (nearest neighbour). Keep it short.
+#: settings_store.h
+msgid "Nearest"
+msgstr "니어리스트"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Needed for downloads. Paste it from your phone: no typing."
+msgstr "다운로드에 필요합니다. 휴대폰에서 붙여넣으면 되니 입력할 필요가 없습니다."
+
+#: pe/ui/pairing.cpp, pe/ui/settings_model.cpp
+msgid "Needs attention"
+msgstr "확인 필요"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Download game art (Settings > Appearance)."
+msgstr "게임 아트 다운로드가 필요합니다(설정 > 외관)."
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Download game art and a SteamGridDB key (Settings > Appearance)."
+msgstr "게임 아트 다운로드와 SteamGridDB 키가 필요합니다(설정 > 외관)."
+
+#: pe/ui/settings_model.cpp
+msgid "Needs Lossless.dll from Lossless Scaling in the lossless folder."
+msgstr "lossless 폴더에 Lossless Scaling의 Lossless.dll이 필요합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Needs ShadowMountPlus."
+msgstr "ShadowMountPlus가 필요합니다."
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Needs update {0} or newer"
+msgstr "업데이트 {0} 이상이 필요합니다"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs your choice"
+msgstr "선택이 필요합니다"
+
+#: pe/ui/settings_model.cpp
+msgid "Needs your own Lossless.dll."
+msgstr "직접 준비한 Lossless.dll이 필요합니다."
+
+#: pe/ui/theme.cpp
+msgid "Neutral glass, clean and still."
+msgstr "중립적인 유리 느낌, 깔끔하고 고요하게."
+
+#: pe/ui/packs_draw.cpp
+msgid "new"
+msgstr "새 항목"
+
+#: pe/ui/packs_draw.cpp, pe/ui/setup.cpp
+msgid "New"
+msgstr "신규"
+
+#: pe/ui/setup.cpp
+msgid "New looks, levels and characters for your games."
+msgstr "게임에 새로운 모습, 레벨, 캐릭터를 더합니다."
+
+#: pe/ui/setup.cpp
+msgid "New options"
+msgstr "새 옵션"
+
+#: pe/ui/update.cpp
+msgid "New version can't be installed"
+msgstr "새 버전을 설치할 수 없음"
+
+#: pe/ui/settings_model.cpp
+msgid "New versions of {app}, for everyone on this console."
+msgstr "이 본체를 쓰는 모두를 위한 {app}의 새 버전입니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "New: {0}"
+msgstr "새 항목: {0}"
+
+#: pe/ui/library.cpp
+msgid "Newer version available"
+msgstr "최신 버전이 있음"
+
+#: pe/ui/mods_browser.cpp
+msgid "Newest"
+msgstr "최신순"
+
+#: pe/ui/setup.cpp
+msgid "Next"
+msgstr "다음"
+
+#. {0} is the folder used the next time the app starts.
+#: pe/ui/browse.cpp
+msgid "Next launch: {0}"
+msgstr "다음 실행: {0}"
+
+#: mod_browser.cpp
+msgid "Nexus Mods did not answer. Try again later."
+msgstr "Nexus Mods가 응답하지 않았습니다. 나중에 다시 시도하세요."
+
+#: eden_services.cpp
+msgid "NFS share connected."
+msgstr "NFS 공유에 연결했습니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected:"
+msgstr "NFS 공유에 연결하지 못함:"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the connection was refused or could not be made."
+msgstr "NFS 공유에 연결하지 못함: 연결이 거부되었거나 연결할 수 없습니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected: the folder is not on the server."
+msgstr "NFS 공유에 연결하지 못함: 서버에 그 폴더가 없습니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server closed the connection."
+msgstr "NFS 공유에 연결하지 못함: 서버가 연결을 끊었습니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server denies access to this console."
+msgstr "NFS 공유에 연결하지 못함: 서버가 이 본체의 접근을 거부합니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server did not answer."
+msgstr "NFS 공유에 연결하지 못함: 서버가 응답하지 않았습니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server does not share that folder. It shares:"
+msgstr "NFS 공유에 연결하지 못함: 서버가 그 폴더를 공유하지 않습니다. 공유하는 폴더:"
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server refused to open the folder."
+msgstr "NFS 공유에 연결하지 못함: 서버가 폴더 열기를 거부했습니다."
+
+#: eden_services.cpp
+msgid "NFS share not connected: the server's name could not be found."
+msgstr "NFS 공유에 연결하지 못함: 서버 이름을 찾을 수 없습니다."
+
+#: eden_services.cpp
+msgid "NFS share not saved:"
+msgstr "NFS 공유를 저장하지 못함:"
+
+#: pe/ui/settings_model.cpp
+msgid "NFS shares"
+msgstr "NFS 공유"
+
+#: eden_services.cpp
+msgid "NFS shares removed."
+msgstr "NFS 공유를 제거했습니다."
+
+#: pe/ui/multiplayer.cpp
+msgid "Nickname"
+msgstr "닉네임"
+
+#: pe/ui/multiplayer.cpp
+msgid "Nickname: {0}"
+msgstr "닉네임: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "No"
+msgstr "아니요"
+
+#: pe/ui/mods_browser.cpp
+msgid "No categories"
+msgstr "카테고리 없음"
+
+#: pe/ui/library.cpp
+msgid "No cheats for this game yet."
+msgstr "이 게임에는 아직 치트가 없습니다."
+
+#: eden_services.cpp
+msgid "No cheats for this version of the game"
+msgstr "이 게임 버전의 치트가 없습니다"
+
+#: pe/ui/library.cpp
+msgid "No cheats match."
+msgstr "일치하는 치트가 없습니다."
+
+#: pe/ui/library.cpp
+msgid "No clash found"
+msgstr "충돌 없음"
+
+#: pe/ui/versions.cpp
+msgid "No DLC"
+msgstr "DLC 없음"
+
+#: pe/ui/versions.cpp
+msgid "No DLC installed"
+msgstr "설치된 DLC 없음"
+
+#: pe/ui/remote.cpp
+msgid "No download source is set up. Save a file named {0} that lists your sources, as this one does with a RomM server, then open this menu again. Downloads need an FTP server running on the console, on port {1}."
+msgstr "다운로드 소스가 설정되지 않았습니다. 이 예시의 RomM 서버처럼 소스를 나열한 {0} 파일을 저장한 다음 이 메뉴를 다시 여세요. 다운로드하려면 본체의 포트 {1}에서 FTP 서버가 실행 중이어야 합니다."
+
+#: mod_fetcher.cpp
+msgid "No download was seen on the page in time."
+msgstr "시간 안에 페이지에서 다운로드가 감지되지 않았습니다."
+
+#: mod_fetcher.cpp
+msgid "No download was seen on the page."
+msgstr "페이지에서 다운로드가 감지되지 않았습니다."
+
+#: pe/ui/remote.cpp
+msgid "No downloads. In the Library, Square puts a game from a source in the queue."
+msgstr "다운로드가 없습니다. 라이브러리에서 네모를 누르면 소스의 게임을 대기열에 넣습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "No file to install"
+msgstr "설치할 파일 없음"
+
+#: mod_browser.cpp
+msgid "No file was found there."
+msgstr "거기에서 파일을 찾지 못했습니다."
+
+#: pe/ui/browse.cpp
+msgid "No firmware folder"
+msgstr "firmware 폴더 없음"
+
+#: eden_services.cpp
+msgid "No firmware NCAs found in {0}."
+msgstr "{0}에서 펌웨어 NCA를 찾을 수 없습니다."
+
+#: pe/ui/browse.cpp
+msgid "No folders here."
+msgstr "여기에는 폴더가 없습니다."
+
+#: pe/ui/job.cpp
+msgid "No game can be started meanwhile. If it is interrupted, nothing is lost."
+msgstr "그동안에는 게임을 시작할 수 없습니다. 중단되어도 잃는 것은 없습니다."
+
+#: pe/ui/library.cpp
+msgid "No game selected"
+msgstr "선택한 게임 없음"
+
+#: pe/ui/achievements.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "No games found."
+msgstr "게임을 찾지 못했습니다."
+
+#: eden_services.cpp, mod_browser.cpp
+msgid "No internet connection. Try again later."
+msgstr "인터넷에 연결되어 있지 않습니다. 나중에 다시 시도하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "No list"
+msgstr "목록 없음"
+
+#: pe/ui/space.cpp
+msgid "No mod of this game replaces game files."
+msgstr "이 게임에는 게임 파일을 바꾸는 모드가 없습니다."
+
+#. Shown on the Mods row of a game that has none.
+#: pe/ui/versions.cpp
+msgid "No mods"
+msgstr "모드 없음"
+
+#: pe/ui/library.cpp
+msgid "No mods for this game yet."
+msgstr "이 게임에는 아직 모드가 없습니다."
+
+#: pe/ui/versions.cpp
+msgid "No mods found"
+msgstr "모드를 찾지 못함"
+
+#: pe/ui/mods_browser.cpp
+msgid "No mods found for this game."
+msgstr "이 게임의 모드를 찾지 못했습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "No mods match."
+msgstr "일치하는 모드가 없습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "No pack has this name or code."
+msgstr "이 이름이나 코드의 팩이 없습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "No packs are installed. Look under Popular or New, or search for a code such as #K7Q2."
+msgstr "설치된 팩이 없습니다. 인기나 신규를 둘러보거나 #K7Q2 같은 코드로 검색하세요."
+
+#: pe/ui/check.cpp
+msgid "No problems found"
+msgstr "문제가 없습니다"
+
+#: pe/ui/multiplayer.cpp
+msgid "No public rooms are available."
+msgstr "이용 가능한 공개 방이 없습니다."
+
+#: pe/ui/browse.cpp
+msgid "No roms folder"
+msgstr "roms 폴더 없음"
+
+#: pe/ui/pairing.cpp
+msgid "No server to pair with: add a RomM server to sources.json, or set save-sync.json up over FTP."
+msgstr "페어링할 서버가 없습니다: sources.json에 RomM 서버를 추가하거나 FTP로 save-sync.json을 설정하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "No sliding or drifting, here and on the loading screen."
+msgstr "여기와 로딩 화면에서 미끄러지거나 흘러가는 움직임이 없습니다."
+
+#: pe/ui/update.cpp
+msgid "No stable version yet"
+msgstr "아직 안정판 없음"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/home.cpp
+msgid "No storage access"
+msgstr "저장 공간에 접근할 수 없음"
+
+#: eden_achievements.cpp, eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "No update"
+msgstr "업데이트 없음"
+
+#: pe/ui/update.cpp
+msgid "No version yet"
+msgstr "아직 버전 없음"
+
+#: pe/ui/user_page_look.cpp
+msgid "Nobody"
+msgstr "아무도 없음"
+
+#: pe/ui/pairing.cpp
+msgid "Nobody approved the code in time."
+msgstr "시간 안에 코드가 승인되지 않았습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody can install it any more. Players who have it keep it. This cannot be undone."
+msgstr "이제 아무도 설치할 수 없습니다. 이미 받은 플레이어는 계속 가지고 있습니다. 되돌릴 수 없습니다."
+
+#: pe/ui/achievement_saves.cpp
+msgid "Nobody has earned these yet, so it is not certain that they work."
+msgstr "아직 아무도 달성하지 않아, 제대로 작동하는지 확실하지 않습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody has published a pack for this game yet."
+msgstr "아직 이 게임의 팩을 게시한 사람이 없습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Nobody has published a pack yet. The first one could be yours: see My packs."
+msgstr "아직 팩을 게시한 사람이 없습니다. 첫 번째 팩을 만들어 보세요. 내 팩을 확인하세요."
+
+#. No add-ons (updates or DLC).
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/report_page.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "None"
+msgstr "없음"
+
+#: pe/ui/settings_model.cpp
+msgid "None fits on SteamGridDB: Home shows the cover."
+msgstr "SteamGridDB에 맞는 것이 없어 홈에는 커버를 표시합니다."
+
+#: pe/ui/versions.cpp
+msgid "None installed"
+msgstr "설치된 것 없음"
+
+#: pe/ui/versions.cpp
+msgid "None installed. Copy update files to {0}/updates."
+msgstr "설치된 것이 없습니다. 업데이트 파일을 {0}/updates에 복사하세요."
+
+#: mod_browser.cpp
+msgid "None of the files says it is for {0}, so the newest is selected."
+msgstr "{0}용이라고 적힌 파일이 없어 가장 최신 파일을 선택했습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "None so far. Show more keeps looking."
+msgstr "아직 없습니다. 더 보기를 누르면 계속 찾습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "None yet"
+msgstr "아직 없음"
+
+#: pe/ui/settings_model.cpp
+msgid "Normal"
+msgstr "보통"
+
+#: pe/ui/settings_model.cpp
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available on this game version"
+msgstr "이 게임 버전에서는 사용할 수 없음"
+
+#: pe/ui/update.cpp
+msgid "Not available yet"
+msgstr "아직 사용할 수 없음"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available yet: this game's save cannot be read"
+msgstr "아직 사용할 수 없음: 이 게임의 세이브 데이터를 읽을 수 없습니다"
+
+#: pe/ui/achievement_view.hpp
+msgid "Not available: {app} cannot check this one"
+msgstr "사용할 수 없음: {app}가 이 항목을 확인할 수 없습니다"
+
+#: eden_home_tiles.cpp
+msgid "Not available: {app} cannot reach its files."
+msgstr "사용할 수 없음: {app}가 해당 파일에 접근할 수 없습니다."
+
+#: pe/ui/update.cpp
+msgid "Not checked yet."
+msgstr "아직 확인하지 않았습니다."
+
+#: pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp
+msgid "Not confirmed yet"
+msgstr "아직 확인되지 않음"
+
+#: pe/ui/achievements.cpp
+msgid "Not confirmed yet: {0}"
+msgstr "아직 확인되지 않음: {0}"
+
+#: pe/ui/remote.cpp
+msgid "Not connected yet"
+msgstr "아직 연결되지 않음"
+
+#: pe/ui/start_memory.cpp
+msgid "Not enough free memory"
+msgstr "여유 메모리 부족"
+
+#: phone_file.cpp
+msgid "Not enough free space, or the drive could not be written to."
+msgstr "여유 공간이 부족하거나 드라이브에 쓸 수 없습니다."
+
+#: mod_fetcher.cpp
+msgid "Not enough free space."
+msgstr "여유 공간이 부족합니다."
+
+#: eden_move.cpp, space_saver.cpp
+msgid "Not enough free space. Nothing was changed."
+msgstr "여유 공간이 부족합니다. 아무것도 바뀌지 않았습니다."
+
+#: mod_browser.cpp
+msgid "Not enough free space. Nothing was installed."
+msgstr "여유 공간이 부족합니다. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Not in a room"
+msgstr "방에 없음"
+
+#: pe/ui/user_page_look.cpp
+msgid "Not in my games"
+msgstr "내 게임에 없음"
+
+#: eden_services.cpp
+msgid "Not in the chosen version's mods"
+msgstr "선택한 버전의 모드에 없음"
+
+#: pe/ui/settings_model.cpp
+msgid "Not in this build"
+msgstr "이 빌드에는 없음"
+
+#: pe/ui/report_page.cpp
+msgid "Not known"
+msgstr "알 수 없음"
+
+#: pe/ui/job.cpp, pe/ui/packs_draw.cpp
+msgid "Not now"
+msgstr "나중에"
+
+#: pe/ui/library.cpp
+msgid "Not on the console yet. Download it to play."
+msgstr "아직 본체에 없습니다. 다운로드해서 플레이하세요."
+
+#: pe/ui/pairing.cpp
+msgid "Not paired"
+msgstr "페어링 안 됨"
+
+#: pe/ui/pairing.cpp
+msgid "Not paired: its save data stays on the console"
+msgstr "페어링 안 됨: 세이브 데이터는 본체에 남습니다"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Not part of this version. Nothing is sent."
+msgstr "이 버전에 포함되지 않습니다. 아무것도 보내지 않습니다."
+
+#: pe/ui/home.cpp
+msgid "Not played yet"
+msgstr "아직 플레이 안 함"
+
+#: pe/ui/remote.cpp
+msgid "Not reachable"
+msgstr "연결할 수 없음"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Not set"
+msgstr "설정 안 됨"
+
+#: pe/ui/settings_model.cpp
+msgid "Not set up"
+msgstr "설정되지 않음"
+
+#: pe/ui/library.cpp
+msgid "Not this game's"
+msgstr "이 게임의 것이 아님"
+
+#: pe/ui/report_page.cpp
+msgid "Nothing comes up, or it closes at once."
+msgstr "아무것도 나오지 않거나 바로 닫힙니다."
+
+#: pe/ui/achievements.cpp
+msgid "Nothing earned yet."
+msgstr "아직 달성한 것이 없습니다."
+
+#: pe/ui/space.cpp
+msgid "Nothing is changed."
+msgstr "아무것도 바뀌지 않습니다."
+
+#: pe/ui/report_page.cpp
+msgid "Nothing is sent, and you are not asked again."
+msgstr "아무것도 보내지 않으며 다시 묻지 않습니다."
+
+#: pe/ui/achievements.cpp
+msgid "Nothing left to earn."
+msgstr "모두 달성했습니다."
+
+#: pe/ui/settings_page.cpp
+msgid "Nothing to set here."
+msgstr "여기에는 설정할 것이 없습니다."
+
+#: pe/ui/achievement_figure.cpp
+msgid "Nothing won here yet."
+msgstr "여기에서는 아직 얻은 것이 없습니다."
+
+#: pe/ui/achievements.cpp
+msgid "Nov"
+msgstr "11월"
+
+#: pe/ui/achievements.cpp
+msgid "Oct"
+msgstr "10월"
+
+#. A setting that is switched off.
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp, pe/ui/video_presets.cpp
+msgid "Off"
+msgstr "끔"
+
+#: pe/ui/setup.cpp
+msgid "Off by default."
+msgstr "기본값은 끔."
+
+#: pe/ui/setup.cpp
+msgid "Off for the best performance: no log files are written. Turn them on to report a problem, and off again afterwards."
+msgstr "끄면 성능이 가장 좋고 로그 파일을 쓰지 않습니다. 문제를 신고할 때만 켜고, 끝나면 다시 끄세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Off is faster; some effects break."
+msgstr "끄면 더 빠르지만 일부 효과가 깨집니다."
+
+#: eden_home_tiles.cpp
+msgid "Off. Close {app} to remove the games from the PS5 home screen."
+msgstr "끔. {app}를 닫으면 PS5 홈 화면에서 게임이 제거됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Off: no log files, for the best performance. On to report a problem."
+msgstr "끔: 로그 파일을 쓰지 않아 성능이 가장 좋습니다. 문제를 신고할 때는 켜세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Off: the row of games on Home has the whole width."
+msgstr "끔: 홈의 게임 줄이 전체 너비를 씁니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Off: the row on Home ends before the character. The games stay in the Library."
+msgstr "끔: 홈의 게임 줄이 캐릭터 앞에서 끝납니다. 게임은 라이브러리에 남습니다."
+
+#: pe/ui/versions.cpp
+msgid "Off: this version has a list of its own."
+msgstr "끔: 이 버전은 자체 목록을 사용합니다."
+
+#: pe/ui/multiplayer.cpp
+msgid "Offline"
+msgstr "오프라인"
+
+#: pe/ui/packs_draw.cpp, pe/ui/report_page.cpp
+msgid "OK"
+msgstr "확인"
+
+#: pe/ui/space.cpp
+msgid "Old files that updates replaced are still inside. They can go."
+msgstr "업데이트로 바뀐 옛 파일이 아직 안에 들어 있습니다. 없애도 됩니다."
+
+#: pe/ui/tokens.hpp
+msgid "Old keys and switches."
+msgstr "옛날 키와 스위치."
+
+#: pe/ui/mods_browser.cpp
+msgid "Older"
+msgstr "오래된 순"
+
+#. A setting that is switched on.
+#: pe/ui/mods_browser.cpp, pe/ui/settings_model.cpp
+msgid "On"
+msgstr "켬"
+
+#: pe/ui/setup.cpp
+msgid "On by default."
+msgstr "기본값은 켬."
+
+#: pe/ui/settings_model.cpp
+msgid "On every page but Home."
+msgstr "홈을 뺀 모든 페이지에서."
+
+#: pe/ui/packs_draw.cpp
+msgid "On the marketplace's web page"
+msgstr "마켓플레이스 웹 페이지에서"
+
+#: pe/ui/mod_page_source.cpp
+msgid "On your phone, open the mod's page with the button. Sign in if it asks, and download the file."
+msgstr "휴대폰에서 버튼으로 모드 페이지를 여세요. 요청하면 로그인하고 파일을 다운로드하세요."
+
+#: eden_home_tiles.cpp
+msgid "On. The games will appear on the PS5 home screen shortly."
+msgstr "켬. 곧 PS5 홈 화면에 게임이 나타납니다."
+
+#: pe/ui/library.cpp
+msgid "On. {0}: it is used when you start that version."
+msgstr "켬. {0}: 그 버전을 시작할 때 사용합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "One"
+msgstr "하나"
+
+#: pe/ui/settings_model.cpp
+msgid "One game alone: R2 on it in Home or the Library."
+msgstr "게임 하나만: 홈이나 라이브러리에서 게임을 고르고 R2."
+
+#: pe/ui/setup.cpp
+msgid "One game, started in different ways: other updates, other mods."
+msgstr "한 게임을 다른 업데이트, 다른 모드로 여러 가지 방식으로 시작합니다."
+
+#: eden_services.cpp
+msgid "One replaces the program that the other's cheats were made for."
+msgstr "한쪽이 다른 쪽 치트가 대상으로 하는 프로그램을 교체합니다."
+
+#: pe/ui/versions.cpp
+msgid "One version per mod"
+msgstr "모드마다 버전 하나"
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "One's cheat changes code that the other one changes too."
+msgstr "한쪽의 치트가 다른 쪽도 바꾸는 코드를 바꿉니다."
+
+#: pe/ui/report_page.cpp
+msgid "Online rooms"
+msgstr "온라인 방"
+
+#: pe/ui/settings_model.cpp
+msgid "Online rooms for Local Wireless play."
+msgstr "로컬 통신 플레이를 위한 온라인 방."
+
+msgid "only in the copy"
+msgstr "사본에만 있음"
+
+#: pe/ui/packs_draw.cpp
+msgid "Only its words have changed."
+msgstr "글만 바뀌었습니다."
+
+#: pe/ui/space.cpp
+msgid "Only mods"
+msgstr "모드만"
+
+#: pe/ui/achievement_aside.cpp
+msgid "Only noticed while you play here. If you started this game elsewhere and brought the save along, it may never unlock."
+msgstr "여기에서 플레이할 때만 감지합니다. 다른 곳에서 시작한 게임의 세이브 데이터를 가져온 경우, 영영 잠금 해제되지 않을 수 있습니다."
+
+#: pe/ui/remote.cpp
+msgid "Only the first time takes long. After that, the game starts at once."
+msgstr "처음에만 오래 걸리고, 그다음부터는 게임이 바로 시작합니다."
+
+#: pe/ui/space.cpp
+msgid "Only the game"
+msgstr "게임만"
+
+#: pe/ui/settings_page.cpp
+msgid "Only the settings on this page go back to their defaults."
+msgstr "이 페이지의 설정만 기본값으로 돌아갑니다."
+
+#: pe/ui/space.cpp
+msgid "Only updates and DLC"
+msgstr "업데이트와 DLC만"
+
+#: pe/ui/versions.cpp
+msgid "Only versions with the same update can share save data."
+msgstr "업데이트가 같은 버전끼리만 세이브 데이터를 함께 쓸 수 있습니다."
+
+#: pe/ui/setup.cpp
+msgid "Only what is missing here. They stay in {0} too."
+msgstr "여기에 없는 것만 복사합니다. {0}에도 그대로 남습니다."
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Only {app} can play the one file. For another emulator, keep the old files."
+msgstr "하나로 만든 파일은 {app}에서만 플레이할 수 있습니다. 다른 에뮬레이터에서도 쓰려면 이전 파일을 남겨 두세요."
+
+#. Button hint: open the highlighted folder.
+#: host/components_preview.cpp, pe/ui/achievements.cpp, pe/ui/browse.cpp, pe/ui/home.cpp, pe/ui/launcher.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Open"
+msgstr "열기"
+
+#. Short tag on a folder row.
+#: pe/ui/browse.cpp
+msgid "OPEN"
+msgstr "열기"
+
+#: pe/ui/mod_page_source.cpp
+msgid "Open in the PS5's browser"
+msgstr "PS5 브라우저에서 열기"
+
+#: pe/ui/update.cpp
+msgid "Open it again to use version {0}."
+msgstr "다시 열면 버전 {0}을(를) 사용할 수 있습니다."
+
+#: pe/ui/home.cpp
+msgid "Open library"
+msgstr "라이브러리 열기"
+
+#: pe/ui/art.cpp
+msgid "Open on this console"
+msgstr "이 본체에서 열기"
+
+#: pe/ui/home.cpp
+msgid "Open settings"
+msgstr "설정 열기"
+
+#: pe/ui/art.cpp
+msgid "Open the link on the page, copy your key, paste it in the page and press Save."
+msgstr "페이지의 링크를 열어 키를 복사한 다음, 페이지에 붙여넣고 저장을 누르세요."
+
+#: pe/ui/packs_draw.cpp
+msgid "Open this page on a computer, or scan the code with a phone. There you can put a pack together, publish it, and change or delete one with its edit code. Installing a pack works only here."
+msgstr "컴퓨터에서 이 페이지를 열거나 휴대폰으로 코드를 스캔하세요. 거기에서 팩을 만들어 게시하고, 편집 코드로 바꾸거나 삭제할 수 있습니다. 팩 설치는 여기에서만 됩니다."
+
+#: phone_file.cpp
+msgid "Open {0}"
+msgstr "{0} 열기"
+
+#: pe/ui/art.cpp
+msgid "Opened in the console's browser. Come back here when the key is saved."
+msgstr "본체의 브라우저에서 열었습니다. 키를 저장하면 여기로 돌아오세요."
+
+#: pe/ui/art.cpp
+msgid "Opens the page again."
+msgstr "페이지를 다시 엽니다."
+
+#: pe/ui/report_page.cpp
+msgid "Optional"
+msgstr "선택 사항"
+
+#. The DualSense button labelled OPTIONS: keep the label if the language's players do.
+#: pe/ui/game_options.cpp, pe/ui/setup.cpp
+msgid "Options"
+msgstr "OPTIONS"
+
+#: pe/ui/art.cpp
+msgid "Or put it in the covers folder:"
+msgstr "또는 covers 폴더에 넣으세요:"
+
+#: pe/ui/art.cpp
+msgid "or {0}.png. It comes before everything else."
+msgstr "또는 {0}.png. 다른 모든 것보다 우선합니다."
+
+#: pe/ui/look_style.cpp
+msgid "Orange"
+msgstr "주황색"
+
+#: pe/ui/mods_browser.cpp
+msgid "Order"
+msgstr "순서"
+
+#: space_saver.cpp
+msgid "Other emulators can't read compressed mods. Unpack them here before you copy them."
+msgstr "다른 에뮬레이터는 압축된 모드를 읽지 못합니다. 복사하기 전에 여기서 압축을 푸세요."
+
+#: pe/ui/mods_browser.cpp
+msgid "Other link"
+msgstr "다른 링크"
+
+#: pe/ui/mods_browser.cpp
+msgid "Other links ({0})"
+msgstr "다른 링크({0})"
+
+#: pe/ui/browse.cpp
+msgid "Other side"
+msgstr "반대쪽"
+
+#. Setting: the size of the picture sent to the TV (1080p, 1440p or 2160p). Not the same as 'Resolution', which scales the game's own picture (1x, 2x...).
+#: pe/ui/settings_model.cpp
+msgid "Output resolution"
+msgstr "출력 해상도"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay"
+msgstr "오버레이"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay corner"
+msgstr "표시 위치"
+
+#: pe/ui/settings_model.cpp
+msgid "Overlay size"
+msgstr "표시 크기"
+
+#: pe/ui/versions.cpp
+msgid "Own save data"
+msgstr "전용 세이브 데이터"
+
+#: pe/ui/packs_draw.cpp
+msgid "Packs are made by players"
+msgstr "팩은 플레이어가 만듭니다"
+
+#: pe/ui/packs_draw.cpp
+msgid "Packs here are made and published by players, not by us. We do not check them before they appear, do not endorse them and are not responsible for them. You use and publish them at your own risk. Whoever publishes a pack is responsible for it and confirms that they may share it. This project is not connected with or approved by any console maker or game publisher. Packs that are reported can be hidden or removed."
+msgstr "여기의 팩은 우리가 아니라 플레이어가 만들어 게시한 것입니다. 표시되기 전에 검토하지 않으며, 보증하거나 책임지지 않습니다. 사용과 게시는 본인의 책임입니다. 팩을 게시한 사람이 그 팩을 책임지며, 공유할 수 있음을 확인합니다. 이 프로젝트는 어떤 본체 제조사나 게임 배급사와도 관련이 없고 승인받지 않았습니다. 신고된 팩은 숨겨지거나 삭제될 수 있습니다."
+
+#. Button hint: jump a page of the list (L1 / R1).
+#: pe/ui/achievements.cpp, pe/ui/browse.cpp, pe/ui/multiplayer.cpp, pe/ui/packs_draw.cpp, pe/ui/update.cpp
+msgid "Page"
+msgstr "페이지"
+
+#: pe/ui/launcher.cpp
+msgid "Pages"
+msgstr "페이지"
+
+#: pe/ui/setup.cpp
+msgid "Paintings by David Revoy. Settings > Appearance changes it at any time."
+msgstr "그림: David Revoy. 설정 > 외관에서 언제든 바꿀 수 있습니다."
+
+#: pe/ui/pairing.cpp
+msgid "Pair"
+msgstr "페어링"
+
+#: pe/ui/settings_model.cpp
+msgid "Pair a user with their server by a QR code."
+msgstr "QR 코드로 사용자를 서버와 페어링합니다."
+
+#: pe/ui/pairing.cpp
+msgid "Pair again"
+msgstr "다시 페어링"
+
+#: pe/ui/pairing.cpp
+msgid "Pair {0}"
+msgstr "{0} 페어링"
+
+#: pe/ui/pairing.cpp
+msgid "Pair {0} with"
+msgstr "{0} 페어링 대상"
+
+#: pe/ui/pairing.cpp
+msgid "Paired"
+msgstr "페어링됨"
+
+#: pe/ui/pairing.cpp
+msgid "Paired. The user's save data syncs from now on."
+msgstr "페어링했습니다. 이제부터 사용자의 세이브 데이터가 동기화됩니다."
+
+#: pe/ui/browse.cpp
+msgid "Parent folder"
+msgstr "상위 폴더"
+
+#: phone_file.cpp
+msgid "Part of the file got lost on the way."
+msgstr "파일 일부가 전송 중에 사라졌습니다."
+
+#: pe/ui/versions.cpp
+msgid "Part of {0} cannot be opened: its ticket does not work with your keys. Dump the file again with its tickets."
+msgstr "{0}의 일부를 열 수 없습니다: 티켓이 내 키와 맞지 않습니다. 티켓을 포함해 파일을 다시 덤프하세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Password"
+msgstr "비밀번호"
+
+#. What a mod is made of: a change to the game's program (not a game update).
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Patch"
+msgstr "패치"
+
+#: pe/ui/mods_browser.cpp
+msgid "Pause ({0} of {1})"
+msgstr "일시정지({0} / {1})"
+
+#: pe/ui/library.cpp
+msgid "Paused download: {0} of {1} MB from {2}. To continue, open the mod's page."
+msgstr "다운로드를 일시정지했습니다: {2}에서 {0} / {1} MB. 계속하려면 모드 페이지를 여세요."
+
+#: mod_browser.cpp
+msgid "Paused. Choose the same source again within 3 days to go on."
+msgstr "일시정지했습니다. 3일 안에 같은 소스를 다시 선택하면 이어받습니다."
+
+#. A settings category: options that make games run faster, at some cost in accuracy.
+#: pe/ui/settings_model.cpp
+msgid "Performance"
+msgstr "성능"
+
+#: pe/ui/settings_model.cpp
+msgid "Performance preset"
+msgstr "성능 프리셋"
+
+#: pe/ui/setup.cpp
+msgid "Pick any of the app's pieces to play in turn, or one of the others alone. Each plays when you stop on it."
+msgstr "앱의 곡을 몇 개 골라 차례로 재생하거나, 다른 곡 하나만 재생합니다. 항목에 머무르면 재생됩니다."
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Picture"
+msgstr "그림"
+
+#: pe/ui/art_question.cpp
+msgid "Picture {0}"
+msgstr "그림 {0}"
+
+#: pe/ui/mod_page_side.cpp, pe/ui/mods_browser.cpp
+msgid "Pictures"
+msgstr "그림"
+
+#: pe/ui/settings_model.cpp
+msgid "Ping"
+msgstr "Ping"
+
+#: pe/ui/look_style.cpp
+msgid "Pink"
+msgstr "분홍색"
+
+#: host/components_preview.cpp, pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Play"
+msgstr "플레이"
+
+#: pe/ui/save_sync.cpp
+msgid "Play anyway"
+msgstr "그래도 플레이"
+
+#: pe/ui/library.cpp
+msgid "Play time"
+msgstr "플레이 시간"
+
+#: pe/ui/library.cpp
+msgid "Play when downloaded"
+msgstr "다운로드되면 플레이"
+
+#: pe/ui/save_sync.cpp
+msgid "Play with this console's; you are asked again next time."
+msgstr "이 본체의 데이터로 플레이합니다. 다음에 다시 묻습니다."
+
+#: pe/ui/report_page.cpp
+msgid "Playable, with problems"
+msgstr "플레이 가능, 문제 있음"
+
+#: pe/ui/home.cpp
+msgid "Played 1 hour ago"
+msgstr "1시간 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played 1 minute ago"
+msgstr "1분 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played 1 month ago"
+msgstr "1개월 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played 1 year ago"
+msgstr "1년 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played just now"
+msgstr "방금 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played yesterday"
+msgstr "어제 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played {0} days ago"
+msgstr "{0}일 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played {0} hours ago"
+msgstr "{0}시간 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played {0} minutes ago"
+msgstr "{0}분 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played {0} months ago"
+msgstr "{0}개월 전에 플레이"
+
+#: pe/ui/home.cpp
+msgid "Played {0} years ago"
+msgstr "{0}년 전에 플레이"
+
+#: pe/ui/user_page_look.cpp
+msgid "Player {0}"
+msgstr "플레이어 {0}"
+
+#: pe/ui/tokens.hpp
+msgid "Playful, with a beat."
+msgstr "장난스럽고 비트감 있게."
+
+#: pe/ui/pairing.cpp
+msgid "playing"
+msgstr "플레이 중"
+
+#: pe/ui/profiles.cpp
+msgid "Playing as {0}"
+msgstr "{0}(으)로 플레이"
+
+#: pe/ui/user_page_look.cpp
+msgid "Playing now"
+msgstr "지금 플레이 중"
+
+#: phone_file.cpp
+msgid "Please try again."
+msgstr "다시 시도해 주세요."
+
+#: mod_browser.cpp, pe/ui/mods_browser.cpp
+msgid "Please wait and try again."
+msgstr "잠시 기다렸다가 다시 시도해 주세요."
+
+#: pe/ui/space.cpp
+msgid "Plug in a USB drive that is formatted as exFAT."
+msgstr "exFAT로 포맷한 USB 드라이브를 연결하세요."
+
+#: settings_store.h
+msgid "Polish"
+msgstr "폴란드어"
+
+#: pe/ui/settings_model.cpp
+msgid "Pop-up"
+msgstr "팝업"
+
+#: pe/ui/settings_model.cpp
+msgid "Pop-up sound"
+msgstr "팝업 소리"
+
+#: pe/ui/packs_draw.cpp
+msgid "Popular"
+msgstr "인기"
+
+#: settings_store.h
+msgid "Portuguese"
+msgstr "포르투갈어"
+
+#: settings_store.h
+msgid "Portuguese (Brazil)"
+msgstr "포르투갈어(브라질)"
+
+#: pe/ui/settings_model.cpp
+msgid "Power"
+msgstr "소비 전력"
+
+#. Update dialog headline while the download starts.
+#: pe/ui/remote.cpp, pe/ui/update.cpp
+msgid "Preparing"
+msgstr "준비 중"
+
+#: pe/ui/setup.cpp
+msgid "Press again"
+msgstr "다시 누르세요"
+
+#: pe/ui/library.cpp
+msgid "Press again to delete the game, updates and DLC. Your saves stay."
+msgstr "다시 누르면 게임, 업데이트, DLC를 삭제합니다. 세이브 데이터는 남습니다."
+
+#: pe/ui/versions.cpp
+msgid "Press again to remove {0}. Its save data stays on the console."
+msgstr "다시 누르면 {0}을(를) 제거합니다. 세이브 데이터는 본체에 남습니다."
+
+#. Asked before a save is imported over the one in use.
+#: pe/ui/settings_model.cpp
+msgid "Press again to replace this game's save. The current one is backed up."
+msgstr "다시 누르면 이 게임의 세이브 데이터를 교체합니다. 현재 데이터는 백업됩니다."
+
+#: pe/ui/user_page.cpp
+msgid "Press again to take {0} off the list. The save data stays on the console."
+msgstr "다시 누르면 {0}을(를) 목록에서 뺍니다. 세이브 데이터는 본체에 남습니다."
+
+#: pe/ui/settings.cpp
+msgid "Press again to turn this off. Games added individually remain on the PS5 home screen."
+msgstr "다시 누르면 끕니다. 따로 추가한 게임은 PS5 홈 화면에 남습니다."
+
+#: mod_fetcher.cpp
+msgid "Press the PS button to come back to this app."
+msgstr "이 앱으로 돌아오려면 PS 버튼을 누르세요."
+
+#: pe/ui/multiplayer.cpp
+msgid "Private room"
+msgstr "비공개 방"
+
+#: pe/ui/settings_model.cpp
+msgid "Pro Controller"
+msgstr "Pro 컨트롤러"
+
+#: pe/ui/check.cpp
+msgid "Problems found: {0}"
+msgstr "찾은 문제: {0}"
+
+#: pe/ui/browse.cpp
+msgid "prod.keys found"
+msgstr "prod.keys 있음"
+
+#: eden_services.cpp
+msgid "prod.keys lacks a key that every game needs. Dump your keys again."
+msgstr "prod.keys에서 NCA 헤더 키를 얻지 못했습니다. 올바른 키로 교체하세요."
+
+#: pe/ui/browse.cpp
+msgid "prod.keys missing"
+msgstr "prod.keys 없음"
+
+#: pe/ui/settings_model.cpp
+msgid "PS5 home screen"
+msgstr "PS5 홈 화면"
+
+#: pe/ui/setup.cpp
+msgid "PS5 home screen tiles"
+msgstr "PS5 홈 화면 아이콘"
+
+#: pe/ui/tokens.hpp
+msgid "PS5 Settings"
+msgstr "PS5 설정"
+
+#: pe/ui/tokens.hpp
+msgid "PS5 setup"
+msgstr "PS5 설정 작업"
+
+#: pe/ui/multiplayer.cpp
+msgid "Public rooms"
+msgstr "공개 방"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a new version"
+msgstr "새 버전 게시"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a new version of #{0}?"
+msgstr "#{0}의 새 버전을 게시할까요?"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish a pack"
+msgstr "팩 게시"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish from a computer"
+msgstr "컴퓨터에서 게시"
+
+#: pe/ui/packs_draw.cpp
+msgid "Publish this pack?"
+msgstr "이 팩을 게시할까요?"
+
+#: pe/ui/packs_draw.cpp
+msgid "Published as #{0}"
+msgstr "#{0}(으)로 게시함"
+
+#: pe/ui/packs_draw.cpp
+msgid "Published by this project."
+msgstr "이 프로젝트가 게시했습니다."
+
+#: pe/ui/packs.cpp
+msgid "Publishing is closed at the moment. Your file stays where it is: try again later."
+msgstr "지금은 게시를 받지 않습니다. 파일은 그대로 있습니다. 나중에 다시 시도하세요."
+
+#: pe/ui/packs_draw.cpp
+msgid "Publishing…"
+msgstr "게시하는 중…"
+
+#: pe/ui/motion.cpp
+msgid "Pulse"
+msgstr "펄스"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Punk"
+msgstr "펑크"
+
+#: pe/ui/settings_model.cpp
+msgid "Put a save in the save-import folder of the game files folder first."
+msgstr "먼저 게임 파일 폴더의 save-import 폴더에 세이브 데이터를 넣으세요."
+
+#: pe/ui/packs_draw.cpp
+msgid "Put packs into this folder of the console, as .json files. A list in the app's own format works too."
+msgstr "팩을 .json 파일로 본체의 이 폴더에 넣으세요. 앱 자체 형식의 목록도 됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Quality"
+msgstr "품질"
+
+#: pe/ui/remote.cpp
+msgid "Queued"
+msgstr "대기 중"
+
+#: pe/ui/remote.cpp
+msgid "Queued, from {0}"
+msgstr "대기 중, {0}에서"
+
+#: pe/ui/tokens.hpp
+msgid "Quiet wooden ticks, airy swells."
+msgstr "조용한 나무 소리와 가벼운 울림."
+
+#. The usual value of RNG seed: no fixed seed, a new random one at every start of the game.
+#: pe/ui/settings_model.cpp
+msgid "Random"
+msgstr "무작위"
+
+#. A switch, on by default: what a game reads back from the graphics processor is kept exact. Keep the term the language's emulator players use, or translate it plainly.
+#: pe/ui/settings_model.cpp
+msgid "Reactive flushing"
+msgstr "반응형 플러싱"
+
+#: pe/ui/remote.cpp
+msgid "Read the lists again"
+msgstr "목록 다시 읽기"
+
+#: pe/ui/mods_browser.cpp
+msgid "Reading the categories..."
+msgstr "카테고리를 읽는 중..."
+
+#: pe/ui/remote.cpp
+msgid "Reading the game lists..."
+msgstr "게임 목록을 읽는 중..."
+
+#: pe/ui/remote.cpp
+msgid "Reading the game's files from the server"
+msgstr "서버에서 게임 파일을 읽는 중"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Reading your games…"
+msgstr "게임을 읽는 중…"
+
+#: pe/ui/remote.cpp
+msgid "Reading..."
+msgstr "읽는 중..."
+
+#: pe/ui/achievements.cpp, pe/ui/job.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "Reading…"
+msgstr "읽는 중…"
+
+#: pe/ui/settings_model.cpp
+msgid "Ready"
+msgstr "준비됨"
+
+#: pe/ui/art.cpp
+msgid "Receiving the picture  ·  {0}"
+msgstr "그림 받는 중  ·  {0}"
+
+#: eden_services.cpp
+msgid "Recognised by its files"
+msgstr "파일로 인식"
+
+#: pe/ui/setup.cpp
+msgid "Recommended"
+msgstr "권장"
+
+#. A switch: no drifting, sliding or zooming on screen.
+#: pe/ui/settings_model.cpp
+msgid "Reduce motion"
+msgstr "움직임 줄이기"
+
+#: pe/ui/multiplayer.cpp
+msgid "Refresh"
+msgstr "새로 고침"
+
+#. Setting: how many times a second the TV picture is refreshed while a game runs (60 or 120 Hz).
+#: pe/ui/settings_model.cpp
+msgid "Refresh rate"
+msgstr "주사율"
+
+#: pe/ui/browse.cpp
+msgid "REGION"
+msgstr "지역"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Region: {0}"
+msgstr "지역: {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Regular"
+msgstr "보통"
+
+#: pe/ui/library.cpp, pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Remove"
+msgstr "빼기"
+
+#: host/fake_services.hpp, pe/ui/space.cpp, space_saver.cpp
+msgid "Remove an update"
+msgstr "업데이트 제거"
+
+#: pe/ui/mods_browser.cpp
+msgid "Remove filter"
+msgstr "필터 제거"
+
+#: pe/ui/home.cpp, pe/ui/library.cpp
+msgid "Remove from PS5 home screen"
+msgstr "PS5 홈 화면에서 제거"
+
+#: pe/ui/packs_draw.cpp
+msgid "Remove it"
+msgstr "제거"
+
+#: pe/ui/versions.cpp
+msgid "Remove this version"
+msgstr "이 버전 제거"
+
+#: pe/ui/versions.cpp
+msgid "Remove this version?"
+msgstr "이 버전을 제거할까요?"
+
+#: pe/ui/versions.cpp
+msgid "Remove {0}"
+msgstr "{0} 제거"
+
+#: pe/ui/packs_draw.cpp
+msgid "Remove {0}?"
+msgstr "{0}을(를) 제거할까요?"
+
+#: pe/ui/library.cpp
+msgid "Remove {0}? Press Square again."
+msgstr "{0}을(를) 제거할까요? 네모를 다시 누르세요."
+
+#: pe/ui/packs_draw.cpp
+msgid "Removed"
+msgstr "제거함"
+
+#: pe/ui/user_page.cpp
+msgid "Removed from the list. The save data stays on the console."
+msgstr "목록에서 제거했습니다. 세이브 데이터는 본체에 남습니다."
+
+#: eden_home_tiles.cpp
+msgid "Removed. Close {app} to remove the game from the PS5 home screen."
+msgstr "제거했습니다. {app}를 닫으면 PS5 홈 화면에서 게임이 제거됩니다."
+
+#: pe/ui/versions.cpp
+msgid "Removed. Close {app} to remove the version from the PS5 home screen."
+msgstr "제거했습니다. {app}를 닫으면 PS5 홈 화면에서 버전이 제거됩니다."
+
+#: pe/ui/versions.cpp
+msgid "Removed. Its save data stays on the console."
+msgstr "제거했습니다. 세이브 데이터는 본체에 남습니다."
+
+#: pe/ui/packs.cpp
+msgid "Removed. What you earned with it is kept."
+msgstr "제거했습니다. 이것으로 달성한 기록은 유지됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Removes the game, its updates and DLC. Save data stays."
+msgstr "게임과 업데이트, DLC를 제거합니다. 세이브 데이터는 남습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Removes this game's own settings. Its mode, mods and versions stay."
+msgstr "이 게임의 전용 설정을 지웁니다. 모드 설정, 모드, 버전은 남습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Removes your uploads and choices. Pictures in the covers folder stay."
+msgstr "올린 그림과 선택이 지워집니다. covers 폴더의 그림은 남습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Removing…"
+msgstr "제거하는 중…"
+
+#: pe/ui/versions.cpp
+msgid "Rename"
+msgstr "이름 변경"
+
+#: pe/ui/settings_model.cpp
+msgid "Render size"
+msgstr "렌더링 크기"
+
+#: pe/ui/settings_model.cpp
+msgid "Renderer"
+msgstr "렌더러"
+
+#: pe/ui/mods_browser.cpp
+msgid "Reopen the page"
+msgstr "페이지 다시 열기"
+
+#: pe/ui/space.cpp
+msgid "Replace the one there"
+msgstr "그곳의 파일 바꾸기"
+
+#: pe/ui/settings_model.cpp
+msgid "Replaces the save in use; it is backed up first."
+msgstr "사용 중인 세이브 데이터를 교체합니다. 먼저 백업합니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Report"
+msgstr "신고"
+
+#: pe/ui/report_page.cpp
+msgid "Report how it runs"
+msgstr "작동 상태 알리기"
+
+#: pe/ui/packs.cpp
+msgid "Reported. Enough reports hide a pack until it is looked at."
+msgstr "신고했습니다. 신고가 충분히 모이면 검토할 때까지 팩이 숨겨집니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Reporting…"
+msgstr "신고하는 중…"
+
+#: pe/ui/report_page.cpp
+msgid "Reports about this game are not taken in."
+msgstr "이 게임에 대한 보고는 받지 않습니다."
+
+#: host/components_preview.cpp, pe/ui/game_options.cpp, pe/ui/settings_page.cpp
+msgid "Reset"
+msgstr "초기화"
+
+#: pe/ui/settings_page.cpp
+msgid "Reset all"
+msgstr "모두 초기화"
+
+#: pe/ui/settings_model.cpp, pe/ui/settings_page.cpp
+msgid "Reset all settings"
+msgstr "모든 설정 초기화"
+
+#: pe/ui/settings_model.cpp
+msgid "Reset to automatic"
+msgstr "자동으로 초기화"
+
+#: pe/ui/settings_page.cpp
+msgid "Reset {0}"
+msgstr "{0} 초기화"
+
+#: pe/ui/settings_model.cpp
+msgid "Resolution"
+msgstr "해상도"
+
+#: pe/ui/user_page_look.cpp
+msgid "Restart"
+msgstr "다시 시작"
+
+#: pe/ui/restart.cpp
+msgid "Restart now"
+msgstr "지금 다시 시작"
+
+#: pe/ui/user_page_look.cpp
+msgid "Restart the game as {0}?"
+msgstr "{0}(으)로 게임을 다시 시작할까요?"
+
+#: pe/ui/restart.cpp
+msgid "Restart {app}?"
+msgstr "{app} 앱을 다시 시작할까요?"
+
+#: pe/ui/tokens.hpp
+msgid "Retro"
+msgstr "레트로"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a cassette player"
+msgstr "레트로 소리: 카세트 플레이어"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a game console's mechanics"
+msgstr "레트로 소리: 게임기의 기계음"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a reel-to-reel tape machine"
+msgstr "레트로 소리: 릴 테이프 녹음기"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: a rotary selector"
+msgstr "레트로 소리: 로터리 선택 스위치"
+
+#: pe/ui/browse.cpp
+msgid "Retro sounds: tape deck buttons"
+msgstr "레트로 소리: 테이프 데크 버튼"
+
+#: pe/ui/achievements.cpp
+msgid "Reveal"
+msgstr "내용 보기"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Rhythm Garden"
+msgstr "Rhythm Garden"
+
+#: pe/ui/settings_model.cpp
+msgid "Right Joy-Con"
+msgstr "Joy-Con (R)"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Right shows them"
+msgstr "오른쪽을 누르면 표시"
+
+#: pe/ui/game_options.cpp
+msgid "Right stick press"
+msgstr "오른쪽 스틱 누르기"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Ring"
+msgstr "링"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Ring and light"
+msgstr "링과 빛"
+
+#: pe/ui/settings_page.cpp
+msgid "Riskier settings, hidden: {0}"
+msgstr "위험한 설정 {0}개, 숨김"
+
+#: pe/ui/settings_page.cpp
+msgid "Riskier settings: {0}. Faster, but some games can break"
+msgstr "위험한 설정 {0}개: 더 빠르지만 일부 게임은 문제가 생길 수 있습니다"
+
+#. A game setting. RNG is a random number generator and the seed is the number it starts from. A game with a seed is loaded at the same place in memory at every start, which some mods need. Keep it short; RNG and seed may stay in English where players say them so.
+#: pe/ui/settings_model.cpp
+msgid "RNG seed"
+msgstr "RNG 시드"
+
+#: eden_services.cpp, pe/ui/launcher.cpp
+msgid "ROM missing from the game files folder"
+msgstr "게임 파일 폴더에 ROM이 없습니다"
+
+#: pe/ui/multiplayer.cpp
+msgid "Room address"
+msgstr "방 주소"
+
+#: pe/ui/multiplayer.cpp
+msgid "Room {0} of {1}"
+msgstr "방 {0} / {1}"
+
+#: pe/ui/settings_model.cpp
+msgid "Rooms"
+msgstr "방"
+
+#: pe/ui/settings_model.cpp
+msgid "Run the setup guide"
+msgstr "설정 가이드 실행"
+
+#: settings_store.h
+msgid "Russian"
+msgstr "러시아어"
+
+#: pe/ui/user_page_look.cpp
+msgid "Same as the user"
+msgstr "사용자 설정대로"
+
+#: pe/ui/mods_browser.cpp
+msgid "same file as above"
+msgstr "위와 같은 파일"
+
+#. A row of a game's settings: the game's saved progress, which can be copied in or out.
+#: pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Save data"
+msgstr "세이브 데이터"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data backed up"
+msgstr "세이브 데이터 백업됨"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data changed on both sides"
+msgstr "세이브 데이터가 양쪽에서 변경됨"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data from the server"
+msgstr "서버의 세이브 데이터를 가져옴"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data left as it was"
+msgstr "세이브 데이터를 그대로 둠"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data not backed up"
+msgstr "세이브 데이터가 백업되지 않음"
+
+#: pe/ui/save_sync.cpp
+msgid "Save data not synced"
+msgstr "세이브 데이터가 동기화되지 않음"
+
+#: pe/ui/versions.cpp
+msgid "Save data of a removed version"
+msgstr "제거한 버전의 세이브 데이터"
+
+#: pe/ui/start_memory.cpp
+msgid "Save often."
+msgstr "자주 저장하세요."
+
+#: pe/ui/pairing.cpp, pe/ui/settings_model.cpp
+msgid "Save sync"
+msgstr "세이브 데이터 동기화"
+
+#: pe/ui/pairing.cpp
+msgid "save-sync.json cannot be read ({0}). Nothing syncs until it is corrected over FTP."
+msgstr "save-sync.json을 읽을 수 없습니다({0}). FTP로 수정할 때까지 동기화되지 않습니다."
+
+#: pe/ui/pairing.cpp
+msgid "save-sync.json cannot be read: correct it over FTP first."
+msgstr "save-sync.json을 읽을 수 없습니다: 먼저 FTP로 수정하세요."
+
+#: pe/ui/game_options.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Saved for this game. Applies on next launch."
+msgstr "이 게임에 저장했습니다. 다음 실행부터 적용됩니다."
+
+#: pe/ui/save_sync.cpp
+msgid "Saved {0}. It goes to the server."
+msgstr "저장 시각: {0}. 서버로 보냅니다."
+
+#: pe/ui/save_sync.cpp
+msgid "Saved {0}. It replaces this console's."
+msgstr "저장 시각: {0}. 이 본체의 데이터를 대체합니다."
+
+#. Shown after choosing 120 Hz.
+#: pe/ui/settings_model.cpp
+msgid "Saved. A display that cannot show 120 Hz stays at 60 Hz."
+msgstr "저장했습니다. 120Hz를 지원하지 않는 디스플레이는 60Hz로 유지됩니다."
+
+#: pe/ui/browse.cpp, pe/ui/launcher.cpp
+msgid "Saved. Applies when a game starts."
+msgstr "저장했습니다. 게임을 시작할 때 적용됩니다."
+
+#: pe/ui/browse.cpp
+msgid "Saved. Reopen {app} to use this folder."
+msgstr "저장했습니다. {app}를 다시 열면 이 폴더를 사용합니다."
+
+#: pe/ui/versions.cpp
+msgid "Saved. {0} is now marked as working with {1}."
+msgstr "저장했습니다. 이제 {0}은(는) {1}에서 작동하는 것으로 표시됩니다."
+
+#: pe/ui/report_row.cpp
+msgid "Saved: {0}. Read it before you share it."
+msgstr "저장됨: {0}. 공유하기 전에 읽어 보세요."
+
+#: pe/ui/report_page.cpp
+msgid "Saving"
+msgstr "저장"
+
+#: pe/ui/mods_browser.cpp
+msgid "Says it is made for your version"
+msgstr "내 버전용이라고 적혀 있습니다"
+
+#: phone_file.cpp
+msgid "Scan the code on the TV. Typing the address is not enough."
+msgstr "TV의 코드를 스캔하세요. 주소를 입력하는 것만으로는 안 됩니다."
+
+#: pe/ui/pairing.cpp
+msgid "Scan the code with your phone, or open the address below."
+msgstr "휴대폰으로 코드를 스캔하거나 아래 주소를 여세요."
+
+#: pe/ui/art.cpp
+msgid "Scan the code with your phone, or open the address on a PC on the same network."
+msgstr "휴대폰으로 코드를 스캔하거나 같은 네트워크의 PC에서 주소를 여세요."
+
+#: pe/ui/mod_page_source.cpp
+msgid "Scan the code."
+msgstr "코드를 스캔하세요."
+
+#. Button hint: move through a long text (Up/Down).
+#: pe/ui/mod_page_side.cpp, pe/ui/update.cpp
+msgid "Scroll"
+msgstr "스크롤"
+
+#: pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Search"
+msgstr "검색"
+
+#: pe/ui/packs_draw.cpp
+msgid "Search: {0}"
+msgstr "검색: {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "See achievements"
+msgstr "업적 보기"
+
+#. Button hint: choose the highlighted item (not the Select button).
+#: host/components_preview.cpp, pe/ui/art_question.cpp, pe/ui/check.cpp, pe/ui/game_options.cpp, pe/ui/job.cpp, pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/report_page.cpp, pe/ui/restart.cpp, pe/ui/save_sync.cpp, pe/ui/setup.cpp, pe/ui/space.cpp, pe/ui/start_memory.cpp, pe/ui/update.cpp
+msgid "Select"
+msgstr "선택"
+
+#. Heading: the language highlighted in the list.
+#: pe/ui/browse.cpp
+msgid "SELECTED"
+msgstr "선택됨"
+
+#: pe/ui/report_page.cpp
+msgid "Send crash reports"
+msgstr "충돌 보고서 보내기"
+
+#: pe/ui/report_page.cpp
+msgid "Send crash reports?"
+msgstr "충돌 보고서를 보낼까요?"
+
+#: phone_file.cpp
+msgid "Send the file as it was downloaded: a .zip, .7z or .rar file."
+msgstr "다운로드한 상태 그대로의 파일을 보내세요: .zip, .7z 또는 .rar 파일."
+
+#: pe/ui/report_page.cpp
+msgid "Send the report"
+msgstr "보고 보내기"
+
+#: phone_file.cpp
+msgid "Sending. Keep this page open."
+msgstr "보내는 중입니다. 이 페이지를 열어 두세요."
+
+#: pe/ui/report_page.cpp
+msgid "Sending…"
+msgstr "보내는 중…"
+
+#: pe/ui/settings_model.cpp
+msgid "Sends which unconfirmed ones you earn, to be counted. No name, account or save."
+msgstr "달성한 미확인 업적을 집계를 위해 보냅니다. 이름, 계정, 세이브 데이터는 보내지 않습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "Sensitive"
+msgstr "민감"
+
+#: phone_file.cpp
+msgid "Sent. Now look at the TV to finish installing. You can close this page."
+msgstr "보냈습니다. 이제 TV를 보고 설치를 마치세요. 이 페이지는 닫아도 됩니다."
+
+#: pe/ui/achievements.cpp
+msgid "Sep"
+msgstr "9월"
+
+#: pe/ui/save_sync.cpp
+msgid "Server too old for save sync"
+msgstr "서버가 오래되어 동기화할 수 없음"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Set"
+msgstr "설정"
+
+#: pe/ui/setup.cpp
+msgid "Set up {app}"
+msgstr "{app} 설정"
+
+#: pe/ui/settings_model.cpp
+msgid "Sets resolution, filter, anti-aliasing and texture filtering at once."
+msgstr "해상도, 필터, 안티에일리어싱, 텍스처 필터링을 한 번에 설정합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Sets the riskier options below at once."
+msgstr "아래의 위험한 옵션을 한 번에 설정합니다."
+
+#: pe/ui/launcher.cpp
+msgid "Settings"
+msgstr "설정"
+
+#: pe/ui/setup.cpp
+msgid "Settings > Appearance changes it at any time."
+msgstr "설정 > 외관에서 언제든 바꿀 수 있습니다."
+
+#: pe/ui/setup.cpp
+msgid "Settings > Mods changes this later."
+msgstr "나중에 설정 > 모드에서 바꿀 수 있습니다."
+
+#: pe/ui/setup.cpp
+msgid "Settings > Setup guide shows these steps again."
+msgstr "설정 > 설정 가이드에서 이 단계를 다시 볼 수 있습니다."
+
+#: pe/ui/home.cpp, pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "Settings changed: {0}"
+msgstr "바뀐 설정: {0}"
+
+#: pe/ui/settings_model.cpp
+msgid "Settings go back to defaults. Language, API key, users and games stay."
+msgstr "설정이 기본값으로 돌아갑니다. 언어, API 키, 사용자, 게임은 유지됩니다."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Setup guide"
+msgstr "설정 가이드"
+
+#: pe/ui/settings_model.cpp
+msgid "Setup status and logs for reporting a problem."
+msgstr "설정 상태와 문제 신고용 로그."
+
+#: pe/ui/settings_model.cpp
+msgid "Several games there have a name like this one. Choose the right one."
+msgstr "거기에 이름이 비슷한 게임이 여러 개 있습니다. 맞는 것을 고르세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Several pictures would fit equally well. Keep this one, or try another."
+msgstr "똑같이 잘 맞는 그림이 여러 장입니다. 이것을 유지하거나 다른 것을 시도하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Several pictures would have fitted. This keeps the one you see."
+msgstr "맞는 그림이 여러 장이었습니다. 지금 보이는 것을 유지합니다."
+
+#: pe/ui/pairing.cpp
+msgid "Several servers can keep the save data. Which one should this user's go to?"
+msgstr "세이브 데이터를 보관할 수 있는 서버가 여러 개입니다. 이 사용자의 데이터는 어디에 저장할까요?"
+
+#: pe/ui/remote.cpp
+msgid "Several sources have this game. Which one should it come from?"
+msgstr "이 게임이 여러 소스에 있습니다. 어디에서 받을까요?"
+
+#: pe/ui/versions.cpp
+msgid "Shared with {0}"
+msgstr "{0}과(와) 공유"
+
+#: pe/ui/settings_model.cpp
+msgid "Shares"
+msgstr "공유"
+
+#: pe/ui/settings_model.cpp
+msgid "Sharper textures at an angle."
+msgstr "비스듬히 보이는 텍스처가 더 선명해집니다."
+
+#: pe/ui/preview.cpp
+msgid "Sharpness"
+msgstr "선명도"
+
+#: pe/ui/settings_model.cpp
+msgid "She stands at the right of Home and moves a little."
+msgstr "그녀가 홈 오른쪽에 서서 살짝 움직입니다."
+
+#: pe/ui/report_page.cpp
+msgid "Short stops"
+msgstr "잠깐씩 멈춤"
+
+#: pe/ui/library.cpp, pe/ui/mods_browser.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp
+msgid "Show"
+msgstr "표시"
+
+#: pe/ui/library.cpp
+msgid "Show all cheats"
+msgstr "모든 치트 표시"
+
+#: pe/ui/achievements.cpp
+msgid "Show earned"
+msgstr "달성한 것 표시"
+
+#: pe/ui/user_page_look.cpp
+msgid "Show hidden users"
+msgstr "숨긴 사용자 표시"
+
+#: pe/ui/achievements.cpp
+msgid "Show it"
+msgstr "표시"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show mods"
+msgstr "모드 표시"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Show mods marked as sensitive"
+msgstr "민감한 내용으로 표시된 모드 보기"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show mods that match"
+msgstr "일치하는 모드 표시"
+
+#: pe/ui/mods_browser.cpp
+msgid "Show more"
+msgstr "더 보기"
+
+#: pe/ui/achievements.cpp
+msgid "Show this hidden achievement?"
+msgstr "이 숨겨진 업적을 표시할까요?"
+
+#: pe/ui/achievements.cpp
+msgid "Show versions apart"
+msgstr "버전을 따로 표시"
+
+#: pe/ui/settings_model.cpp
+msgid "Show {0}"
+msgstr "{0} 표시"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Show: {0}"
+msgstr "표시: {0}"
+
+#: pe/ui/multiplayer.cpp
+msgid "Showing the previous list."
+msgstr "이전 목록을 표시합니다."
+
+#: phone_file.cpp
+msgid "Sign in there if it asks. A free account is enough."
+msgstr "요청하면 거기에서 로그인하세요. 무료 계정이면 됩니다."
+
+#: pe/ui/pairing.cpp
+msgid "Sign in to {0} as the person this user's save data belongs to."
+msgstr "이 사용자의 세이브 데이터를 가진 사람으로 {0}에 로그인하세요."
+
+#: pe/ui/library_look.cpp
+msgid "Size"
+msgstr "크기"
+
+#. Button and hint: not now (the dialog shows again the next time the app opens).
+#: pe/ui/update.cpp
+msgid "Skip"
+msgstr "건너뛰기"
+
+#. A switch: fewer checks when a game changes memory the graphics processor uses. CPU stays.
+#: pe/ui/settings_model.cpp
+msgid "Skip CPU invalidation"
+msgstr "CPU 무효화 건너뛰기"
+
+#: pe/ui/settings_model.cpp
+msgid "Skip GPU zero writes"
+msgstr "GPU 0 쓰기 건너뛰기"
+
+#: pe/ui/settings_model.cpp
+msgid "Smooths jagged edges."
+msgstr "들쭉날쭉한 가장자리를 매끄럽게 합니다."
+
+#: pe/ui/motion.cpp
+msgid "Snap"
+msgstr "스냅"
+
+#: pe/ui/tokens.hpp
+msgid "Soft"
+msgstr "소프트"
+
+#: pe/ui/settings_model.cpp
+msgid "Solid panels, brighter text and an outlined highlight."
+msgstr "불투명한 패널, 더 밝은 글자, 테두리가 있는 강조 표시."
+
+#: eden_move.cpp
+msgid "Some could not be moved. They are where they were."
+msgstr "옮기지 못한 것이 있습니다. 원래 자리에 있습니다."
+
+#: file_checker.cpp, pe/ui/job.cpp, space_saver.cpp
+msgid "Some files could not be changed. They are as they were."
+msgstr "일부 파일을 바꾸지 못했습니다. 원래대로 남아 있습니다."
+
+#: pe/ui/user_page.cpp
+msgid "Some games show it only after their next start."
+msgstr "일부 게임은 다음에 시작해야 표시됩니다."
+
+#: pe/ui/restart.cpp
+msgid "Some of your changes need it."
+msgstr "일부 변경 사항은 다시 시작해야 적용됩니다."
+
+#: pe/ui/pairing.cpp
+msgid "Someone declined it on the server."
+msgstr "서버에서 거부되었습니다."
+
+#: pe/ui/report_page.cpp
+msgid "Something comes up, but it cannot be played."
+msgstr "화면은 나오지만 플레이할 수 없습니다."
+
+#: pe/ui/report_page.cpp
+msgid "Something else"
+msgstr "다른 문제"
+
+#: pe/ui/achievements.cpp
+msgid "Sort"
+msgstr "정렬"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Sort: {0}"
+msgstr "정렬: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "Sound"
+msgstr "소리"
+
+#: pe/ui/settings_model.cpp
+msgid "Sound output"
+msgstr "소리 출력"
+
+#: pe/ui/browse.cpp
+msgid "Sounds"
+msgstr "사운드"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Source"
+msgstr "소스"
+
+#: pe/ui/setup.cpp
+msgid "Source: SteamGridDB, with your own API key; no other site is used. Pictures you put in the covers folder always come first."
+msgstr "소스: SteamGridDB, 내 API 키 사용. 다른 사이트는 사용하지 않습니다. covers 폴더에 넣은 그림이 항상 우선합니다."
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp
+msgid "Sources"
+msgstr "다운로드 소스"
+
+#: pe/ui/settings_model.cpp
+msgid "Sources and queue"
+msgstr "소스와 대기열"
+
+#: settings_store.h
+msgid "Spanish"
+msgstr "스페인어"
+
+#: settings_store.h
+msgid "Spanish (Latin America)"
+msgstr "스페인어(중남미)"
+
+#: pe/ui/preview.cpp, pe/ui/settings_model.cpp
+msgid "Speed"
+msgstr "속도"
+
+#: pe/ui/motion.cpp
+msgid "Springs to the next item with a small bounce, as on PS5."
+msgstr "PS5처럼 살짝 튕기며 다음 항목으로 넘어갑니다."
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp, pe/ui/setup.cpp
+msgid "Square"
+msgstr "네모"
+
+#: pe/ui/pairing.cpp
+msgid "Square again unpairs {0}. Its save data stays on the console and on the server."
+msgstr "네모를 다시 누르면 {0}의 페어링을 해제합니다. 세이브 데이터는 본체와 서버에 남습니다."
+
+#: pe/ui/look_row.cpp
+msgid "Square pictures"
+msgstr "정사각형 이미지"
+
+#: pe/ui/look_row.cpp
+msgid "Square, as the other games."
+msgstr "다른 게임과 같은 정사각형입니다."
+
+#: pe/ui/update.cpp
+msgid "Stable"
+msgstr "안정판"
+
+#: host/components_preview.cpp, pe/ui/job.cpp, pe/ui/versions.cpp
+msgid "Start"
+msgstr "시작"
+
+#: pe/ui/setup.cpp
+msgid "Start a game straight from the PS5 home screen."
+msgstr "PS5 홈 화면에서 바로 게임을 시작합니다."
+
+#. The app creates its user the first time a game runs.
+#: eden_services.cpp
+msgid "Start any game once before importing a save."
+msgstr "세이브 데이터를 가져오기 전에 아무 게임이나 한 번 실행하세요."
+
+#: pe/ui/start_memory.cpp
+msgid "Start anyway"
+msgstr "그래도 시작"
+
+#: pe/ui/settings_model.cpp
+msgid "Starts this game from the PS5 home screen."
+msgstr "PS5 홈 화면에서 이 게임을 시작합니다."
+
+#: pe/ui/versions.cpp
+msgid "Starts this version from the PS5 home screen."
+msgstr "PS5 홈 화면에서 이 버전을 시작합니다."
+
+#: pe/ui/report_page.cpp
+msgid "Starts, not playable"
+msgstr "시작되지만 플레이 불가"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB"
+msgstr "SteamGridDB"
+
+#: pe/ui/art.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "SteamGridDB API key"
+msgstr "SteamGridDB API 키"
+
+#: eden_services.cpp
+msgid "SteamGridDB did not answer. Try again later."
+msgstr "SteamGridDB가 응답하지 않았습니다. 나중에 다시 시도하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB game"
+msgstr "SteamGridDB 게임"
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB has no game of this name. Use your own picture."
+msgstr "SteamGridDB에 이 이름의 게임이 없습니다. 직접 준비한 그림을 사용하세요."
+
+#: eden_services.cpp
+msgid "SteamGridDB has no other background that fits."
+msgstr "SteamGridDB에 맞는 다른 배경이 없습니다."
+
+#: eden_services.cpp
+msgid "SteamGridDB has no other card that fits."
+msgstr "SteamGridDB에 맞는 다른 카드가 없습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB has none that fits, so the card is shown blurred."
+msgstr "SteamGridDB에 맞는 것이 없어 카드를 흐리게 표시합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "SteamGridDB, chosen"
+msgstr "SteamGridDB, 선택함"
+
+#: pe/ui/settings_model.cpp
+msgid "Stereo"
+msgstr "스테레오"
+
+#: pe/ui/achievement_saves.cpp
+msgid "Still to earn"
+msgstr "아직 남은 것"
+
+#: pe/ui/settings_model.cpp
+msgid "Still working on the last change."
+msgstr "마지막 변경을 아직 처리 중입니다."
+
+#: pe/ui/space.cpp
+msgid "Stop"
+msgstr "중지"
+
+#: pe/ui/space.cpp
+msgid "Stop this?"
+msgstr "중지할까요?"
+
+#: eden_move.cpp, host/fake_services.hpp, space_saver.cpp
+msgid "Stopped. Nothing was changed."
+msgstr "중지했습니다. 아무것도 바뀌지 않았습니다."
+
+#: eden_move.cpp, host/fake_services.hpp, space_saver.cpp
+msgid "Stopped. What was done stays."
+msgstr "중지했습니다. 끝난 부분은 그대로 유지됩니다."
+
+#: pe/ui/job.cpp
+msgid "Stopping…"
+msgstr "중지하는 중…"
+
+#: eden_one_file.cpp, pe/ui/settings_model.cpp, space_saver.cpp
+msgid "Storage"
+msgstr "저장 공간"
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "Streetwear"
+msgstr "스트리트웨어"
+
+#: pe/ui/settings_model.cpp
+msgid "Strong"
+msgstr "강하게"
+
+#: pe/ui/settings_model.cpp
+msgid "Stronger"
+msgstr "더 강하게"
+
+#: pe/ui/browse.cpp
+msgid "Supply your own files"
+msgstr "파일은 직접 준비하세요"
+
+#: pe/ui/settings_model.cpp
+msgid "Surround"
+msgstr "서라운드"
+
+#: pe/ui/library.cpp
+msgid "Switch off {0} and turn this on"
+msgstr "{0}을(를) 끄고 이것을 켜기"
+
+#: pe/ui/launcher.cpp
+msgid "Switch user"
+msgstr "사용자 전환"
+
+#: pe/ui/setup.cpp
+msgid "Switch: 4 GB, up to 8 GB when needed. Switch 2: 12 GB."
+msgstr "Switch: 4 GB, 필요하면 최대 8 GB. Switch 2: 12 GB."
+
+#: pe/ui/save_sync.cpp
+msgid "Sync the save data once more."
+msgstr "세이브 데이터를 한 번 더 동기화합니다."
+
+#: pe/ui/save_sync.cpp
+msgid "Syncing save data"
+msgstr "세이브 데이터 동기화 중"
+
+#: pe/ui/settings_page.cpp
+msgid "Tabs"
+msgstr "탭"
+
+#: eden_services.cpp
+msgid "Taiwan"
+msgstr "대만"
+
+#: pe/ui/save_sync.cpp
+msgid "Take the server's"
+msgstr "서버의 데이터 사용"
+
+#: pe/ui/setup.cpp
+msgid "Take your saves and games with you, or start from scratch: then just choose Next."
+msgstr "세이브 데이터와 게임을 가져오세요. 처음부터 시작하려면 다음만 선택하면 됩니다."
+
+#: pe/ui/job.cpp, pe/ui/space.cpp
+msgid "Takes {0} more."
+msgstr "{0} 더 차지합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Target rate"
+msgstr "목표 주사율"
+
+#: pe/ui/report_page.cpp, pe/ui/settings_model.cpp
+msgid "Tell other players how well this game runs."
+msgstr "이 게임이 얼마나 잘 돌아가는지 다른 플레이어에게 알립니다."
+
+#: pe/ui/report_page.cpp
+msgid "Tell others"
+msgstr "다른 사람에게 알리기"
+
+#: pe/ui/settings_model.cpp
+msgid "Temperature"
+msgstr "온도"
+
+#: pe/ui/settings_model.cpp
+msgid "Texture cache"
+msgstr "텍스처 캐시"
+
+#: pe/ui/settings_model.cpp
+msgid "Texture filtering"
+msgstr "텍스처 필터링"
+
+#: settings_store.h
+msgid "Thai"
+msgstr "태국어"
+
+#: pe/ui/report_page.cpp
+msgid "Thank you!"
+msgstr "감사합니다!"
+
+#. Heading of the acknowledgements.
+#: pe/ui/browse.cpp
+msgid "THANKS"
+msgstr "감사의 말"
+
+#: pe/ui/browse.cpp
+msgid "Thanks to the whole PS5 homebrew community and to every developer whose drivers, tools and libraries make {app} possible."
+msgstr "PS5 홈브루 커뮤니티 여러분과 {app}를 가능하게 한 드라이버, 도구, 라이브러리의 모든 개발자에게 감사드립니다."
+
+#: pe/ui/user_page.cpp
+msgid "That can't be a name, so the old one stays."
+msgstr "이름으로 쓸 수 없어 이전 이름을 유지합니다."
+
+#: phone_file.cpp
+msgid "That didn't work. Scan the code on the TV again."
+msgstr "실패했습니다. TV의 코드를 다시 스캔하세요."
+
+#: pe/ui/packs.cpp, pe/ui/report_page.cpp
+msgid "That didn't work. Try again."
+msgstr "실패했습니다. 다시 시도하세요."
+
+#: eden_services.cpp
+msgid "That doesn't look like an API key, which has 32 letters and digits. Copy the whole key again."
+msgstr "API 키가 아닌 것 같습니다. 키는 영문자와 숫자 32자입니다. 키 전체를 다시 복사하세요."
+
+#: eden_services.cpp
+msgid "That game is no longer offered."
+msgstr "그 게임은 더 이상 제공되지 않습니다."
+
+#: pe/ui/settings.cpp
+msgid "That isn't an API key. A key has only letters and digits."
+msgstr "API 키가 아닙니다. 키에는 영문자와 숫자만 있습니다."
+
+#: pe/ui/save_sync.cpp
+msgid "The app reminds you at the next sync."
+msgstr "다음 동기화 때 다시 알려 드립니다."
+
+#: pe/ui/save_sync.cpp
+msgid "The app tries again the next time the menu opens."
+msgstr "다음에 메뉴를 열 때 다시 시도합니다."
+
+#: pe/ui/browse.cpp
+msgid "The app's backgrounds, cropped and blurred"
+msgstr "앱의 배경을 잘라 흐리게 한 것"
+
+#: mod_browser.cpp
+msgid "The archive has unsafe file names or links. Nothing was installed."
+msgstr "압축 파일에 안전하지 않은 파일 이름이나 링크가 있습니다. 아무것도 설치되지 않았습니다."
+
+#: mod_browser.cpp
+msgid "The archive is packed in a way that can't be unpacked here. Nothing was installed."
+msgstr "이 압축 파일은 여기에서 풀 수 없는 방식으로 압축되어 있습니다. 아무것도 설치되지 않았습니다."
+
+#: mod_browser.cpp
+msgid "The archive is protected with a password. Nothing was installed."
+msgstr "압축 파일이 비밀번호로 보호되어 있습니다. 아무것도 설치되지 않았습니다."
+
+#: mod_browser.cpp
+msgid "The archive is too big to unpack. Nothing was installed."
+msgstr "압축 파일이 너무 커서 풀 수 없습니다. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/browse.cpp
+msgid "The base of the direct renderer, by hugorosario and seedds"
+msgstr "다이렉트 렌더러의 기반: hugorosario, seedds"
+
+#: pe/ui/settings_model.cpp
+msgid "The best of {0} on SteamGridDB for {1}."
+msgstr "{1}에 대한 SteamGridDB의 {0} 중 가장 좋은 것."
+
+#: mod_fetcher.cpp
+msgid "The browser's helper did not start. The console's ELF loader is needed for web pages."
+msgstr "브라우저 도우미가 시작되지 않았습니다. 웹 페이지에는 본체의 ELF 로더가 필요합니다."
+
+#: pe/ui/look_row.cpp
+msgid "The character's color."
+msgstr "캐릭터의 색상."
+
+#: pe/ui/user_page_look.cpp
+msgid "The character's name in games"
+msgstr "게임 속 캐릭터 이름"
+
+#: pe/ui/settings_model.cpp
+msgid "The color of the highlight in this theme."
+msgstr "이 테마의 강조 표시 색상."
+
+#: pe/ui/look_row.cpp
+msgid "The color on the side of its letters."
+msgstr "글자 옆면의 색상."
+
+#: pe/ui/look_row.cpp, pe/ui/setup.cpp
+msgid "The colors of the menus. Each character has a theme."
+msgstr "메뉴의 색상입니다. 캐릭터마다 테마가 하나씩 있습니다."
+
+#: phone_file.cpp
+msgid "The connection broke off. Trying again."
+msgstr "연결이 끊겼습니다. 다시 시도합니다."
+
+#: pe/ui/art.cpp
+msgid "The console's browser did not open. Scan the code instead."
+msgstr "본체의 브라우저가 열리지 않았습니다. 대신 코드를 스캔하세요."
+
+#: pe/ui/tokens.hpp
+msgid "The console's Settings music."
+msgstr "본체의 설정 화면 음악."
+
+#. Why a game did not start.
+#: eden_services.cpp
+msgid "The controller could not be set up. Start the game again."
+msgstr "컨트롤러를 설정할 수 없었습니다. 게임을 다시 시작하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "The controller the game asks for. Some games need another."
+msgstr "게임이 요구하는 컨트롤러. 다른 것이 필요한 게임도 있습니다."
+
+#: mod_browser.cpp
+msgid "The download could not be unpacked. Nothing was installed."
+msgstr "다운로드한 파일의 압축을 풀 수 없습니다. 아무것도 설치되지 않았습니다."
+
+#: mod_browser.cpp, mod_fetcher.cpp
+msgid "The download did not finish. Nothing was installed."
+msgstr "다운로드가 끝나지 않았습니다. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/remote.cpp
+msgid "The download stopped"
+msgstr "다운로드가 중단되었습니다"
+
+#: mod_browser.cpp, mod_fetcher.cpp
+msgid "The downloaded file is damaged. Nothing was installed."
+msgstr "다운로드한 파일이 손상되었습니다. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "The edit code could not be saved on this console. Write it down: without it, the pack can never be changed."
+msgstr "편집 코드를 이 본체에 저장하지 못했습니다. 적어 두세요. 코드가 없으면 팩을 다시는 바꿀 수 없습니다."
+
+#: pe/ui/browse.cpp
+msgid "The emulator at its core, itself based on yuzu"
+msgstr "중심이 되는 에뮬레이터, yuzu를 기반으로 함"
+
+#: mod_fetcher.cpp, pe/ui/report_row.cpp
+msgid "The file could not be written."
+msgstr "파일을 쓸 수 없습니다."
+
+#: mod_fetcher.cpp
+msgid "The file is not there any more."
+msgstr "파일이 더 이상 없습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "The file's order"
+msgstr "파일의 순서"
+
+#: host/fake_services.hpp, space_saver.cpp
+msgid "The files it is made of stay until you delete them."
+msgstr "원래 파일은 삭제할 때까지 남습니다."
+
+#: eden_services.cpp
+msgid "The firmware could not be checked (code {0}). Your prod.keys may be older than your firmware."
+msgstr "펌웨어 NCA 검증에 실패했습니다(코드 {0}). 펌웨어와 prod.keys가 서로 맞는지 확인하세요."
+
+#: eden_services.cpp
+msgid "The firmware is incomplete: its version cannot be read. Copy the whole firmware dump."
+msgstr "펌웨어의 SystemVersion 데이터가 없거나 읽을 수 없습니다. 완전한 펌웨어를 설치하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "The folder with your keys, firmware and games."
+msgstr "키, 펌웨어, 게임이 들어 있는 폴더."
+
+#: pe/ui/setup.cpp
+msgid "The frame round the selected game. It shows with the Lift focus motion."
+msgstr "선택한 게임을 감싸는 테두리. 포커스 움직임이 떠오르기일 때 표시됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The frame round the selected game. Only with the Lift focus motion."
+msgstr "선택한 게임을 감싸는 테두리. 포커스 움직임이 떠오르기일 때만 표시됩니다."
+
+#: pe/ui/user_page_look.cpp
+msgid "The game closes and opens with that user's save data. What it has not saved is lost."
+msgstr "게임을 닫고 그 사용자의 세이브 데이터로 다시 엽니다. 저장하지 않은 내용은 사라집니다."
+
+#. {0} is the reason: one of the translated reasons, or a sentence in English.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "The game could not start. {0}"
+msgstr "게임을 시작할 수 없습니다. {0}"
+
+#: eden_services.cpp
+msgid "The game couldn't start because {app} crashed while running the game's code with its mods. Try it with its mods switched off. A crash report was saved."
+msgstr "모드를 적용한 게임 코드를 실행하다가 {app}가 충돌하여 게임을 시작하지 못했습니다. 모드를 끄고 시도해 보세요. 충돌 보고서를 저장했습니다."
+
+#: eden_services.cpp
+msgid "The game couldn't start because {app} crashed while running the game's code. A crash report was saved."
+msgstr "게임 코드를 실행하다가 {app}가 충돌하여 게임을 시작하지 못했습니다. 충돌 보고서를 저장했습니다."
+
+#: pe/ui/space.cpp
+msgid "The game has not been started from the one file yet."
+msgstr "하나로 만든 파일로 게임을 아직 시작한 적이 없습니다."
+
+#: eden_one_file.cpp, space_saver.cpp
+msgid "The game is one file now. Start it once, then delete its old files in {0} > {1}."
+msgstr "게임이 이제 파일 하나입니다. 한 번 시작한 다음 {0} > {1}에서 이전 파일을 삭제하세요."
+
+#: pe/ui/space.cpp
+msgid "The game is one file now. The files it was made of are still there."
+msgstr "게임이 이제 파일 하나입니다. 원래 파일은 아직 남아 있습니다."
+
+#: pe/ui/remote.cpp
+msgid "The game list of {0} could not be read."
+msgstr "{0}의 게임 목록을 읽을 수 없습니다."
+
+#: pe/ui/remote.cpp
+msgid "The game lists are read: {0} game."
+msgstr "게임 목록을 읽었습니다: 게임 {0}개."
+
+#: pe/ui/remote.cpp
+msgid "The game lists are read: {0} games."
+msgstr "게임 목록을 읽었습니다: 게임 {0}개."
+
+#: file_checker.cpp
+msgid "The game may crash on them."
+msgstr "그 코스에서 게임이 강제 종료될 수 있습니다."
+
+#: file_checker.cpp
+msgid "The game may crash with this mod. Copy the mod to the console again."
+msgstr "이 모드를 쓰면 게임이 강제 종료될 수 있습니다. 모드를 콘솔에 다시 복사하세요."
+
+#: file_checker.cpp
+msgid "The game may not start, or it may crash. Copy the file to the console again."
+msgstr "게임이 시작되지 않거나 강제 종료될 수 있습니다. 파일을 콘솔에 다시 복사하세요."
+
+#: pe/ui/save_sync.cpp
+msgid "The game starts once its save data is up to date."
+msgstr "세이브 데이터 동기화가 끝나면 게임이 시작됩니다."
+
+#: pe/ui/remote.cpp
+msgid "The game starts when the download is done."
+msgstr "다운로드가 끝나면 게임이 시작됩니다."
+
+#. Why a game stopped.
+#: eden_services.cpp
+msgid "The game stopped unexpectedly. Start it again from the library."
+msgstr "게임이 예기치 않게 멈췄습니다. 라이브러리에서 다시 시작하세요."
+
+#: pe/ui/save_sync.cpp, pe/ui/start_memory.cpp
+msgid "The game won't start."
+msgstr "게임이 시작되지 않습니다."
+
+#. Why a game did not start (the file is gone).
+#: eden_services.cpp
+msgid "The game's file is no longer there."
+msgstr "게임 파일이 더 이상 없습니다."
+
+#. Why a game stopped. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "The game's graphics stopped. Try the other renderer in Settings, Video, then start the game again."
+msgstr "게임 그래픽이 멈췄습니다. 설정, 비디오에서 다른 렌더러를 선택한 뒤 게임을 다시 시작하세요."
+
+#: pe/ui/versions.cpp
+msgid "The game's Mods settings, or a list of its own."
+msgstr "게임의 모드 설정 또는 자체 목록."
+
+#: pe/ui/report_data.hpp
+msgid "The game, its version, your mods and changed settings, and what went wrong. Anyone can read them."
+msgstr "게임과 버전, 모드와 바꾼 설정, 무엇이 잘못됐는지. 누구나 읽을 수 있습니다."
+
+#. Why a game did not start. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "The graphics could not start. Try the other renderer in Settings, Video."
+msgstr "그래픽을 시작할 수 없습니다. 설정, 비디오에서 다른 렌더러를 선택해 보세요."
+
+#: pe/ui/motion.cpp
+msgid "The item you move to rises in place with a shadow (Apple TV)."
+msgstr "이동한 항목이 그림자와 함께 제자리에서 떠오릅니다(Apple TV)."
+
+#: pe/ui/settings.cpp
+msgid "The key could not be saved."
+msgstr "키를 저장할 수 없습니다."
+
+#: pe/ui/settings.cpp
+msgid "The key was removed."
+msgstr "키를 제거했습니다."
+
+#: pe/ui/art.cpp
+msgid "The key's page could not open"
+msgstr "키 페이지를 열 수 없음"
+
+#: pe/ui/game_options.cpp, pe/ui/mods_browser.cpp, pe/ui/multiplayer.cpp, pe/ui/packs.cpp, pe/ui/report_page.cpp, pe/ui/settings.cpp, pe/ui/user_page.cpp, pe/ui/versions.cpp
+msgid "The keyboard could not be opened."
+msgstr "키보드를 열 수 없습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The language games use when they offer it."
+msgstr "게임이 지원할 때 사용할 언어."
+
+#: pe/ui/setup.cpp
+msgid "The language games use when they offer it. A game can have its own in its settings."
+msgstr "게임이 지원할 때 사용할 언어. 게임마다 설정에서 따로 정할 수 있습니다."
+
+#: pe/ui/remote.cpp
+msgid "The last download is still stopping. Its files are kept. Try again in a moment."
+msgstr "이전 다운로드가 아직 중지되는 중입니다. 파일은 유지됩니다. 잠시 후 다시 시도하세요."
+
+#: pe/ui/report_row.cpp
+msgid "The last logs in one file, without game names, users and addresses."
+msgstr "최근 로그를 파일 하나로 만듭니다. 게임 이름, 사용자, 주소는 빠집니다."
+
+#: pe/ui/space.cpp
+msgid "The last update stays."
+msgstr "마지막 업데이트는 남습니다."
+
+#: pe/ui/look_row.cpp
+msgid "The letters' own color, darker."
+msgstr "글자 색상을 더 어둡게."
+
+#: mod_browser.cpp
+msgid "The list of mods could not be read."
+msgstr "모드 목록을 읽을 수 없습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The list, with what you have earned."
+msgstr "달성한 내용이 표시된 목록."
+
+#: pe/ui/packs.cpp
+msgid "The marketplace cannot be reached. Is the console online? The packs you have keep working."
+msgstr "마켓플레이스에 연결할 수 없습니다. 본체가 온라인인가요? 가지고 있는 팩은 계속 작동합니다."
+
+#: pe/ui/packs.cpp
+msgid "The marketplace does not accept the edit code of this pack."
+msgstr "마켓플레이스가 이 팩의 편집 코드를 받지 않습니다."
+
+msgid "The marketplace does not answer, and its copy does not have this pack. Try again later."
+msgstr "마켓플레이스가 응답하지 않으며 사본에도 이 팩이 없습니다. 나중에 다시 시도하세요."
+
+#: pe/ui/packs.cpp
+msgid "The marketplace has had more visitors today than it can serve. It opens again tomorrow. The packs you have keep working."
+msgstr "오늘 마켓플레이스 방문자가 감당할 수 있는 수를 넘었습니다. 내일 다시 열립니다. 가지고 있는 팩은 계속 작동합니다."
+
+#: pe/ui/packs.cpp
+msgid "The marketplace is closed at the moment. The packs you have keep working."
+msgstr "마켓플레이스는 지금 닫혀 있습니다. 가지고 있는 팩은 계속 작동합니다."
+
+msgid "The marketplace is missing this pack at the moment. It comes from the marketplace's copy on GitHub."
+msgstr "이 팩은 지금 마켓플레이스에 없습니다. GitHub에 있는 사본에서 가져왔습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The menus have the theme's own background. The picture shows with high contrast and on the PS5 home screen."
+msgstr "메뉴에는 테마의 배경이 표시됩니다. 이미지는 고대비일 때와 PS5 홈 화면에 표시됩니다."
+
+#: pe/ui/user_page.cpp
+msgid "The name was too long and was shortened."
+msgstr "이름이 너무 길어 줄였습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The next best on SteamGridDB. It stays until you reset."
+msgstr "SteamGridDB에서 그다음으로 좋은 것입니다. 초기화할 때까지 유지됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The options most people want, one step at a time."
+msgstr "대부분이 원하는 설정을 한 단계씩."
+
+#: pe/ui/packs.cpp
+msgid "The pack was changed in the meantime. Try again."
+msgstr "그사이에 팩이 바뀌었습니다. 다시 시도하세요."
+
+#: phone_file.cpp
+msgid "The page for your phone closed. Please try again."
+msgstr "휴대폰용 페이지가 닫혔습니다. 다시 시도해 주세요."
+
+#: mod_browser.cpp
+msgid "The page for your phone could not be opened. Please try again."
+msgstr "휴대폰용 페이지를 열 수 없습니다. 다시 시도해 주세요."
+
+#: pe/ui/setup.cpp
+msgid "The picture behind the menus. It is also set for the PS5 home screen, which may show it later."
+msgstr "메뉴 뒤의 그림. PS5 홈 화면에도 설정되며, 거기에는 나중에 표시될 수 있습니다."
+
+#: eden_services.cpp
+msgid "The picture could not be saved on the console."
+msgstr "그림을 본체에 저장할 수 없습니다."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "The plain white ring."
+msgstr "단순한 흰색 링."
+
+#: phone_file.cpp
+msgid "The PS5 could not save the file."
+msgstr "PS5가 파일을 저장할 수 없습니다."
+
+#: phone_file.cpp
+msgid "The PS5 does not answer. Start the download on the TV again."
+msgstr "PS5가 응답하지 않습니다. TV에서 다운로드를 다시 시작하세요."
+
+#: pe/ui/browse.cpp
+msgid "The PS5 port EglantinePS5 is based on, by BlackBearReloaded"
+msgstr "EglantinePS5의 기반이 된 PS5 포팅: BlackBearReloaded"
+
+#: pe/ui/browse.cpp
+msgid "The PS5 port this app grew from, by heydemoura"
+msgstr "이 앱의 출발점이 된 PS5 포팅: heydemoura"
+
+#: mod_fetcher.cpp
+msgid "The PS5's browser did not open. Scan the code with a phone instead."
+msgstr "PS5 브라우저가 열리지 않았습니다. 대신 휴대폰으로 코드를 스캔하세요."
+
+#: browser_download.cpp, host/fake_services.hpp
+msgid "The PS5's browser opens the page. Do what the page asks for, such as a wait or a check that you are human, then press its download button. The browser may say that it cannot save the file. That is fine: {app} takes over and comes back by itself. To come back yourself, press the PS button and choose {app}. While this runs, {app} looks in the browser for the file's address, and for nothing else."
+msgstr "PS5 브라우저에서 페이지가 열립니다. 대기나 사람인지 확인하는 절차처럼 페이지가 요청하는 일을 한 다음 다운로드 버튼을 누르세요. 브라우저가 파일을 저장할 수 없다고 할 수 있습니다. 괜찮습니다. {app}가 이어받고 저절로 돌아옵니다. 직접 돌아오려면 PS 버튼을 누르고 {app}를 선택하세요. 이 과정 동안 {app}는 브라우저에서 파일 주소만 찾고 다른 것은 보지 않습니다."
+
+#. Shown at the end of release notes that were cut short; GitHub is a site's name and stays as it is.
+#: pe/ui/update.cpp
+msgid "The rest is on the release's page on GitHub."
+msgstr "나머지는 GitHub의 앱 페이지에 있습니다."
+
+#: pe/ui/art.cpp
+msgid "The same page in the PS5's browser."
+msgstr "같은 페이지를 PS5 브라우저에서 엽니다."
+
+#: eden_services.cpp
+msgid "The save could not be copied out. Check that the game files folder can be written to."
+msgstr "세이브 데이터를 내보내지 못했습니다. 게임 파일 폴더에 쓸 수 있는지 확인하세요."
+
+#: pe/ui/save_sync.cpp
+msgid "The server runs RomM {0}; the save sync needs RomM {1} or newer. Update the server: until then no save data is synced with it."
+msgstr "서버가 RomM {0}을(를) 실행 중입니다. 세이브 데이터 동기화에는 RomM {1} 이상이 필요합니다. 서버를 업데이트하세요. 그때까지 세이브 데이터는 동기화되지 않습니다."
+
+#: pe/ui/report_page.cpp
+msgid "The site cannot take it now. Your report is sent by itself later."
+msgstr "지금은 사이트가 받을 수 없습니다. 보고는 나중에 자동으로 보내집니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The size of the picture sent to your TV, menu included."
+msgstr "TV로 보내는 화면 크기(메뉴 포함)."
+
+#: pe/ui/setup.cpp
+msgid "The sounds this menu makes as you move and choose. Each set plays as you choose it."
+msgstr "이동하고 선택할 때 이 메뉴가 내는 소리. 세트를 고르면 그 소리가 재생됩니다."
+
+#: pe/ui/remote.cpp
+msgid "The source no longer has this game."
+msgstr "소스에 이 게임이 더 이상 없습니다."
+
+#: pe/ui/browse.cpp
+msgid "The Switch 2 core and the direct renderer"
+msgstr "Switch 2 코어와 다이렉트 렌더러"
+
+#: pe/ui/browse.cpp
+msgid "The Switch 2 fork of Eden, by Djihads80"
+msgstr "Eden의 Switch 2 포크: Djihads80"
+
+#: pe/ui/packs.cpp
+msgid "The text you agree to when you publish has changed. Please read it again."
+msgstr "게시할 때 동의하는 글이 바뀌었습니다. 다시 읽어 주세요."
+
+#: pe/ui/versions.cpp
+msgid "The update and {1} DLC in {0} cannot be opened: their tickets are missing. Dump the file again with its tickets."
+msgstr "{0}의 업데이트와 DLC {1}개를 열 수 없습니다: 티켓이 없습니다. 티켓을 포함해 파일을 다시 덤프하세요."
+
+#: pe/ui/update.cpp
+msgid "The update could not finish"
+msgstr "업데이트를 완료할 수 없습니다"
+
+#: pe/ui/versions.cpp
+msgid "The update in {0} cannot be opened: its ticket is missing. Dump the file again with its tickets."
+msgstr "{0}의 업데이트를 열 수 없습니다: 티켓이 없습니다. 티켓을 포함해 파일을 다시 덤프하세요."
+
+#: pe/ui/art.cpp
+msgid "The upload page could not open"
+msgstr "업로드 페이지를 열 수 없음"
+
+#: eden_move.cpp
+msgid "The USB drive is not plugged in."
+msgstr "USB 드라이브가 연결되어 있지 않습니다."
+
+#: pe/ui/pairing.cpp
+msgid "The user's save data syncs as {0} from now on."
+msgstr "이제부터 사용자의 세이브 데이터가 {0}(으)로 동기화됩니다."
+
+#: pe/ui/pairing.cpp
+msgid "The user's save data syncs with the server from now on."
+msgstr "이제부터 사용자의 세이브 데이터가 서버와 동기화됩니다."
+
+#: pe/ui/user_page_look.cpp
+msgid "The users you switch on don't appear in the games {0} plays. Nothing of theirs is deleted."
+msgstr "켠 사용자는 {0}이(가) 플레이하는 게임에 나타나지 않습니다. 그 사용자의 것은 아무것도 삭제되지 않습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "The volume of this menu's sounds."
+msgstr "이 메뉴 효과음의 음량."
+
+#: pe/ui/report_page.cpp
+msgid "The words cannot have a link or a special sign in them. Please change them."
+msgstr "링크나 특수 기호는 쓸 수 없습니다. 내용을 바꿔 주세요."
+
+#: pe/ui/setup.cpp
+msgid "Their volume is in Settings > Audio > Menu sounds."
+msgstr "음량은 설정 > 오디오 > 메뉴 효과음에서 조절합니다."
+
+#. Settings > Accessibility row: the launcher's look (its colours). The themes' names (Slate) stay as they are.
+#: pe/ui/settings_model.cpp
+msgid "Theme"
+msgstr "테마"
+
+#: pe/ui/profiles.cpp
+msgid "There are eight users already. {0} plays as {1}, with that user's save data."
+msgstr "이미 사용자가 8명입니다. {0}은(는) {1}(으)로, 그 사용자의 세이브 데이터로 플레이합니다."
+
+#: pe/ui/setup.cpp
+msgid "There are no games there."
+msgstr "그곳에는 게임이 없습니다."
+
+#: pe/ui/report_row.cpp
+msgid "There are no logs yet. Turn on Logs and play first."
+msgstr "아직 로그가 없습니다. 로그를 켜고 먼저 플레이하세요."
+
+#: pe/ui/setup.cpp
+msgid "There are no saves there."
+msgstr "그곳에는 세이브 데이터가 없습니다."
+
+#: pe/ui/setup.cpp
+msgid "There are none there."
+msgstr "그곳에는 없습니다."
+
+#: pe/ui/setup.cpp
+msgid "There are two on this console. Choose the one to use. The other one stays as it is."
+msgstr "이 본체에 두 개가 있습니다. 사용할 것을 선택하세요. 다른 하나는 그대로 둡니다."
+
+#: pe/ui/report_page.cpp
+msgid "There is a word in it that is not allowed there. Please change it."
+msgstr "허용되지 않는 단어가 있습니다. 바꿔 주세요."
+
+#: pe/ui/space.cpp
+msgid "There is already one with this name: {0}"
+msgstr "같은 이름의 파일이 이미 있습니다: {0}"
+
+#: mod_fetcher.cpp
+msgid "There is no .zip, .7z or .rar file at this address."
+msgstr "이 주소에는 .zip, .7z 또는 .rar 파일이 없습니다."
+
+#: phone_file.cpp
+msgid "There is not enough free space on the PS5."
+msgstr "PS5의 여유 공간이 부족합니다."
+
+#: pe/ui/job.cpp
+msgid "There is not enough free space. {0} more is needed. Nothing was changed."
+msgstr "여유 공간이 부족합니다. {0} 더 필요합니다. 변경된 것은 없습니다."
+
+#: pe/ui/job.cpp
+msgid "There is not room for all of it. Only what fits will be done."
+msgstr "모두 처리할 공간이 없습니다. 들어가는 것만 처리합니다."
+
+#: pe/ui/job.cpp, pe/ui/space.cpp, space_saver.cpp
+msgid "There is nothing left to make smaller."
+msgstr "더 줄일 것이 없습니다."
+
+#: eden_move.cpp
+msgid "There is nothing left to move."
+msgstr "더 옮길 것이 없습니다."
+
+#: pe/ui/profiles.cpp
+msgid "There is only one user to choose from."
+msgstr "선택할 수 있는 사용자가 한 명뿐입니다."
+
+#: eden_move.cpp, space_saver.cpp
+msgid "There was not enough free space for the rest. What was done stays."
+msgstr "나머지를 처리할 여유 공간이 부족했습니다. 완료된 것은 유지됩니다."
+
+#. Why a game stopped. 'Settings, Video' is the menu path.
+#: eden_services.cpp
+msgid "There was not enough graphics memory. Lower the resolution in Settings, Video, then start the game again."
+msgstr "그래픽 메모리가 부족했습니다. 설정, 비디오에서 해상도를 낮춘 뒤 게임을 다시 시작하세요."
+
+#: pe/ui/space.cpp
+msgid "These are no longer needed: {0}"
+msgstr "더 이상 필요하지 않습니다: {0}"
+
+#: pe/ui/space.cpp
+msgid "They take less room and work as before. Each can still be removed alone."
+msgstr "공간을 덜 차지하고 전과 똑같이 작동합니다. 하나씩 따로 제거할 수도 있습니다."
+
+#: mod_fetcher.cpp
+msgid "This address cannot be used."
+msgstr "이 주소는 사용할 수 없습니다."
+
+#: pe/ui/setup.cpp
+msgid "This app's server looks your games up; the pictures load from iiDB / SteamGridDB, which sees this console's internet address. Your covers folder comes first."
+msgstr "이 앱의 서버가 게임을 검색합니다. 그림은 iiDB / SteamGridDB에서 불러오므로 iiDB / SteamGridDB는 이 본체의 인터넷 주소를 볼 수 있습니다. covers 폴더가 우선합니다."
+
+#: pe/ui/packs.cpp
+msgid "This cannot be sent at the moment. Try again later."
+msgstr "지금은 보낼 수 없습니다. 나중에 다시 시도하세요."
+
+#: pe/ui/check.cpp
+msgid "This cannot be undone."
+msgstr "되돌릴 수 없습니다."
+
+#: pe/ui/save_sync.cpp
+msgid "This console and the server have different save data. Which one should stay? The other is kept as a backup."
+msgstr "이 본체와 서버의 세이브 데이터가 다릅니다. 어느 쪽을 남길까요? 다른 쪽은 백업으로 보관됩니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "This console keeps it too: here the pack can be changed under My packs."
+msgstr "이 본체에도 보관됩니다. 여기에서는 내 팩에서 팩을 바꿀 수 있습니다."
+
+#: mod_browser.cpp
+msgid "This download is {0}. Writing that much takes a long time. Go on?"
+msgstr "이 다운로드는 {0}입니다. 이만큼 쓰려면 오래 걸립니다. 계속할까요?"
+
+#: mod_browser.cpp
+msgid "This download only contains a link. It is listed with the files now."
+msgstr "이 다운로드에는 링크만 들어 있습니다. 이제 그 링크가 파일 목록에 있습니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "This file cannot be installed"
+msgstr "이 파일은 설치할 수 없습니다"
+
+#: file_checker.cpp
+msgid "This file is cut off or damaged."
+msgstr "이 파일은 잘렸거나 손상되었습니다."
+
+#: mod_fetcher.cpp
+msgid "This file is larger than allowed."
+msgstr "이 파일은 허용된 크기보다 큽니다."
+
+#: phone_file.cpp
+msgid "This file is too large."
+msgstr "이 파일은 너무 큽니다."
+
+#: pe/ui/browse.cpp
+msgid "THIS FOLDER"
+msgstr "이 폴더"
+
+#: pe/ui/browse.cpp
+msgid "This folder cannot be opened."
+msgstr "이 폴더를 열 수 없습니다."
+
+#. The game has a button mapping of its own.
+#: pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "This game"
+msgstr "이 게임"
+
+#: pe/ui/settings_model.cpp
+msgid "This game has its own."
+msgstr "이 게임은 자체 설정이 있습니다."
+
+#: pe/ui/achievements.cpp
+msgid "This game has no achievements list."
+msgstr "이 게임에는 업적 목록이 없습니다."
+
+#: eden_services.cpp
+msgid "This game has no save to export yet."
+msgstr "이 게임에는 아직 내보낼 세이브 데이터가 없습니다."
+
+#: eden_services.cpp, host/fake_services.hpp
+msgid "This game is encrypted and needs keys and firmware: {0}"
+msgstr "암호화된 게임이라 키와 펌웨어가 필요합니다: {0}"
+
+#: eden_services.cpp
+msgid "This game is not in the library."
+msgstr "이 게임은 라이브러리에 없습니다."
+
+#: eden_services.cpp
+msgid "This game needed more memory. It now starts with {0} GB."
+msgstr "이 게임은 메모리가 더 필요했습니다. 이제 {0} GB로 시작합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "This game runs at 60 FPS by itself. Extra frames would need a refresh rate of 120 Hz."
+msgstr "이 게임은 원래 60 FPS로 실행됩니다. 프레임을 추가하려면 주사율 120 Hz가 필요합니다."
+
+#: pe/ui/achievements.cpp
+msgid "This game's list is fetched when the console is online. It is not here yet."
+msgstr "이 게임의 목록은 본체가 온라인일 때 가져옵니다. 아직 없습니다."
+
+#: pe/ui/settings_model.cpp
+msgid "This game's own picture. The rest follows Settings."
+msgstr "이 게임 전용 그림. 나머지는 설정을 따릅니다."
+
+#: pe/ui/settings_model.cpp
+msgid "This game's own speed options."
+msgstr "이 게임 전용 속도 옵션."
+
+#: pe/ui/library.cpp
+msgid "This game's settings cannot be saved (no title ID)."
+msgstr "이 게임의 설정을 저장할 수 없습니다(타이틀 ID 없음)."
+
+#: mod_browser.cpp
+msgid "This is a program for a computer, not a console mod."
+msgstr "본체용 모드가 아니라 컴퓨터용 프로그램입니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "This is its edit code. With it, and only with it, the pack can be changed or deleted from another console or a computer. It is shown once, and nobody can give it to you again: write it down."
+msgstr "이 팩의 편집 코드입니다. 이 코드가 있어야만 다른 본체나 컴퓨터에서 팩을 바꾸거나 삭제할 수 있습니다. 한 번만 표시되며 누구도 다시 알려 줄 수 없으니 적어 두세요."
+
+#: phone_file.cpp
+msgid "This is not the file chosen on the TV."
+msgstr "TV에서 선택한 파일이 아닙니다."
+
+#: phone_file.cpp
+msgid "This is not the file chosen on the TV. Choose {0} ({1})."
+msgstr "TV에서 선택한 파일이 아닙니다. {0}({1})을(를) 선택하세요."
+
+#: mod_browser.cpp
+msgid "This is one part of an archive in several parts. Nothing was installed."
+msgstr "분할 압축 파일의 한 조각입니다. 아무것도 설치되지 않았습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "This isn't a pack: {0}"
+msgstr "팩이 아닙니다: {0}"
+
+#: mod_browser.cpp
+msgid "This kind of file can't be installed"
+msgstr "이 종류의 파일은 설치할 수 없습니다"
+
+#: pe/ui/look_row.cpp
+msgid "This light look, in dark colors."
+msgstr "이 밝은 모양을 어두운 색으로."
+
+#: mod_browser.cpp
+msgid "This mod is built for another version of the game. You only have {0} installed. Install it anyway?"
+msgstr "이 모드는 게임의 다른 버전용입니다. 설치된 것은 {0}뿐입니다. 그래도 설치할까요?"
+
+#: mod_browser.cpp
+msgid "This mod is built for version {0} of the game, but you only have {1} installed. Install it anyway?"
+msgstr "이 모드는 게임 버전 {0}용이지만 설치된 것은 {1}뿐입니다. 그래도 설치할까요?"
+
+#: mod_browser.cpp
+msgid "This mod is for another game. Nothing was installed."
+msgstr "다른 게임용 모드입니다. 아무것도 설치되지 않았습니다."
+
+#: mod_browser.cpp
+msgid "This mod's layout isn't recognised. Nothing was installed."
+msgstr "이 모드의 구조를 알 수 없습니다. 아무것도 설치되지 않았습니다."
+
+#: mod_browser.cpp
+msgid "This mod's page could not be read."
+msgstr "이 모드의 페이지를 읽을 수 없습니다."
+
+#: pe/ui/space.cpp
+msgid "This one becomes {0}"
+msgstr "이 파일은 {0}(으)로 바뀝니다"
+
+#: pe/ui/packs.cpp
+msgid "This pack is not in the marketplace any more."
+msgstr "이 팩은 마켓플레이스에 더 이상 없습니다."
+
+#: pe/ui/packs.cpp
+msgid "This pack was reported. It is hidden until it has been looked at."
+msgstr "이 팩은 신고되었습니다. 검토할 때까지 숨겨집니다."
+
+#: mod_fetcher.cpp
+msgid "This page makes the file inside the browser, so it cannot be downloaded here."
+msgstr "이 페이지는 브라우저 안에서 파일을 만들어 여기에서는 다운로드할 수 없습니다."
+
+#: mod_fetcher.cpp
+msgid "This page seems to make the file itself. Cancel, and try another source."
+msgstr "이 페이지는 파일을 직접 만드는 것 같습니다. 취소하고 다른 소스를 시도하세요."
+
+#: eden_services.cpp
+msgid "This picture can't be read. Send a JPEG or PNG."
+msgstr "이 그림을 읽을 수 없습니다. JPEG나 PNG를 보내세요."
+
+#: eden_services.cpp
+msgid "This picture is too small ({0}). It has to be at least 320x180; 1280 pixels wide looks best."
+msgstr "그림이 너무 작습니다({0}). 320x180 이상이어야 하며, 너비 1280픽셀이 가장 좋습니다."
+
+#: mod_fetcher.cpp
+msgid "This site gives the file only to its own browser. Use a phone or a PC."
+msgstr "이 사이트는 자체 브라우저에만 파일을 줍니다. 휴대폰이나 PC를 사용하세요."
+
+#: pe/ui/pairing.cpp
+msgid "This user or server no longer exists."
+msgstr "이 사용자나 서버는 더 이상 없습니다."
+
+#: eden_services.cpp
+msgid "This version uses another download of it"
+msgstr "이 버전은 다른 다운로드를 사용합니다"
+
+#: pe/ui/space.cpp
+msgid "This works only with games in the app's own games folder."
+msgstr "앱 자체의 게임 폴더에 있는 게임에서만 사용할 수 있습니다."
+
+#: pe/ui/settings_model.cpp, pe/ui/versions.cpp
+msgid "Tile on the PS5 home screen"
+msgstr "PS5 홈 화면의 아이콘"
+
+#: pe/ui/settings_model.cpp
+msgid "Tiles on the PS5 home screen that start a game."
+msgstr "게임을 시작하는 PS5 홈 화면 아이콘."
+
+#: pe/ui/job.cpp
+msgid "Time: {0}"
+msgstr "시간: {0}"
+
+#: pe/ui/space.cpp
+msgid "To a USB drive or back, with its updates and mods."
+msgstr "업데이트, 모드와 함께 USB 드라이브로 옮기거나 다시 가져옵니다."
+
+#: pe/ui/setup.cpp
+msgid "To count each person once, a scrambled form of your internet address is kept. You can turn both off in Settings."
+msgstr "한 사람을 한 번만 세기 위해 인터넷 주소를 암호화한 형태로 보관합니다. 둘 다 설정에서 끌 수 있습니다."
+
+#. ryujinx/, save-import/ and roms/ are folder names (unchanged); {0} is the game's ID.
+#: eden_services.cpp
+msgid "To import, copy a Ryujinx folder to ryujinx/ or a save to save-import/{0}/, next to roms/."
+msgstr "가져오려면 Ryujinx 폴더를 ryujinx/에, 또는 세이브 데이터를 save-import/{0}/에 복사하세요(roms/ 옆)."
+
+#: mod_browser.cpp
+msgid "Too large"
+msgstr "너무 큼"
+
+#: pe/ui/library.cpp
+msgid "Too many cheats on: none will run."
+msgstr "켠 치트가 너무 많아 아무것도 실행되지 않습니다."
+
+#: pe/ui/library.cpp
+msgid "Too many cheats on: together they are over 1024 code words, so none will run. Switch some off."
+msgstr "켠 치트가 너무 많습니다. 합쳐서 1024 코드 워드를 넘어 아무것도 실행되지 않습니다. 일부를 끄세요."
+
+#: pe/ui/packs.cpp
+msgid "Too many requests at once. Wait a minute, then try again."
+msgstr "한꺼번에 요청이 너무 많았습니다. 1분 기다렸다가 다시 시도하세요."
+
+#: pe/ui/report_page.cpp
+msgid "Too slow"
+msgstr "너무 느림"
+
+#: pe/ui/settings_model.cpp
+msgid "Top left"
+msgstr "왼쪽 위"
+
+#: pe/ui/settings_model.cpp
+msgid "Top right"
+msgstr "오른쪽 위"
+
+#. The DualSense controller's touch pad, pressed as a button. Use the name players know.
+#: pe/ui/game_options.cpp
+msgid "Touchpad"
+msgstr "터치패드"
+
+#: pe/ui/settings_model.cpp
+msgid "Touchpad + R1 shows or hides it during a game."
+msgstr "게임 중에 터치패드 + R1로 표시하거나 숨깁니다."
+
+#: file_checker.cpp
+msgid "Tracks of this mod use objects that they do not load: {0}"
+msgstr "이 모드의 코스가 불러오지 않은 오브젝트를 사용합니다: {0}"
+
+#: pe/ui/tokens.hpp
+msgid "Tree house"
+msgstr "나무 집"
+
+#. A DualSense button.
+#: pe/ui/game_options.cpp
+msgid "Triangle"
+msgstr "세모"
+
+#: mod_browser.cpp, pe/ui/art.cpp, pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/pairing.cpp, pe/ui/remote.cpp, pe/ui/save_sync.cpp, pe/ui/update.cpp
+msgid "Try again"
+msgstr "다시 시도"
+
+#: pe/ui/settings_model.cpp
+msgid "Try another background"
+msgstr "다른 배경 시도"
+
+#: pe/ui/settings_model.cpp
+msgid "Try another card"
+msgstr "다른 카드 시도"
+
+#: pe/ui/remote.cpp
+msgid "Trying again."
+msgstr "다시 시도합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art and add your SteamGridDB key, or use your own."
+msgstr "게임 아트 다운로드를 켜고 SteamGridDB 키를 추가하거나 직접 준비한 그림을 사용하세요."
+
+#: eden_services.cpp
+msgid "Turn on Download game art and set your SteamGridDB key first."
+msgstr "먼저 배경 아트 다운로드를 켜고 SteamGridDB 키를 설정하세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art first."
+msgstr "먼저 게임 아트 다운로드를 켜세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on Download game art, or use your own picture."
+msgstr "게임 아트 다운로드를 켜거나 직접 준비한 그림을 사용하세요."
+
+#. Button hint: switch the highlighted mod on or off.
+#: pe/ui/library.cpp, pe/ui/report_page.cpp, pe/ui/settings_page.cpp, pe/ui/setup.cpp, pe/ui/user_page_look.cpp
+msgid "Turn on or off"
+msgstr "켜기/끄기"
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on the FPS overlay first."
+msgstr "먼저 FPS 표시를 켜세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Turn on vibration first."
+msgstr "먼저 진동을 켜세요."
+
+#: pe/ui/settings_model.cpp
+msgid "Turn the character on first."
+msgstr "먼저 캐릭터를 켜세요."
+
+#: pe/ui/setup.cpp
+msgid "Turning it off takes away the tiles it made."
+msgstr "끄면 만든 아이콘이 사라집니다."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Turning ring only."
+msgstr "회전하는 링만."
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Turning ring, passing light."
+msgstr "회전하는 링과 스쳐 가는 빛."
+
+#: pe/ui/space.cpp
+msgid "Turns all of this game's mods on or off. Each one's own switch stays as it is."
+msgstr "이 게임의 모든 모드를 켜거나 끕니다. 각 모드의 스위치는 그대로입니다."
+
+#: pe/ui/versions.cpp
+msgid "Turns off: {0}"
+msgstr "꺼지는 것: {0}"
+
+#: pe/ui/art.cpp
+msgid "Type it"
+msgstr "직접 입력"
+
+#: pe/ui/versions.cpp
+msgid "Type it on the PS5's keyboard. Leave it empty to name it from its update and mods."
+msgstr "PS5 키보드로 입력합니다. 비워 두면 업데이트와 모드로 이름을 정합니다."
+
+#: pe/ui/multiplayer.cpp
+msgid "UDP port"
+msgstr "UDP 포트"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Ultra"
+msgstr "울트라"
+
+#: pe/ui/home.cpp
+msgid "Under a minute in total"
+msgstr "모두 합쳐 1분 미만"
+
+#: pe/ui/save_sync.cpp
+msgid "Understood"
+msgstr "확인"
+
+#: pe/ui/settings_page.cpp
+msgid "Undo your changes here"
+msgstr "여기서 바꾼 것 되돌리기"
+
+#: pe/ui/settings_page.cpp
+msgid "Undoes what you changed on this page since you opened it."
+msgstr "이 페이지를 연 뒤에 바꾼 것을 되돌립니다."
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Unencrypted games (.nup files, extracted game folders) start without keys and firmware."
+msgstr "암호화되지 않은 게임(.nup 파일, 추출한 게임 폴더)은 키와 펌웨어 없이 실행됩니다."
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/settings_model.cpp
+msgid "Unencrypted games only"
+msgstr "암호화되지 않은 게임만"
+
+#: pe/ui/space.cpp, space_saver.cpp
+msgid "Unpack again"
+msgstr "압축 다시 풀기"
+
+#: space_saver.cpp
+msgid "Unpacked again."
+msgstr "압축을 다시 풀었습니다."
+
+#. Update dialog headline while the downloaded release is extracted.
+#: pe/ui/update.cpp
+msgid "Unpacking"
+msgstr "압축 푸는 중"
+
+#: pe/ui/pairing.cpp
+msgid "Unpair"
+msgstr "페어링 해제"
+
+#: pe/ui/pairing.cpp
+msgid "Unpaired. Its save data is no longer synced."
+msgstr "페어링을 해제했습니다. 세이브 데이터는 더 이상 동기화되지 않습니다."
+
+#. Short tag on the 'Parent folder' row.
+#: pe/ui/browse.cpp
+msgid "UP"
+msgstr "위로"
+
+#: pe/ui/browse.cpp, pe/ui/tokens.hpp
+msgid "Up in the Sky"
+msgstr "Up in the Sky"
+
+#: pe/ui/update.cpp
+msgid "Up to date"
+msgstr "최신 상태"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp, pe/ui/versions.cpp
+msgid "Update"
+msgstr "업데이트"
+
+#. Notification title: a newer release of this app is listed (not a game update).
+#: pe/ui/launcher.cpp, pe/ui/update.cpp
+msgid "Update available"
+msgstr "업데이트가 있습니다"
+
+#: pe/ui/update.cpp
+msgid "Update channel"
+msgstr "업데이트 채널"
+
+#. Button: download and install the newer release of this app now.
+#: pe/ui/update.cpp
+msgid "Update now"
+msgstr "지금 업데이트"
+
+#: pe/ui/update.cpp
+msgid "Update ready"
+msgstr "업데이트 준비 완료"
+
+#: pe/ui/packs_draw.cpp
+msgid "Update to version {0}?"
+msgstr "버전 {0}(으)로 업데이트할까요?"
+
+#. A game update; {0} is its version, for example 1.2.0.
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/versions.cpp
+msgid "Update {0}"
+msgstr "업데이트 {0}"
+
+#: eden_services.cpp
+msgid "Update {0} is inside another game file"
+msgstr "업데이트 {0}은(는) 다른 게임 파일 안에 있습니다"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Update {0} not found"
+msgstr "업데이트 {0}을(를) 찾을 수 없음"
+
+#: pe/ui/mods_browser.cpp
+msgid "Updated"
+msgstr "업데이트일"
+
+#: pe/ui/settings_model.cpp
+msgid "Updates"
+msgstr "업데이트"
+
+#: pe/ui/browse.cpp
+msgid "UPDATES, DLC"
+msgstr "업데이트, DLC"
+
+#: pe/ui/settings_model.cpp
+msgid "Upscaling filter"
+msgstr "확대 필터"
+
+#: eden_services.cpp
+msgid "USA"
+msgstr "미국"
+
+#: pe/ui/space.cpp
+msgid "USB drive"
+msgstr "USB 드라이브"
+
+#: pe/ui/space.cpp
+msgid "USB drive {0}"
+msgstr "USB 드라이브 {0}"
+
+#: pe/ui/space.cpp
+msgid "Use mods"
+msgstr "모드 사용"
+
+#: pe/ui/settings_model.cpp
+msgid "Use Settings for everything"
+msgstr "모두 설정을 따르기"
+
+#: pe/ui/versions.cpp
+msgid "Use the game's Mods settings"
+msgstr "게임의 모드 설정 사용"
+
+#: pe/ui/browse.cpp
+msgid "Use this folder"
+msgstr "이 폴더 사용"
+
+#: pe/ui/settings_model.cpp
+msgid "Use your setting ({0})"
+msgstr "내 설정 사용({0})"
+
+#: pe/ui/setup.cpp
+msgid "Use {app}'s own folder, or one you already have. Nothing is moved or copied."
+msgstr "{app} 자체 폴더를 사용하거나 이미 있는 폴더를 사용하세요. 아무것도 옮기거나 복사하지 않습니다."
+
+#: pe/ui/save_sync.cpp
+msgid "User: {0}"
+msgstr "사용자: {0}"
+
+#: pe/ui/settings_model.cpp, pe/ui/user_page_look.cpp
+msgid "Users"
+msgstr "사용자"
+
+#: pe/ui/settings_model.cpp
+msgid "Users and servers"
+msgstr "사용자와 서버"
+
+#: pe/ui/settings_model.cpp
+msgid "Uses the menu's sounds and their volume."
+msgstr "메뉴 효과음과 그 음량을 사용합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Uses your setting: {0}"
+msgstr "내 설정 사용 중: {0}"
+
+#: pe/ui/versions.cpp
+msgid "Usual save data"
+msgstr "평소 세이브 데이터"
+
+#: pe/ui/settings_model.cpp
+msgid "Verified"
+msgstr "검증됨"
+
+#: pe/ui/achievements.cpp, pe/ui/library_look.cpp, pe/ui/versions.cpp
+msgid "Version"
+msgstr "버전"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Version not set"
+msgstr "버전 미설정"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Version not set, so the game's versions don't use it"
+msgstr "버전이 설정되지 않아 게임의 버전에서 사용하지 않습니다"
+
+#: pe/ui/report_page.cpp
+msgid "Version of the game"
+msgstr "게임 버전"
+
+#: eden_services.cpp
+msgid "Version unknown: the game's code could not be read"
+msgstr "버전을 알 수 없음: 게임 코드를 읽을 수 없습니다"
+
+#. {0} is the app's new version number, for example 1.000.060.
+#: pe/ui/packs_draw.cpp, pe/ui/update.cpp
+msgid "Version {0}"
+msgstr "버전 {0}"
+
+#: pe/ui/update.cpp
+msgid "Version {0} available"
+msgstr "버전 {0} 사용 가능"
+
+#. {0}: the newer release's number, for example 1.000.050; GitHub is a site's name and stays as it is.
+#: pe/ui/launcher.cpp
+msgid "Version {0} is on GitHub"
+msgstr "버전 {0}이(가) GitHub에 있습니다"
+
+#. Update dialog: a newer release of this app; {0} is its number, for example 1.000.060.
+#: pe/ui/update.cpp
+msgid "Version {0} is ready to install."
+msgstr "버전 {0}을(를) 설치할 수 있습니다."
+
+#: pe/ui/packs.cpp
+msgid "Version {0} of #{1} is in the marketplace."
+msgstr "#{1}의 버전 {0}이(가) 마켓플레이스에 있습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "Version {0}. Version {1} is available."
+msgstr "버전 {0}입니다. 버전 {1}이(가) 있습니다."
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Versions"
+msgstr "버전"
+
+#: pe/ui/settings_model.cpp, pe/ui/report_page.cpp
+msgid "Vibration"
+msgstr "진동"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration feel"
+msgstr "진동 느낌"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration off"
+msgstr "진동 끔"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration on"
+msgstr "진동 켬"
+
+#: pe/ui/settings_model.cpp
+msgid "Vibration strength"
+msgstr "진동 세기"
+
+#: pe/ui/settings_model.cpp
+msgid "Video"
+msgstr "비디오"
+
+#: pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "Video preset"
+msgstr "비디오 프리셋"
+
+#: pe/ui/tokens.hpp
+msgid "Village in the air"
+msgstr "하늘의 마을"
+
+#: pe/ui/look_style.cpp
+msgid "Violet"
+msgstr "보라색"
+
+#. Vulkan is a name (unchanged).
+#: pe/ui/settings_model.cpp
+msgid "Vulkan (recommended)"
+msgstr "Vulkan(권장)"
+
+#: pe/ui/settings_model.cpp
+msgid "Vulkan is faster and recommended."
+msgstr "Vulkan이 더 빠르며 권장합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Vulkan: draws effects once ready instead of pausing."
+msgstr "Vulkan: 멈추지 않고, 효과가 준비되면 그립니다."
+
+#: pe/ui/space.cpp
+msgid "Wait until the other job is finished."
+msgstr "다른 작업이 끝날 때까지 기다려 주세요."
+
+#: pe/ui/job.cpp
+msgid "Wait until this is finished, or cancel it."
+msgstr "끝날 때까지 기다리거나 취소하세요."
+
+#: pe/ui/launcher.cpp
+msgid "Wait until you have joined the room, or leave it, before you start a game."
+msgstr "게임을 시작하기 전에 방에 참가하거나 방에서 나가세요."
+
+#: pe/ui/art.cpp
+msgid "Waiting for a picture..."
+msgstr "그림을 기다리는 중..."
+
+#: pe/ui/pairing.cpp
+msgid "Waiting for the approval  ·  the code works for {0} more"
+msgstr "승인 대기 중  ·  코드 유효 시간 {0} 남음"
+
+#: pe/ui/art.cpp
+msgid "Waiting for your key..."
+msgstr "키를 기다리는 중..."
+
+#: pe/ui/remote.cpp
+msgid "Waiting for {0}"
+msgstr "{0} 대기 중"
+
+#: pe/ui/remote.cpp
+msgid "Waiting to download"
+msgstr "다운로드 대기 중"
+
+#: pe/ui/setup.cpp
+msgid "Want to help other players?"
+msgstr "다른 플레이어를 도와주시겠어요?"
+
+#: pe/ui/settings_model.cpp
+msgid "Ways to start this game: an update, its DLC and mods."
+msgstr "이 게임을 시작하는 방법: 업데이트와 DLC, 모드."
+
+#: pe/ui/mods_browser.cpp
+msgid "Web page"
+msgstr "웹 페이지"
+
+#: pe/ui/settings_model.cpp
+msgid "What games expect. The default."
+msgstr "게임이 기대하는 값. 기본값입니다."
+
+#: pe/ui/job.cpp
+msgid "What is finished stays. The rest is as it was."
+msgstr "완료된 것은 유지됩니다. 나머지는 이전 그대로입니다."
+
+#: pe/ui/space.cpp
+msgid "What is installed, and mods to download."
+msgstr "설치된 것과 다운로드할 모드."
+
+#: pe/ui/packs_draw.cpp
+msgid "What is wrong with #{0}?"
+msgstr "#{0}에 어떤 문제가 있나요?"
+
+#: pe/ui/report_page.cpp
+msgid "What is wrong?"
+msgstr "무엇이 이상한가요?"
+
+#: pe/ui/versions.cpp
+msgid "What starts: its game file, update and save data."
+msgstr "시작하는 것: 게임 파일, 업데이트, 세이브 데이터."
+
+#: pe/ui/settings_model.cpp
+msgid "What the list of mods shows."
+msgstr "모드 목록에 표시할 것."
+
+#: pe/ui/packs_draw.cpp
+msgid "What you earned stays."
+msgstr "달성한 것은 남습니다."
+
+#: pe/ui/packs_draw.cpp
+msgid "What you earned with it is kept, and shows again when you install it again."
+msgstr "이것으로 달성한 기록은 유지되며 다시 설치하면 표시됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "What you have earned in this game."
+msgstr "이 게임에서 달성한 것."
+
+#. Button on the update dialog: opens the new release's notes (what changes in it). Keep it short.
+#: pe/ui/update.cpp
+msgid "What's new"
+msgstr "새로운 기능"
+
+#. Title of the release notes view; {0} is the new version, for example 1.000.080.
+#: pe/ui/update.cpp
+msgid "What's new in version {0}"
+msgstr "버전 {0}의 새로운 기능"
+
+#: pe/ui/settings_model.cpp
+msgid "When a game starts, prepares code it used before: less stutter."
+msgstr "게임이 시작될 때 전에 사용한 코드를 준비합니다. 끊김이 줄어듭니다."
+
+msgid "When did it first happen?"
+msgstr "언제 처음 발생했나요?"
+
+#: pe/ui/setup.cpp
+msgid "Where are your games?"
+msgstr "게임은 어디에 있나요?"
+
+#: pe/ui/browse.cpp
+msgid "Where games keep some values, for the achievements"
+msgstr "업적 판정용: 게임이 일부 값을 보관하는 위치"
+
+#: pe/ui/art_question.cpp
+msgid "Which background do you like best?"
+msgstr "어떤 배경이 가장 마음에 드나요?"
+
+#: pe/ui/settings_model.cpp
+msgid "Which DualSense button is which game button."
+msgstr "DualSense의 어떤 버튼이 게임의 어떤 버튼인지."
+
+#: pe/ui/packs_draw.cpp
+msgid "Which file is the new version of #{0}?"
+msgstr "#{0}의 새 버전은 어떤 파일인가요?"
+
+#: pe/ui/mods_browser.cpp, pe/ui/packs_draw.cpp
+msgid "Which file?"
+msgstr "어떤 파일인가요?"
+
+#: pe/ui/setup.cpp
+msgid "Which folder is yours?"
+msgstr "어느 폴더가 내 폴더인가요?"
+
+#: pe/ui/settings_model.cpp
+msgid "Which game is {0}?"
+msgstr "{0}은(는) 어떤 게임인가요?"
+
+#: pe/ui/report_page.cpp
+msgid "Which mods were on?"
+msgstr "어떤 모드가 켜져 있었나요?"
+
+#: pe/ui/mods_browser.cpp
+msgid "Which of GameBanana's games is this?"
+msgstr "GameBanana의 게임 중 어느 것인가요?"
+
+#: pe/ui/versions.cpp
+msgid "Which of the game's files starts."
+msgstr "게임의 어떤 파일을 시작할지."
+
+#: pe/ui/art_question.cpp
+msgid "Which picture do you like best?"
+msgstr "어떤 그림이 가장 마음에 드나요?"
+
+#: pe/ui/report_page.cpp
+msgid "Which risky settings were changed?"
+msgstr "어떤 위험한 설정을 바꿨나요?"
+
+#: pe/ui/setup.cpp
+msgid "Which unconfirmed achievements you earn. After 7 players, one counts as confirmed."
+msgstr "획득한 미확인 도전 과제. 7명이 획득하면 확인된 것으로 칩니다."
+
+#: pe/ui/characters.hpp, pe/ui/home_layout.hpp
+msgid "White coat"
+msgstr "흰 코트"
+
+#: pe/ui/settings_model.cpp
+msgid "Who is playing. Each user has their own save data."
+msgstr "플레이하는 사람. 사용자마다 세이브 데이터가 따로 있습니다."
+
+#: pe/ui/user_page_look.cpp
+msgid "Who's playing?"
+msgstr "누가 플레이하나요?"
+
+#: pe/ui/setup.cpp
+msgid "Wide art of your games behind Home. It is downloaded by itself, once, for the games in your library only, and kept on this console."
+msgstr "홈 뒤에 표시되는 게임의 가로 아트. 라이브러리의 게임만 자동으로 한 번 다운로드해 이 본체에 보관합니다."
+
+#: pe/ui/setup.cpp
+msgid "Wide art of your games behind Home. Off until you turn it on and add your own SteamGridDB API key: then art is downloaded once, for the games in your library only, and kept on this console."
+msgstr "홈 뒤에 표시되는 게임의 가로 아트. 켜고 내 SteamGridDB API 키를 추가하기 전까지는 꺼져 있습니다. 추가하면 라이브러리의 게임만 한 번 다운로드해 이 본체에 보관합니다."
+
+#: pe/ui/look_row.cpp
+msgid "Wide banner"
+msgstr "넓은 배너"
+
+#: pe/ui/preview.cpp
+msgid "With background art"
+msgstr "배경 아트 포함"
+
+#: pe/ui/achievements.cpp
+msgid "with cheats"
+msgstr "치트 포함"
+
+#: pe/ui/art.cpp
+msgid "With the PS5's keyboard."
+msgstr "PS5 키보드로 입력."
+
+#: pe/ui/save_sync.cpp
+msgid "With this console's save data; it is not synced."
+msgstr "이 본체의 세이브 데이터 사용. 동기화되지 않습니다."
+
+#: pe/ui/save_sync.cpp
+msgid "With this console's save data; it is synced after the game."
+msgstr "이 본체의 세이브 데이터 사용. 게임 후에 동기화됩니다."
+
+#: pe/ui/versions.cpp
+msgid "With update {0}"
+msgstr "업데이트 {0} 포함"
+
+#: pe/ui/pairing.cpp
+msgid "with {0}"
+msgstr "대상: {0}"
+
+#: pe/ui/preview.cpp
+msgid "Without"
+msgstr "없음"
+
+#: pe/ui/library.cpp
+msgid "Without a game: Cross adds it to this one"
+msgstr "게임 없음: 엑스를 누르면 이 게임에 추가"
+
+#: pe/ui/user_page_look.cpp
+msgid "Without a user"
+msgstr "사용자 없이"
+
+#: pe/ui/versions.cpp
+msgid "Without an update"
+msgstr "업데이트 없이"
+
+#: pe/ui/settings_model.cpp
+msgid "Working..."
+msgstr "처리 중..."
+
+#. {0} is a percentage. Keep it short.
+#: pe/ui/space.cpp
+msgid "Working: {0}"
+msgstr "작업 중: {0}"
+
+#: pe/ui/report_page.cpp
+msgid "Works well"
+msgstr "잘 돌아감"
+
+#: pe/ui/library.cpp
+msgid "Works with"
+msgstr "호환"
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Works with a version that is not installed"
+msgstr "설치되지 않은 버전과 호환"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Works with any version"
+msgstr "모든 버전과 호환"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "Works with {0}"
+msgstr "{0}과(와) 호환"
+
+#: pe/ui/settings_model.cpp
+msgid "Worst frame"
+msgstr "가장 느린 프레임"
+
+#: pe/ui/settings_model.cpp
+msgid "Write logs at once"
+msgstr "로그 즉시 기록"
+
+#: pe/ui/settings_model.cpp
+msgid "Year not given"
+msgstr "연도 정보 없음"
+
+#: pe/ui/look_style.cpp
+msgid "Yellow and teal"
+msgstr "노란색과 청록색"
+
+#: pe/ui/report_page.cpp
+msgid "Yes, send them"
+msgstr "예, 보냅니다"
+
+#: pe/ui/setup.cpp
+msgid "You already have saves here. They are never replaced."
+msgstr "여기에 이미 세이브 데이터가 있습니다. 절대 교체되지 않습니다."
+
+#: pe/ui/setup.cpp
+msgid "You already have them here."
+msgstr "이미 여기에 있습니다."
+
+#: pe/ui/save_sync.cpp
+msgid "You are asked again next time."
+msgstr "다음에 다시 묻습니다."
+
+#: pe/ui/library.cpp
+msgid "You can also copy each mod's folder to {0}, next to roms/."
+msgstr "각 모드의 폴더를 roms/ 옆의 {0}에 복사해도 됩니다."
+
+#: pe/ui/mod_page_source.cpp
+msgid "You can also scan the code with a phone, download the file there, and copy the mod into this game's mods folder."
+msgstr "휴대폰으로 코드를 스캔해 거기에서 파일을 다운로드하고 모드를 이 게임의 mods 폴더에 복사해도 됩니다."
+
+#: pe/ui/report_page.cpp
+msgid "You can change it in Settings > Diagnostics."
+msgstr "설정 > 진단에서 바꿀 수 있습니다."
+
+#: pe/ui/art_question.cpp
+msgid "You can change it later in Game settings > Art."
+msgstr "나중에 게임 설정 > 아트에서 바꿀 수 있습니다."
+
+#: pe/ui/multiplayer.cpp
+msgid "You cannot join this room. It uses a different multiplayer version."
+msgstr "이 방에 참가할 수 없습니다. 멀티플레이 버전이 다릅니다."
+
+#: pe/ui/settings_model.cpp
+msgid "You don't need one. With your own key, the app asks SteamGridDB directly."
+msgstr "키는 필요 없습니다. 직접 키를 넣으면 앱이 SteamGridDB에 바로 요청합니다."
+
+#: pe/ui/packs.cpp
+msgid "You have as many packs as there is room for. Remove one first."
+msgstr "팩이 한도까지 찼습니다. 먼저 하나를 제거하세요."
+
+#: pe/ui/achievement_saves.cpp
+msgid "You moved these here. They don't count."
+msgstr "직접 여기로 옮긴 것입니다. 집계되지 않습니다."
+
+#: pe/ui/achievement_aside.cpp
+msgid "You moved this one here. If it is earned after all, it counts again."
+msgstr "직접 여기로 옮긴 것입니다. 나중에라도 달성하면 다시 집계됩니다."
+
+#: pe/ui/packs.cpp
+msgid "You reached today's limit. Try again tomorrow."
+msgstr "오늘 한도에 도달했습니다. 내일 다시 시도하세요."
+
+#: pe/ui/report_page.cpp
+msgid "You sent many reports today. This one is sent by itself tomorrow."
+msgstr "오늘 보고를 많이 보냈습니다. 이 보고는 내일 자동으로 보내집니다."
+
+#: pe/ui/art.cpp
+msgid "Your background is on Home now. Reset to automatic takes it away."
+msgstr "배경이 이제 홈에 있습니다. 자동으로 초기화를 누르면 사라집니다."
+
+#: eden_services.cpp
+msgid "Your background is shown."
+msgstr "내 배경이 표시되어 있습니다."
+
+#: pe/ui/art.cpp
+msgid "Your card is on Home now. Reset to automatic takes it away."
+msgstr "카드가 이제 홈에 있습니다. 자동으로 초기화를 누르면 사라집니다."
+
+#: eden_services.cpp
+msgid "Your card is shown."
+msgstr "내 카드가 표시되어 있습니다."
+
+#: pe/ui/restart.cpp
+msgid "Your changes apply the next time you open it."
+msgstr "변경 사항은 다음에 앱을 열 때 적용됩니다."
+
+#: pe/ui/setup.cpp
+msgid "Your character can stand on Home and move a little. Without it, the row of games has the whole width."
+msgstr "내 캐릭터가 홈에 서서 조금씩 움직일 수 있습니다. 없으면 게임 줄이 전체 너비를 씁니다."
+
+#. Home screen line under 'Start a game'.
+#: pe/ui/home.cpp
+msgid "Your games are in the library."
+msgstr "게임은 라이브러리에 있습니다."
+
+#. Update dialog: installing the new app version keeps the player's files.
+#: pe/ui/update.cpp
+msgid "Your games, saves and settings are kept."
+msgstr "게임, 저장 데이터, 설정은 그대로 유지됩니다."
+
+#: pe/ui/art.cpp
+msgid "Your key is saved. Art for your games downloads by itself now."
+msgstr "키를 저장했습니다. 이제 게임 아트가 자동으로 다운로드됩니다."
+
+#: pe/ui/art.cpp
+msgid "Your key is saved. Turn on Download game art to use it."
+msgstr "키를 저장했습니다. 사용하려면 배경 아트 다운로드를 켜세요."
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "Your keys and firmware work."
+msgstr "키와 펌웨어가 작동합니다."
+
+#: eden_services.cpp
+msgid "Your keys or firmware could not be read. Check that both were copied whole."
+msgstr "설정 검증에 실패했습니다. 펌웨어와 키 파일을 읽을 수 있고 올바른지 확인하세요."
+
+#: pe/ui/setup.cpp
+msgid "Your name, account and saves are never sent."
+msgstr "이름, 계정, 저장 데이터는 절대 전송하지 않습니다."
+
+#: pe/ui/mods_browser.cpp, pe/ui/tokens.hpp
+msgid "Your own"
+msgstr "직접 준비한 것"
+
+#: pe/ui/art.cpp
+msgid "Your own background"
+msgstr "직접 고른 배경"
+
+#: pe/ui/art.cpp
+msgid "Your own card"
+msgstr "직접 고른 카드"
+
+#: pe/ui/settings_model.cpp
+msgid "Your own: music/home.ogg or home.at9 in {0}, 48 kHz."
+msgstr "직접 넣는 음악: {0}의 music/home.ogg 또는 home.at9, 48 kHz."
+
+#: phone_file.cpp
+msgid "Your phone could not read this file. Choose it again."
+msgstr "휴대폰에서 이 파일을 읽지 못했습니다. 다시 선택하세요."
+
+#: pe/ui/mod_page_source.cpp
+msgid "Your phone has to be on the same network as the PS5. The file is encrypted on the way."
+msgstr "휴대폰이 PS5와 같은 네트워크에 있어야 합니다. 파일은 암호화되어 전송됩니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Your picture in the covers folder comes first."
+msgstr "covers 폴더에 넣은 그림이 우선합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Your picture in the covers folder. It comes before everything else."
+msgstr "covers 폴더에 넣은 그림. 다른 모든 것보다 우선합니다."
+
+#: pe/ui/report_page.cpp
+msgid "Your report goes to {0}, where everyone can read it."
+msgstr "보고는 {0}(으)로 보내지며 누구나 읽을 수 있습니다."
+
+#: pe/ui/report_page.cpp
+msgid "Your report shows at {0} in about ten minutes."
+msgstr "보고는 약 10분 뒤 {0}에 나타납니다."
+
+#: pe/ui/save_sync.cpp
+msgid "Your save data is being compared with the server's."
+msgstr "세이브 데이터를 서버의 데이터와 비교합니다."
+
+#: pe/ui/settings_model.cpp
+msgid "Your upload"
+msgstr "내가 올린 그림"
+
+#: pe/ui/settings_model.cpp
+msgid "Your upload. Reset to automatic takes it away."
+msgstr "내가 올린 그림입니다. 자동으로 초기화를 누르면 사라집니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "Your version"
+msgstr "내 버전"
+
+#: pe/ui/setup.cpp
+msgid "{0} (games: {1})"
+msgstr "{0} (게임: {1})"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1}"
+msgstr "{0} / {1}"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1} h"
+msgstr "{0} / {1}시간"
+
+#: pe/ui/achievements.cpp
+msgid "{0} / {1} min"
+msgstr "{0} / {1}분"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} achievements"
+msgstr "업적 {0}개"
+
+#: eden_services.cpp
+msgid "{0} and {1}"
+msgstr "{0} 및 {1}"
+
+#: pe/ui/library.cpp
+msgid "{0} and {1} more"
+msgstr "{0} 외 {1}개"
+
+#: pe/ui/library.cpp
+msgid "{0} can't be on together with {1}"
+msgstr "{0}은(는) {1}과(와) 함께 켤 수 없습니다"
+
+#. {0} is how many DLC (add-on content) a game has installed.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} DLC"
+msgstr "DLC {0}개"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} downloads"
+msgstr "다운로드 {0}회"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} downloads queued. FTP server on port {1}."
+msgstr "다운로드 {0}개 대기 중. FTP 서버 포트: {1}."
+
+#: pe/ui/remote.cpp
+msgid "{0} folders, {1} files"
+msgstr "폴더 {0}개, 파일 {1}개"
+
+#: pe/ui/space.cpp
+msgid "{0} free"
+msgstr "{0} 남음"
+
+#. Exactly one game. In a language with more than two plural forms, word it so that it reads well with any number (Games: {0}).
+#: pe/ui/browse.cpp, pe/ui/remote.cpp
+msgid "{0} game"
+msgstr "게임 {0}개"
+
+#. Exactly one game. See '{0} game'.
+#: eden_services.cpp
+msgid "{0} game installed"
+msgstr "게임 {0}개 설치됨"
+
+#: pe/ui/remote.cpp
+msgid "{0} game lists could not be read."
+msgstr "게임 목록 {0}개를 읽을 수 없습니다."
+
+#. Any number of games other than one (also 0). See '{0} game'.
+#: pe/ui/browse.cpp, pe/ui/packs_draw.cpp, pe/ui/remote.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp
+msgid "{0} games"
+msgstr "게임 {0}개"
+
+#. Any number of games other than one. See '{0} game'.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} games installed"
+msgstr "게임 {0}개 설치됨"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} games you do not have"
+msgstr "없는 게임 {0}개"
+
+#: pe/ui/settings_model.cpp, pe/ui/space_data.hpp
+msgid "{0} GB"
+msgstr "{0} GB"
+
+#: pe/ui/start_memory.cpp
+msgid "{0} GB of memory is free and this game needs about {1} GB: it could stutter or stop. Close other apps, then close {app} and open it again. If this comes back, restart the console."
+msgstr "여유 메모리는 {0} GB인데 이 게임에는 약 {1} GB가 필요합니다. 끊기거나 멈출 수 있습니다. 다른 앱을 닫은 뒤 {app}를 닫고 다시 여세요. 또 나타나면 본체를 다시 시작하세요."
+
+#: pe/ui/home.cpp
+msgid "{0} h in total"
+msgstr "총 {0}시간"
+
+#: pe/ui/home.cpp
+msgid "{0} h {1} min in total"
+msgstr "총 {0}시간 {1}분"
+
+#. {0} is 60 or 120 (hertz).
+#: pe/ui/library.cpp, pe/ui/settings_model.cpp
+msgid "{0} Hz"
+msgstr "{0}Hz"
+
+#: pe/ui/profiles.cpp
+msgid "{0} is a new user here, with save data of their own. The picture at the top left changes who plays."
+msgstr "{0}은(는) 여기의 새 사용자로, 자기만의 세이브 데이터가 있습니다. 왼쪽 위의 그림으로 플레이하는 사람을 바꿉니다."
+
+#: pe/ui/library.cpp
+msgid "{0} is no longer this game's."
+msgstr "{0}은(는) 더 이상 이 게임의 것이 아닙니다."
+
+#: pe/ui/save_sync.cpp
+msgid "{0} is not in the server's game list."
+msgstr "서버의 게임 목록에 없음: {0}"
+
+#: pe/ui/library.cpp
+msgid "{0} is now this game's. Applies on next launch."
+msgstr "{0}은(는) 이제 이 게임의 것입니다. 다음 실행부터 적용됩니다."
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} is still being downloaded. Wait until it is done, or cancel it on its page."
+msgstr "{0}을(를) 아직 다운로드하는 중입니다. 끝날 때까지 기다리거나 해당 페이지에서 취소하세요."
+
+#: pe/ui/job.cpp
+msgid "{0} left"
+msgstr "{0} 남음"
+
+#. How much less room a game will take: 5.2 GB less.
+#: pe/ui/space.cpp
+msgid "{0} less"
+msgstr "{0} 감소"
+
+#: pe/ui/mods_browser.cpp
+msgid "{0} likes"
+msgstr "좋아요 {0}개"
+
+#: pe/ui/art.cpp, pe/ui/mods_browser.cpp, pe/ui/space_data.hpp
+msgid "{0} MB"
+msgstr "{0} MB"
+
+#: pe/ui/job.cpp
+msgid "{0} MB/s"
+msgstr "{0} MB/초"
+
+#: pe/ui/home.cpp
+msgid "{0} min in total"
+msgstr "총 {0}분"
+
+#. Exactly one mod, in the list of what a game comes with (Update 1.2.0, 2 DLC, 1 mod). See '{0} game'.
+#: pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "{0} mod"
+msgstr "모드 {0}개"
+
+#: pe/ui/versions.cpp
+msgid "{0} mod is made for another update, so no version was added for it."
+msgstr "모드 {0}개는 다른 업데이트용이라 버전을 추가하지 않았습니다."
+
+#. Any number of mods other than one. See '{0} mod'.
+#: pe/ui/library.cpp, pe/ui/versions.cpp
+msgid "{0} mods"
+msgstr "모드 {0}개"
+
+#: pe/ui/versions.cpp
+msgid "{0} mods are made for other updates, so no versions were added for them."
+msgstr "모드 {0}개는 다른 업데이트용이라 버전을 추가하지 않았습니다."
+
+#. Exactly one file. See '{0} game'.
+#: pe/ui/browse.cpp
+msgid "{0} NCA file"
+msgstr "NCA 파일 {0}개"
+
+#. Any number of files other than one. See '{0} game'.
+#: pe/ui/browse.cpp
+msgid "{0} NCA files"
+msgstr "NCA 파일 {0}개"
+
+#. {0} is a language name. Shown beside a game that lacks that language.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{0} not available"
+msgstr "{0} 사용 불가"
+
+#: pe/ui/packs_draw.cpp
+msgid "{0} of its achievements are left out: a pack can only read the save."
+msgstr "업적 {0}개는 빠집니다. 팩은 세이브 데이터를 읽을 수만 있습니다."
+
+#: eden_services.cpp, pe/ui/achievement_saves.cpp, pe/ui/achievements.cpp, pe/ui/art_question.cpp, pe/ui/browse.cpp, pe/ui/components.cpp, pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/packs_draw.cpp, pe/ui/settings_model.cpp, pe/ui/setup.cpp
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Position in a list: 3 OF 12.
+#: pe/ui/widgets.cpp
+msgid "{0} OF {1}"
+msgstr "{0} / {1}"
+
+#: pe/ui/versions.cpp
+msgid "{0} of {1} DLC"
+msgstr "DLC {1}개 중 {0}개"
+
+#. In the same list, when some of the game's mods are switched off: 1 of 2 mods on. Keep it short.
+#: pe/ui/library.cpp
+msgid "{0} of {1} mods on"
+msgstr "모드 {1}개 중 {0}개 켜짐"
+
+#. How many of a game's mods are switched on: 2 of 3 on.
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/versions.cpp
+msgid "{0} of {1} on"
+msgstr "{1}개 중 {0}개 켜짐"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} of {1} users"
+msgstr "사용자 {1}명 중 {0}명"
+
+#: pe/ui/space.cpp
+msgid "{0} on"
+msgstr "{0}개 켜짐"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} on {1}"
+msgstr "{1}의 {0}"
+
+#: pe/ui/multiplayer.cpp
+msgid "{0} public rooms"
+msgstr "공개 방 {0}개"
+
+#. How much less room mods take since they were compressed (nothing to do with save data).
+#: pe/ui/space.cpp
+msgid "{0} saved"
+msgstr "{0} 절약됨"
+
+#: pe/ui/achievement_saves.cpp
+msgid "{0} saves"
+msgstr "세이브 데이터 {0}개"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} shares"
+msgstr "공유 {0}개"
+
+#: pe/ui/remote.cpp, pe/ui/settings_model.cpp
+msgid "{0} sources"
+msgstr "소스 {0}개"
+
+#: pe/ui/settings_model.cpp
+msgid "{0} steps"
+msgstr "{0}단계"
+
+#: pe/ui/user_page_look.cpp
+msgid "{0} users"
+msgstr "사용자 {0}명"
+
+#: pe/ui/library.cpp, pe/ui/library_look.cpp, pe/ui/settings_model.cpp
+msgid "{0} versions"
+msgstr "버전 {0}개"
+
+#: pe/ui/library.cpp
+msgid "{0} was removed."
+msgstr "{0}을(를) 제거했습니다."
+
+#: pe/ui/achievements.cpp
+msgid "{0} {1} {2}"
+msgstr "{0} {1} {2}"
+
+#: pe/ui/save_sync.cpp
+msgid "{0} · {1}"
+msgstr "{0} · {1}"
+
+#. A percentage (a volume): write it as the language does, for example with a space before the sign.
+#: pe/ui/check.cpp, pe/ui/job.cpp, pe/ui/remote.cpp, pe/ui/settings_model.cpp, pe/ui/space.cpp, pe/ui/update.cpp
+msgid "{0}%"
+msgstr "{0}%"
+
+#: eden_services.cpp
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: pe/ui/library.cpp
+msgid "{0}. The mod says so itself, so it can't be changed."
+msgstr "{0}. 모드가 직접 지정한 것이라 바꿀 수 없습니다."
+
+#. {0} is a folder; NSP and XCI are file types.
+#: pe/ui/browse.cpp
+msgid "{0}/ (NSP or XCI)"
+msgstr "{0}/(NSP 또는 XCI)"
+
+#. {0} is the mods folder; inside it each game has a folder named after its ID (16 letters and digits).
+#: pe/ui/browse.cpp
+msgid "{0}/ (one folder per game ID)"
+msgstr "{0}/(타이틀 ID마다 폴더 하나)"
+
+#: eden_services.cpp, host/fake_services.cpp, pe/ui/library.cpp
+msgid "{0}: {1}"
+msgstr "{0}: {1}"
+
+#: pe/ui/library.cpp
+msgid "{0}: {1}. Triangle changes what it works with."
+msgstr "{0}: {1}. 세모로 호환 대상을 바꿉니다."
+
+#: pe/ui/versions.cpp
+msgid "{1} DLC in {0} cannot be opened: the tickets are missing. Dump the file again with its tickets."
+msgstr "{0}의 DLC {1}개를 열 수 없습니다: 티켓이 없습니다. 티켓을 포함해 파일을 다시 덤프하세요."
+
+#. Shown on the home screen after the app crashed and started again.
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{app} closed unexpectedly. A crash report was saved with its logs."
+msgstr "{app}가 예기치 않게 종료되었습니다. 충돌 보고서를 로그와 함께 저장했습니다."
+
+#: eden_services.cpp
+msgid "{app} closed unexpectedly. A crash report was saved. Logs were off: turn them on in Settings > Diagnostics for more detail if it happens again."
+msgstr "{app}가 예기치 않게 종료되었습니다. 충돌 보고서를 저장했습니다. 로그가 꺼져 있었습니다. 다시 발생하면 자세히 알 수 있도록 설정 > 진단에서 켜세요."
+
+#: pe/ui/update.cpp
+msgid "{app} closes now."
+msgstr "{app}가 지금 종료됩니다."
+
+#: pe/ui/update.cpp
+msgid "{app} closes to finish the update."
+msgstr "업데이트를 마치기 위해 {app}가 종료됩니다."
+
+#: eden_services.cpp, host/fake_services.cpp
+msgid "{app} could not get access to the console's storage, so it cannot read your settings, saves and games. Nothing was changed. Close {app} and open it again. (Code {0})"
+msgstr "{app}가 콘솔 저장 공간에 접근하지 못해 설정, 저장 데이터, 게임을 읽을 수 없습니다. 아무것도 변경되지 않았습니다. {app}를 닫고 다시 여세요. (코드 {0})"
+
+#: pe/ui/update.cpp
+msgid "{app} was not changed."
+msgstr "{app}는 변경되지 않았습니다."

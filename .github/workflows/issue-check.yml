@@ -1,0 +1,60 @@
+name: Issue check
+
+# Keeps names of games out of issues, comments and pull request texts (.github/issue-check/check.mjs).
+# Texts of other people are only read by the program, from GitHub's API: never put them into this file with ${{ }}.
+# Nothing of a pull request is checked out or run. No actions are used. Works from the default branch only.
+on:
+  issues:
+    types: [opened, edited, reopened]
+  issue_comment:
+    types: [created, edited]
+  pull_request_target:
+    types: [opened, edited, reopened]
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What to do"
+        type: choice
+        options: ["check everything now", "test the key"]
+        default: "check everything now"
+
+# Without this the list of runs would show the title of the report.
+run-name: Issue check
+
+permissions: {}
+
+# One report after the other for the same issue; none is dropped.
+concurrency:
+  group: issue-check-${{ github.event.issue.number || github.event.pull_request.number || 'all' }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  check:
+    name: Check
+    # The bot's own posts and the owner's changes start nothing.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event.sender.type != 'Bot' && github.event.sender.login != github.repository_owner)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Get the program
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.workflow_sha }}
+        run: |
+          mkdir "$RUNNER_TEMP/check"
+          for f in check.mjs match.mjs files.mjs names.bin; do
+            gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/.github/issue-check/$f?ref=$REF" > "$RUNNER_TEMP/check/$f"
+          done
+      - name: Check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_CHECK_KEY: ${{ secrets.ISSUE_CHECK_KEY }}
+          ISSUE_DELETE_KEY: ${{ (github.event_name == 'issues' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && secrets.ISSUE_DELETE_KEY || '' }}
+        run: node "$RUNNER_TEMP/check/check.mjs"

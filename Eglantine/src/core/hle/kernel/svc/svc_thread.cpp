@@ -1,0 +1,662 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <cstdlib>
+#include "common/host_clock.h"
+#include <thread>
+
+#include "common/logging.h"
+#include "common/thread.h"
+#include "common/scope_exit.h"
+#include "core/arm/arm_interface.h"
+#include "core/core.h"
+#include "core/core_timing.h"
+#include "core/hle/kernel/k_hardware_timer.h"
+#include "core/hle/kernel/k_process.h"
+#include "core/hle/kernel/k_scheduler.h"
+#include "core/hle/kernel/k_scoped_resource_reservation.h"
+#include "core/hle/kernel/k_thread.h"
+#include "core/hle/kernel/physical_core.h"
+#include "core/hle/kernel/svc/svc_wait_trace.h"
+#include "core/hle/kernel/svc.h"
+#include "core/hle/kernel/nx2_thread_stats.h"
+#include "core/hle/kernel/thread_startup_policy.h"
+#include "headless/logs_switch.h"
+
+namespace Kernel::Svc {
+namespace {
+
+constexpr bool IsValidVirtualCoreId(int32_t core_id) {
+    return (0 <= core_id && core_id < static_cast<int32_t>(Core::Hardware::NUM_CPU_CORES));
+}
+
+// Switch 2 hardware has eight cores. Six are emulated (the most an application is given), so
+// fold any id past them back onto the low cores, both in core ids and in affinity masks.
+constexpr int32_t FoldExtraCoreId(int32_t core_id) {
+    constexpr auto num_cores = static_cast<int32_t>(Core::Hardware::NUM_CPU_CORES);
+    return core_id >= num_cores && core_id < 2 * num_cores ? core_id - num_cores : core_id;
+}
+
+constexpr u64 FoldExtraCoreMask(u64 mask) {
+    constexpr u64 low = (1ULL << Core::Hardware::NUM_CPU_CORES) - 1;
+    return (mask & low) | ((mask >> Core::Hardware::NUM_CPU_CORES) & low);
+}
+
+} // Anonymous namespace
+
+/// Creates a new thread
+Result CreateThread(Core::System& system, Handle* out_handle, u64 entry_point, u64 arg,
+                    u64 stack_bottom, s32 priority, s32 core_id) {
+    LOG_DEBUG(Kernel_SVC,
+              "called entry_point={:#08x}, arg={:#08x}, stack_bottom={:#08x}, "
+              "priority={:#08x}, core_id={:#08x}",
+              entry_point, arg, stack_bottom, priority, core_id);
+
+    // Adjust core id, if it's the default magic.
+    auto& kernel = system.Kernel();
+    auto& process = GetCurrentProcess(kernel);
+    if (core_id == IdealCoreUseProcessValue) {
+        core_id = process.GetIdealCoreId();
+    }
+    core_id = FoldExtraCoreId(core_id);
+
+    // Validate arguments.
+    R_UNLESS(IsValidVirtualCoreId(core_id), ResultInvalidCoreId);
+    R_UNLESS(((1ull << core_id) & process.GetCoreMask()) != 0, ResultInvalidCoreId);
+
+    R_UNLESS(HighestThreadPriority <= priority && priority <= LowestThreadPriority,
+             ResultInvalidPriority);
+    R_UNLESS(process.CheckThreadPriority(priority), ResultInvalidPriority);
+
+    // Reserve a new thread from the process resource limit (waiting up to 100ms).
+    KScopedResourceReservation thread_reservation(system.Kernel(), std::addressof(process),
+                                                  LimitableResource::ThreadCountMax, 1,
+                                                  kernel.HardwareTimer().GetTick() + 100000000);
+    R_UNLESS(thread_reservation.Succeeded(), ResultLimitReached);
+
+    // Create the thread.
+    KThread* thread = KThread::Create(kernel);
+    R_UNLESS(thread != nullptr, ResultOutOfResource)
+    SCOPE_EXIT {
+        thread->Close(system.Kernel());
+    };
+
+    // Initialize the thread.
+    {
+        KScopedLightLock lk{process.GetStateLock()};
+        R_TRY(KThread::InitializeUserThread(system, thread, entry_point, arg, stack_bottom,
+                                            priority, core_id, std::addressof(process)));
+    }
+
+    // Commit the thread reservation.
+    thread_reservation.Commit();
+
+    // Clone the current fpu status to the new thread.
+    thread->CloneFpuStatus(system.Kernel());
+
+    // Register the new thread.
+    KThread::Register(kernel, thread);
+
+    // Add the thread to the handle table.
+    R_TRY(process.GetHandleTable().Add(system.Kernel(), out_handle, thread));
+
+    // Pass the thread handle to the thread local region.
+    process.GetMemory().Write32(GetInteger(thread->GetTlsAddress()) + 0x110, *out_handle);
+
+    R_SUCCEED();
+}
+
+/// Starts the thread for the provided handle
+Result StartThread(Core::System& system, Handle thread_handle) {
+    LOG_DEBUG(Kernel_SVC, "called thread={:#08x}", thread_handle);
+
+    // Get the thread from its handle.
+    KScopedAutoObject thread = GetCurrentProcess(system.Kernel()).GetHandleTable().GetObject<KThread>(system.Kernel(), thread_handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Try to start the thread.
+    R_TRY(thread->Run(system.Kernel()));
+
+    if (GetCurrentProcess(system.Kernel()).GetProgramId() == MarioTennisFeverProgramId) {
+        KScopedSchedulerLock sl{system.Kernel()};
+        KThread& caller = GetCurrentThread(system.Kernel());
+        if (NeedsStartupGrace(MarioTennisFeverProgramId, caller.GetActiveCore(), caller.GetPriority(),
+                              thread->GetActiveCore(), thread->GetPriority())) {
+            caller.RecordStartupThread(system.Kernel(), thread.GetPointerUnsafe());
+        }
+    }
+
+    // On hardware a started thread that can run begins within microseconds. An emulated core takes
+    // longer (wake-up, JIT), so let the thread reach its first SVC before the caller carries on.
+    // A tennis game's boot stub reuses the stack arguments it gave its threads right after
+    // starting them.
+    auto& kernel = system.Kernel();
+    const s32 core = thread->GetActiveCore();
+    if (core == GetCurrentCoreId(kernel) || !kernel.IsMulticore()) {
+        // Sleeping lets this core run the new thread; in single-core mode the idle core passes
+        // control to the next one.
+        for (int i = 0; i < 10 && !thread->HasEnteredKernel() && !thread->IsTerminationRequested();
+             ++i) {
+            const s64 timeout = kernel.HardwareTimer().GetTick() + 100'000 + 2;
+            static_cast<void>(GetCurrentThread(kernel).Sleep(kernel, timeout));
+        }
+    } else if (core >= 0 && core < static_cast<s32>(Core::Hardware::NUM_CPU_CORES)) {
+        const KThread* const running = kernel.Scheduler(core).GetSchedulerCurrentThread();
+        const bool preempts = running == nullptr || running == thread.GetPointerUnsafe() ||
+                              running == kernel.Scheduler(core).GetIdleThread() ||
+                              thread->GetPriority() < running->GetPriority();
+        if (preempts) {
+            const auto deadline = Common::HostClock::now() + std::chrono::milliseconds(5);
+            while (!thread->HasEnteredKernel() && !thread->IsTerminationRequested() &&
+                   Common::HostClock::now() < deadline) {
+                std::this_thread::yield();
+            }
+        }
+    }
+
+    R_SUCCEED();
+}
+
+/// Called when a thread exits
+void ExitThread(Core::System& system) {
+    auto* const current_thread = GetCurrentThreadPointer(system.Kernel());
+    system.GlobalSchedulerContext().RemoveThread(current_thread);
+    current_thread->Exit(system.Kernel());
+}
+
+namespace {
+
+// (EglantinePS5) EDEN_NX2_SLEEP_INPLACE_US=<n> (0 off, at most 1000; default 50 for Switch 2
+// titles, 0 for others): a positive svcSleepThread of at most n us waits on its own guest core
+// (a hardware wait on the core's interrupt flag, Common::WaitForFlag) when nothing else wants that
+// core, instead of a timer event on the HostTiming thread, an interrupt and a reschedule.
+// An adventure game's job threads poll with short sleeps (~240 a frame; t87 and t153 37 each, ~21 us
+// apiece) and the timer path overshoots them: 120,692 sleeps asked 70.11 s and took 73.68 s
+// (ootprof1, 10 s at 90-92% speed), ~30 us late each on average; a 20 us sleep took 31-33 us
+// (STATE spd-svc1). A thread polling for its jobs sees them done that much later. Anything that
+// interrupts the core (a thread made ready for it, a migration, termination, suspension) ends the
+// wait, and the rest of the sleep takes the normal path. A thread of lower priority made ready
+// for this core meanwhile does not interrupt it: it waits at most the sleep (the next poll's
+// check sees it and sleeps normally), the reason for the small limit.
+s64 SleepInPlaceLimitNs(KernelCore& kernel) {
+    static const long env_us = [] {
+        const char* value = std::getenv("EDEN_NX2_SLEEP_INPLACE_US");
+        return value != nullptr && *value != '\0' ? std::strtol(value, nullptr, 10) : -1L;
+    }();
+    if (env_us >= 0) {
+        return s64{std::min(env_us, 1000L)} * 1000;
+    }
+    const KProcess* process = kernel.ApplicationProcess();
+    return process != nullptr && process->IsSwitch2() ? 50'000 : 0;
+}
+
+// Counted while logs are on (Eden::Logs::On); one line every ~10 s:
+// "Short sleeps over 10 s: ..." (in place / interrupted / core busy / normal, asked and taken).
+struct ShortSleepStats {
+    std::atomic<u64> in_place{}, in_place_asked{}, in_place_took{}, interrupted{}, busy{}, normal{},
+        normal_asked{}, normal_took{};
+    std::atomic<s64> next{};
+};
+ShortSleepStats g_short_sleeps;
+
+void ReportShortSleeps(s64 now) {
+    s64 due = g_short_sleeps.next.load(std::memory_order_relaxed);
+    if (now < due || !g_short_sleeps.next.compare_exchange_strong(due, now + 10'000'000'000LL)) {
+        return;
+    }
+    const u64 in_place = g_short_sleeps.in_place.exchange(0);
+    const u64 in_place_asked = g_short_sleeps.in_place_asked.exchange(0);
+    const u64 in_place_took = g_short_sleeps.in_place_took.exchange(0);
+    const u64 interrupted = g_short_sleeps.interrupted.exchange(0);
+    const u64 busy = g_short_sleeps.busy.exchange(0);
+    const u64 normal = g_short_sleeps.normal.exchange(0);
+    const u64 normal_asked = g_short_sleeps.normal_asked.exchange(0);
+    const u64 normal_took = g_short_sleeps.normal_took.exchange(0);
+    if (due == 0) {
+        return; // the first call only starts the clock
+    }
+    LOG_INFO(Kernel_SVC,
+             "Short sleeps (<= 1 ms) over 10 s: {} in place (asked {:.1f} us, took {:.1f} us on average), "
+             "{} of them interrupted; {} the normal way (asked {:.1f} us, took {:.1f} us), {} of those "
+             "because the core had other work",
+             in_place, in_place ? double(in_place_asked) / 1000.0 / double(in_place) : 0.0,
+             in_place ? double(in_place_took) / 1000.0 / double(in_place) : 0.0, interrupted, normal,
+             normal ? double(normal_asked) / 1000.0 / double(normal) : 0.0,
+             normal ? double(normal_took) / 1000.0 / double(normal) : 0.0, busy);
+}
+
+// The in-place wait: true when the whole sleep was spent here, false when it must (still) sleep
+// the normal way, `ns` then holding what is left.
+bool SleepInPlace(KernelCore& kernel, s64& ns, bool count) {
+    KThread& thread = GetCurrentThread(kernel);
+    if (thread.IsTerminationRequested() || thread.HasDpc()) {
+        return false;
+    }
+    const s32 core = static_cast<s32>(kernel.CurrentPhysicalCoreIndex());
+    if (!KScheduler::OnlyThreadForCore(kernel, core, std::addressof(thread))) {
+        if (count) g_short_sleeps.busy.fetch_add(1, std::memory_order_relaxed);
+        return false;
+    }
+    const auto start = Common::HostClock::now();
+    const auto deadline = start + std::chrono::nanoseconds{ns};
+    // The lock above may have switched this thread to another core (a reschedule on its release):
+    // wait on the flag of the core it runs on now.
+    const bool interrupted = Common::WaitForFlag(kernel.CurrentPhysicalCore().InterruptFlag(), deadline);
+    const auto end = Common::HostClock::now();
+    if (count) {
+        g_short_sleeps.in_place.fetch_add(1, std::memory_order_relaxed);
+        g_short_sleeps.in_place_asked.fetch_add(u64(ns), std::memory_order_relaxed);
+        g_short_sleeps.in_place_took.fetch_add(u64((end - start).count()), std::memory_order_relaxed);
+    }
+    if (!interrupted) {
+        return true;
+    }
+    if (count) g_short_sleeps.interrupted.fetch_add(1, std::memory_order_relaxed);
+    const s64 left = (deadline - end).count();
+    if (left <= 0) {
+        return true;
+    }
+    ns = left;
+    return false;
+}
+
+} // Anonymous namespace
+
+/// Sleep the current thread
+void SleepThread(Core::System& system, s64 ns) {
+    auto& kernel = system.Kernel();
+    const auto yield_type = static_cast<Svc::YieldType>(ns);
+
+    LOG_TRACE(Kernel_SVC, "called nanoseconds={}", ns);
+    TraceTimedWait(system, "SleepThread", ns, 0);
+
+    // (EglantinePS5) EDEN_NX2_SLEEP_INPLACE_US: a short sleep on a core nothing else wants.
+    const bool count_short = ns > 0 && ns <= 1'000'000 && ::Eden::Logs::On();
+    const auto short_start = count_short ? Common::HostClock::now() : Common::HostClock::time_point{};
+    const s64 asked_ns = ns;
+    if (ns > 0 && ns <= SleepInPlaceLimitNs(kernel) && SleepInPlace(kernel, ns, count_short)) {
+        if (count_short) ReportShortSleeps(Common::HostClock::now().time_since_epoch().count());
+        return;
+    }
+    SCOPE_EXIT {
+        if (count_short) {
+            const auto end = Common::HostClock::now();
+            g_short_sleeps.normal.fetch_add(1, std::memory_order_relaxed);
+            g_short_sleeps.normal_asked.fetch_add(u64(asked_ns), std::memory_order_relaxed);
+            g_short_sleeps.normal_took.fetch_add(u64((end - short_start).count()), std::memory_order_relaxed);
+            ReportShortSleeps(end.time_since_epoch().count());
+        }
+    };
+
+    // When the input tick is positive, sleep.
+    if (ns > 0) {
+        // Convert the timeout from nanoseconds to ticks.
+        // NOTE: Nintendo does not use this conversion logic in WaitSynchronization...
+        s64 timeout;
+
+        const s64 offset_tick(ns);
+        if (offset_tick > 0) {
+            timeout = kernel.HardwareTimer().GetTick() + offset_tick + 2;
+            if (timeout <= 0) {
+                timeout = (std::numeric_limits<s64>::max)();
+            }
+        } else {
+            timeout = (std::numeric_limits<s64>::max)();
+        }
+
+        // Sleep.
+        // NOTE: Nintendo does not check the result of this sleep.
+        if (!Nx2ThreadStats::g_enabled) {
+            static_cast<void>(GetCurrentThread(kernel).Sleep(kernel, timeout));
+        } else {
+            // EDEN_NX2_GUEST_THREAD_STATS: asked against slept, every 10 s.
+            static std::atomic<u64> count{}, asked{}, slept{}, under100{}, next{};
+            const auto start = std::chrono::steady_clock::now();
+            static_cast<void>(GetCurrentThread(kernel).Sleep(kernel, timeout));
+            const auto now = std::chrono::steady_clock::now();
+            const u64 took = u64(std::chrono::duration_cast<std::chrono::nanoseconds>(now - start).count());
+            count.fetch_add(1); asked.fetch_add(u64(ns)); slept.fetch_add(took);
+            if (ns < 100'000) under100.fetch_add(1);
+            const u64 at = u64(now.time_since_epoch().count());
+            if (u64 due = next.load(); at >= due && next.compare_exchange_strong(due, at + 10'000'000'000ULL) && due != 0) {
+                const u64 n = count.exchange(0), a = asked.exchange(0), t = slept.exchange(0), u = under100.exchange(0);
+                LOG_INFO(Kernel_SVC, "SleepThread over 10 s: {} sleeps ({} under 100 us), asked {} us, slept {} us",
+                         n, u, a / 1000, t / 1000);
+            }
+        }
+    } else if (Nx2ThreadStats::g_enabled && [&] {
+                   static std::atomic<u64> kinds[3]{}, next{};
+                   kinds[ns == 0 ? 0 : ns == -1 ? 1 : 2].fetch_add(1, std::memory_order_relaxed);
+                   const u64 at = u64(std::chrono::steady_clock::now().time_since_epoch().count());
+                   if (u64 due = next.load(); at >= due && next.compare_exchange_strong(due, at + 10'000'000'000ULL) && due != 0) {
+                       LOG_INFO(Kernel_SVC, "Yields over 10 s: {} without migration, {} with, {} to any thread",
+                                kinds[0].exchange(0), kinds[1].exchange(0), kinds[2].exchange(0));
+                   }
+                   return false;
+               }()) {
+    } else if (yield_type == Svc::YieldType::WithoutCoreMigration) {
+        KScheduler::YieldWithoutCoreMigration(kernel);
+    } else if (yield_type == Svc::YieldType::WithCoreMigration) {
+        KScheduler::YieldWithCoreMigration(kernel);
+    } else if (yield_type == Svc::YieldType::ToAnyThread) {
+        KScheduler::YieldToAnyThread(kernel);
+    } else {
+        // Nintendo does nothing at all if an otherwise invalid value is passed.
+    }
+}
+
+/// Gets the thread context
+Result GetThreadContext3(Core::System& system, u64 out_context, Handle thread_handle) {
+    LOG_DEBUG(Kernel_SVC, "called, out_context={:#08x}, thread_handle={:#x}", out_context, thread_handle);
+
+    // Get the thread from its handle.
+    KScopedAutoObject thread = GetCurrentProcess(system.Kernel()).GetHandleTable().GetObject<KThread>(system.Kernel(), thread_handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Require the handle be to a non-current thread in the current process.
+    R_UNLESS(thread->GetOwnerProcess() == GetCurrentProcessPointer(system.Kernel()), ResultInvalidHandle);
+    R_UNLESS(thread.GetPointerUnsafe() != GetCurrentThreadPointer(system.Kernel()), ResultBusy);
+
+    // Get the thread context.
+    Svc::ThreadContext context{};
+    R_TRY(thread->GetThreadContext3(system.Kernel(), std::addressof(context)));
+
+    // Copy the thread context to user space.
+    R_UNLESS(
+        GetCurrentMemory(system.Kernel()).WriteBlock(out_context, std::addressof(context), sizeof(context)),
+        ResultInvalidPointer);
+
+    R_SUCCEED();
+}
+
+/// Gets the priority for the specified thread
+Result GetThreadPriority(Core::System& system, s32* out_priority, Handle handle) {
+    LOG_TRACE(Kernel_SVC, "called");
+
+    // Get the thread from its handle.
+    KScopedAutoObject thread = GetCurrentProcess(system.Kernel()).GetHandleTable().GetObject<KThread>(system.Kernel(), handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Get the thread's priority.
+    *out_priority = thread->GetPriority();
+    R_SUCCEED();
+}
+
+/// Sets the priority for the specified thread
+Result SetThreadPriority(Core::System& system, Handle thread_handle, s32 priority) {
+    // Get the current process.
+    KProcess& process = GetCurrentProcess(system.Kernel());
+
+    // Validate the priority.
+    R_UNLESS(HighestThreadPriority <= priority && priority <= LowestThreadPriority,
+             ResultInvalidPriority);
+    R_UNLESS(process.CheckThreadPriority(priority), ResultInvalidPriority);
+
+    // Get the thread from its handle.
+    KScopedAutoObject thread = process.GetHandleTable().GetObject<KThread>(system.Kernel(), thread_handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Set the thread priority.
+    thread->SetBasePriority(system.Kernel(), priority);
+    R_SUCCEED();
+}
+
+Result GetThreadList(Core::System& system, s32* out_num_threads, u64 out_thread_ids,
+                     s32 out_thread_ids_size, Handle debug_handle) {
+    // TODO: Handle this case when debug events are supported.
+    UNIMPLEMENTED_IF(debug_handle != InvalidHandle);
+
+    LOG_DEBUG(Kernel_SVC, "called. out_thread_ids={:#016x}, out_thread_ids_size={}",
+              out_thread_ids, out_thread_ids_size);
+
+    // If the size is negative or larger than INT32_MAX / sizeof(u64)
+    if ((out_thread_ids_size & 0xF0000000) != 0) {
+        LOG_ERROR(Kernel_SVC, "Supplied size outside [0, 0x0FFFFFFF] range. size={}",
+                  out_thread_ids_size);
+        R_THROW(ResultOutOfRange);
+    }
+
+    auto* const current_process = GetCurrentProcessPointer(system.Kernel());
+    const auto total_copy_size = out_thread_ids_size * sizeof(u64);
+
+    if (out_thread_ids_size > 0 &&
+        !current_process->GetPageTable().Contains(out_thread_ids, total_copy_size)) {
+        LOG_ERROR(Kernel_SVC, "Address range outside address space. begin={:#016x}, end={:#016x}",
+                  out_thread_ids, out_thread_ids + total_copy_size);
+        R_THROW(ResultInvalidCurrentMemory);
+    }
+
+    auto& memory = GetCurrentMemory(system.Kernel());
+    const auto& thread_list = current_process->GetThreadList();
+    const auto num_threads = thread_list.size();
+    const auto copy_amount = (std::min)(static_cast<std::size_t>(out_thread_ids_size), num_threads);
+
+    auto list_iter = thread_list.cbegin();
+    for (std::size_t i = 0; i < copy_amount; ++i, ++list_iter) {
+        memory.Write64(out_thread_ids, list_iter->GetThreadId());
+        out_thread_ids += sizeof(u64);
+    }
+
+    *out_num_threads = static_cast<u32>(num_threads);
+    R_SUCCEED();
+}
+
+Result GetThreadCoreMask(Core::System& system, s32* out_core_id, u64* out_affinity_mask,
+                         Handle thread_handle) {
+    LOG_TRACE(Kernel_SVC, "called, handle={:#08x}", thread_handle);
+
+    // Get the thread from its handle.
+    KScopedAutoObject thread = GetCurrentProcess(system.Kernel()).GetHandleTable().GetObject<KThread>(system.Kernel(), thread_handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Get the core mask.
+    R_RETURN(thread->GetCoreMask(system.Kernel(), out_core_id, out_affinity_mask));
+}
+
+Result SetThreadCoreMask(Core::System& system, Handle thread_handle, s32 core_id,
+                         u64 affinity_mask) {
+    // Determine the core id/affinity mask.
+    if (core_id == IdealCoreUseProcessValue) {
+        core_id = GetCurrentProcess(system.Kernel()).GetIdealCoreId();
+        affinity_mask = (1ULL << core_id);
+    } else {
+        // Validate the affinity mask.
+        const u64 process_core_mask = GetCurrentProcess(system.Kernel()).GetCoreMask();
+        R_UNLESS((affinity_mask | process_core_mask) == process_core_mask, ResultInvalidCoreId);
+        R_UNLESS(affinity_mask != 0, ResultInvalidCombination);
+
+        // Validated against the real mask above; fold to the emulated cores from here on.
+        affinity_mask = FoldExtraCoreMask(affinity_mask);
+        core_id = FoldExtraCoreId(core_id);
+
+        // Validate the core id.
+        if (IsValidVirtualCoreId(core_id)) {
+            R_UNLESS(((1ULL << core_id) & affinity_mask) != 0, ResultInvalidCombination);
+        } else {
+            R_UNLESS(core_id == IdealCoreNoUpdate || core_id == IdealCoreDontCare,
+                     ResultInvalidCoreId);
+        }
+    }
+
+    // Get the thread from its handle.
+    KScopedAutoObject thread =
+        GetCurrentProcess(system.Kernel()).GetHandleTable().GetObject<KThread>(system.Kernel(), thread_handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Set the core mask.
+    R_RETURN(thread->SetCoreMask(system.Kernel(), core_id, affinity_mask));
+}
+
+/// Get the ID for the specified thread.
+Result GetThreadId(Core::System& system, u64* out_thread_id, Handle thread_handle) {
+    // Get the thread from its handle.
+    KScopedAutoObject thread = GetCurrentProcess(system.Kernel()).GetHandleTable().GetObject<KThread>(system.Kernel(), thread_handle);
+    R_UNLESS(thread.IsNotNull(), ResultInvalidHandle);
+
+    // Get the thread's id.
+    *out_thread_id = thread->GetId();
+    R_SUCCEED();
+}
+
+Result CreateThread64(Core::System& system, Handle* out_handle, uint64_t func, uint64_t arg,
+                      uint64_t stack_bottom, int32_t priority, int32_t core_id) {
+    R_RETURN(CreateThread(system, out_handle, func, arg, stack_bottom, priority, core_id));
+}
+
+Result StartThread64(Core::System& system, Handle thread_handle) {
+    R_RETURN(StartThread(system, thread_handle));
+}
+
+void ExitThread64(Core::System& system) {
+    return ExitThread(system);
+}
+
+namespace {
+
+// A building game's main thread waits for a job group in a loop that helps with jobs and otherwise
+// sleeps 1 ms (main+0x7e1bcc), about three times a frame. The group mostly ends inside such a
+// sleep, and the emulated wake-up comes late on top, so each of those waits ends up to ~1.1 ms
+// after the group did. That one call site sleeps 250 us instead (EDEN_NX2_POLL_SLEEP_US=<n>
+// sets n us, 1 to 999, for any application; 0 turns it off). The site is told by its code around
+// the return address: mov w0, #0x4240; movk w0, #0xf, lsl #16; bl SleepThread; b <loop head>.
+constexpr u64 PokopiaProgramId = 0x0400A3A01EE4C000ULL;
+constexpr s64 PokopiaPollSleepNs = 250'000;
+
+s64 PollSleepNs(u64 program_id) {
+    static const long env_us = [] {
+        const char* value = std::getenv("EDEN_NX2_POLL_SLEEP_US");
+        return value != nullptr && *value != '\0' ? std::strtol(value, nullptr, 10) : -1L;
+    }();
+    if (env_us >= 0) {
+        return env_us > 0 && env_us < 1000 ? s64{env_us} * 1000 : 0;
+    }
+    return program_id == PokopiaProgramId ? PokopiaPollSleepNs : 0;
+}
+
+bool IsJobWaitPoll(Core::System& system, s64 poll_ns) {
+    auto& kernel = system.Kernel();
+    KProcess* const process = GetCurrentProcessPointer(kernel);
+    if (process == nullptr) {
+        return false;
+    }
+    // The JIT of this core holds the registers: it just stopped for this SVC.
+    const Core::ArmInterface* const arm =
+        process->GetArmInterface(kernel.CurrentPhysicalCoreIndex());
+    if (arm == nullptr) {
+        return false;
+    }
+    Svc::ThreadContext ctx;
+    arm->GetContext(ctx);
+    const u64 lr = ctx.lr;
+    auto& memory = process->GetMemory();
+    if (lr < 12 || !memory.IsValidVirtualAddressRange(lr - 12, 16)) {
+        return false;
+    }
+    const bool match = memory.Read32(lr - 12) == 0x52884800 &&
+                       memory.Read32(lr - 8) == 0x72a001e0 && memory.Read32(lr) == 0x17ffff8d;
+    static std::atomic<bool> logged{false};
+    if (match && !logged.exchange(true)) {
+        LOG_INFO(Kernel_SVC, "Poll sleep: the job-wait loop at {:#x} sleeps {} us instead of 1 ms",
+                 lr, poll_ns / 1000);
+    }
+    return match;
+}
+
+} // Anonymous namespace
+
+void SleepThread64(Core::System& system, int64_t ns) {
+    if (ns == 1'000'000) {
+        const s64 poll_ns = PollSleepNs(GetCurrentProcess(system.Kernel()).GetProgramId());
+        if (poll_ns != 0 && IsJobWaitPoll(system, poll_ns)) {
+            ns = poll_ns;
+        }
+    }
+    return SleepThread(system, ns);
+}
+
+Result GetThreadPriority64(Core::System& system, int32_t* out_priority, Handle thread_handle) {
+    R_RETURN(GetThreadPriority(system, out_priority, thread_handle));
+}
+
+Result SetThreadPriority64(Core::System& system, Handle thread_handle, int32_t priority) {
+    R_RETURN(SetThreadPriority(system, thread_handle, priority));
+}
+
+Result GetThreadCoreMask64(Core::System& system, int32_t* out_core_id, uint64_t* out_affinity_mask,
+                           Handle thread_handle) {
+    R_RETURN(GetThreadCoreMask(system, out_core_id, out_affinity_mask, thread_handle));
+}
+
+Result SetThreadCoreMask64(Core::System& system, Handle thread_handle, int32_t core_id,
+                           uint64_t affinity_mask) {
+    R_RETURN(SetThreadCoreMask(system, thread_handle, core_id, affinity_mask));
+}
+
+Result GetThreadId64(Core::System& system, uint64_t* out_thread_id, Handle thread_handle) {
+    R_RETURN(GetThreadId(system, out_thread_id, thread_handle));
+}
+
+Result GetThreadContext364(Core::System& system, uint64_t out_context, Handle thread_handle) {
+    R_RETURN(GetThreadContext3(system, out_context, thread_handle));
+}
+
+Result GetThreadList64(Core::System& system, int32_t* out_num_threads, uint64_t out_thread_ids,
+                       int32_t max_out_count, Handle debug_handle) {
+    R_RETURN(GetThreadList(system, out_num_threads, out_thread_ids, max_out_count, debug_handle));
+}
+
+Result CreateThread64From32(Core::System& system, Handle* out_handle, uint32_t func, uint32_t arg,
+                            uint32_t stack_bottom, int32_t priority, int32_t core_id) {
+    R_RETURN(CreateThread(system, out_handle, func, arg, stack_bottom, priority, core_id));
+}
+
+Result StartThread64From32(Core::System& system, Handle thread_handle) {
+    R_RETURN(StartThread(system, thread_handle));
+}
+
+void ExitThread64From32(Core::System& system) {
+    return ExitThread(system);
+}
+
+void SleepThread64From32(Core::System& system, int64_t ns) {
+    return SleepThread(system, ns);
+}
+
+Result GetThreadPriority64From32(Core::System& system, int32_t* out_priority,
+                                 Handle thread_handle) {
+    R_RETURN(GetThreadPriority(system, out_priority, thread_handle));
+}
+
+Result SetThreadPriority64From32(Core::System& system, Handle thread_handle, int32_t priority) {
+    R_RETURN(SetThreadPriority(system, thread_handle, priority));
+}
+
+Result GetThreadCoreMask64From32(Core::System& system, int32_t* out_core_id,
+                                 uint64_t* out_affinity_mask, Handle thread_handle) {
+    R_RETURN(GetThreadCoreMask(system, out_core_id, out_affinity_mask, thread_handle));
+}
+
+Result SetThreadCoreMask64From32(Core::System& system, Handle thread_handle, int32_t core_id,
+                                 uint64_t affinity_mask) {
+    R_RETURN(SetThreadCoreMask(system, thread_handle, core_id, affinity_mask));
+}
+
+Result GetThreadId64From32(Core::System& system, uint64_t* out_thread_id, Handle thread_handle) {
+    R_RETURN(GetThreadId(system, out_thread_id, thread_handle));
+}
+
+Result GetThreadContext364From32(Core::System& system, uint32_t out_context, Handle thread_handle) {
+    R_RETURN(GetThreadContext3(system, out_context, thread_handle));
+}
+
+Result GetThreadList64From32(Core::System& system, int32_t* out_num_threads,
+                             uint32_t out_thread_ids, int32_t max_out_count, Handle debug_handle) {
+    R_RETURN(GetThreadList(system, out_num_threads, out_thread_ids, max_out_count, debug_handle));
+}
+
+} // namespace Kernel::Svc

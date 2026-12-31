@@ -1,0 +1,55 @@
+name: "Feature request"
+description: "An idea or improvement for Tengu"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you post**
+
+        - Only ideas for the app itself are read.
+        - **Requests about specific games are not read and may be deleted.** That also goes for game names, title IDs, pictures or videos of a game.
+        - Do not post or ask for games, keys, firmware, saves or shader caches, or links to them.
+        - Do not post Sony SDK files or decrypted system files.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "What is it about?"
+      options:
+        - "Menu and screens"
+        - "First setup"
+        - "Settings"
+        - "Picture or sound while a game runs"
+        - "Speed, freezes or crashes"
+        - "Controllers"
+        - "Saves and save sync"
+        - "Achievements"
+        - "Mods and downloads"
+        - "Multiplayer"
+        - "Updates and installing"
+        - "Guides and texts on GitHub"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What would you like to do that you cannot do now?"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "How could it work?"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Checks"
+      options:
+        - label: "This is not about a specific game, and I name none."
+          required: true
+        - label: "I searched the open and closed issues for this idea."
+          required: true

@@ -1,0 +1,574 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// Written by nvn_direct_interp_gen.py from nvn_direct_interp_head.glsl: change those, not the .comp.
+//
+// A compute program run without compiling it: BuildInterp (shader_recompiler/backend/spirv) turns its
+// SPIR-V into the list of simple operations this reads, one after the other. Slower on the GPU than the
+// program's own pipeline, but there at once; the pipeline takes over when it is made.
+//
+// A lane has its registers (R) and the operation it is at (pc). Each turn of the outer loop runs the
+// lanes that are furthest behind up to their next jump. As the code of every branch lies before the
+// place its branches meet again, lanes meet where the program's do: what subgroup operations need.
+
+#version 460
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_vote : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_ballot : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#extension GL_EXT_scalar_block_layout : require
+#extension GL_EXT_spirv_intrinsics : require
+
+spirv_execution_mode(extensions = ["SPV_KHR_float_controls"], capabilities = [4466], 4461, 32);
+
+layout(local_size_x = 64) in;
+layout(constant_id = 0) const uint REGISTERS = 256u;
+layout(constant_id = 1) const uint LOCAL_WORDS = 1u;
+layout(constant_id = 2) const uint SHARED_WORDS = 4096u;
+
+layout(set = 0, binding = 0, scalar) uniform Constants { uint d[16384]; } ubo[8];
+layout(set = 0, binding = 1, std430) buffer Storage { uint d[]; } ssbo[20];
+layout(set = 0, binding = 2, std430) readonly buffer Words { uint d[]; } words;
+layout(set = 0, binding = 2, std430) readonly buffer Code { uvec4 d[]; } code;
+
+shared uint S[SHARED_WORDS];
+uint R[REGISTERS];
+uint L[LOCAL_WORDS];
+
+const uint END = 0xffffffffu;
+uint constants;
+
+// An operand: a register, or from 0x8000 on a constant
+uint rd(uint o) {
+    if ((o & 0x8000u) != 0u) {
+        return words.d[constants + (o & 0x7fffu)];
+    }
+    return R[o];
+}
+
+void main() {
+    // Words 0-3: the constants' place, the workgroup's size (10 bits each), registers, unused
+    const uvec4 head = code.d[0];
+    constants = head.x;
+    const uvec3 size = uvec3(head.y & 1023u, head.y >> 10 & 1023u, head.y >> 20);
+    const uint at = gl_LocalInvocationID.x;
+    const uvec3 local = uvec3(at % size.x, at / size.x % size.y, at / (size.x * size.y));
+    // The inputs, always in the first registers (InterpInput)
+    R[0] = local.x;
+    R[1] = local.y;
+    R[2] = local.z;
+    R[3] = gl_WorkGroupID.x;
+    R[4] = gl_WorkGroupID.y;
+    R[5] = gl_WorkGroupID.z;
+    R[6] = gl_NumWorkGroups.x;
+    R[7] = gl_NumWorkGroups.y;
+    R[8] = gl_NumWorkGroups.z;
+    R[9] = gl_SubgroupInvocationID;
+    uint pc = 1u;
+    for (;;) {
+        const uint now = subgroupMin(pc);
+        if (now == END) {
+            break;
+        }
+        if (pc == now) {
+            uint ip = now;
+            for (;;) {
+                const uvec4 w = code.d[ip];
+                ip++;
+                // x: operation 8, sources 2, buffer 6, destination 16; y: a, b; z: c, d; w: imm
+                const uint op = w.x & 255u;
+                const uint sources = w.x >> 8 & 3u;
+                const uint x = w.x >> 10 & 63u;
+                const uint dst = w.x >> 16;
+                const uint imm = w.w;
+                uint a = 0u;
+                uint b = 0u;
+                uint c = 0u;
+                if (sources != 0u) {
+                    a = rd(w.y & 0xffffu);
+                    if (sources != 1u) {
+                        b = rd(w.y >> 16);
+                        if (sources != 2u) {
+                            c = rd(w.z & 0xffffu);
+                        }
+                    }
+                }
+                uint r = 0u;
+                bool write = true;
+                bool stop = false;
+                if (op < 58u) {
+                    if (op < 29u) {
+                        if (op < 14u) {
+                            if (op < 7u) {
+                                if (op < 3u) {
+                                    if (op < 1u) {
+                                        { r = a; } // Mov
+                                    } else {
+                                        if (op < 2u) {
+                                            { r = a + b; } // IAdd
+                                        } else {
+                                            { r = a - b; } // ISub
+                                        }
+                                    }
+                                } else {
+                                    if (op < 5u) {
+                                        if (op < 4u) {
+                                            { r = a * b; } // IMul
+                                        } else {
+                                            { r = a >> (b & 31u); } // Shr
+                                        }
+                                    } else {
+                                        if (op < 6u) {
+                                            { r = a << (b & 31u); } // Shl
+                                        } else {
+                                            { r = uint(int(a) >> int(b & 31u)); } // Sar
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 10u) {
+                                    if (op < 8u) {
+                                        { r = a & b; } // And
+                                    } else {
+                                        if (op < 9u) {
+                                            { r = a | b; } // Or
+                                        } else {
+                                            { r = a ^ b; } // Xor
+                                        }
+                                    }
+                                } else {
+                                    if (op < 12u) {
+                                        if (op < 11u) {
+                                            { r = ~a; } // Not
+                                        } else {
+                                            { r = 0u - a; } // Neg
+                                        }
+                                    } else {
+                                        if (op < 13u) {
+                                            { r = ssbo[x].d[a + imm]; } // LoadSsbo1
+                                        } else {
+                                            { R[dst + 1u] = ssbo[x].d[a * 2u + imm + 1u]; r = ssbo[x].d[a * 2u + imm]; } // LoadSsbo2
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (op < 21u) {
+                                if (op < 17u) {
+                                    if (op < 15u) {
+                                        { a = a * 4u + imm; R[dst + 1u] = ssbo[x].d[a + 1u]; R[dst + 2u] = ssbo[x].d[a + 2u]; R[dst + 3u] = ssbo[x].d[a + 3u]; r = ssbo[x].d[a]; } // LoadSsbo4
+                                    } else {
+                                        if (op < 16u) {
+                                            { r = ubo[x].d[a + imm]; } // LoadUbo1
+                                        } else {
+                                            { R[dst + 1u] = ubo[x].d[a * 2u + imm + 1u]; r = ubo[x].d[a * 2u + imm]; } // LoadUbo2
+                                        }
+                                    }
+                                } else {
+                                    if (op < 19u) {
+                                        if (op < 18u) {
+                                            { a = a * 4u + imm; R[dst + 1u] = ubo[x].d[a + 1u]; R[dst + 2u] = ubo[x].d[a + 2u]; R[dst + 3u] = ubo[x].d[a + 3u]; r = ubo[x].d[a]; } // LoadUbo4
+                                        } else {
+                                            { r = S[a + imm]; } // LoadShared1
+                                        }
+                                    } else {
+                                        if (op < 20u) {
+                                            { R[dst + 1u] = S[a * 2u + imm + 1u]; r = S[a * 2u + imm]; } // LoadShared2
+                                        } else {
+                                            { a = a * 4u + imm; R[dst + 1u] = S[a + 1u]; R[dst + 2u] = S[a + 2u]; R[dst + 3u] = S[a + 3u]; r = S[a]; } // LoadShared4
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 25u) {
+                                    if (op < 23u) {
+                                        if (op < 22u) {
+                                            { r = floatBitsToUint(uintBitsToFloat(a) + uintBitsToFloat(b)); } // FAdd
+                                        } else {
+                                            { r = floatBitsToUint(uintBitsToFloat(a) - uintBitsToFloat(b)); } // FSub
+                                        }
+                                    } else {
+                                        if (op < 24u) {
+                                            { r = floatBitsToUint(uintBitsToFloat(a) * uintBitsToFloat(b)); } // FMul
+                                        } else {
+                                            { r = floatBitsToUint(uintBitsToFloat(a) / uintBitsToFloat(b)); } // FDiv
+                                        }
+                                    }
+                                } else {
+                                    if (op < 27u) {
+                                        if (op < 26u) {
+                                            { r = floatBitsToUint(fma(uintBitsToFloat(a), uintBitsToFloat(b), uintBitsToFloat(c))); } // Fma
+                                        } else {
+                                            { r = a ^ 0x80000000u; } // FNeg
+                                        }
+                                    } else {
+                                        if (op < 28u) {
+                                            { r = a & 0x7fffffffu; } // FAbs
+                                        } else {
+                                            { r = floatBitsToUint(min(uintBitsToFloat(a), uintBitsToFloat(b))); } // FMin
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (op < 43u) {
+                            if (op < 36u) {
+                                if (op < 32u) {
+                                    if (op < 30u) {
+                                        { r = floatBitsToUint(max(uintBitsToFloat(a), uintBitsToFloat(b))); } // FMax
+                                    } else {
+                                        if (op < 31u) {
+                                            { r = floatBitsToUint(roundEven(uintBitsToFloat(a))); } // RoundEven
+                                        } else {
+                                            { r = floatBitsToUint(trunc(uintBitsToFloat(a))); } // Trunc
+                                        }
+                                    }
+                                } else {
+                                    if (op < 34u) {
+                                        if (op < 33u) {
+                                            { r = floatBitsToUint(floor(uintBitsToFloat(a))); } // Floor
+                                        } else {
+                                            { r = floatBitsToUint(ceil(uintBitsToFloat(a))); } // Ceil
+                                        }
+                                    } else {
+                                        if (op < 35u) {
+                                            { r = floatBitsToUint(fract(uintBitsToFloat(a))); } // Fract
+                                        } else {
+                                            { r = floatBitsToUint(sin(uintBitsToFloat(a))); } // Sin
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 39u) {
+                                    if (op < 37u) {
+                                        { r = floatBitsToUint(cos(uintBitsToFloat(a))); } // Cos
+                                    } else {
+                                        if (op < 38u) {
+                                            { r = floatBitsToUint(exp2(uintBitsToFloat(a))); } // Exp2
+                                        } else {
+                                            { r = floatBitsToUint(log2(uintBitsToFloat(a))); } // Log2
+                                        }
+                                    }
+                                } else {
+                                    if (op < 41u) {
+                                        if (op < 40u) {
+                                            { r = floatBitsToUint(sqrt(uintBitsToFloat(a))); } // Sqrt
+                                        } else {
+                                            { r = floatBitsToUint(inversesqrt(uintBitsToFloat(a))); } // InverseSqrt
+                                        }
+                                    } else {
+                                        if (op < 42u) {
+                                            { r = uint(uintBitsToFloat(a)); } // FToU
+                                        } else {
+                                            { r = uint(int(uintBitsToFloat(a))); } // FToS
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (op < 50u) {
+                                if (op < 46u) {
+                                    if (op < 44u) {
+                                        { r = floatBitsToUint(float(int(a))); } // SToF
+                                    } else {
+                                        if (op < 45u) {
+                                            { r = floatBitsToUint(float(a)); } // UToF
+                                        } else {
+                                            { r = a != 0u ? b : c; } // Select
+                                        }
+                                    }
+                                } else {
+                                    if (op < 48u) {
+                                        if (op < 47u) {
+                                            { r = uint(a == b); } // IEqual
+                                        } else {
+                                            { r = uint(a != b); } // INotEqual
+                                        }
+                                    } else {
+                                        if (op < 49u) {
+                                            { r = uint(a < b); } // ULess
+                                        } else {
+                                            { r = uint(a <= b); } // ULessEqual
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 54u) {
+                                    if (op < 52u) {
+                                        if (op < 51u) {
+                                            { r = uint(int(a) < int(b)); } // SLess
+                                        } else {
+                                            { r = uint(int(a) <= int(b)); } // SLessEqual
+                                        }
+                                    } else {
+                                        if (op < 53u) {
+                                            { r = uint((a & 0x7fffffffu) > 0x7f800000u); } // IsNan
+                                        } else {
+                                            { r = uint((a & 0x7fffffffu) == 0x7f800000u); } // IsInf
+                                        }
+                                    }
+                                } else {
+                                    if (op < 56u) {
+                                        if (op < 55u) {
+                                            { r = uint(uintBitsToFloat(a) == uintBitsToFloat(b)); } // FOrdEqual
+                                        } else {
+                                            { r = uint(uintBitsToFloat(a) != uintBitsToFloat(b)); } // FUnordNotEqual
+                                        }
+                                    } else {
+                                        if (op < 57u) {
+                                            { r = uint(uintBitsToFloat(a) < uintBitsToFloat(b)); } // FOrdLess
+                                        } else {
+                                            { r = uint(uintBitsToFloat(a) <= uintBitsToFloat(b)); } // FOrdLessEqual
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (op < 87u) {
+                        if (op < 72u) {
+                            if (op < 65u) {
+                                if (op < 61u) {
+                                    if (op < 59u) {
+                                        { r = uint(!(uintBitsToFloat(a) < uintBitsToFloat(b) || uintBitsToFloat(a) > uintBitsToFloat(b))); } // FUnordEqual
+                                    } else {
+                                        if (op < 60u) {
+                                            { r = uint(uintBitsToFloat(a) < uintBitsToFloat(b) || uintBitsToFloat(a) > uintBitsToFloat(b)); } // FOrdNotEqual
+                                        } else {
+                                            { r = uint(!(uintBitsToFloat(a) >= uintBitsToFloat(b))); } // FUnordLess
+                                        }
+                                    }
+                                } else {
+                                    if (op < 63u) {
+                                        if (op < 62u) {
+                                            { r = uint(!(uintBitsToFloat(a) > uintBitsToFloat(b))); } // FUnordLessEqual
+                                        } else {
+                                            { r = uint(bitfieldExtract(int(a), int(b), int(c))); } // BitFieldS
+                                        }
+                                    } else {
+                                        if (op < 64u) {
+                                            { r = bitfieldExtract(a, int(b), int(c)); } // BitFieldU
+                                        } else {
+                                            { r = bitfieldInsert(a, b, int(c), int(rd(w.z >> 16))); } // BitFieldInsert
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 68u) {
+                                    if (op < 66u) {
+                                        { r = bitfieldReverse(a); } // BitReverse
+                                    } else {
+                                        if (op < 67u) {
+                                            { r = uint(bitCount(a)); } // BitCount
+                                        } else {
+                                            { r = uint(findMSB(a)); } // FindUMsb
+                                        }
+                                    }
+                                } else {
+                                    if (op < 70u) {
+                                        if (op < 69u) {
+                                            { r = uint(findMSB(int(a))); } // FindSMsb
+                                        } else {
+                                            { r = uint(findLSB(a)); } // FindLsb
+                                        }
+                                    } else {
+                                        if (op < 71u) {
+                                            { r = min(a, b); } // UMin
+                                        } else {
+                                            { r = uint(min(int(a), int(b))); } // SMin
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (op < 79u) {
+                                if (op < 75u) {
+                                    if (op < 73u) {
+                                        { r = max(a, b); } // UMax
+                                    } else {
+                                        if (op < 74u) {
+                                            { r = uint(max(int(a), int(b))); } // SMax
+                                        } else {
+                                            { r = a / b; } // UDiv
+                                        }
+                                    }
+                                } else {
+                                    if (op < 77u) {
+                                        if (op < 76u) {
+                                            { r = a % b; } // UMod
+                                        } else {
+                                            { uaddCarry(a, b, r); } // Carry
+                                        }
+                                    } else {
+                                        if (op < 78u) {
+                                            { usubBorrow(a, b, r); } // Borrow
+                                        } else {
+                                            { umulExtended(a, b, r, c); } // UMulHigh
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 83u) {
+                                    if (op < 81u) {
+                                        if (op < 80u) {
+                                            { int hi, lo; imulExtended(int(a), int(b), hi, lo); r = uint(hi); } // SMulHigh
+                                        } else {
+                                            { r = packHalf2x16(vec2(uintBitsToFloat(a), uintBitsToFloat(b))); } // PackHalf
+                                        }
+                                    } else {
+                                        if (op < 82u) {
+                                            { vec2 h = unpackHalf2x16(a); R[dst + 1u] = floatBitsToUint(h.y); r = floatBitsToUint(h.x); } // UnpackHalf
+                                        } else {
+                                            { ssbo[x].d[a + imm] = b; write = false; } // StoreSsbo1
+                                        }
+                                    }
+                                } else {
+                                    if (op < 85u) {
+                                        if (op < 84u) {
+                                            { a = a * 2u + imm; ssbo[x].d[a] = b; ssbo[x].d[a + 1u] = c; write = false; } // StoreSsbo2
+                                        } else {
+                                            { S[a + imm] = b; write = false; } // StoreShared1
+                                        }
+                                    } else {
+                                        if (op < 86u) {
+                                            { a = a * 2u + imm; S[a] = b; S[a + 1u] = c; write = false; } // StoreShared2
+                                        } else {
+                                            { pc = a != 0u ? b : c; stop = true; write = false; } // Branch
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (op < 102u) {
+                            if (op < 94u) {
+                                if (op < 90u) {
+                                    if (op < 88u) {
+                                        { pc = imm; stop = true; write = false; } // Jump
+                                    } else {
+                                        if (op < 89u) {
+                                            { pc = END; stop = true; write = false; } // End
+                                        } else {
+                                            { memoryBarrierBuffer(); memoryBarrierShared(); barrier(); write = false; } // ControlBarrier
+                                        }
+                                    }
+                                } else {
+                                    if (op < 92u) {
+                                        if (op < 91u) {
+                                            { memoryBarrierBuffer(); memoryBarrierShared(); write = false; } // MemoryBarrier
+                                        } else {
+                                            { r = L[min(a + imm, LOCAL_WORDS - 1u)]; } // LoadLocal
+                                        }
+                                    } else {
+                                        if (op < 93u) {
+                                            { if (a + imm < LOCAL_WORDS) L[a + imm] = b; write = false; } // StoreLocal
+                                        } else {
+                                            { r = subgroupBallot(a != 0u).x; } // Ballot
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 98u) {
+                                    if (op < 96u) {
+                                        if (op < 95u) {
+                                            { r = subgroupShuffle(a, b & 31u); } // Shuffle
+                                        } else {
+                                            { r = subgroupShuffle(a, subgroupBroadcastFirst(b) & 31u); } // Broadcast
+                                        }
+                                    } else {
+                                        if (op < 97u) {
+                                            { r = uint(subgroupAll(a != 0u)); } // SubgroupAll
+                                        } else {
+                                            { r = uint(subgroupAny(a != 0u)); } // SubgroupAny
+                                        }
+                                    }
+                                } else {
+                                    if (op < 100u) {
+                                        if (op < 99u) {
+                                            { r = subgroupOr(a); } // SubgroupOr
+                                        } else {
+                                            { r = subgroupAnd(a); } // SubgroupAnd
+                                        }
+                                    } else {
+                                        if (op < 101u) {
+                                            { r = subgroupAdd(a); } // SubgroupAdd
+                                        } else {
+                                            { r = atomicAdd(ssbo[x].d[a + imm], b); } // AtomicSsboIAdd
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (op < 109u) {
+                                if (op < 105u) {
+                                    if (op < 103u) {
+                                        { r = atomicMin(ssbo[x].d[a + imm], b); } // AtomicSsboUMin
+                                    } else {
+                                        if (op < 104u) {
+                                            { r = atomicMax(ssbo[x].d[a + imm], b); } // AtomicSsboUMax
+                                        } else {
+                                            { r = atomicAnd(ssbo[x].d[a + imm], b); } // AtomicSsboAnd
+                                        }
+                                    }
+                                } else {
+                                    if (op < 107u) {
+                                        if (op < 106u) {
+                                            { r = atomicOr(ssbo[x].d[a + imm], b); } // AtomicSsboOr
+                                        } else {
+                                            { r = atomicXor(ssbo[x].d[a + imm], b); } // AtomicSsboXor
+                                        }
+                                    } else {
+                                        if (op < 108u) {
+                                            { r = atomicExchange(ssbo[x].d[a + imm], b); } // AtomicSsboExchange
+                                        } else {
+                                            { r = atomicCompSwap(ssbo[x].d[a + imm], c, b); } // AtomicSsboCompSwap
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (op < 113u) {
+                                    if (op < 111u) {
+                                        if (op < 110u) {
+                                            { r = atomicAdd(S[a + imm], b); } // AtomicSharedIAdd
+                                        } else {
+                                            { r = atomicMin(S[a + imm], b); } // AtomicSharedUMin
+                                        }
+                                    } else {
+                                        if (op < 112u) {
+                                            { r = atomicMax(S[a + imm], b); } // AtomicSharedUMax
+                                        } else {
+                                            { r = atomicAnd(S[a + imm], b); } // AtomicSharedAnd
+                                        }
+                                    }
+                                } else {
+                                    if (op < 115u) {
+                                        if (op < 114u) {
+                                            { r = atomicOr(S[a + imm], b); } // AtomicSharedOr
+                                        } else {
+                                            { r = atomicXor(S[a + imm], b); } // AtomicSharedXor
+                                        }
+                                    } else {
+                                        if (op < 116u) {
+                                            { r = atomicExchange(S[a + imm], b); } // AtomicSharedExchange
+                                        } else {
+                                            { r = atomicCompSwap(S[a + imm], c, b); } // AtomicSharedCompSwap
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (write) {
+                    R[dst] = r;
+                }
+                if (stop) {
+                    break;
+                }
+            }
+        }
+    }
+}

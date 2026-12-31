@@ -1,0 +1,173 @@
+{
+  "note": "Where our own achievement lists (not in this repository) have their knowledge of saves from. None of these projects' files is here, only their licences: names of fields and their meaning were taken over, titles and texts were not. read: the files that were read, as they are at the commit.",
+  "sources": [
+    {
+      "repository": "https://github.com/Lucas-blip-png/dkb-pc-recomp",
+      "commit": "75e470d738d0082be06c24e08548740afc9156ee",
+      "license": "GPL-3.0",
+      "license_file": "LICENSE.dkb-pc-recomp",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "used_for": "what the fields of a Donkey Kong Bananza save mean",
+      "lists": [
+        "040074A01BF12000"
+      ],
+      "read": {
+        "runtime/achievements.c": "e3f61aee0e182d31dca82f640f168f7d4db11708282bdb15ab11d152ec46e20a"
+      }
+    },
+    {
+      "repository": "https://github.com/Ca1nM/mario-kart-world-save-editor",
+      "commit": "b12cbe6999031742d94979c6be33aaf9fa24011b",
+      "license": "MIT",
+      "license_file": "LICENSE.mario-kart-world-save-editor",
+      "license_sha256": "02b8e4c391f4b9961cb5fa6fa938b6ff96ce5fff82dfc2d703186427ce2733aa",
+      "used_for": "which lists of a Mario Kart World save hold characters, vehicles, stickers and open cups",
+      "lists": [
+        "0400C3F00006E000"
+      ],
+      "read": {
+        "mkw_core.py": "04878a08c3dfcb17857288b151293a8ed49bafc15e2a764c0796d087e1e3f557",
+        "mkw_ids.py": "b61c344fcbc0f3e11b456fa6d76436be8f2220b4eb1a3afd5d756053e433f6d7"
+      }
+    },
+    {
+      "repository": "https://github.com/Revivedx/SavageWindRecomp",
+      "commit": "d6825226097d1ef91fd8c5d51e7eec892e9d6201",
+      "license": "MIT",
+      "license_file": "LICENSE.SavageWindRecomp",
+      "license_sha256": "dd43b1a9e7b006ba06f9bb9290a5c38a3ea175dae0f1dba63305a6245f7513b7",
+      "used_for": "names of Breath of the Wild save flags",
+      "lists": [
+        "01007EF00011E000"
+      ],
+      "read": {
+        "runtime/achievements_defs.c": "a9e9dc810c506feb5c35d9205a883592e00c141a5001959e1f16d1cceaefc234",
+        "runtime/achievements_sets.h": "bcc2b049bbe6a6c3b332f1b85de116544f70e2a54136938903a910607b8cc789",
+        "docs/ACHIEVEMENTS.md": "b181febd82e92a9fc250cf3d1e220398e79d1452b620e46d5e8332ee020ad7d1"
+      }
+    },
+    {
+      "repository": "https://github.com/jv-prado/hyrule-tracker",
+      "commit": "c490926d83c7872220cf5c59d302b6e6ef3e067f",
+      "license": "MIT",
+      "license_file": "LICENSE.hyrule-tracker",
+      "license_sha256": "468091103736513baf83ebee8dac64e99e59ceade074a17581785160b6ba0f05",
+      "used_for": "names of save flags by kind of thing",
+      "lists": [
+        "01007EF00011E000",
+        "0100F2C0115B6000",
+        "0400486024DEC000"
+      ],
+      "read": {
+        "data/botw-world.json": "2110bf326fcffe8465e2437b4675cd739f667621fd25c211e4318d62b62c70fe",
+        "data/totk-world.json": "88d50a6d8102f05a798380fdc6aed44bcc1adcf60f335c30c7163c11053d945e",
+        "data/save-mapping.json": "81a954cb1ff3574d15d25d64240da8242df5122377b4e50f892fa4c8b0fcfe7b"
+      }
+    },
+    {
+      "repository": "https://github.com/FurkanAnc/totk-launcher",
+      "commit": "69a77da6cf8bd81769decdcfeb034c9493272457",
+      "license": "MIT",
+      "license_file": "LICENSE.totk-launcher",
+      "license_sha256": "59f9ae0987a6d459e80604c2f423de50a1e8add4d988800c1512673c82f5c9bf",
+      "used_for": "names of Tears of the Kingdom save fields, enemies and quests",
+      "lists": [
+        "0100F2C0115B6000"
+      ],
+      "read": {
+        "launcher/achievements.py": "39897b599737061e8706f57a8c3b358e1b3ed0884f4c1fb8f270994889c86d89",
+        "launcher/achievement_data.json": "18b100dbe7c7b3ffe6c8443e1110e385c2a742b73e4e7b0aefd63732fa6a491d"
+      }
+    },
+    {
+      "repository": "https://github.com/marcrobledo/savegame-editors",
+      "commit": "2afd6b7cd1189395f044748510571d0fbefbbbbb",
+      "license": "MIT",
+      "license_file": "LICENSE.savegame-editors",
+      "license_sha256": "5b8b301dedc4e0f4b550956e6ac968f0922cb9c0b07fbe54f133d9087ee51dc5",
+      "used_for": "flag lists of Tears of the Kingdom, as totk-launcher has them",
+      "lists": [
+        "0100F2C0115B6000"
+      ],
+      "read": {
+        "zelda-totk/zelda-totk.completism.js": "7056f4063e1368eb52da43c8ce2d8fd6991c872534fb8c65b52b75de9bc802ed"
+      }
+    },
+    {
+      "repository": "https://github.com/Shupian0510/Ludonimbus",
+      "commit": "8976f8435876877092a884a6dccb1688cfc971da",
+      "license": "MIT",
+      "license_file": "LICENSE.Ludonimbus",
+      "license_sha256": "0e51fb525c893aa8f7fc535914536e21e449cc94c9d1902cfed6f4816c8808ed",
+      "used_for": "names of Ocarina of Time (Switch 2) save fields",
+      "lists": [
+        "0400486024DEC000"
+      ],
+      "read": {
+        "adapters/achievements/zelda-oot-longshot.json": "038881137049fd06a69a11884cecdb455b36b0c30f246c5a7b4a0887b604081b"
+      }
+    },
+    {
+      "repository": "https://github.com/Azrapha3l/trirod",
+      "commit": "c50b840f280a5b92ba178233e330b7224c029076",
+      "license": "MIT",
+      "license_file": "LICENSE.trirod",
+      "license_sha256": "a8a552444439ca2e469b11cdb742ff406f397968ccbd54c77e9052e9a4e75b15",
+      "used_for": "the player's block of an Echoes of Wisdom save",
+      "lists": [
+        "01008CF01BAAC000"
+      ],
+      "read": {
+        "docs/ACHIEVEMENTS.md": "c120f90fc2de136dd8ffeb5dad70d351d87338e1408dba2219127eda21476632",
+        "runtime/achievements.c": "047f7ac90fc607cb57cbab69b2e797c1309088bd5b368f697305fbe5432fd167"
+      }
+    },
+    {
+      "repository": "https://github.com/peiikai/ReTri",
+      "commit": "2f2ff54bd4b9d184d1c778e5b3850bf577ff693c",
+      "license": "MIT",
+      "license_file": "LICENSE.ReTri",
+      "license_sha256": "31e2e8c10f4461ff75bd2f95e26125f6126ee88828bf29233f4d9f14e90630d6",
+      "used_for": "the same block and the save's files",
+      "lists": [
+        "01008CF01BAAC000"
+      ],
+      "read": {
+        "docs/save-format.md": "81b6af7e17799f9fb1f530afd1b6902130a9801deffd5920700fbeff37b0eb48"
+      }
+    },
+    {
+      "repository": "https://github.com/yozander2009-stack/Metroid-Dread-Recomp",
+      "commit": "ed9000b8e7a76db607b218413cdae05a32a08b75",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE.Metroid-Dread-Recomp",
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "notice_file": "NOTICE.Metroid-Dread-Recomp",
+      "used_for": "which values of a Metroid Dread save say what, and where the profiles' files lie (SwitchRecomp by MZ Labs)",
+      "lists": [
+        "010093801237C000"
+      ],
+      "read": {
+        "runtime/achievements.def": "a4c149c21d6452b1407de5489bf3e2e5e45b9d15f3cbdbe0c961255cbd0c87ee",
+        "runtime/dread_ui/fe_saves.inc": "b19b0fa10024c73c014e0de20affc1aa4eb009fabde79074244fa832dfaf2007"
+      }
+    },
+    {
+      "repository": "https://github.com/ArcanoxDragon/MercuryEngine.Data",
+      "commit": "a85b44d831b44a01882c2b99abe4f9c4e289ba72",
+      "license": "MIT",
+      "license_file": "LICENSE.MercuryEngine.Data",
+      "license_sha256": "29e35b52c4b0a988195e5a4851bce69201c7bfcc296d87697cddb68d9a2e2fb0",
+      "used_for": "the layout of a Metroid Dread save (headless/achievements/blackboard_view.h); its test saves were read to check the names",
+      "lists": [
+        "010093801237C000"
+      ],
+      "read": {
+        "src/MercuryEngine.Data/Formats/Bmssv.cs": "bd64ee799fde9fe776c3b42261bd95d452404dac9d6e64dd209fdec583059ede",
+        "src/MercuryEngine.Data.Types/DreadTypes/CBlackboard.cs": "f8d431e262b8dc8c0cd224584ec7b5f00433a3086a36f7f982e10a34e6557cb8",
+        "src/MercuryEngine.Data.Types/DreadTypes/CBlackboard__CSection.cs": "1df8833893ba358d1703e19b333be8c6a2296615b99c9d47cbbb0c95a73c3737",
+        "src/MercuryEngine.Data.Types/Fields/DreadPointer.cs": "0c063545e652a601caafa23590cdc38a896e15fb9d95c008a9e033424136bcd7"
+      }
+    }
+  ]
+}

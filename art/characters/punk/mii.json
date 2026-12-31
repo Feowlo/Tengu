@@ -1,0 +1,20 @@
+{
+  "gender": 1,
+  "favorite_color": 1,
+  "height": 74,
+  "build": 50,
+  "face_type": 0,
+  "skin_color": 4,
+  "hair_type": 12,
+  "hair_color": 60,
+  "eye_type": 4,
+  "eye_color": 88,
+  "eye_scale": 5,
+  "eyebrow_type": 0,
+  "eyebrow_color": 8,
+  "nose_type": 2,
+  "nose_scale": 1,
+  "mouth_type": 23,
+  "mouth_color": 19,
+  "mouth_scale": 4
+}

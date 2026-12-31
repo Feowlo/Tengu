@@ -1,0 +1,122 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// EglantinePS5: bc_encoder.comp's place for the ASTC targets it does not write (vk_nvn_direct_astc.cpp,
+// DM_VK_ASTC_TARGET=bc7, DM_VK_ASTC_BC45=1): one level of an RGBA8 image (the ASTC decoder's output) to BC7 (modes 6
+// and 5), BC4 (the red channel) or BC5 (red, then alpha), one 4x4 block per invocation. The same bindings and push
+// constants as bc_encoder.comp, whose bc3 is the target here. Values are encoded as stored (sRGB data stays sRGB).
+
+#version 460 core
+#extension GL_GOOGLE_include_directive : enable
+
+layout (local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout (set = 0, binding = 0, rgba8) uniform readonly image2DArray source;
+
+layout (std430, set = 0, binding = 1) writeonly buffer Output {
+    uvec2 blocks[];
+};
+
+#ifdef ASTC_BATCH
+// EglantinePS5 (DM_VK_ASTC_BATCH): a workgroup of a level of the batch (astc_batch.glsl). Its entry (8 words,
+// vk_nvn_direct_astc_batch.h): the first workgroup, the workgroups a row, the level's width and height, the target, out_offset
+// (the whole buffer is bound) and its slot (the layer of source). blocks_x and blocks_y follow from the size, as the
+// level's own dispatch had them (DivCeil(width, 4)).
+#include "astc_batch.glsl"
+uint blocks_x;
+uint blocks_y;
+uint width;
+uint height;
+uint target;
+uint out_offset;
+bool batch_begin() {
+    if (!batch_find(8u)) {
+        return false;
+    }
+    width = batch_table[batch_entry + 2u];
+    height = batch_table[batch_entry + 3u];
+    blocks_x = (width + 3u) >> 2u;
+    blocks_y = (height + 3u) >> 2u;
+    target = batch_table[batch_entry + 4u];
+    out_offset = batch_table[batch_entry + 5u];
+    batch_layer = int(batch_table[batch_entry + 6u]);
+#ifdef ASTC_DIRECT
+    direct_view = batch_table[batch_entry + 7u];
+#endif
+    return true;
+}
+// (the invocation as it was in the level's own dispatch: a single layer, the view's first, there)
+#define ENCODE_INVOCATION uvec3(batch_group * 8u + gl_LocalInvocationID.xy, 0u)
+#define ENCODE_LAYER(z) batch_layer
+#else
+layout (push_constant) uniform PushConstants {
+    uint blocks_x;
+    uint blocks_y;
+    uint width;
+    uint height;
+    uint target;     // 2 BC7, 3 BC4, 4 BC5 (nvn_direct_astc_level::bc3's values past BC1 and BC3)
+    uint out_offset; // in 8-byte units
+};
+#define ENCODE_INVOCATION gl_GlobalInvocationID
+#define ENCODE_LAYER(z) int(z)
+#endif
+
+#include "bc7_encode.glsl"
+
+const uint TARGET_BC4 = 3u;
+const uint TARGET_BC5 = 4u;
+
+void main() {
+#ifdef ASTC_BATCH
+    if (!batch_begin()) {
+        return;
+    }
+#endif
+    const uvec3 id = ENCODE_INVOCATION;
+    if (id.x >= blocks_x || id.y >= blocks_y) {
+        return;
+    }
+    vec4 texels[16];
+    const ivec2 base = ivec2(id.xy) * 4;
+    const ivec2 last = ivec2(width, height) - 1;
+    for (int y = 0; y < 4; ++y) {
+        for (int x = 0; x < 4; ++x) {
+            // Edge blocks repeat the last row/column so padding doesn't widen the endpoints.
+            const ivec2 coord = min(base + ivec2(x, y), last);
+            texels[y * 4 + x] = floor(imageLoad(source, ivec3(coord, ENCODE_LAYER(id.z))) * 255.0 + 0.5);
+        }
+    }
+    const uint block = (id.z * blocks_y + id.y) * blocks_x + id.x;
+    if (target == TARGET_BC4 || target == TARGET_BC5) {
+        float red[16];
+        float alpha[16];
+        for (int i = 0; i < 16; ++i) {
+            red[i] = texels[i].r;
+            alpha[i] = texels[i].a;
+        }
+#ifdef ASTC_DIRECT
+        if (direct_view != 0u) {
+            const uvec2 bc4 = EncodeBc4(red);
+            imageStore(direct_blocks[direct_view - 1u], ivec2(id.xy),
+                       target == TARGET_BC4 ? uvec4(bc4, 0u, 0u) : uvec4(bc4, EncodeBc4(alpha)));
+            return;
+        }
+#endif
+        if (target == TARGET_BC4) {
+            blocks[out_offset + block] = EncodeBc4(red);
+        } else {
+            blocks[out_offset + block * 2u] = EncodeBc4(red);
+            blocks[out_offset + block * 2u + 1u] = EncodeBc4(alpha);
+        }
+        return;
+    }
+    const uvec4 bits = EncodeBc7(texels);
+#ifdef ASTC_DIRECT
+    if (direct_view != 0u) {
+        imageStore(direct_blocks[direct_view - 1u], ivec2(id.xy), bits);
+        return;
+    }
+#endif
+    blocks[out_offset + block * 2u] = bits.xy;
+    blocks[out_offset + block * 2u + 1u] = bits.zw;
+}
