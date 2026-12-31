@@ -8,7 +8,7 @@ The first public version of Tengu, released as a beta. On a launch-model PS5, th
 - Users with their own saves and settings, separate settings for each game, and your own button mapping
 - Your games as tiles on the PS5 home screen
 - Achievements read from your saves, and a marketplace for lists made by players
-- A community database of how well games run, filled in and maintained by players; we do not check it
+- A community-maintained database of how games run
 - Mods, cheats, updates and add-on content
 - Room on the storage: a game and its updates as one file, and compressed mods
 - A check for damaged game files, and a repair for some mod tracks

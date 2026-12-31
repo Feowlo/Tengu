@@ -9,7 +9,7 @@ body:
         **Before you post**
 
         - Only problems of the app itself are read: the menu, settings, sound, controllers, saves, downloads, crashes that have nothing to do with one title. For a wrong or missing translation, use the "Translation" form.
-        - **Reports about specific games are not read and may be deleted.** That also goes for game names, title IDs, pictures or videos of a game. How a game runs belongs in the [community database](https://compat.feowlo.workers.dev), which players maintain and we do not check.
+        - **Reports about specific games are not read and may be deleted.** That also goes for game names, title IDs, pictures or videos of a game. For how games run, there's a [community-maintained database](https://compat.feowlo.workers.dev).
         - Do not post or ask for games, keys, firmware, saves or shader caches, or links to them.
         - Attach only the report that Tengu makes for sharing (below), not the log folder: the logs name your games, users and network address.
         - Do not post Sony SDK files or decrypted system files.

@@ -11,4 +11,4 @@ Your code comes under this repository's licence.
 
 ## Reports
 
-There are three forms: "Bug report", "Feature request" and "Translation". Open an issue for problems with the app itself: the menu, settings, sound, controllers, saves, downloads or crashes. **We do not read reports about specific games and may delete them.** How a game runs belongs in the [community database](https://compat.feowlo.workers.dev), which players maintain and we do not check. We do not answer questions about specific games.
+There are three forms: "Bug report", "Feature request" and "Translation". Open an issue for problems with the app itself: the menu, settings, sound, controllers, saves, downloads or crashes. **We do not read reports about specific games and may delete them.** We don't answer questions about specific games either. For those there's a [community-maintained database](https://compat.feowlo.workers.dev).

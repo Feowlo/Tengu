@@ -32,7 +32,7 @@ It is free software (GPL-3.0-or-later). This is an early version, so releases ar
 - [Achievement packs](https://market.feowlo.workers.dev) made by players ([copy](https://feowlo.github.io/trophy-packs))
 - Experimental local multiplayer through rooms: [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md)
 - Updates from the menu, and crash reports saved on the console
-- A public site where players say how well games run, with optional crash reports: [how it works and how to turn it off](#reports-on-how-games-run)
+- A community-maintained database of how games run, and optional crash reports: [how it works and how to turn it off](#reports-on-how-games-run)
 
 ## Install
 
@@ -61,7 +61,7 @@ A release built by GitHub Actions can be checked with `gh attestation verify <ZI
 └── save-import/  saves to import, a folder for each title ID (optional)
 ```
 
-All of it comes from your own console and your own games. Nothing of it is included, and we do not help to find it.
+All of this has to come from your own console and your own games. None of it is included, and we won't help you find it.
 
 Tengu keeps its own data in `/data/Tengu`: `config/` (settings), `user/` (saves), `logs/`, `covers/` and `cache/`.
 Copy `user/` to keep a backup of your saves. What the app writes to the storage while a game runs, and how to turn it off, is in
@@ -71,16 +71,16 @@ In a game, Touchpad + R1 shows the performance overlay and Touchpad + L1 goes ba
 
 ## What to expect
 
-We tested on a launch-model PS5 (the first, large one). The games we tried there ran at or very close to full speed.
+On our launch-model PS5 (the first, large one), the games we tried ran at or very close to full speed.
 
-Expect short pauses, mostly the first time something new appears, such as a new area. In our tests they stayed under one second during play, and most were far shorter. Starting and loading can take longer. Your results will depend on your console, its system software and your settings. What players say about each game is in the [community database](#reports-on-how-games-run), which we do not check.
+You'll see short pauses, mostly when something new appears for the first time, like a new area. In our tests they stayed under one second during play, usually a lot less. Starting and loading can take longer. How it goes for you depends on your console, its system software and your settings. For a certain game, look in the [community-maintained database](https://compat.feowlo.workers.dev).
 
 ## Issues and reports
 
-Please open an issue for ideas and for problems with the app itself: the menu, settings, sound, controllers, saves, downloads or crashes.
+Have an idea, or a problem with the app itself? Open an issue. That covers the menu, settings, sound, controllers, saves, downloads or crashes.
 
 > [!IMPORTANT]
-> **We do not read reports about specific games and may delete them.** Please do not name games or post their title IDs, pictures or videos here. How a game runs belongs in the [community database](#reports-on-how-games-run).
+> **We do not read reports about specific games and may delete them.** Please do not name games or post their title IDs, pictures or videos here. There's a [community-maintained database](#reports-on-how-games-run) for how games run.
 
 Tell us the app version, the PS5 model and system software version, what the console runs (kstuff-lite or etaHEN, and the ShadowMountPlus version), and how to make the problem happen. A log helps: turn on **Settings > Diagnostics > Logs**, make the problem happen again, then choose **Make a report to share** on the same page and attach `/data/Tengu/logs/report-to-share.txt`. Tengu takes game names, title IDs, users and network addresses out of it. Read it before you post it: something a game wrote itself may still be in it.
 
@@ -88,17 +88,17 @@ Tell us the app version, the PS5 model and system software version, what the con
 
 ### Reports on how games run
 
-To see whether a certain game works, look in the community database: <https://compat.feowlo.workers.dev> ([copy](https://feowlo.github.io/game-reports)). **Players fill it in and maintain it. We do not check anything in it**, so an entry can be wrong or out of date. To add your own report, open the game's settings and choose **How it runs**.
+Want to know if a certain game works? Look in the [community-maintained database](https://compat.feowlo.workers.dev) ([copy](https://feowlo.github.io/game-reports)). We don't check what's in it. To add a report of your own, open the game's settings and choose **How it runs**.
 
-After a game crashed, Tengu asks once whether it may send crash reports by itself. If you say yes, each holds the game and its version, Tengu's version, the mods that were on, the cause as far as Tengu can tell (such as running out of memory), and how long you had played. It holds no name, saves, files or pictures. Nothing is sent before you agree, and nothing while you play.
+After a game crashes, Tengu asks once if it may send crash reports by itself. Say yes, and each report has the game and its version, Tengu's version, the mods you had on, what went wrong if Tengu can tell (say, it ran out of memory) and how long you'd been playing. It never has your name, saves, files or pictures in it. Nothing is sent before you agree, or while you play.
 
-**To turn it off:** **Settings > Diagnostics > Send crash reports**. Reports that still wait are deleted. Everything that is sent, and what never is: [docs/REPORTS.md](docs/REPORTS.md).
+To turn it off, go to **Settings > Diagnostics > Send crash reports**. Reports that haven't gone out yet are deleted. [docs/REPORTS.md](docs/REPORTS.md) lists everything that is and isn't sent.
 
 Please report security problems privately: [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Code is welcome if it makes the emulator more correct or faster in general. We do not take new fixes, improvements, settings or patches made for one game. See [CONTRIBUTING.md](CONTRIBUTING.md).
+We're happy to take code that makes the emulator more correct or faster in general, but no fixes, improvements, settings or patches made for one game. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Parts of Tengu were written with the help of AI tools.
 
@@ -115,7 +115,7 @@ The first public version of Tengu, released as a beta. On a launch-model PS5, th
 - Users with their own saves and settings, separate settings for each game, and your own button mapping
 - Your games as tiles on the PS5 home screen
 - Achievements read from your saves, and a marketplace for lists made by players
-- A community database of how well games run, filled in and maintained by players; we do not check it
+- A community-maintained database of how games run
 - Mods, cheats, updates and add-on content
 - Room on the storage: a game and its updates as one file, and compressed mods
 - A check for damaged game files, and a repair for some mod tracks
