@@ -73,14 +73,14 @@ In a game, Touchpad + R1 shows the performance overlay and Touchpad + L1 goes ba
 
 We tested on a launch-model PS5 (the first, large one). The games we tried there ran at or very close to full speed.
 
-Expect short pauses, mostly the first time something new appears, such as a new area. In our tests they stayed under one second during play, and most were far shorter. Starting and loading can take longer. Your results will depend on your console, its system software and your settings.
+Expect short pauses, mostly the first time something new appears, such as a new area. In our tests they stayed under one second during play, and most were far shorter. Starting and loading can take longer. Your results will depend on your console, its system software and your settings. What players say about each game is in the [community database](#reports-on-how-games-run), which we do not check.
 
 ## Issues and reports
 
 Please open an issue for ideas and for problems with the app itself: the menu, settings, sound, controllers, saves, downloads or crashes.
 
 > [!IMPORTANT]
-> **We do not read reports about specific games and may delete them.** Please do not name games or post their title IDs, pictures or videos here. How a game runs belongs on the [site for that](#reports-on-how-games-run).
+> **We do not read reports about specific games and may delete them.** Please do not name games or post their title IDs, pictures or videos here. How a game runs belongs in the [community database](#reports-on-how-games-run).
 
 Tell us the app version, the PS5 model and system software version, what the console runs (kstuff-lite or etaHEN, and the ShadowMountPlus version), and how to make the problem happen. A log helps: turn on **Settings > Diagnostics > Logs**, make the problem happen again, then choose **Make a report to share** on the same page and attach `/data/Tengu/logs/report-to-share.txt`. Tengu takes game names, title IDs, users and network addresses out of it. Read it before you post it: something a game wrote itself may still be in it.
 
@@ -88,7 +88,7 @@ Tell us the app version, the PS5 model and system software version, what the con
 
 ### Reports on how games run
 
-Players can say how well a game runs on a public site: <https://compat.feowlo.workers.dev> ([copy](https://feowlo.github.io/game-reports)). Your own report is in the game's settings, under **How it runs**.
+To see whether a certain game works, look in the community database: <https://compat.feowlo.workers.dev> ([copy](https://feowlo.github.io/game-reports)). **Players fill it in and maintain it. We do not check anything in it**, so an entry can be wrong or out of date. To add your own report, open the game's settings and choose **How it runs**.
 
 After a game crashed, Tengu asks once whether it may send crash reports by itself. If you say yes, each holds the game and its version, Tengu's version, the mods that were on, the cause as far as Tengu can tell (such as running out of memory), and how long you had played. It holds no name, saves, files or pictures. Nothing is sent before you agree, and nothing while you play.
 
@@ -115,6 +115,7 @@ The first public version of Tengu, released as a beta. On a launch-model PS5, th
 - Users with their own saves and settings, separate settings for each game, and your own button mapping
 - Your games as tiles on the PS5 home screen
 - Achievements read from your saves, and a marketplace for lists made by players
+- A community database of how well games run, filled in and maintained by players; we do not check it
 - Mods, cheats, updates and add-on content
 - Room on the storage: a game and its updates as one file, and compressed mods
 - A check for damaged game files, and a repair for some mod tracks

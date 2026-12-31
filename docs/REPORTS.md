@@ -1,8 +1,11 @@
 # Reports on how games run
 
-Tengu can tell a public site how well a game runs, so that players see what to expect: <https://compat.feowlo.workers.dev>
+Tengu can tell a public community database how well a game runs, so that players see what to expect: <https://compat.feowlo.workers.dev>
 (a copy for when it is down: <https://feowlo.github.io/game-reports>). There are two kinds of report. Both are without a name, and
 **neither is ever sent before you say so**.
+
+**The database is maintained by the community.** Everything in it comes from players and their consoles, not from us. We do not check any
+of it, and it can be wrong.
 
 ## Turning it off
 
