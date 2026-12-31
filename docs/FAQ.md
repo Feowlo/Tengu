@@ -26,13 +26,17 @@ In `/data/Tengu/user` on the console. Updates leave them alone, but back them up
 
 ### How do I save storage space?
 
-In a game's settings, under **Storage**, you can pack the game and its updates into one file and compress its mods. You can still choose between the updates, and the mods still work. Tengu shows how much space you'd save and how long it takes, and checks the new file against the original. Your old files stay until you delete them.
+In a game's settings, under **Storage**, you can pack the game and its updates into one file and compress its mods. You can still choose between the updates, and the mods still work. Tengu shows how much space you'd save and how long it takes, and checks everything it makes against the original.
 
-Keep a backup of the old files somewhere else. Other emulators can't open packed games or compressed mods, and you can't add a newer update to a packed game yet. Built-in manuals aren't packed either.
+Once a game is packed, Tengu asks if you want to delete its old files. If you'd rather wait, you can do it later under **Storage**. Compressed mods replace the originals right away, and you can unpack them again.
+
+You have to start this yourself. In **Settings > Game files** you can compress all mods at once, and you'll see the games that still have replaced files inside.
+
+Before you delete the old files, back them up somewhere else. Other emulators can't open packed games or compressed mods, and you can't add a newer update to a packed game yet. Built-in manuals aren't packed either.
 
 ### What does the check for damaged files do?
 
-It reads through your game files while you're in the menu and tells you if one is damaged. It pauses while you play. Some broken mod tracks can be repaired if you allow it. The repair can't be undone, so you'd have to reinstall the mod to get the old file back. You can start the check or turn it off in **Settings > Game files**.
+It runs by itself while you're in the menu and looks for damaged games and mods. If it finds something, a message pops up on Home and tells you which file it is and what's wrong. It stops while you play and carries on afterwards. Some broken mod tracks can be repaired if you allow it. The repair can't be undone, so you'd have to reinstall the mod to get the old file back. You can start the check or turn it off in **Settings > Game files**.
 
 ### Is my data sent anywhere?
 

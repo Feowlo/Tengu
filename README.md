@@ -28,7 +28,8 @@ It is free software (GPL-3.0-or-later). This is an early version, so releases ar
 - Save import and export, and sync with your own [RomM](https://github.com/rommapp/romm) server
 - Your own servers on the home network as a source for the library
 - Achievements, mods, updates and add-on content
-- A game and its updates as one smaller file, compressed mods, and a check for damaged files
+- Games packed into one smaller file with their updates, and compressed mods. Tengu asks before it deletes a game's old files
+- An automatic check for damaged games and mods that tells you what it found
 - [Achievement packs](https://market.feowlo.workers.dev) made by players ([mirror](https://feowlo.github.io/trophy-packs))
 - Experimental local multiplayer through rooms: [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md)
 - Updates from the menu, and crash reports saved on the console
