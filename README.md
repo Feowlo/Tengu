@@ -37,11 +37,11 @@ It is free software (GPL-3.0-or-later). This is an early version, so releases ar
 
 ## Install
 
-You need a PS5 that runs homebrew, with [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) 1.7beta4 or newer, and an ELF loader
-on port 9021 (most setups have it; updates from the menu use it).
+You need a PS5 that runs homebrew, with [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus) 1.7beta4 or newer.
+Some extras, like updating from the menu or adding pictures from your phone, also need an ELF loader on port 9021. Most setups have one.
 
 1. Download the ZIP of the newest release and extract it.
-2. Copy the folder `PPSA73648` to `/data/homebrew/PPSA73648` on the PS5.
+2. Copy the whole folder `PPSA73648` into `/data/homebrew` on the PS5.
 3. Start **Tengu** once. It makes its folder `/data/Tengu`, and a short guide goes through the first settings. If you used another
    emulator, it can copy your saves and move your games over.
 4. Close Tengu and put your own files in that folder (below). To use a folder you already have, choose it in the guide or in
